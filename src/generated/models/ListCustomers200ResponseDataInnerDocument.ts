@@ -13,40 +13,37 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListCustomers200ResponseDataInnerDocumentAnyOfType } from './ListCustomers200ResponseDataInnerDocumentAnyOfType';
-import {
-    ListCustomers200ResponseDataInnerDocumentAnyOfTypeFromJSON,
-    ListCustomers200ResponseDataInnerDocumentAnyOfTypeFromJSONTyped,
-    ListCustomers200ResponseDataInnerDocumentAnyOfTypeToJSON,
-    ListCustomers200ResponseDataInnerDocumentAnyOfTypeToJSONTyped,
-} from './ListCustomers200ResponseDataInnerDocumentAnyOfType';
-import type { ListCustomers200ResponseDataInnerDocumentAnyOf } from './ListCustomers200ResponseDataInnerDocumentAnyOf';
-import {
-    ListCustomers200ResponseDataInnerDocumentAnyOfFromJSON,
-    ListCustomers200ResponseDataInnerDocumentAnyOfFromJSONTyped,
-    ListCustomers200ResponseDataInnerDocumentAnyOfToJSON,
-    ListCustomers200ResponseDataInnerDocumentAnyOfToJSONTyped,
-} from './ListCustomers200ResponseDataInnerDocumentAnyOf';
-
 /**
- * Buyer document; `null` when none.
+ * 
  * @export
  * @interface ListCustomers200ResponseDataInnerDocument
  */
 export interface ListCustomers200ResponseDataInnerDocument {
     /**
      * 
-     * @type {ListCustomers200ResponseDataInnerDocumentAnyOfType}
+     * @type {string}
      * @memberof ListCustomers200ResponseDataInnerDocument
      */
-    type: ListCustomers200ResponseDataInnerDocumentAnyOfType;
+    type: ListCustomers200ResponseDataInnerDocumentTypeEnum | null;
     /**
      * Document number (digits for CPF/CNPJ); `null` when none.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerDocument
      */
-    number: string;
+    number: string | null;
 }
+
+
+/**
+ * @export
+ */
+export const ListCustomers200ResponseDataInnerDocumentTypeEnum = {
+    Cpf: 'cpf',
+    Cnpj: 'cnpj',
+    Passport: 'passport'
+} as const;
+export type ListCustomers200ResponseDataInnerDocumentTypeEnum = typeof ListCustomers200ResponseDataInnerDocumentTypeEnum[keyof typeof ListCustomers200ResponseDataInnerDocumentTypeEnum];
+
 
 /**
  * Check if a given object implements the ListCustomers200ResponseDataInnerDocument interface.
@@ -67,7 +64,7 @@ export function ListCustomers200ResponseDataInnerDocumentFromJSONTyped(json: any
     }
     return {
         
-        'type': ListCustomers200ResponseDataInnerDocumentAnyOfTypeFromJSON(json['type']),
+        'type': json['type'],
         'number': json['number'],
     };
 }
@@ -83,7 +80,7 @@ export function ListCustomers200ResponseDataInnerDocumentToJSONTyped(value?: Lis
 
     return {
         
-        'type': ListCustomers200ResponseDataInnerDocumentAnyOfTypeToJSON(value['type']),
+        'type': value['type'],
         'number': value['number'],
     };
 }

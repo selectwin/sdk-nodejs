@@ -13,102 +13,30 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingOldPrice } from './ListProducts200ResponseDataInnerVariantsInnerPricingOldPrice';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingOldPriceFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingOldPriceFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingOldPriceToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingOldPriceToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingOldPrice';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItem } from './ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItem';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItemFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItemFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItemToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItemToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItem';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingUnitPrice } from './ListProducts200ResponseDataInnerVariantsInnerPricingUnitPrice';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingUnitPriceFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingUnitPriceFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingUnitPriceToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingUnitPriceToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingUnitPrice';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCount } from './ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCount';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCountFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCountFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCountToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCountToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCount';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDay } from './ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDay';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDayFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDayFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDayToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDayToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDay';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingCycles } from './ListProducts200ResponseDataInnerVariantsInnerPricingCycles';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingCyclesFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingCyclesFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingCyclesToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingCyclesToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingCycles';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantity } from './ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantity';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantityFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantityFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantityToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantityToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantity';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrial } from './ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrial';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrialFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrialFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrialToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrialToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrial';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingTiers } from './ListProducts200ResponseDataInnerVariantsInnerPricingTiers';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingTiersFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingTiersFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingTiersToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingTiersToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingTiers';
-import type { ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCount } from './ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCount';
-import {
-    ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCountFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCountFromJSONTyped,
-    ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCountToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCountToJSONTyped,
-} from './ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCount';
-
 /**
  * Price and billing model of the variant.
  * @export
  * @interface ListProducts200ResponseDataInnerVariantsInnerPricing
  */
 export interface ListProducts200ResponseDataInnerVariantsInnerPricing {
-    [key: string]: any | any;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingOldPrice}
+     * @type {number}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    oldPrice: ListProducts200ResponseDataInnerVariantsInnerPricingOldPrice;
+    oldPrice: number | null;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingUnitPrice}
+     * @type {number}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    unitPrice: ListProducts200ResponseDataInnerVariantsInnerPricingUnitPrice;
+    unitPrice: number | null;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItem}
+     * @type {number}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    costPerItem: ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItem;
+    costPerItem: number | null;
     /**
      * Currency (ISO 4217).
      * @type {string}
@@ -129,70 +57,70 @@ export interface ListProducts200ResponseDataInnerVariantsInnerPricing {
     type: ListProducts200ResponseDataInnerVariantsInnerPricingTypeEnum;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrial}
+     * @type {number}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    daysTrial: ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrial;
+    daysTrial: number | null;
     /**
      * When a cycle is charged: `prepaid`, `postpaid` or `exactday`; `null` for one-time.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    billingType: string;
+    billingType: string | null;
     /**
      * Billing interval unit; `null` for one-time.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    billingFrequency: string;
+    billingFrequency: string | null;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCount}
+     * @type {number}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    billingFrequencyCount: ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCount;
+    billingFrequencyCount: number | null;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDay}
+     * @type {number}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    billingExactDay: ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDay;
+    billingExactDay: number | null;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingCycles}
+     * @type {number}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    cycles: ListProducts200ResponseDataInnerVariantsInnerPricingCycles;
+    cycles: number | null;
     /**
      * Unit of the trial length; `null` when none.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    trialInterval: string;
+    trialInterval: string | null;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCount}
+     * @type {number}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    trialIntervalCount: ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCount;
+    trialIntervalCount: number | null;
     /**
      * `graduated` or `volume`; `null` unless `tiered`.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    tiersMode: string;
+    tiersMode: string | null;
     /**
-     * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingTiers}
+     * The price tiers; `null` unless `tiered`.
+     * @type {}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    tiers?: ListProducts200ResponseDataInnerVariantsInnerPricingTiers;
+    tiers?:  | null;
     /**
-     * 
-     * @type {ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantity}
+     * Units per block and rounding; `null` unless `package`.
+     * @type {}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    transformQuantity?: ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantity;
+    transformQuantity?:  | null;
     /**
      * `licensed` or `metered`.
      * @type {string}
@@ -204,13 +132,13 @@ export interface ListProducts200ResponseDataInnerVariantsInnerPricing {
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    usageAggregation: string;
+    usageAggregation: string | null;
     /**
      * Name of the usage meter; `null` unless `metered`.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInnerPricing
      */
-    meterEventName: string;
+    meterEventName: string | null;
     /**
      * Recurring plans: whether the shipping quoted at the checkout is charged on every renewal.
      * @type {boolean}
@@ -283,24 +211,23 @@ export function ListProducts200ResponseDataInnerVariantsInnerPricingFromJSONType
     }
     return {
         
-            ...json,
-        'oldPrice': ListProducts200ResponseDataInnerVariantsInnerPricingOldPriceFromJSON(json['oldPrice']),
-        'unitPrice': ListProducts200ResponseDataInnerVariantsInnerPricingUnitPriceFromJSON(json['unitPrice']),
-        'costPerItem': ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItemFromJSON(json['costPerItem']),
+        'oldPrice': json['oldPrice'],
+        'unitPrice': json['unitPrice'],
+        'costPerItem': json['costPerItem'],
         'currency': json['currency'],
         'schema': json['schema'],
         'type': json['type'],
-        'daysTrial': ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrialFromJSON(json['daysTrial']),
+        'daysTrial': json['daysTrial'],
         'billingType': json['billingType'],
         'billingFrequency': json['billingFrequency'],
-        'billingFrequencyCount': ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCountFromJSON(json['billingFrequencyCount']),
-        'billingExactDay': ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDayFromJSON(json['billingExactDay']),
-        'cycles': ListProducts200ResponseDataInnerVariantsInnerPricingCyclesFromJSON(json['cycles']),
+        'billingFrequencyCount': json['billingFrequencyCount'],
+        'billingExactDay': json['billingExactDay'],
+        'cycles': json['cycles'],
         'trialInterval': json['trialInterval'],
-        'trialIntervalCount': ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCountFromJSON(json['trialIntervalCount']),
+        'trialIntervalCount': json['trialIntervalCount'],
         'tiersMode': json['tiersMode'],
-        'tiers': json['tiers'] == null ? undefined : ListProducts200ResponseDataInnerVariantsInnerPricingTiersFromJSON(json['tiers']),
-        'transformQuantity': json['transformQuantity'] == null ? undefined : ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantityFromJSON(json['transformQuantity']),
+        'tiers': json['tiers'] == null ? undefined : FromJSON(json['tiers']),
+        'transformQuantity': json['transformQuantity'] == null ? undefined : FromJSON(json['transformQuantity']),
         'usageType': json['usageType'],
         'usageAggregation': json['usageAggregation'],
         'meterEventName': json['meterEventName'],
@@ -320,24 +247,23 @@ export function ListProducts200ResponseDataInnerVariantsInnerPricingToJSONTyped(
 
     return {
         
-            ...value,
-        'oldPrice': ListProducts200ResponseDataInnerVariantsInnerPricingOldPriceToJSON(value['oldPrice']),
-        'unitPrice': ListProducts200ResponseDataInnerVariantsInnerPricingUnitPriceToJSON(value['unitPrice']),
-        'costPerItem': ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItemToJSON(value['costPerItem']),
+        'oldPrice': value['oldPrice'],
+        'unitPrice': value['unitPrice'],
+        'costPerItem': value['costPerItem'],
         'currency': value['currency'],
         'schema': value['schema'],
         'type': value['type'],
-        'daysTrial': ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrialToJSON(value['daysTrial']),
+        'daysTrial': value['daysTrial'],
         'billingType': value['billingType'],
         'billingFrequency': value['billingFrequency'],
-        'billingFrequencyCount': ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCountToJSON(value['billingFrequencyCount']),
-        'billingExactDay': ListProducts200ResponseDataInnerVariantsInnerPricingBillingExactDayToJSON(value['billingExactDay']),
-        'cycles': ListProducts200ResponseDataInnerVariantsInnerPricingCyclesToJSON(value['cycles']),
+        'billingFrequencyCount': value['billingFrequencyCount'],
+        'billingExactDay': value['billingExactDay'],
+        'cycles': value['cycles'],
         'trialInterval': value['trialInterval'],
-        'trialIntervalCount': ListProducts200ResponseDataInnerVariantsInnerPricingTrialIntervalCountToJSON(value['trialIntervalCount']),
+        'trialIntervalCount': value['trialIntervalCount'],
         'tiersMode': value['tiersMode'],
-        'tiers': ListProducts200ResponseDataInnerVariantsInnerPricingTiersToJSON(value['tiers']),
-        'transformQuantity': ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantityToJSON(value['transformQuantity']),
+        'tiers': ToJSON(value['tiers']),
+        'transformQuantity': ToJSON(value['transformQuantity']),
         'usageType': value['usageType'],
         'usageAggregation': value['usageAggregation'],
         'meterEventName': value['meterEventName'],

@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface GetKycDocumentRequirements200ResponseCaptureQuality
  */
 export interface GetKycDocumentRequirements200ResponseCaptureQuality {
-    [key: string]: any | any;
     /**
      * Minimum length of the shorter side of the original image, in pixels.
      * @type {number}
@@ -102,7 +101,6 @@ export function GetKycDocumentRequirements200ResponseCaptureQualityFromJSONTyped
     }
     return {
         
-            ...json,
         'minShortSide': json['minShortSide'],
         'detailSide': json['detailSide'],
         'minSharpness': json['minSharpness'],
@@ -126,7 +124,6 @@ export function GetKycDocumentRequirements200ResponseCaptureQualityToJSONTyped(v
 
     return {
         
-            ...value,
         'minShortSide': value['minShortSide'],
         'detailSide': value['detailSide'],
         'minSharpness': value['minSharpness'],

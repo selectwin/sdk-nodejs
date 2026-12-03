@@ -13,42 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListCheckoutSessions200ResponseDataInnerAutomationScore } from './ListCheckoutSessions200ResponseDataInnerAutomationScore';
-import {
-    ListCheckoutSessions200ResponseDataInnerAutomationScoreFromJSON,
-    ListCheckoutSessions200ResponseDataInnerAutomationScoreFromJSONTyped,
-    ListCheckoutSessions200ResponseDataInnerAutomationScoreToJSON,
-    ListCheckoutSessions200ResponseDataInnerAutomationScoreToJSONTyped,
-} from './ListCheckoutSessions200ResponseDataInnerAutomationScore';
-import type { ListCheckoutSessions200ResponseDataInnerIntentScore } from './ListCheckoutSessions200ResponseDataInnerIntentScore';
-import {
-    ListCheckoutSessions200ResponseDataInnerIntentScoreFromJSON,
-    ListCheckoutSessions200ResponseDataInnerIntentScoreFromJSONTyped,
-    ListCheckoutSessions200ResponseDataInnerIntentScoreToJSON,
-    ListCheckoutSessions200ResponseDataInnerIntentScoreToJSONTyped,
-} from './ListCheckoutSessions200ResponseDataInnerIntentScore';
-import type { ListCheckoutSessions200ResponseDataInnerTotalAmount } from './ListCheckoutSessions200ResponseDataInnerTotalAmount';
-import {
-    ListCheckoutSessions200ResponseDataInnerTotalAmountFromJSON,
-    ListCheckoutSessions200ResponseDataInnerTotalAmountFromJSONTyped,
-    ListCheckoutSessions200ResponseDataInnerTotalAmountToJSON,
-    ListCheckoutSessions200ResponseDataInnerTotalAmountToJSONTyped,
-} from './ListCheckoutSessions200ResponseDataInnerTotalAmount';
-import type { ListCheckoutSessions200ResponseDataInnerAbandonRiskScore } from './ListCheckoutSessions200ResponseDataInnerAbandonRiskScore';
-import {
-    ListCheckoutSessions200ResponseDataInnerAbandonRiskScoreFromJSON,
-    ListCheckoutSessions200ResponseDataInnerAbandonRiskScoreFromJSONTyped,
-    ListCheckoutSessions200ResponseDataInnerAbandonRiskScoreToJSON,
-    ListCheckoutSessions200ResponseDataInnerAbandonRiskScoreToJSONTyped,
-} from './ListCheckoutSessions200ResponseDataInnerAbandonRiskScore';
-
 /**
  * 
  * @export
  * @interface ListCheckoutSessions200ResponseDataInner
  */
 export interface ListCheckoutSessions200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Always `checkout.session`.
      * @type {string}
@@ -72,13 +42,13 @@ export interface ListCheckoutSessions200ResponseDataInner {
      * @type {string}
      * @memberof ListCheckoutSessions200ResponseDataInner
      */
-    source: string;
+    source: string | null;
     /**
      * 
-     * @type {ListCheckoutSessions200ResponseDataInnerTotalAmount}
+     * @type {number}
      * @memberof ListCheckoutSessions200ResponseDataInner
      */
-    totalAmount: ListCheckoutSessions200ResponseDataInnerTotalAmount;
+    totalAmount: number | null;
     /**
      * Whether the buyer is in the checkout right now.
      * @type {boolean}
@@ -90,37 +60,37 @@ export interface ListCheckoutSessions200ResponseDataInner {
      * @type {string}
      * @memberof ListCheckoutSessions200ResponseDataInner
      */
-    transactionId: string;
+    transactionId: string | null;
     /**
      * When the cart was abandoned; `null` when it was not.
      * @type {string}
      * @memberof ListCheckoutSessions200ResponseDataInner
      */
-    abandonedAt: string;
+    abandonedAt: string | null;
     /**
      * When the session was paid; `null` until then.
      * @type {string}
      * @memberof ListCheckoutSessions200ResponseDataInner
      */
-    completedAt: string;
+    completedAt: string | null;
     /**
      * 
-     * @type {ListCheckoutSessions200ResponseDataInnerIntentScore}
+     * @type {number}
      * @memberof ListCheckoutSessions200ResponseDataInner
      */
-    intentScore: ListCheckoutSessions200ResponseDataInnerIntentScore;
+    intentScore: number | null;
     /**
      * 
-     * @type {ListCheckoutSessions200ResponseDataInnerAbandonRiskScore}
+     * @type {number}
      * @memberof ListCheckoutSessions200ResponseDataInner
      */
-    abandonRiskScore: ListCheckoutSessions200ResponseDataInnerAbandonRiskScore;
+    abandonRiskScore: number | null;
     /**
      * 
-     * @type {ListCheckoutSessions200ResponseDataInnerAutomationScore}
+     * @type {number}
      * @memberof ListCheckoutSessions200ResponseDataInner
      */
-    automationScore: ListCheckoutSessions200ResponseDataInnerAutomationScore;
+    automationScore: number | null;
     /**
      * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
@@ -188,19 +158,18 @@ export function ListCheckoutSessions200ResponseDataInnerFromJSONTyped(json: any,
     }
     return {
         
-            ...json,
         'object': json['object'],
         'id': json['id'],
         'status': json['status'],
         'source': json['source'],
-        'totalAmount': ListCheckoutSessions200ResponseDataInnerTotalAmountFromJSON(json['totalAmount']),
+        'totalAmount': json['totalAmount'],
         'online': json['online'],
         'transactionId': json['transactionId'],
         'abandonedAt': json['abandonedAt'],
         'completedAt': json['completedAt'],
-        'intentScore': ListCheckoutSessions200ResponseDataInnerIntentScoreFromJSON(json['intentScore']),
-        'abandonRiskScore': ListCheckoutSessions200ResponseDataInnerAbandonRiskScoreFromJSON(json['abandonRiskScore']),
-        'automationScore': ListCheckoutSessions200ResponseDataInnerAutomationScoreFromJSON(json['automationScore']),
+        'intentScore': json['intentScore'],
+        'abandonRiskScore': json['abandonRiskScore'],
+        'automationScore': json['automationScore'],
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
     };
@@ -217,19 +186,18 @@ export function ListCheckoutSessions200ResponseDataInnerToJSONTyped(value?: List
 
     return {
         
-            ...value,
         'object': value['object'],
         'id': value['id'],
         'status': value['status'],
         'source': value['source'],
-        'totalAmount': ListCheckoutSessions200ResponseDataInnerTotalAmountToJSON(value['totalAmount']),
+        'totalAmount': value['totalAmount'],
         'online': value['online'],
         'transactionId': value['transactionId'],
         'abandonedAt': value['abandonedAt'],
         'completedAt': value['completedAt'],
-        'intentScore': ListCheckoutSessions200ResponseDataInnerIntentScoreToJSON(value['intentScore']),
-        'abandonRiskScore': ListCheckoutSessions200ResponseDataInnerAbandonRiskScoreToJSON(value['abandonRiskScore']),
-        'automationScore': ListCheckoutSessions200ResponseDataInnerAutomationScoreToJSON(value['automationScore']),
+        'intentScore': value['intentScore'],
+        'abandonRiskScore': value['abandonRiskScore'],
+        'automationScore': value['automationScore'],
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],
     };

@@ -19,13 +19,12 @@ import { mapValues } from '../runtime';
  * @interface RequestSubscriptionCardUpdate202ResponseSentTo
  */
 export interface RequestSubscriptionCardUpdate202ResponseSentTo {
-    [key: string]: any | any;
     /**
      * The customer's e-mail the link was also sent to, masked; `null` when the customer has no e-mail.
      * @type {string}
      * @memberof RequestSubscriptionCardUpdate202ResponseSentTo
      */
-    email: string;
+    email: string | null;
 }
 
 /**
@@ -46,7 +45,6 @@ export function RequestSubscriptionCardUpdate202ResponseSentToFromJSONTyped(json
     }
     return {
         
-            ...json,
         'email': json['email'],
     };
 }
@@ -62,7 +60,6 @@ export function RequestSubscriptionCardUpdate202ResponseSentToToJSONTyped(value?
 
     return {
         
-            ...value,
         'email': value['email'],
     };
 }

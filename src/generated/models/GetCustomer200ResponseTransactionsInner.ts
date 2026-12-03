@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseTransactionsInnerCustomerId } from './GetCustomer200ResponseTransactionsInnerCustomerId';
-import {
-    GetCustomer200ResponseTransactionsInnerCustomerIdFromJSON,
-    GetCustomer200ResponseTransactionsInnerCustomerIdFromJSONTyped,
-    GetCustomer200ResponseTransactionsInnerCustomerIdToJSON,
-    GetCustomer200ResponseTransactionsInnerCustomerIdToJSONTyped,
-} from './GetCustomer200ResponseTransactionsInnerCustomerId';
-import type { GetCustomer200ResponseTransactionsInnerInstallments } from './GetCustomer200ResponseTransactionsInnerInstallments';
-import {
-    GetCustomer200ResponseTransactionsInnerInstallmentsFromJSON,
-    GetCustomer200ResponseTransactionsInnerInstallmentsFromJSONTyped,
-    GetCustomer200ResponseTransactionsInnerInstallmentsToJSON,
-    GetCustomer200ResponseTransactionsInnerInstallmentsToJSONTyped,
-} from './GetCustomer200ResponseTransactionsInnerInstallments';
 import type { GetCustomer200ResponseTransactionsInnerDelivery } from './GetCustomer200ResponseTransactionsInnerDelivery';
 import {
     GetCustomer200ResponseTransactionsInnerDeliveryFromJSON,
@@ -55,7 +41,6 @@ import {
  * @interface GetCustomer200ResponseTransactionsInner
  */
 export interface GetCustomer200ResponseTransactionsInner {
-    [key: string]: any | any;
     /**
      * Public identifier (tra_/trx_…)
      * @type {string}
@@ -67,19 +52,19 @@ export interface GetCustomer200ResponseTransactionsInner {
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    customId: string;
+    customId: string | null;
     /**
-     * 
-     * @type {GetCustomer200ResponseTransactionsInnerCustomerId}
+     * Public identifier (cus_…)
+     * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    customerId: GetCustomer200ResponseTransactionsInnerCustomerId;
+    customerId: string | null;
     /**
      * Card brand; `null` for the other methods.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    cardBrand: string;
+    cardBrand: string | null;
     /**
      * Amount charged, in cents (as a string).
      * @type {string}
@@ -121,7 +106,7 @@ export interface GetCustomer200ResponseTransactionsInner {
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    approvedAt: string;
+    approvedAt: string | null;
     /**
      * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
@@ -145,7 +130,7 @@ export interface GetCustomer200ResponseTransactionsInner {
      * @type {GetCustomer200ResponseTransactionsInnerDelivery}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    delivery: GetCustomer200ResponseTransactionsInnerDelivery;
+    delivery: GetCustomer200ResponseTransactionsInnerDelivery | null;
     /**
      * What you receive: `amount − fees`, in cents.
      * @type {number}
@@ -160,46 +145,46 @@ export interface GetCustomer200ResponseTransactionsInner {
     refundedAmount: number;
     /**
      * 
-     * @type {GetCustomer200ResponseTransactionsInnerInstallments}
+     * @type {number}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    installments: GetCustomer200ResponseTransactionsInnerInstallments;
+    installments: number | null;
     /**
      * Where the sale came from: `direct` (the checkout page of your site), `link` (a payment link), `api`, `checkout`, `subscription`, `upsell`, `platform-billing`, or the text your integration sent; `null` when it was not recorded (old sales).
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    source: string;
+    source: string | null;
     /**
      * The checkout session the sale came from; `null` when it did not come from one.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    checkoutSessionId: string;
+    checkoutSessionId: string | null;
     /**
      * The payment link the sale came from; `null` when it did not come from one.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    paymentLinkId: string;
+    paymentLinkId: string | null;
     /**
      * What was bought: the description of the charge or, without one, the name of its first item; `null` when it has neither.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    title: string;
+    title: string | null;
     /**
      * 
      * @type {GetCustomer200ResponseTransactionsInnerCustomer}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    customer: GetCustomer200ResponseTransactionsInnerCustomer;
+    customer: GetCustomer200ResponseTransactionsInnerCustomer | null;
     /**
      * 
      * @type {GetCustomer200ResponseTransactionsInnerItemsSummary}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    itemsSummary: GetCustomer200ResponseTransactionsInnerItemsSummary;
+    itemsSummary: GetCustomer200ResponseTransactionsInnerItemsSummary | null;
 }
 
 /**
@@ -243,10 +228,9 @@ export function GetCustomer200ResponseTransactionsInnerFromJSONTyped(json: any, 
     }
     return {
         
-            ...json,
         'id': json['id'],
         'customId': json['customId'],
-        'customerId': GetCustomer200ResponseTransactionsInnerCustomerIdFromJSON(json['customerId']),
+        'customerId': json['customerId'],
         'cardBrand': json['cardBrand'],
         'amount': json['amount'],
         'originalAmount': json['originalAmount'],
@@ -261,7 +245,7 @@ export function GetCustomer200ResponseTransactionsInnerFromJSONTyped(json: any, 
         'delivery': GetCustomer200ResponseTransactionsInnerDeliveryFromJSON(json['delivery']),
         'net': json['net'],
         'refundedAmount': json['refundedAmount'],
-        'installments': GetCustomer200ResponseTransactionsInnerInstallmentsFromJSON(json['installments']),
+        'installments': json['installments'],
         'source': json['source'],
         'checkoutSessionId': json['checkoutSessionId'],
         'paymentLinkId': json['paymentLinkId'],
@@ -282,10 +266,9 @@ export function GetCustomer200ResponseTransactionsInnerToJSONTyped(value?: GetCu
 
     return {
         
-            ...value,
         'id': value['id'],
         'customId': value['customId'],
-        'customerId': GetCustomer200ResponseTransactionsInnerCustomerIdToJSON(value['customerId']),
+        'customerId': value['customerId'],
         'cardBrand': value['cardBrand'],
         'amount': value['amount'],
         'originalAmount': value['originalAmount'],
@@ -300,7 +283,7 @@ export function GetCustomer200ResponseTransactionsInnerToJSONTyped(value?: GetCu
         'delivery': GetCustomer200ResponseTransactionsInnerDeliveryToJSON(value['delivery']),
         'net': value['net'],
         'refundedAmount': value['refundedAmount'],
-        'installments': GetCustomer200ResponseTransactionsInnerInstallmentsToJSON(value['installments']),
+        'installments': value['installments'],
         'source': value['source'],
         'checkoutSessionId': value['checkoutSessionId'],
         'paymentLinkId': value['paymentLinkId'],

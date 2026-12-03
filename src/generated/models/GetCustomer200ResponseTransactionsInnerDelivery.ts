@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseTransactionsInnerDeliveryAnyOf } from './GetCustomer200ResponseTransactionsInnerDeliveryAnyOf';
-import {
-    GetCustomer200ResponseTransactionsInnerDeliveryAnyOfFromJSON,
-    GetCustomer200ResponseTransactionsInnerDeliveryAnyOfFromJSONTyped,
-    GetCustomer200ResponseTransactionsInnerDeliveryAnyOfToJSON,
-    GetCustomer200ResponseTransactionsInnerDeliveryAnyOfToJSONTyped,
-} from './GetCustomer200ResponseTransactionsInnerDeliveryAnyOf';
-
 /**
- * The delivery of the sale, in short (the full block is on the read); `null` when the sale has no physical item.
+ * 
  * @export
  * @interface GetCustomer200ResponseTransactionsInnerDelivery
  */
@@ -38,7 +30,7 @@ export interface GetCustomer200ResponseTransactionsInnerDelivery {
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInnerDelivery
      */
-    trackingCode: string;
+    trackingCode: string | null;
 }
 
 

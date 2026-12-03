@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOf } from './GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOf';
-import {
-    GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOfFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOfFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOfToJSON,
-    GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOfToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOf';
-
 /**
- * The current billing cycle; `null` when there is none.
+ * 
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerCurrentCycle
  */
@@ -56,7 +48,7 @@ export interface GetCustomer200ResponseSubscriptionsInnerCurrentCycle {
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
-    endDate: string;
+    endDate: string | null;
     /**
      * When the cycle is charged (or due).
      * @type {string}
@@ -68,7 +60,7 @@ export interface GetCustomer200ResponseSubscriptionsInnerCurrentCycle {
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
-    billedAt: string;
+    billedAt: string | null;
     /**
      * When the resource was last updated (ISO 8601, UTC).
      * @type {string}

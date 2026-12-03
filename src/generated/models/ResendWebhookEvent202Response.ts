@@ -19,13 +19,12 @@ import { mapValues } from '../runtime';
  * @interface ResendWebhookEvent202Response
  */
 export interface ResendWebhookEvent202Response {
-    [key: string]: any | any;
     /**
      * Always `true`: the request was accepted; the delivery happens in the background.
      * @type {boolean}
      * @memberof ResendWebhookEvent202Response
      */
-    accepted: ResendWebhookEvent202ResponseAcceptedEnum;
+    accepted: boolean;
     /**
      * Public id of the event or delivery that will be sent.
      * @type {string}
@@ -33,16 +32,6 @@ export interface ResendWebhookEvent202Response {
      */
     id: string;
 }
-
-
-/**
- * @export
- */
-export const ResendWebhookEvent202ResponseAcceptedEnum = {
-    True: true
-} as const;
-export type ResendWebhookEvent202ResponseAcceptedEnum = typeof ResendWebhookEvent202ResponseAcceptedEnum[keyof typeof ResendWebhookEvent202ResponseAcceptedEnum];
-
 
 /**
  * Check if a given object implements the ResendWebhookEvent202Response interface.
@@ -63,7 +52,6 @@ export function ResendWebhookEvent202ResponseFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
-            ...json,
         'accepted': json['accepted'],
         'id': json['id'],
     };
@@ -80,7 +68,6 @@ export function ResendWebhookEvent202ResponseToJSONTyped(value?: ResendWebhookEv
 
     return {
         
-            ...value,
         'accepted': value['accepted'],
         'id': value['id'],
     };

@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface UtilsMetadata200ResponseData
  */
 export interface UtilsMetadata200ResponseData {
-    [key: string]: any | any;
     /**
      * Version of the API.
      * @type {string}
@@ -81,7 +80,6 @@ export function UtilsMetadata200ResponseDataFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-            ...json,
         'apiVersion': json['apiVersion'],
         'currencies': json['currencies'],
         'paymentMethods': json['paymentMethods'],
@@ -102,7 +100,6 @@ export function UtilsMetadata200ResponseDataToJSONTyped(value?: UtilsMetadata200
 
     return {
         
-            ...value,
         'apiVersion': value['apiVersion'],
         'currencies': value['currencies'],
         'paymentMethods': value['paymentMethods'],

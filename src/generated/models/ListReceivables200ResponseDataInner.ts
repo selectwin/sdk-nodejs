@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListReceivables200ResponseDataInnerInstallmentNumber } from './ListReceivables200ResponseDataInnerInstallmentNumber';
-import {
-    ListReceivables200ResponseDataInnerInstallmentNumberFromJSON,
-    ListReceivables200ResponseDataInnerInstallmentNumberFromJSONTyped,
-    ListReceivables200ResponseDataInnerInstallmentNumberToJSON,
-    ListReceivables200ResponseDataInnerInstallmentNumberToJSONTyped,
-} from './ListReceivables200ResponseDataInnerInstallmentNumber';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -27,13 +20,6 @@ import {
     ListCustomers200ResponseDataInnerLinksValueToJSON,
     ListCustomers200ResponseDataInnerLinksValueToJSONTyped,
 } from './ListCustomers200ResponseDataInnerLinksValue';
-import type { ListReceivables200ResponseDataInnerTransactionId } from './ListReceivables200ResponseDataInnerTransactionId';
-import {
-    ListReceivables200ResponseDataInnerTransactionIdFromJSON,
-    ListReceivables200ResponseDataInnerTransactionIdFromJSONTyped,
-    ListReceivables200ResponseDataInnerTransactionIdToJSON,
-    ListReceivables200ResponseDataInnerTransactionIdToJSONTyped,
-} from './ListReceivables200ResponseDataInnerTransactionId';
 import type { ListCustomers200ResponseDataInnerMerchant } from './ListCustomers200ResponseDataInnerMerchant';
 import {
     ListCustomers200ResponseDataInnerMerchantFromJSON,
@@ -48,7 +34,6 @@ import {
  * @interface ListReceivables200ResponseDataInner
  */
 export interface ListReceivables200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Public identifier (rec_…)
      * @type {string}
@@ -56,23 +41,23 @@ export interface ListReceivables200ResponseDataInner {
      */
     id: string;
     /**
-     * 
-     * @type {ListReceivables200ResponseDataInnerTransactionId}
+     * Public identifier (tra_/trx_…)
+     * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    transactionId: ListReceivables200ResponseDataInnerTransactionId;
+    transactionId: string | null;
     /**
      * The account that receives it (`bus_…`).
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    recipient: string;
+    recipient: string | null;
     /**
      * The split it comes from; `null` when it is the seller's own.
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    split: string;
+    split: string | null;
     /**
      * Status: `pending` (waiting for the release date), `paid` (released to the balance), `canceled`, `refunded`, `chargeback`…
      * @type {string}
@@ -96,13 +81,13 @@ export interface ListReceivables200ResponseDataInner {
      * @type {number}
      * @memberof ListReceivables200ResponseDataInner
      */
-    antecipationFee: number;
+    antecipationFee: number | null;
     /**
      * 
-     * @type {ListReceivables200ResponseDataInnerInstallmentNumber}
+     * @type {number}
      * @memberof ListReceivables200ResponseDataInner
      */
-    installmentNumber: ListReceivables200ResponseDataInnerInstallmentNumber;
+    installmentNumber: number | null;
     /**
      * Currency (ISO 4217).
      * @type {string}
@@ -114,73 +99,73 @@ export interface ListReceivables200ResponseDataInner {
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    description: string;
+    description: string | null;
     /**
      * Authorization code of the charge; `null` for Pix/boleto.
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    authorizationCode: string;
+    authorizationCode: string | null;
     /**
      * Whether the recipient bears the chargebacks of it.
      * @type {boolean}
      * @memberof ListReceivables200ResponseDataInner
      */
-    liable: boolean;
+    liable: boolean | null;
     /**
      * Whether it was released to the available balance.
      * @type {boolean}
      * @memberof ListReceivables200ResponseDataInner
      */
-    released: boolean;
+    released: boolean | null;
     /**
      * Expected release date.
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    expectedOn: string;
+    expectedOn: string | null;
     /**
      * When it was released to the balance; `null` until then.
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    paidAt: string;
+    paidAt: string | null;
     /**
      * When it was refunded; `null` when it was not.
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    refundedAt: string;
+    refundedAt: string | null;
     /**
      * When it was canceled; `null` when it was not.
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    canceledAt: string;
+    canceledAt: string | null;
     /**
      * When it was charged back; `null` when it was not.
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    chargedBackAt: string;
+    chargedBackAt: string | null;
     /**
      * When it entered a dispute; `null` when it did not.
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    disputedAt: string;
+    disputedAt: string | null;
     /**
      * When it was held for fraud review; `null` when it was not. The name keeps its historical spelling.
      * @type {string}
      * @memberof ListReceivables200ResponseDataInner
      */
-    fraudChekingAt: string;
+    fraudChekingAt: string | null;
     /**
      * Whether the recipient pays the processing fee of it.
      * @type {boolean}
      * @memberof ListReceivables200ResponseDataInner
      */
-    chargeProcessingFee: boolean;
+    chargeProcessingFee: boolean | null;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -248,16 +233,15 @@ export function ListReceivables200ResponseDataInnerFromJSONTyped(json: any, igno
     }
     return {
         
-            ...json,
         'id': json['id'],
-        'transactionId': ListReceivables200ResponseDataInnerTransactionIdFromJSON(json['transactionId']),
+        'transactionId': json['transactionId'],
         'recipient': json['recipient'],
         'split': json['split'],
         'status': json['status'],
         'amount': json['amount'],
         'grossAmount': json['grossAmount'],
         'antecipationFee': json['antecipationFee'],
-        'installmentNumber': ListReceivables200ResponseDataInnerInstallmentNumberFromJSON(json['installmentNumber']),
+        'installmentNumber': json['installmentNumber'],
         'currency': json['currency'],
         'description': json['description'],
         'authorizationCode': json['authorizationCode'],
@@ -289,16 +273,15 @@ export function ListReceivables200ResponseDataInnerToJSONTyped(value?: ListRecei
 
     return {
         
-            ...value,
         'id': value['id'],
-        'transactionId': ListReceivables200ResponseDataInnerTransactionIdToJSON(value['transactionId']),
+        'transactionId': value['transactionId'],
         'recipient': value['recipient'],
         'split': value['split'],
         'status': value['status'],
         'amount': value['amount'],
         'grossAmount': value['grossAmount'],
         'antecipationFee': value['antecipationFee'],
-        'installmentNumber': ListReceivables200ResponseDataInnerInstallmentNumberToJSON(value['installmentNumber']),
+        'installmentNumber': value['installmentNumber'],
         'currency': value['currency'],
         'description': value['description'],
         'authorizationCode': value['authorizationCode'],

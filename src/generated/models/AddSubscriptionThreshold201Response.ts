@@ -13,21 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { AddSubscriptionThreshold201ResponseItemId } from './AddSubscriptionThreshold201ResponseItemId';
-import {
-    AddSubscriptionThreshold201ResponseItemIdFromJSON,
-    AddSubscriptionThreshold201ResponseItemIdFromJSONTyped,
-    AddSubscriptionThreshold201ResponseItemIdToJSON,
-    AddSubscriptionThreshold201ResponseItemIdToJSONTyped,
-} from './AddSubscriptionThreshold201ResponseItemId';
-
 /**
  * 
  * @export
  * @interface AddSubscriptionThreshold201Response
  */
 export interface AddSubscriptionThreshold201Response {
-    [key: string]: any | any;
     /**
      * Public identifier (sbt_…)
      * @type {string}
@@ -41,11 +32,11 @@ export interface AddSubscriptionThreshold201Response {
      */
     subscriptionId: string;
     /**
-     * 
-     * @type {AddSubscriptionThreshold201ResponseItemId}
+     * Public identifier (sit_/item_…)
+     * @type {string}
      * @memberof AddSubscriptionThreshold201Response
      */
-    itemId: AddSubscriptionThreshold201ResponseItemId;
+    itemId: string | null;
     /**
      * What is measured: `amount` (cents) or `quantity` (units).
      * @type {string}
@@ -100,10 +91,9 @@ export function AddSubscriptionThreshold201ResponseFromJSONTyped(json: any, igno
     }
     return {
         
-            ...json,
         'id': json['id'],
         'subscriptionId': json['subscriptionId'],
-        'itemId': AddSubscriptionThreshold201ResponseItemIdFromJSON(json['itemId']),
+        'itemId': json['itemId'],
         'kind': json['kind'],
         'value': json['value'],
         'enabled': json['enabled'],
@@ -121,10 +111,9 @@ export function AddSubscriptionThreshold201ResponseToJSONTyped(value?: AddSubscr
 
     return {
         
-            ...value,
         'id': value['id'],
         'subscriptionId': value['subscriptionId'],
-        'itemId': AddSubscriptionThreshold201ResponseItemIdToJSON(value['itemId']),
+        'itemId': value['itemId'],
         'kind': value['kind'],
         'value': value['value'],
         'enabled': value['enabled'],

@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface UtilsRulesOfRecurrencies200ResponseDataFrequencyCount
  */
 export interface UtilsRulesOfRecurrencies200ResponseDataFrequencyCount {
-    [key: string]: any | any;
     /**
      * Minimum.
      * @type {number}
@@ -53,7 +52,6 @@ export function UtilsRulesOfRecurrencies200ResponseDataFrequencyCountFromJSONTyp
     }
     return {
         
-            ...json,
         'min': json['min'],
         'max': json['max'],
     };
@@ -70,7 +68,6 @@ export function UtilsRulesOfRecurrencies200ResponseDataFrequencyCountToJSONTyped
 
     return {
         
-            ...value,
         'min': value['min'],
         'max': value['max'],
     };

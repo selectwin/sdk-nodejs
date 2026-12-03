@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface GetCheckoutSessionBehavior200ResponseEngagement
  */
 export interface GetCheckoutSessionBehavior200ResponseEngagement {
-    [key: string]: any | any;
     /**
      * Total time in the checkout, in milliseconds.
      * @type {number}
@@ -55,7 +54,7 @@ export interface GetCheckoutSessionBehavior200ResponseEngagement {
      * @type {string}
      * @memberof GetCheckoutSessionBehavior200ResponseEngagement
      */
-    lastTelemetryAt: string;
+    lastTelemetryAt: string | null;
 }
 
 /**
@@ -81,7 +80,6 @@ export function GetCheckoutSessionBehavior200ResponseEngagementFromJSONTyped(jso
     }
     return {
         
-            ...json,
         'totalTimeSpentMs': json['totalTimeSpentMs'],
         'activeTimeMs': json['activeTimeMs'],
         'maxStepReached': json['maxStepReached'],
@@ -102,7 +100,6 @@ export function GetCheckoutSessionBehavior200ResponseEngagementToJSONTyped(value
 
     return {
         
-            ...value,
         'totalTimeSpentMs': value['totalTimeSpentMs'],
         'activeTimeMs': value['activeTimeMs'],
         'maxStepReached': value['maxStepReached'],

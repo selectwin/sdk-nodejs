@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface CreateKycDocumentUpload201ResponseUploadHeaders
  */
 export interface CreateKycDocumentUpload201ResponseUploadHeaders {
-    [key: string]: any | any;
     /**
      * The MIME type the upload must declare (the `contentType` sent).
      * @type {string}
@@ -46,7 +45,6 @@ export function CreateKycDocumentUpload201ResponseUploadHeadersFromJSONTyped(jso
     }
     return {
         
-            ...json,
         'contentType': json['Content-Type'],
     };
 }
@@ -62,7 +60,6 @@ export function CreateKycDocumentUpload201ResponseUploadHeadersToJSONTyped(value
 
     return {
         
-            ...value,
         'Content-Type': value['contentType'],
     };
 }

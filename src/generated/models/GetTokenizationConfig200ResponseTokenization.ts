@@ -27,7 +27,6 @@ import {
  * @interface GetTokenizationConfig200ResponseTokenization
  */
 export interface GetTokenizationConfig200ResponseTokenization {
-    [key: string]: any | any;
     /**
      * Always `POST`.
      * @type {string}
@@ -99,7 +98,6 @@ export function GetTokenizationConfig200ResponseTokenizationFromJSONTyped(json: 
     }
     return {
         
-            ...json,
         'method': json['method'],
         'url': json['url'],
         'headers': json['headers'],
@@ -120,7 +118,6 @@ export function GetTokenizationConfig200ResponseTokenizationToJSONTyped(value?: 
 
     return {
         
-            ...value,
         'method': value['method'],
         'url': value['url'],
         'headers': value['headers'],

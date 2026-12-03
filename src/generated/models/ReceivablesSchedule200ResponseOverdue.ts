@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface ReceivablesSchedule200ResponseOverdue
  */
 export interface ReceivablesSchedule200ResponseOverdue {
-    [key: string]: any | any;
     /**
      * Overdue amount, in cents.
      * @type {number}
@@ -53,7 +52,6 @@ export function ReceivablesSchedule200ResponseOverdueFromJSONTyped(json: any, ig
     }
     return {
         
-            ...json,
         'pendingCents': json['pendingCents'],
         'count': json['count'],
     };
@@ -70,7 +68,6 @@ export function ReceivablesSchedule200ResponseOverdueToJSONTyped(value?: Receiva
 
     return {
         
-            ...value,
         'pendingCents': value['pendingCents'],
         'count': value['count'],
     };

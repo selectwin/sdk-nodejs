@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface SimulateInstallments200ResponseLinksSelf
  */
 export interface SimulateInstallments200ResponseLinksSelf {
-    [key: string]: any | any;
     /**
      * Absolute URL of the operation.
      * @type {string}
@@ -53,7 +52,6 @@ export function SimulateInstallments200ResponseLinksSelfFromJSONTyped(json: any,
     }
     return {
         
-            ...json,
         'href': json['href'],
         'method': json['method'],
     };
@@ -70,7 +68,6 @@ export function SimulateInstallments200ResponseLinksSelfToJSONTyped(value?: Simu
 
     return {
         
-            ...value,
         'href': value['href'],
         'method': value['method'],
     };

@@ -13,35 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSize } from './GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSize';
-import {
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSizeFromJSON,
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSizeFromJSONTyped,
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSizeToJSON,
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSizeToJSONTyped,
-} from './GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSize';
-import type { GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnits } from './GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnits';
-import {
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnitsFromJSON,
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnitsFromJSONTyped,
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnitsToJSON,
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnitsToJSONTyped,
-} from './GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnits';
-import type { GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCents } from './GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCents';
-import {
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCentsFromJSON,
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCentsFromJSONTyped,
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCentsToJSON,
-    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCentsToJSONTyped,
-} from './GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCents';
-
 /**
  * 
  * @export
  * @interface GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner
  */
 export interface GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner {
-    [key: string]: any | any;
     /**
      * records (Lince) · storage, bandwidth (Club, in bytes) · dispatches (apps) · sms (SmartOps - SMS) · domains (custom domain).
      * @type {string}
@@ -62,10 +39,10 @@ export interface GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner {
     unit: GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerUnitEnum;
     /**
      * 
-     * @type {GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnits}
+     * @type {number}
      * @memberof GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner
      */
-    includedUnits: GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnits;
+    includedUnits: number | null;
     /**
      * block = the product stops at the allowance · charge = each block above it is charged.
      * @type {string}
@@ -74,16 +51,16 @@ export interface GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner {
     overagePolicy: GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOveragePolicyEnum;
     /**
      * 
-     * @type {GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCents}
+     * @type {number}
      * @memberof GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner
      */
-    overageUnitPriceCents: GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCents;
+    overageUnitPriceCents: number | null;
     /**
      * 
-     * @type {GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSize}
+     * @type {number}
      * @memberof GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner
      */
-    overageBlockSize: GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSize;
+    overageBlockSize: number | null;
 }
 
 
@@ -130,14 +107,13 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerFro
     }
     return {
         
-            ...json,
         'code': json['code'],
         'label': json['label'],
         'unit': json['unit'],
-        'includedUnits': GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnitsFromJSON(json['includedUnits']),
+        'includedUnits': json['includedUnits'],
         'overagePolicy': json['overagePolicy'],
-        'overageUnitPriceCents': GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCentsFromJSON(json['overageUnitPriceCents']),
-        'overageBlockSize': GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSizeFromJSON(json['overageBlockSize']),
+        'overageUnitPriceCents': json['overageUnitPriceCents'],
+        'overageBlockSize': json['overageBlockSize'],
     };
 }
 
@@ -152,14 +128,13 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerToJ
 
     return {
         
-            ...value,
         'code': value['code'],
         'label': value['label'],
         'unit': value['unit'],
-        'includedUnits': GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerIncludedUnitsToJSON(value['includedUnits']),
+        'includedUnits': value['includedUnits'],
         'overagePolicy': value['overagePolicy'],
-        'overageUnitPriceCents': GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageUnitPriceCentsToJSON(value['overageUnitPriceCents']),
-        'overageBlockSize': GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerOverageBlockSizeToJSON(value['overageBlockSize']),
+        'overageUnitPriceCents': value['overageUnitPriceCents'],
+        'overageBlockSize': value['overageBlockSize'],
     };
 }
 

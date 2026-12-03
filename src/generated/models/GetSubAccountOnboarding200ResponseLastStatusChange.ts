@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetSubAccountOnboarding200ResponseLastStatusChangeAnyOf } from './GetSubAccountOnboarding200ResponseLastStatusChangeAnyOf';
-import {
-    GetSubAccountOnboarding200ResponseLastStatusChangeAnyOfFromJSON,
-    GetSubAccountOnboarding200ResponseLastStatusChangeAnyOfFromJSONTyped,
-    GetSubAccountOnboarding200ResponseLastStatusChangeAnyOfToJSON,
-    GetSubAccountOnboarding200ResponseLastStatusChangeAnyOfToJSONTyped,
-} from './GetSubAccountOnboarding200ResponseLastStatusChangeAnyOf';
-
 /**
- * The last status change; `null` when none.
+ * 
  * @export
  * @interface GetSubAccountOnboarding200ResponseLastStatusChange
  */
@@ -32,13 +24,13 @@ export interface GetSubAccountOnboarding200ResponseLastStatusChange {
      * @type {string}
      * @memberof GetSubAccountOnboarding200ResponseLastStatusChange
      */
-    from: string;
+    from: string | null;
     /**
      * The new status.
      * @type {string}
      * @memberof GetSubAccountOnboarding200ResponseLastStatusChange
      */
-    to: string;
+    to: string | null;
     /**
      * Who changed it: `staff` (Selectwin), `provider`, `seller`, `platform` (you) or `system`.
      * @type {string}

@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Null } from './Null';
-import {
-    NullFromJSON,
-    NullFromJSONTyped,
-    NullToJSON,
-    NullToJSONTyped,
-} from './Null';
 import type { GetPublicPricing200ResponseProductsInner } from './GetPublicPricing200ResponseProductsInner';
 import {
     GetPublicPricing200ResponseProductsInnerFromJSON,
@@ -34,7 +27,6 @@ import {
  * @interface GetPublicPricing200Response
  */
 export interface GetPublicPricing200Response {
-    [key: string]: any | any;
     /**
      * Always `publicPricing`.
      * @type {string}
@@ -52,7 +44,7 @@ export interface GetPublicPricing200Response {
      * @type {string}
      * @memberof GetPublicPricing200Response
      */
-    effectiveAt: string;
+    effectiveAt: string | null;
     /**
      * The products on sale, each with its plans.
      * @type {Array<GetPublicPricing200ResponseProductsInner>}
@@ -61,10 +53,10 @@ export interface GetPublicPricing200Response {
     products: Array<GetPublicPricing200ResponseProductsInner>;
     /**
      * The public fee table does not exist yet: always null for now — the fee is the account's own.
-     * @type {Null}
+     * @type {any}
      * @memberof GetPublicPricing200Response
      */
-    fees: Null;
+    fees: any | null;
 }
 
 
@@ -107,12 +99,11 @@ export function GetPublicPricing200ResponseFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
-            ...json,
         'object': json['object'],
         'currency': json['currency'],
         'effectiveAt': json['effectiveAt'],
         'products': ((json['products'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerFromJSON)),
-        'fees': NullFromJSON(json['fees']),
+        'fees': json['fees'],
     };
 }
 
@@ -127,12 +118,11 @@ export function GetPublicPricing200ResponseToJSONTyped(value?: GetPublicPricing2
 
     return {
         
-            ...value,
         'object': value['object'],
         'currency': value['currency'],
         'effectiveAt': value['effectiveAt'],
         'products': ((value['products'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerToJSON)),
-        'fees': NullToJSON(value['fees']),
+        'fees': value['fees'],
     };
 }
 

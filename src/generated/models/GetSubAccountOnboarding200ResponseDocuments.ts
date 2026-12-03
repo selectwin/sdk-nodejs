@@ -20,13 +20,6 @@ import {
     GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerToJSON,
     GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerToJSONTyped,
 } from './GetSubAccountOnboarding200ResponseDocumentsRequirementsInner';
-import type { GetSubAccountOnboarding200ResponseDocumentsDocumentType } from './GetSubAccountOnboarding200ResponseDocumentsDocumentType';
-import {
-    GetSubAccountOnboarding200ResponseDocumentsDocumentTypeFromJSON,
-    GetSubAccountOnboarding200ResponseDocumentsDocumentTypeFromJSONTyped,
-    GetSubAccountOnboarding200ResponseDocumentsDocumentTypeToJSON,
-    GetSubAccountOnboarding200ResponseDocumentsDocumentTypeToJSONTyped,
-} from './GetSubAccountOnboarding200ResponseDocumentsDocumentType';
 
 /**
  * The KYC documents of the sub-account.
@@ -34,13 +27,12 @@ import {
  * @interface GetSubAccountOnboarding200ResponseDocuments
  */
 export interface GetSubAccountOnboarding200ResponseDocuments {
-    [key: string]: any | any;
     /**
      * 
-     * @type {GetSubAccountOnboarding200ResponseDocumentsDocumentType}
+     * @type {string}
      * @memberof GetSubAccountOnboarding200ResponseDocuments
      */
-    documentType: GetSubAccountOnboarding200ResponseDocumentsDocumentType;
+    documentType: GetSubAccountOnboarding200ResponseDocumentsDocumentTypeEnum | null;
     /**
      * Whether every required document was accepted.
      * @type {boolean}
@@ -54,6 +46,17 @@ export interface GetSubAccountOnboarding200ResponseDocuments {
      */
     requirements: Array<GetSubAccountOnboarding200ResponseDocumentsRequirementsInner>;
 }
+
+
+/**
+ * @export
+ */
+export const GetSubAccountOnboarding200ResponseDocumentsDocumentTypeEnum = {
+    Cpf: 'cpf',
+    Cnpj: 'cnpj'
+} as const;
+export type GetSubAccountOnboarding200ResponseDocumentsDocumentTypeEnum = typeof GetSubAccountOnboarding200ResponseDocumentsDocumentTypeEnum[keyof typeof GetSubAccountOnboarding200ResponseDocumentsDocumentTypeEnum];
+
 
 /**
  * Check if a given object implements the GetSubAccountOnboarding200ResponseDocuments interface.
@@ -75,8 +78,7 @@ export function GetSubAccountOnboarding200ResponseDocumentsFromJSONTyped(json: a
     }
     return {
         
-            ...json,
-        'documentType': GetSubAccountOnboarding200ResponseDocumentsDocumentTypeFromJSON(json['documentType']),
+        'documentType': json['documentType'],
         'complete': json['complete'],
         'requirements': ((json['requirements'] as Array<any>).map(GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerFromJSON)),
     };
@@ -93,8 +95,7 @@ export function GetSubAccountOnboarding200ResponseDocumentsToJSONTyped(value?: G
 
     return {
         
-            ...value,
-        'documentType': GetSubAccountOnboarding200ResponseDocumentsDocumentTypeToJSON(value['documentType']),
+        'documentType': value['documentType'],
         'complete': value['complete'],
         'requirements': ((value['requirements'] as Array<any>).map(GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerToJSON)),
     };

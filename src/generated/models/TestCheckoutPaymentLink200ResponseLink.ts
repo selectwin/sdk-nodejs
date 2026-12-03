@@ -13,35 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs } from './ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs';
-import {
-    ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsFromJSON,
-    ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsFromJSONTyped,
-    ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsToJSON,
-    ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsToJSONTyped,
-} from './ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs';
-import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
-import {
-    ListCustomers200ResponseDataInnerMetadataFromJSON,
-    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
-    ListCustomers200ResponseDataInnerMetadataToJSON,
-    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
-} from './ListCustomers200ResponseDataInnerMetadata';
-import type { ListCheckoutPaymentLinks200ResponseDataInnerDiscounts } from './ListCheckoutPaymentLinks200ResponseDataInnerDiscounts';
-import {
-    ListCheckoutPaymentLinks200ResponseDataInnerDiscountsFromJSON,
-    ListCheckoutPaymentLinks200ResponseDataInnerDiscountsFromJSONTyped,
-    ListCheckoutPaymentLinks200ResponseDataInnerDiscountsToJSON,
-    ListCheckoutPaymentLinks200ResponseDataInnerDiscountsToJSONTyped,
-} from './ListCheckoutPaymentLinks200ResponseDataInnerDiscounts';
-
 /**
  * The sandbox test link.
  * @export
  * @interface TestCheckoutPaymentLink200ResponseLink
  */
 export interface TestCheckoutPaymentLink200ResponseLink {
-    [key: string]: any | any;
     /**
      * Public identifier (link_…)
      * @type {string}
@@ -59,7 +36,7 @@ export interface TestCheckoutPaymentLink200ResponseLink {
      * @type {string}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    type: string;
+    type: string | null;
     /**
      * Whether the link opens.
      * @type {boolean}
@@ -83,13 +60,13 @@ export interface TestCheckoutPaymentLink200ResponseLink {
      * @type {string}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    accessFullUrl: string;
+    accessFullUrl: string | null;
     /**
      * The checkout session bound to the link, when any.
      * @type {string}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    sessionId: string;
+    sessionId: string | null;
     /**
      * Whether the buyer can change the quantities.
      * @type {boolean}
@@ -104,52 +81,52 @@ export interface TestCheckoutPaymentLink200ResponseLink {
     items: Array<{ [key: string]: any; }>;
     /**
      * 
-     * @type {ListCheckoutPaymentLinks200ResponseDataInnerDiscounts}
+     * @type {Array<any>}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    discounts: ListCheckoutPaymentLinks200ResponseDataInnerDiscounts;
+    discounts: Array<any> | null;
     /**
      * 
-     * @type {ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs}
+     * @type {Array<{ [key: string]: any; }>}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    customInputs: ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs;
+    customInputs: Array<{ [key: string]: any; }> | null;
     /**
      * When the link stops opening; `null` = never.
      * @type {string}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    expiresAt: string;
+    expiresAt: string | null;
     /**
      * When the link starts opening; `null` = already.
      * @type {string}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    availableAt: string;
+    availableAt: string | null;
     /**
      * The checkout template; `null` = the default checkout.
      * @type {string}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    templateId: string;
+    templateId: string | null;
     /**
      * The integration a sale through the link belongs to; `null` when none.
      * @type {string}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    integrationId: string;
+    integrationId: string | null;
     /**
      * The host the URL is built on; `null` = the automatic choice.
      * @type {string}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    domainId: string;
+    domainId: string | null;
     /**
      * 
-     * @type {ListCustomers200ResponseDataInnerMetadata}
+     * @type {{ [key: string]: any; }}
      * @memberof TestCheckoutPaymentLink200ResponseLink
      */
-    metadata: ListCustomers200ResponseDataInnerMetadata;
+    metadata: { [key: string]: any; } | null;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -201,7 +178,6 @@ export function TestCheckoutPaymentLink200ResponseLinkFromJSONTyped(json: any, i
     }
     return {
         
-            ...json,
         'id': json['id'],
         'name': json['name'],
         'type': json['type'],
@@ -212,14 +188,14 @@ export function TestCheckoutPaymentLink200ResponseLinkFromJSONTyped(json: any, i
         'sessionId': json['sessionId'],
         'editable': json['editable'],
         'items': json['items'],
-        'discounts': ListCheckoutPaymentLinks200ResponseDataInnerDiscountsFromJSON(json['discounts']),
-        'customInputs': ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsFromJSON(json['customInputs']),
+        'discounts': json['discounts'] == null ? null : json['discounts'],
+        'customInputs': json['customInputs'] == null ? null : json['customInputs'],
         'expiresAt': json['expiresAt'],
         'availableAt': json['availableAt'],
         'templateId': json['templateId'],
         'integrationId': json['integrationId'],
         'domainId': json['domainId'],
-        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
+        'metadata': json['metadata'],
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
     };
@@ -236,7 +212,6 @@ export function TestCheckoutPaymentLink200ResponseLinkToJSONTyped(value?: TestCh
 
     return {
         
-            ...value,
         'id': value['id'],
         'name': value['name'],
         'type': value['type'],
@@ -247,14 +222,14 @@ export function TestCheckoutPaymentLink200ResponseLinkToJSONTyped(value?: TestCh
         'sessionId': value['sessionId'],
         'editable': value['editable'],
         'items': value['items'],
-        'discounts': ListCheckoutPaymentLinks200ResponseDataInnerDiscountsToJSON(value['discounts']),
-        'customInputs': ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsToJSON(value['customInputs']),
+        'discounts': value['discounts'],
+        'customInputs': value['customInputs'],
         'expiresAt': value['expiresAt'],
         'availableAt': value['availableAt'],
         'templateId': value['templateId'],
         'integrationId': value['integrationId'],
         'domainId': value['domainId'],
-        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
+        'metadata': value['metadata'],
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
     };

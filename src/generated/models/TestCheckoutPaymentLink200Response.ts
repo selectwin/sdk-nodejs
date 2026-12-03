@@ -41,7 +41,6 @@ import {
  * @interface TestCheckoutPaymentLink200Response
  */
 export interface TestCheckoutPaymentLink200Response {
-    [key: string]: any | any;
     /**
      * Always `checkout-paymentLinkTest`.
      * @type {string}
@@ -113,7 +112,6 @@ export function TestCheckoutPaymentLink200ResponseFromJSONTyped(json: any, ignor
     }
     return {
         
-            ...json,
         'resource': json['resource'],
         'liveLinkId': json['liveLinkId'],
         'created': json['created'],
@@ -134,7 +132,6 @@ export function TestCheckoutPaymentLink200ResponseToJSONTyped(value?: TestChecko
 
     return {
         
-            ...value,
         'resource': value['resource'],
         'liveLinkId': value['liveLinkId'],
         'created': value['created'],

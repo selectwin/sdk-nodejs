@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface ReinstateSubAccount200Response
  */
 export interface ReinstateSubAccount200Response {
-    [key: string]: any | any;
     /**
      * Public identifier (bus_…)
      * @type {string}
@@ -37,7 +36,7 @@ export interface ReinstateSubAccount200Response {
      * @type {boolean}
      * @memberof ReinstateSubAccount200Response
      */
-    reinstated: ReinstateSubAccount200ResponseReinstatedEnum;
+    reinstated: boolean;
 }
 
 
@@ -48,14 +47,6 @@ export const ReinstateSubAccount200ResponseStatusEnum = {
     Active: 'active'
 } as const;
 export type ReinstateSubAccount200ResponseStatusEnum = typeof ReinstateSubAccount200ResponseStatusEnum[keyof typeof ReinstateSubAccount200ResponseStatusEnum];
-
-/**
- * @export
- */
-export const ReinstateSubAccount200ResponseReinstatedEnum = {
-    True: true
-} as const;
-export type ReinstateSubAccount200ResponseReinstatedEnum = typeof ReinstateSubAccount200ResponseReinstatedEnum[keyof typeof ReinstateSubAccount200ResponseReinstatedEnum];
 
 
 /**
@@ -78,7 +69,6 @@ export function ReinstateSubAccount200ResponseFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-            ...json,
         'id': json['id'],
         'status': json['status'],
         'reinstated': json['reinstated'],
@@ -96,7 +86,6 @@ export function ReinstateSubAccount200ResponseToJSONTyped(value?: ReinstateSubAc
 
     return {
         
-            ...value,
         'id': value['id'],
         'status': value['status'],
         'reinstated': value['reinstated'],

@@ -34,7 +34,6 @@ import {
  * @interface UtilsPostcodeValidation200Response
  */
 export interface UtilsPostcodeValidation200Response {
-    [key: string]: any | any;
     /**
      * Whether the postal code is valid.
      * @type {boolean}
@@ -58,37 +57,37 @@ export interface UtilsPostcodeValidation200Response {
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
-    street: string;
+    street: string | null;
     /**
      * Complement of the street; `null` when not resolved.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
-    complement: string;
+    complement: string | null;
     /**
      * District / neighbourhood; `null` when not resolved.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
-    district: string;
+    district: string | null;
     /**
      * City; `null` when not resolved.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
-    city: string;
+    city: string | null;
     /**
      * State (two-letter code); `null` when not resolved.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
-    state: string;
+    state: string | null;
     /**
      * 
      * @type {UtilsPostcodeValidation200ResponseAddress}
      * @memberof UtilsPostcodeValidation200Response
      */
-    address: UtilsPostcodeValidation200ResponseAddress;
+    address: UtilsPostcodeValidation200ResponseAddress | null;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -123,7 +122,6 @@ export function UtilsPostcodeValidation200ResponseFromJSONTyped(json: any, ignor
     }
     return {
         
-            ...json,
         'valid': json['valid'],
         'postcode': json['postcode'],
         'country': json['country'],
@@ -148,7 +146,6 @@ export function UtilsPostcodeValidation200ResponseToJSONTyped(value?: UtilsPostc
 
     return {
         
-            ...value,
         'valid': value['valid'],
         'postcode': value['postcode'],
         'country': value['country'],

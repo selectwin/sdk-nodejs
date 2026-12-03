@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface CreateProductRequestFiscal
  */
 export interface CreateProductRequestFiscal {
-    [key: string]: any | any;
     /**
      * `service` issues an NFS-e, `goods` an NF-e. Omitted: a `physical` product is goods, the others are a service.
      * @type {string}
@@ -110,7 +109,6 @@ export function CreateProductRequestFiscalFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-            ...json,
         'kind': json['kind'] == null ? undefined : json['kind'],
         'ncm': json['ncm'] == null ? undefined : json['ncm'],
         'cest': json['cest'] == null ? undefined : json['cest'],
@@ -135,7 +133,6 @@ export function CreateProductRequestFiscalToJSONTyped(value?: CreateProductReque
 
     return {
         
-            ...value,
         'kind': value['kind'],
         'ncm': value['ncm'],
         'cest': value['cest'],

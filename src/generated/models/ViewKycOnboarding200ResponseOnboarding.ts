@@ -13,27 +13,18 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ViewKycOnboarding200ResponseOnboardingOnboardingId } from './ViewKycOnboarding200ResponseOnboardingOnboardingId';
-import {
-    ViewKycOnboarding200ResponseOnboardingOnboardingIdFromJSON,
-    ViewKycOnboarding200ResponseOnboardingOnboardingIdFromJSONTyped,
-    ViewKycOnboarding200ResponseOnboardingOnboardingIdToJSON,
-    ViewKycOnboarding200ResponseOnboardingOnboardingIdToJSONTyped,
-} from './ViewKycOnboarding200ResponseOnboardingOnboardingId';
-
 /**
  * Progress of the onboarding.
  * @export
  * @interface ViewKycOnboarding200ResponseOnboarding
  */
 export interface ViewKycOnboarding200ResponseOnboarding {
-    [key: string]: any | any;
     /**
-     * 
-     * @type {ViewKycOnboarding200ResponseOnboardingOnboardingId}
+     * Public identifier (cob_/onb_…)
+     * @type {string}
      * @memberof ViewKycOnboarding200ResponseOnboarding
      */
-    onboardingId: ViewKycOnboarding200ResponseOnboardingOnboardingId;
+    onboardingId: string | null;
     /**
      * The step the onboarding is at (`1` to `6`).
      * @type {string}
@@ -51,19 +42,19 @@ export interface ViewKycOnboarding200ResponseOnboarding {
      * @type {string}
      * @memberof ViewKycOnboarding200ResponseOnboarding
      */
-    completedAt: string;
+    completedAt: string | null;
     /**
      * The referral code sent in step 6; `null` when none. (The invite code redeemed in step 1, which releases the CPF, is not here.)
      * @type {string}
      * @memberof ViewKycOnboarding200ResponseOnboarding
      */
-    inviteCode: string;
+    inviteCode: string | null;
     /**
      * How the company heard of the platform; `null` when not informed.
      * @type {string}
      * @memberof ViewKycOnboarding200ResponseOnboarding
      */
-    referralSource: string;
+    referralSource: string | null;
     /**
      * What each step recorded (sensitive fields masked).
      * @type {{ [key: string]: any; }}
@@ -103,8 +94,7 @@ export function ViewKycOnboarding200ResponseOnboardingFromJSONTyped(json: any, i
     }
     return {
         
-            ...json,
-        'onboardingId': ViewKycOnboarding200ResponseOnboardingOnboardingIdFromJSON(json['onboardingId']),
+        'onboardingId': json['onboardingId'],
         'currentStep': json['currentStep'],
         'isCompleted': json['isCompleted'],
         'completedAt': json['completedAt'],
@@ -126,8 +116,7 @@ export function ViewKycOnboarding200ResponseOnboardingToJSONTyped(value?: ViewKy
 
     return {
         
-            ...value,
-        'onboardingId': ViewKycOnboarding200ResponseOnboardingOnboardingIdToJSON(value['onboardingId']),
+        'onboardingId': value['onboardingId'],
         'currentStep': value['currentStep'],
         'isCompleted': value['isCompleted'],
         'completedAt': value['completedAt'],

@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetKycDocumentTypes200ResponseRedeemedInviteAnyOf } from './GetKycDocumentTypes200ResponseRedeemedInviteAnyOf';
-import {
-    GetKycDocumentTypes200ResponseRedeemedInviteAnyOfFromJSON,
-    GetKycDocumentTypes200ResponseRedeemedInviteAnyOfFromJSONTyped,
-    GetKycDocumentTypes200ResponseRedeemedInviteAnyOfToJSON,
-    GetKycDocumentTypes200ResponseRedeemedInviteAnyOfToJSONTyped,
-} from './GetKycDocumentTypes200ResponseRedeemedInviteAnyOf';
-
 /**
- * The invite the company has redeemed; `null` when none.
+ * 
  * @export
  * @interface GetKycDocumentTypes200ResponseRedeemedInvite
  */

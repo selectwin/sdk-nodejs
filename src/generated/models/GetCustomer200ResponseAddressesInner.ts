@@ -27,13 +27,6 @@ import {
     ListCustomers200ResponseDataInnerMerchantToJSON,
     ListCustomers200ResponseDataInnerMerchantToJSONTyped,
 } from './ListCustomers200ResponseDataInnerMerchant';
-import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
-import {
-    ListCustomers200ResponseDataInnerMetadataFromJSON,
-    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
-    ListCustomers200ResponseDataInnerMetadataToJSON,
-    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
-} from './ListCustomers200ResponseDataInnerMetadata';
 
 /**
  * 
@@ -41,7 +34,6 @@ import {
  * @interface GetCustomer200ResponseAddressesInner
  */
 export interface GetCustomer200ResponseAddressesInner {
-    [key: string]: any | any;
     /**
      * Public identifier (addr_/cad_/cadm_/add_…)
      * @type {string}
@@ -65,43 +57,43 @@ export interface GetCustomer200ResponseAddressesInner {
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    street: string;
+    street: string | null;
     /**
      * Street number.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    number: string;
+    number: string | null;
     /**
      * Address line 2 (apartment, suite, block…).
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    complement: string;
+    complement: string | null;
     /**
      * District / neighbourhood.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    district: string;
+    district: string | null;
     /**
      * City.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    city: string;
+    city: string | null;
     /**
      * State (two-letter code).
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    state: string;
+    state: string | null;
     /**
      * Country code (ISO 3166-1).
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    country: string;
+    country: string | null;
     /**
      * Postal code (CEP), digits only.
      * @type {string}
@@ -113,13 +105,13 @@ export interface GetCustomer200ResponseAddressesInner {
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    latitude: string;
+    latitude: string | null;
     /**
      * Longitude, decimal degrees as text; `null` when unknown.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    longitude: string;
+    longitude: string | null;
     /**
      * Whether this is the primary address of its owner.
      * @type {boolean}
@@ -131,31 +123,31 @@ export interface GetCustomer200ResponseAddressesInner {
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    line: string;
+    line: string | null;
     /**
      * First line: street and number.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    line1: string;
+    line1: string | null;
     /**
      * Second line: district.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    line2: string;
+    line2: string | null;
     /**
      * Third line: city, state and postal code.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    line3: string;
+    line3: string | null;
     /**
      * 
-     * @type {ListCustomers200ResponseDataInnerMetadata}
+     * @type {{ [key: string]: any; }}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    metadata: ListCustomers200ResponseDataInnerMetadata;
+    metadata: { [key: string]: any; } | null;
     /**
      * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
@@ -233,7 +225,6 @@ export function GetCustomer200ResponseAddressesInnerFromJSONTyped(json: any, ign
     }
     return {
         
-            ...json,
         'id': json['id'],
         'ownerType': json['ownerType'],
         'ownerId': json['ownerId'],
@@ -252,7 +243,7 @@ export function GetCustomer200ResponseAddressesInnerFromJSONTyped(json: any, ign
         'line1': json['line1'],
         'line2': json['line2'],
         'line3': json['line3'],
-        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
+        'metadata': json['metadata'],
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
@@ -271,7 +262,6 @@ export function GetCustomer200ResponseAddressesInnerToJSONTyped(value?: GetCusto
 
     return {
         
-            ...value,
         'id': value['id'],
         'ownerType': value['ownerType'],
         'ownerId': value['ownerId'],
@@ -290,7 +280,7 @@ export function GetCustomer200ResponseAddressesInnerToJSONTyped(value?: GetCusto
         'line1': value['line1'],
         'line2': value['line2'],
         'line3': value['line3'],
-        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
+        'metadata': value['metadata'],
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),

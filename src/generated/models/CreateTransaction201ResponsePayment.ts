@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListTransactions200ResponseDataInnerInstallments } from './ListTransactions200ResponseDataInnerInstallments';
-import {
-    ListTransactions200ResponseDataInnerInstallmentsFromJSON,
-    ListTransactions200ResponseDataInnerInstallmentsFromJSONTyped,
-    ListTransactions200ResponseDataInnerInstallmentsToJSON,
-    ListTransactions200ResponseDataInnerInstallmentsToJSONTyped,
-} from './ListTransactions200ResponseDataInnerInstallments';
 import type { CreateTransaction201ResponsePaymentRefused } from './CreateTransaction201ResponsePaymentRefused';
 import {
     CreateTransaction201ResponsePaymentRefusedFromJSON,
@@ -34,7 +27,6 @@ import {
  * @interface CreateTransaction201ResponsePayment
  */
 export interface CreateTransaction201ResponsePayment {
-    [key: string]: any | any;
     /**
      * Always `selectwin`.
      * @type {string}
@@ -52,7 +44,7 @@ export interface CreateTransaction201ResponsePayment {
      * @type {CreateTransaction201ResponsePaymentRefused}
      * @memberof CreateTransaction201ResponsePayment
      */
-    refused: CreateTransaction201ResponsePaymentRefused;
+    refused: CreateTransaction201ResponsePaymentRefused | null;
     /**
      * Whether the payment can be reused (always `false` today).
      * @type {boolean}
@@ -64,79 +56,79 @@ export interface CreateTransaction201ResponsePayment {
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    billetUrl: string;
+    billetUrl: string | null;
     /**
      * Digitable line of the boleto.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    billetBarcode: string;
+    billetBarcode: string | null;
     /**
      * Sequence number of the boleto.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    billetSequence: string;
+    billetSequence: string | null;
     /**
      * Document number of the boleto.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    billetDocumentNumber: string;
+    billetDocumentNumber: string | null;
     /**
      * Reference number of the boleto.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    billetReferenceNumber: string;
+    billetReferenceNumber: string | null;
     /**
      * Pix copy-and-paste code (EMV); `null` until it is issued.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    pixQrCodeEmv: string;
+    pixQrCodeEmv: string | null;
     /**
      * URL of the Pix QR code image.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    pixQrCodeUrl: string;
+    pixQrCodeUrl: string | null;
     /**
      * NuPay: the approval link in the Nubank app, where the buyer is sent. `null` for the other methods.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    nupayPaymentUrl?: string;
+    nupayPaymentUrl?: string | null;
     /**
      * Pix QR code image (base64); `null` when not available.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    pixQrCodeImage: string;
+    pixQrCodeImage: string | null;
     /**
      * Number of the charge at the payment provider (NSU).
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    acquirerTransactionNumber: string;
+    acquirerTransactionNumber: string | null;
     /**
      * First six digits of the card; `null` for the other methods.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    cardFirstDigits: string;
+    cardFirstDigits: string | null;
     /**
      * Last four digits of the card.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    cardLastDigits: string;
+    cardLastDigits: string | null;
     /**
      * Card brand.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    cardBrand: string;
+    cardBrand: string | null;
     /**
      * Whether the card was saved on the customer.
      * @type {boolean}
@@ -148,25 +140,25 @@ export interface CreateTransaction201ResponsePayment {
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    cardId: string;
+    cardId: string | null;
     /**
      * 
-     * @type {ListTransactions200ResponseDataInnerInstallments}
+     * @type {number}
      * @memberof CreateTransaction201ResponsePayment
      */
-    installments: ListTransactions200ResponseDataInnerInstallments;
+    installments: number | null;
     /**
      * When the Pix or the boleto expires; `null` for cards.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    expirationDate: string;
+    expirationDate: string | null;
     /**
      * When the charge was paid; `null` until then.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    paidAt: string;
+    paidAt: string | null;
     /**
      * Whether a new Pix/boleto can be issued for this charge (`true` for those methods).
      * @type {boolean}
@@ -178,13 +170,13 @@ export interface CreateTransaction201ResponsePayment {
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    invoiceLink: string;
+    invoiceLink: string | null;
     /**
      * The same receipt, as a path (`/r/{env}/{token}`) to render on your own domain. `null` only when the receipt cannot be signed, and on the create response.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    invoicePathLink: string;
+    invoicePathLink: string | null;
 }
 
 
@@ -246,7 +238,6 @@ export function CreateTransaction201ResponsePaymentFromJSONTyped(json: any, igno
     }
     return {
         
-            ...json,
         'provider': json['provider'],
         'version': json['version'],
         'refused': CreateTransaction201ResponsePaymentRefusedFromJSON(json['refused']),
@@ -266,7 +257,7 @@ export function CreateTransaction201ResponsePaymentFromJSONTyped(json: any, igno
         'cardBrand': json['cardBrand'],
         'cardRegistered': json['cardRegistered'],
         'cardId': json['cardId'],
-        'installments': ListTransactions200ResponseDataInnerInstallmentsFromJSON(json['installments']),
+        'installments': json['installments'],
         'expirationDate': json['expirationDate'],
         'paidAt': json['paidAt'],
         'allowRenewPayment': json['allowRenewPayment'],
@@ -286,7 +277,6 @@ export function CreateTransaction201ResponsePaymentToJSONTyped(value?: CreateTra
 
     return {
         
-            ...value,
         'provider': value['provider'],
         'version': value['version'],
         'refused': CreateTransaction201ResponsePaymentRefusedToJSON(value['refused']),
@@ -306,7 +296,7 @@ export function CreateTransaction201ResponsePaymentToJSONTyped(value?: CreateTra
         'cardBrand': value['cardBrand'],
         'cardRegistered': value['cardRegistered'],
         'cardId': value['cardId'],
-        'installments': ListTransactions200ResponseDataInnerInstallmentsToJSON(value['installments']),
+        'installments': value['installments'],
         'expirationDate': value['expirationDate'],
         'paidAt': value['paidAt'],
         'allowRenewPayment': value['allowRenewPayment'],

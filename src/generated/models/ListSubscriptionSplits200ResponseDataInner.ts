@@ -34,7 +34,6 @@ import {
  * @interface ListSubscriptionSplits200ResponseDataInner
  */
 export interface ListSubscriptionSplits200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Public identifier (ssp_/split_…)
      * @type {string}
@@ -46,7 +45,7 @@ export interface ListSubscriptionSplits200ResponseDataInner {
      * @type {string}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */
-    recipient: string;
+    recipient: string | null;
     /**
      * `percentage` or `flat`.
      * @type {string}
@@ -122,7 +121,6 @@ export function ListSubscriptionSplits200ResponseDataInnerFromJSONTyped(json: an
     }
     return {
         
-            ...json,
         'id': json['id'],
         'recipient': json['recipient'],
         'type': json['type'],
@@ -147,7 +145,6 @@ export function ListSubscriptionSplits200ResponseDataInnerToJSONTyped(value?: Li
 
     return {
         
-            ...value,
         'id': value['id'],
         'recipient': value['recipient'],
         'type': value['type'],

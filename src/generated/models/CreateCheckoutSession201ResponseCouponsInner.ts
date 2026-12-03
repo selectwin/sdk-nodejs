@@ -19,25 +19,24 @@ import { mapValues } from '../runtime';
  * @interface CreateCheckoutSession201ResponseCouponsInner
  */
 export interface CreateCheckoutSession201ResponseCouponsInner {
-    [key: string]: any | any;
     /**
      * Coupon code.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseCouponsInner
      */
-    code: string;
+    code: string | null;
     /**
      * `flat` or `percentage`.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseCouponsInner
      */
-    type: string;
+    type: string | null;
     /**
      * The discount value.
      * @type {number}
      * @memberof CreateCheckoutSession201ResponseCouponsInner
      */
-    value: number;
+    value: number | null;
 }
 
 /**
@@ -60,7 +59,6 @@ export function CreateCheckoutSession201ResponseCouponsInnerFromJSONTyped(json: 
     }
     return {
         
-            ...json,
         'code': json['code'],
         'type': json['type'],
         'value': json['value'],
@@ -78,7 +76,6 @@ export function CreateCheckoutSession201ResponseCouponsInnerToJSONTyped(value?: 
 
     return {
         
-            ...value,
         'code': value['code'],
         'type': value['type'],
         'value': value['value'],

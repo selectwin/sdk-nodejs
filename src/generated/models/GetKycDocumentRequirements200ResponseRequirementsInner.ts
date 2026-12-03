@@ -27,7 +27,6 @@ import {
  * @interface GetKycDocumentRequirements200ResponseRequirementsInner
  */
 export interface GetKycDocumentRequirements200ResponseRequirementsInner {
-    [key: string]: any | any;
     /**
      * Stable id of the requirement (`identity`, `selfie`, `bank_statement_company`…).
      * @type {string}
@@ -111,7 +110,6 @@ export function GetKycDocumentRequirements200ResponseRequirementsInnerFromJSONTy
     }
     return {
         
-            ...json,
         'key': json['key'],
         'label': json['label'],
         'subject': json['subject'],
@@ -132,7 +130,6 @@ export function GetKycDocumentRequirements200ResponseRequirementsInnerToJSONType
 
     return {
         
-            ...value,
         'key': value['key'],
         'label': value['label'],
         'subject': value['subject'],

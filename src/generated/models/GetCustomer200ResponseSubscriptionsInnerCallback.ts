@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseSubscriptionsInnerCallbackAnyOf } from './GetCustomer200ResponseSubscriptionsInnerCallbackAnyOf';
-import {
-    GetCustomer200ResponseSubscriptionsInnerCallbackAnyOfFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerCallbackAnyOfFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerCallbackAnyOfToJSON,
-    GetCustomer200ResponseSubscriptionsInnerCallbackAnyOfToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerCallbackAnyOf';
-
 /**
- * Webhook override; `null` when none.
+ * 
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerCallback
  */

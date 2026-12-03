@@ -13,21 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetSubAccountKycLink200ResponseId } from './GetSubAccountKycLink200ResponseId';
-import {
-    GetSubAccountKycLink200ResponseIdFromJSON,
-    GetSubAccountKycLink200ResponseIdFromJSONTyped,
-    GetSubAccountKycLink200ResponseIdToJSON,
-    GetSubAccountKycLink200ResponseIdToJSONTyped,
-} from './GetSubAccountKycLink200ResponseId';
-
 /**
  * 
  * @export
  * @interface GetSubAccountKycLink200Response
  */
 export interface GetSubAccountKycLink200Response {
-    [key: string]: any | any;
     /**
      * Whether there is an active link.
      * @type {boolean}
@@ -35,17 +26,17 @@ export interface GetSubAccountKycLink200Response {
      */
     active: boolean;
     /**
-     * 
-     * @type {GetSubAccountKycLink200ResponseId}
+     * Public identifier (kycl_…)
+     * @type {string}
      * @memberof GetSubAccountKycLink200Response
      */
-    id: GetSubAccountKycLink200ResponseId;
+    id: string | null;
     /**
      * When it expires; `null` when none.
      * @type {string}
      * @memberof GetSubAccountKycLink200Response
      */
-    expiresAt: string;
+    expiresAt: string | null;
 }
 
 /**
@@ -68,9 +59,8 @@ export function GetSubAccountKycLink200ResponseFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'active': json['active'],
-        'id': GetSubAccountKycLink200ResponseIdFromJSON(json['id']),
+        'id': json['id'],
         'expiresAt': json['expiresAt'],
     };
 }
@@ -86,9 +76,8 @@ export function GetSubAccountKycLink200ResponseToJSONTyped(value?: GetSubAccount
 
     return {
         
-            ...value,
         'active': value['active'],
-        'id': GetSubAccountKycLink200ResponseIdToJSON(value['id']),
+        'id': value['id'],
         'expiresAt': value['expiresAt'],
     };
 }

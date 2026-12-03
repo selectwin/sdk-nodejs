@@ -27,7 +27,6 @@ import {
  * @interface GetBalance200Response
  */
 export interface GetBalance200Response {
-    [key: string]: any | any;
     /**
      * What you can withdraw now, in cents.
      * @type {number}
@@ -102,7 +101,6 @@ export function GetBalance200ResponseFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-            ...json,
         'availableBalance': json['availableBalance'],
         'pendingBalance': json['pendingBalance'],
         'blockedBalance': json['blockedBalance'],
@@ -125,7 +123,6 @@ export function GetBalance200ResponseToJSONTyped(value?: GetBalance200Response |
 
     return {
         
-            ...value,
         'availableBalance': value['availableBalance'],
         'pendingBalance': value['pendingBalance'],
         'blockedBalance': value['blockedBalance'],

@@ -27,13 +27,6 @@ import {
     ListDisputes200ResponseDataInnerEvidenceToJSON,
     ListDisputes200ResponseDataInnerEvidenceToJSONTyped,
 } from './ListDisputes200ResponseDataInnerEvidence';
-import type { ListDisputes200ResponseDataInnerOutcome } from './ListDisputes200ResponseDataInnerOutcome';
-import {
-    ListDisputes200ResponseDataInnerOutcomeFromJSON,
-    ListDisputes200ResponseDataInnerOutcomeFromJSONTyped,
-    ListDisputes200ResponseDataInnerOutcomeToJSON,
-    ListDisputes200ResponseDataInnerOutcomeToJSONTyped,
-} from './ListDisputes200ResponseDataInnerOutcome';
 
 /**
  * 
@@ -41,7 +34,6 @@ import {
  * @interface ListDisputes200ResponseDataInner
  */
 export interface ListDisputes200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * The dispute id.
      * @type {string}
@@ -53,19 +45,19 @@ export interface ListDisputes200ResponseDataInner {
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    transactionId: string;
+    transactionId: string | null;
     /**
      * The customer of the disputed transaction; `null` when the sale has none.
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    customerId: string;
+    customerId: string | null;
     /**
      * The disputed amount, in cents.
      * @type {number}
      * @memberof ListDisputes200ResponseDataInner
      */
-    amount: number;
+    amount: number | null;
     /**
      * `open` while undecided; `closed` once decided.
      * @type {string}
@@ -77,19 +69,19 @@ export interface ListDisputes200ResponseDataInner {
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    reason: string;
+    reason: string | null;
     /**
      * The card brand's reason code, as the acquirer sent it.
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    reasonCode: string;
+    reasonCode: string | null;
     /**
      * The reason code's description, as the acquirer sent it.
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    reasonDescription: string;
+    reasonDescription: string | null;
     /**
      * The reason in our words: `fraud` (the cardholder did not make the purchase), `commercial` (the buyer is real and the sale went wrong: not received, not as described, canceled, duplicated) or `unknown`.
      * @type {string}
@@ -98,28 +90,28 @@ export interface ListDisputes200ResponseDataInner {
     reasonCategory: ListDisputes200ResponseDataInnerReasonCategoryEnum;
     /**
      * 
-     * @type {ListDisputes200ResponseDataInnerOutcome}
+     * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    outcome: ListDisputes200ResponseDataInnerOutcome;
+    outcome: ListDisputes200ResponseDataInnerOutcomeEnum | null;
     /**
      * When the buyer opened the dispute.
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    openedAt: string;
+    openedAt: string | null;
     /**
      * When the dispute was closed.
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    closedAt: string;
+    closedAt: string | null;
     /**
      * When the outcome was recorded.
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    decidedAt: string;
+    decidedAt: string | null;
     /**
      * 
      * @type {ListDisputes200ResponseDataInnerDeadline}
@@ -149,13 +141,13 @@ export interface ListDisputes200ResponseDataInner {
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    createdAt: string;
+    createdAt: string | null;
     /**
      * 
      * @type {string}
      * @memberof ListDisputes200ResponseDataInner
      */
-    updatedAt: string;
+    updatedAt: string | null;
 }
 
 
@@ -177,6 +169,15 @@ export const ListDisputes200ResponseDataInnerReasonCategoryEnum = {
     Unknown: 'unknown'
 } as const;
 export type ListDisputes200ResponseDataInnerReasonCategoryEnum = typeof ListDisputes200ResponseDataInnerReasonCategoryEnum[keyof typeof ListDisputes200ResponseDataInnerReasonCategoryEnum];
+
+/**
+ * @export
+ */
+export const ListDisputes200ResponseDataInnerOutcomeEnum = {
+    Won: 'won',
+    Lost: 'lost'
+} as const;
+export type ListDisputes200ResponseDataInnerOutcomeEnum = typeof ListDisputes200ResponseDataInnerOutcomeEnum[keyof typeof ListDisputes200ResponseDataInnerOutcomeEnum];
 
 
 /**
@@ -215,7 +216,6 @@ export function ListDisputes200ResponseDataInnerFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'id': json['id'],
         'transactionId': json['transactionId'],
         'customerId': json['customerId'],
@@ -225,7 +225,7 @@ export function ListDisputes200ResponseDataInnerFromJSONTyped(json: any, ignoreD
         'reasonCode': json['reasonCode'],
         'reasonDescription': json['reasonDescription'],
         'reasonCategory': json['reasonCategory'],
-        'outcome': ListDisputes200ResponseDataInnerOutcomeFromJSON(json['outcome']),
+        'outcome': json['outcome'],
         'openedAt': json['openedAt'],
         'closedAt': json['closedAt'],
         'decidedAt': json['decidedAt'],
@@ -249,7 +249,6 @@ export function ListDisputes200ResponseDataInnerToJSONTyped(value?: ListDisputes
 
     return {
         
-            ...value,
         'id': value['id'],
         'transactionId': value['transactionId'],
         'customerId': value['customerId'],
@@ -259,7 +258,7 @@ export function ListDisputes200ResponseDataInnerToJSONTyped(value?: ListDisputes
         'reasonCode': value['reasonCode'],
         'reasonDescription': value['reasonDescription'],
         'reasonCategory': value['reasonCategory'],
-        'outcome': ListDisputes200ResponseDataInnerOutcomeToJSON(value['outcome']),
+        'outcome': value['outcome'],
         'openedAt': value['openedAt'],
         'closedAt': value['closedAt'],
         'decidedAt': value['decidedAt'],

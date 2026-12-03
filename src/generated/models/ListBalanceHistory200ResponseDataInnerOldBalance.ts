@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface ListBalanceHistory200ResponseDataInnerOldBalance
  */
 export interface ListBalanceHistory200ResponseDataInnerOldBalance {
-    [key: string]: any | any;
     /**
      * What you can withdraw now, in cents.
      * @type {number}
@@ -67,7 +66,6 @@ export function ListBalanceHistory200ResponseDataInnerOldBalanceFromJSONTyped(js
     }
     return {
         
-            ...json,
         'availableBalance': json['availableBalance'],
         'pendingBalance': json['pendingBalance'],
         'blockedBalance': json['blockedBalance'],
@@ -86,7 +84,6 @@ export function ListBalanceHistory200ResponseDataInnerOldBalanceToJSONTyped(valu
 
     return {
         
-            ...value,
         'availableBalance': value['availableBalance'],
         'pendingBalance': value['pendingBalance'],
         'blockedBalance': value['blockedBalance'],

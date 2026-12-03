@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface ListDisputes200ResponseDataInnerEvidence
  */
 export interface ListDisputes200ResponseDataInnerEvidence {
-    [key: string]: any | any;
     /**
      * 
      * @type {boolean}
@@ -74,7 +73,6 @@ export function ListDisputes200ResponseDataInnerEvidenceFromJSONTyped(json: any,
     }
     return {
         
-            ...json,
         'deliveryProof': json['deliveryProof'],
         'shipmentProof': json['shipmentProof'],
         'deliveryReceipts': json['deliveryReceipts'],
@@ -94,7 +92,6 @@ export function ListDisputes200ResponseDataInnerEvidenceToJSONTyped(value?: List
 
     return {
         
-            ...value,
         'deliveryProof': value['deliveryProof'],
         'shipmentProof': value['shipmentProof'],
         'deliveryReceipts': value['deliveryReceipts'],

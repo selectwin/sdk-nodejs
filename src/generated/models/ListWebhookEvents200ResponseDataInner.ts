@@ -41,7 +41,6 @@ import {
  * @interface ListWebhookEvents200ResponseDataInner
  */
 export interface ListWebhookEvents200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Public identifier (wbh_…)
      * @type {string}
@@ -65,7 +64,7 @@ export interface ListWebhookEvents200ResponseDataInner {
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
-    resourceId: string;
+    resourceId: string | null;
     /**
      * Origin of the event on the platform.
      * @type {string}
@@ -95,7 +94,7 @@ export interface ListWebhookEvents200ResponseDataInner {
      * @type {boolean}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
-    dataWithheld?: ListWebhookEvents200ResponseDataInnerDataWithheldEnum;
+    dataWithheld?: boolean;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -122,16 +121,6 @@ export interface ListWebhookEvents200ResponseDataInner {
     links?: { [key: string]: ListCustomers200ResponseDataInnerLinksValue; };
 }
 
-
-/**
- * @export
- */
-export const ListWebhookEvents200ResponseDataInnerDataWithheldEnum = {
-    True: true
-} as const;
-export type ListWebhookEvents200ResponseDataInnerDataWithheldEnum = typeof ListWebhookEvents200ResponseDataInnerDataWithheldEnum[keyof typeof ListWebhookEvents200ResponseDataInnerDataWithheldEnum];
-
-
 /**
  * Check if a given object implements the ListWebhookEvents200ResponseDataInner interface.
  */
@@ -157,7 +146,6 @@ export function ListWebhookEvents200ResponseDataInnerFromJSONTyped(json: any, ig
     }
     return {
         
-            ...json,
         'id': json['id'],
         'type': json['type'],
         'resource': json['resource'],
@@ -185,7 +173,6 @@ export function ListWebhookEvents200ResponseDataInnerToJSONTyped(value?: ListWeb
 
     return {
         
-            ...value,
         'id': value['id'],
         'type': value['type'],
         'resource': value['resource'],

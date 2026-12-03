@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Selectwin Public API
- * ## Introdução  A **Selectwin Public API** segue boas práticas REST: você chama os endpoints com os verbos HTTP corretos, envia e recebe **JSON** e interpreta o resultado pelos códigos de status. Funciona em qualquer linguagem ou stack.  Oferecemos chaves de **sandbox** e **produção**. No ambiente de testes você valida fluxos sem impacto financeiro real (sem cobrança real em cartão) antes de ir para produção.  ---  ## Autenticação  A maioria das requisições é autenticada por **API key** no cabeçalho **`selectkey`** (o nome HTTP é case-insensitive). Fluxos de painel/usuário usam um **Bearer JWT** no cabeçalho `Authorization`.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Endpoints de login (`POST /v1/authentication/token`), cadastro e o JWKS público **não** exigem credencial.  ---  ## Códigos de status  **2xx** sucesso · **4xx** erro do cliente (validação, permissão, recurso inexistente) · **5xx** erro no servidor.  | Código | Significado | Quando ocorre | | --- | --- | --- | | 200 | OK | Sucesso com corpo de resposta. | | 201 | Created | Recurso criado. | | 400 | Bad Request | Validação da requisição falhou (detalhes por campo em `error.params`). | | 401 | Unauthorized | Chave/Token inválido ou ausente. | | 402 | Payment Required | Cobrança recusada pelo emissor (transações/assinaturas). Veja `error.code` / `error.displayMessage`. | | 403 | Forbidden | Autenticado, mas sem permissão (escopo, restrição de IP). | | 404 | Not Found | Recurso não encontrado. | | 409 | Conflict | Conflito de idempotência (replay em andamento ou corpo divergente). | | 422 | Unprocessable Entity | Payload válido, mas regra de negócio impede o processamento. | | 429 | Too Many Requests | Limite de taxa excedido. | | 500 | Internal Server Error | Erro inesperado no servidor. |  ### Envelope de erro  Todo erro retorna `{ \"error\": { ... } }`. Use **`error.code`** (estável, legível por máquina) para tratar o erro; `message`/`details` são texto humano e podem ser localizados.  ---  ## Idempotência  Operações de criação aceitam o cabeçalho **`X-Idempotency-Key`**. Reenviar a mesma chave com o mesmo corpo retorna a resposta original (sem duplicar a cobrança); com corpo diferente retorna **409**.  ---  ## Paginação  Listagens aceitam **`sort`**, **`offset`** e **`limit`**. O envelope traz `offset`, `limit`, `total`, `hasMore` e `data[]` (o formato de cada item depende do recurso).  ---  ## Webhooks  Em vez de **polling**, assine **webhooks** para mudanças de status. Configure em `/v1/webhooks` e acompanhe as entregas em `/v1/webhooks/dispatches`. O modelo do payload enviado **à sua URL** está na seção **Webhooks** (`eventDelivery`). Consideramos entrega bem-sucedida apenas respostas HTTP **200** ou **201**.  ---  ## Segurança (TLS)  Integre pelo **FQDN** `api.selectwin.io` sobre **TLS 1.2+** (recomendado 1.3). Não recomendamos certificate pinning pela chave pública.
+ * ## Introduction  The **Selectwin Public API** follows REST best practices: you call the endpoints with the proper HTTP verbs, send and receive **JSON** and read the outcome from the status codes. It works from any language or stack.  We offer **sandbox** and **production** keys. In the test environment you validate flows with no real financial impact (no real card charge) before going to production.  ---  ## Authentication  Most requests are authenticated with an **API key** in the **`selectkey`** header (the HTTP name is case-insensitive). Dashboard/user flows use a **Bearer JWT** in the `Authorization` header.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Sign-in endpoints (`POST /v1/authentication/token`), sign-up and the public JWKS do **not** require a credential.  ---  ## Status codes  **2xx** success · **4xx** client error (validation, permission, missing resource) · **5xx** server error.  | Code | Meaning | When it happens | | --- | --- | --- | | 200 | OK | Success with a response body. | | 201 | Created | Resource created. | | 400 | Bad Request | Request validation failed (per-field details in `error.params`). | | 401 | Unauthorized | Invalid or missing key/token. | | 402 | Payment Required | Charge refused by the issuer (transactions/subscriptions). See `error.code` / `error.displayMessage`. | | 403 | Forbidden | Authenticated, but not allowed (scope, IP restriction). | | 404 | Not Found | Resource not found. | | 409 | Conflict | Idempotency conflict (replay in progress or different body). | | 422 | Unprocessable Entity | Valid payload, but a business rule blocks processing. | | 429 | Too Many Requests | Rate limit exceeded. | | 500 | Internal Server Error | Unexpected server error. |  ### Error envelope  Every error returns `{ \"error\": { ... } }`. Use **`error.code`** (stable, machine-readable) to handle the error; `message`/`details` are human text and may be localized.  ---  ## Idempotency  Create operations accept the **`X-Idempotency-Key`** header. Re-sending the same key with the same body returns the original response (no duplicate charge); with a different body it returns **409**.  ---  ## Pagination  Listings accept **`sort`**, **`offset`** and **`limit`**. The envelope carries `offset`, `limit`, `total`, `hasMore` and `data[]` (the shape of each item depends on the resource).  ---  ## Webhooks  Instead of **polling**, subscribe to **webhooks** for status changes. Configure them at `/v1/webhooks` and follow the deliveries at `/v1/webhooks/dispatches`. The model of the payload sent **to your URL** is in the **Webhooks** section (`eventDelivery`). Only HTTP **200** or **201** responses count as a successful delivery.  ---  ## Security (TLS)  Integrate through the **FQDN** `api.selectwin.io` over **TLS 1.2+** (1.3 recommended). We do not recommend certificate pinning by public key.
  *
  * The version of the OpenAPI document: 2.0.0
  * Contact: help@selectwin.io
@@ -13,74 +13,146 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateTransaction201ResponseDisputesInnerDeadline } from './CreateTransaction201ResponseDisputesInnerDeadline';
+import {
+    CreateTransaction201ResponseDisputesInnerDeadlineFromJSON,
+    CreateTransaction201ResponseDisputesInnerDeadlineFromJSONTyped,
+    CreateTransaction201ResponseDisputesInnerDeadlineToJSON,
+    CreateTransaction201ResponseDisputesInnerDeadlineToJSONTyped,
+} from './CreateTransaction201ResponseDisputesInnerDeadline';
+
 /**
  * 
  * @export
  * @interface CreateTransaction201ResponseDisputesInner
  */
 export interface CreateTransaction201ResponseDisputesInner {
-    [key: string]: any | any;
+    /**
+     * Dispute id.
+     * @type {string}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    id: string | null;
+    /**
+     * E-mail that receives the outcome.
+     * @type {string}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    returnEmail: string | null;
+    /**
+     * Your defense text.
+     * @type {string}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    description: string | null;
+    /**
+     * Status of the dispute.
+     * @type {string}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    status: string | null;
+    /**
+     * Why the buyer contested.
+     * @type {string}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    reason: string | null;
+    /**
+     * Reason code of the card network.
+     * @type {string}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    reasonCode: string | null;
+    /**
+     * Description of the reason.
+     * @type {string}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    reasonDescription: string | null;
+    /**
+     * When the dispute was opened.
+     * @type {string}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    openedAt: string | null;
+    /**
+     * When it was closed; `null` while open.
+     * @type {string}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    closedAt: string | null;
     /**
      * 
      * @type {string}
      * @memberof CreateTransaction201ResponseDisputesInner
      */
-    id: string;
+    outcome: CreateTransaction201ResponseDisputesInnerOutcomeEnum | null;
     /**
-     * 
+     * When it was decided; `null` while open.
      * @type {string}
      * @memberof CreateTransaction201ResponseDisputesInner
      */
-    returnEmail: string;
+    decidedAt: string | null;
     /**
      * 
+     * @type {CreateTransaction201ResponseDisputesInnerDeadline}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    deadline: CreateTransaction201ResponseDisputesInnerDeadline | null;
+    /**
+     * Delivery proof you attached; `null` when none.
+     * @type {}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    deliveryProof?:  | null;
+    /**
+     * Shipment proof you attached; `null` when none.
+     * @type {}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    shipmentProof?:  | null;
+    /**
+     * Delivery receipts you attached; `null` when none.
+     * @type {}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    deliveryReceipts?:  | null;
+    /**
+     * Fiscal documents you attached; `null` when none.
+     * @type {}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    fiscalDocuments?:  | null;
+    /**
+     * Communication proof you attached; `null` when none.
+     * @type {}
+     * @memberof CreateTransaction201ResponseDisputesInner
+     */
+    communicationProof?:  | null;
+    /**
+     * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
      * @memberof CreateTransaction201ResponseDisputesInner
      */
-    description: string;
+    updatedAt: string | null;
     /**
-     * 
-     * @type {any}
-     * @memberof CreateTransaction201ResponseDisputesInner
-     */
-    deliveryProof?: any | null;
-    /**
-     * 
-     * @type {any}
-     * @memberof CreateTransaction201ResponseDisputesInner
-     */
-    shipmentProof?: any | null;
-    /**
-     * 
-     * @type {any}
-     * @memberof CreateTransaction201ResponseDisputesInner
-     */
-    deliveryReceipts?: any | null;
-    /**
-     * 
-     * @type {any}
-     * @memberof CreateTransaction201ResponseDisputesInner
-     */
-    fiscalDocuments?: any | null;
-    /**
-     * 
-     * @type {any}
-     * @memberof CreateTransaction201ResponseDisputesInner
-     */
-    communicationProof?: any | null;
-    /**
-     * 
+     * When the resource was created (ISO 8601, UTC).
      * @type {string}
      * @memberof CreateTransaction201ResponseDisputesInner
      */
-    updatedAt: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof CreateTransaction201ResponseDisputesInner
-     */
-    createdAt: string;
+    createdAt: string | null;
 }
+
+
+/**
+ * @export
+ */
+export const CreateTransaction201ResponseDisputesInnerOutcomeEnum = {
+    Won: 'won',
+    Lost: 'lost'
+} as const;
+export type CreateTransaction201ResponseDisputesInnerOutcomeEnum = typeof CreateTransaction201ResponseDisputesInnerOutcomeEnum[keyof typeof CreateTransaction201ResponseDisputesInnerOutcomeEnum];
+
 
 /**
  * Check if a given object implements the CreateTransaction201ResponseDisputesInner interface.
@@ -89,6 +161,15 @@ export function instanceOfCreateTransaction201ResponseDisputesInner(value: objec
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('returnEmail' in value) || value['returnEmail'] === undefined) return false;
     if (!('description' in value) || value['description'] === undefined) return false;
+    if (!('status' in value) || value['status'] === undefined) return false;
+    if (!('reason' in value) || value['reason'] === undefined) return false;
+    if (!('reasonCode' in value) || value['reasonCode'] === undefined) return false;
+    if (!('reasonDescription' in value) || value['reasonDescription'] === undefined) return false;
+    if (!('openedAt' in value) || value['openedAt'] === undefined) return false;
+    if (!('closedAt' in value) || value['closedAt'] === undefined) return false;
+    if (!('outcome' in value) || value['outcome'] === undefined) return false;
+    if (!('decidedAt' in value) || value['decidedAt'] === undefined) return false;
+    if (!('deadline' in value) || value['deadline'] === undefined) return false;
     if (!('updatedAt' in value) || value['updatedAt'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     return true;
@@ -104,15 +185,23 @@ export function CreateTransaction201ResponseDisputesInnerFromJSONTyped(json: any
     }
     return {
         
-            ...json,
         'id': json['id'],
         'returnEmail': json['returnEmail'],
         'description': json['description'],
-        'deliveryProof': json['deliveryProof'] == null ? undefined : json['deliveryProof'],
-        'shipmentProof': json['shipmentProof'] == null ? undefined : json['shipmentProof'],
-        'deliveryReceipts': json['deliveryReceipts'] == null ? undefined : json['deliveryReceipts'],
-        'fiscalDocuments': json['fiscalDocuments'] == null ? undefined : json['fiscalDocuments'],
-        'communicationProof': json['communicationProof'] == null ? undefined : json['communicationProof'],
+        'status': json['status'],
+        'reason': json['reason'],
+        'reasonCode': json['reasonCode'],
+        'reasonDescription': json['reasonDescription'],
+        'openedAt': json['openedAt'],
+        'closedAt': json['closedAt'],
+        'outcome': json['outcome'],
+        'decidedAt': json['decidedAt'],
+        'deadline': CreateTransaction201ResponseDisputesInnerDeadlineFromJSON(json['deadline']),
+        'deliveryProof': json['deliveryProof'] == null ? undefined : FromJSON(json['deliveryProof']),
+        'shipmentProof': json['shipmentProof'] == null ? undefined : FromJSON(json['shipmentProof']),
+        'deliveryReceipts': json['deliveryReceipts'] == null ? undefined : FromJSON(json['deliveryReceipts']),
+        'fiscalDocuments': json['fiscalDocuments'] == null ? undefined : FromJSON(json['fiscalDocuments']),
+        'communicationProof': json['communicationProof'] == null ? undefined : FromJSON(json['communicationProof']),
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
     };
@@ -129,15 +218,23 @@ export function CreateTransaction201ResponseDisputesInnerToJSONTyped(value?: Cre
 
     return {
         
-            ...value,
         'id': value['id'],
         'returnEmail': value['returnEmail'],
         'description': value['description'],
-        'deliveryProof': value['deliveryProof'],
-        'shipmentProof': value['shipmentProof'],
-        'deliveryReceipts': value['deliveryReceipts'],
-        'fiscalDocuments': value['fiscalDocuments'],
-        'communicationProof': value['communicationProof'],
+        'status': value['status'],
+        'reason': value['reason'],
+        'reasonCode': value['reasonCode'],
+        'reasonDescription': value['reasonDescription'],
+        'openedAt': value['openedAt'],
+        'closedAt': value['closedAt'],
+        'outcome': value['outcome'],
+        'decidedAt': value['decidedAt'],
+        'deadline': CreateTransaction201ResponseDisputesInnerDeadlineToJSON(value['deadline']),
+        'deliveryProof': ToJSON(value['deliveryProof']),
+        'shipmentProof': ToJSON(value['shipmentProof']),
+        'deliveryReceipts': ToJSON(value['deliveryReceipts']),
+        'fiscalDocuments': ToJSON(value['fiscalDocuments']),
+        'communicationProof': ToJSON(value['communicationProof']),
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],
     };

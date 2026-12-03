@@ -27,7 +27,6 @@ import {
  * @interface UtilsTypesOfWebhooks200Response
  */
 export interface UtilsTypesOfWebhooks200Response {
-    [key: string]: any | any;
     /**
      * The event types a webhook endpoint can subscribe to.
      * @type {Array<UtilsTypesOfWebhooks200ResponseDataInner>}
@@ -54,7 +53,6 @@ export function UtilsTypesOfWebhooks200ResponseFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'data': ((json['data'] as Array<any>).map(UtilsTypesOfWebhooks200ResponseDataInnerFromJSON)),
     };
 }
@@ -70,7 +68,6 @@ export function UtilsTypesOfWebhooks200ResponseToJSONTyped(value?: UtilsTypesOfW
 
     return {
         
-            ...value,
         'data': ((value['data'] as Array<any>).map(UtilsTypesOfWebhooks200ResponseDataInnerToJSON)),
     };
 }

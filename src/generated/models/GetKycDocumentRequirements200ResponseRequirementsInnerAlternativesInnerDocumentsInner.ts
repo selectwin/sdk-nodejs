@@ -27,7 +27,6 @@ import {
  * @interface GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInnerDocumentsInner
  */
 export interface GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInnerDocumentsInner {
-    [key: string]: any | any;
     /**
      * The `documentType` to send in step 3.
      * @type {string}
@@ -69,13 +68,13 @@ export interface GetKycDocumentRequirements200ResponseRequirementsInnerAlternati
      * @type {string}
      * @memberof GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInnerDocumentsInner
      */
-    documentId: string;
+    documentId: string | null;
     /**
      * Why it was rejected; `null` otherwise.
      * @type {string}
      * @memberof GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInnerDocumentsInner
      */
-    rejectionReason: string;
+    rejectionReason: string | null;
 }
 
 
@@ -126,7 +125,6 @@ export function GetKycDocumentRequirements200ResponseRequirementsInnerAlternativ
     }
     return {
         
-            ...json,
         'type': json['type'],
         'label': json['label'],
         'kind': json['kind'],
@@ -149,7 +147,6 @@ export function GetKycDocumentRequirements200ResponseRequirementsInnerAlternativ
 
     return {
         
-            ...value,
         'type': value['type'],
         'label': value['label'],
         'kind': value['kind'],

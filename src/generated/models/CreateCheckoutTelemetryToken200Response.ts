@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface CreateCheckoutTelemetryToken200Response
  */
 export interface CreateCheckoutTelemetryToken200Response {
-    [key: string]: any | any;
     /**
      * Always `checkout.session.telemetryToken`.
      * @type {string}
@@ -98,7 +97,6 @@ export function CreateCheckoutTelemetryToken200ResponseFromJSONTyped(json: any, 
     }
     return {
         
-            ...json,
         'object': json['object'],
         'id': json['id'],
         'token': json['token'],
@@ -120,7 +118,6 @@ export function CreateCheckoutTelemetryToken200ResponseToJSONTyped(value?: Creat
 
     return {
         
-            ...value,
         'object': value['object'],
         'id': value['id'],
         'token': value['token'],

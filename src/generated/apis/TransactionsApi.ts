@@ -20,11 +20,10 @@ import type {
   CaptureTransactionRequest,
   CreateTransaction201Response,
   CreateTransactionRequest,
-  GetDispute200Response,
-  GetTransaction200Response,
-  ListCustomers403Response,
+  ListCustomers401Response,
   ListCustomersDaterangeParameter,
   ListDisputes200Response,
+  ListDisputes200ResponseDataInner,
   ListTransactionRefunds200Response,
   ListTransactions200Response,
   RefundTransaction202Response,
@@ -44,16 +43,14 @@ import {
     CreateTransaction201ResponseToJSON,
     CreateTransactionRequestFromJSON,
     CreateTransactionRequestToJSON,
-    GetDispute200ResponseFromJSON,
-    GetDispute200ResponseToJSON,
-    GetTransaction200ResponseFromJSON,
-    GetTransaction200ResponseToJSON,
-    ListCustomers403ResponseFromJSON,
-    ListCustomers403ResponseToJSON,
+    ListCustomers401ResponseFromJSON,
+    ListCustomers401ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     ListDisputes200ResponseFromJSON,
     ListDisputes200ResponseToJSON,
+    ListDisputes200ResponseDataInnerFromJSON,
+    ListDisputes200ResponseDataInnerToJSON,
     ListTransactionRefunds200ResponseFromJSON,
     ListTransactionRefunds200ResponseToJSON,
     ListTransactions200ResponseFromJSON,
@@ -172,7 +169,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     /**
      * Add evidence to a dispute
      */
-    async addDisputeEvidenceRaw(requestParameters: AddDisputeEvidenceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDispute200Response>> {
+    async addDisputeEvidenceRaw(requestParameters: AddDisputeEvidenceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDisputes200ResponseDataInner>> {
         if (requestParameters['disputeId'] == null) {
             throw new runtime.RequiredError(
                 'disputeId',
@@ -217,13 +214,13 @@ export class TransactionsApi extends runtime.BaseAPI {
             body: AddDisputeEvidenceRequestToJSON(requestParameters['addDisputeEvidenceRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetDispute200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListDisputes200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Add evidence to a dispute
      */
-    async addDisputeEvidence(requestParameters: AddDisputeEvidenceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDispute200Response> {
+    async addDisputeEvidence(requestParameters: AddDisputeEvidenceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDisputes200ResponseDataInner> {
         const response = await this.addDisputeEvidenceRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -403,7 +400,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     /**
      * Retrieve a dispute
      */
-    async getDisputeRaw(requestParameters: GetDisputeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDispute200Response>> {
+    async getDisputeRaw(requestParameters: GetDisputeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDisputes200ResponseDataInner>> {
         if (requestParameters['disputeId'] == null) {
             throw new runtime.RequiredError(
                 'disputeId',
@@ -438,13 +435,13 @@ export class TransactionsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetDispute200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListDisputes200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a dispute
      */
-    async getDispute(requestParameters: GetDisputeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDispute200Response> {
+    async getDispute(requestParameters: GetDisputeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDisputes200ResponseDataInner> {
         const response = await this.getDisputeRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -452,7 +449,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     /**
      * Retrieve a transaction
      */
-    async getTransactionRaw(requestParameters: GetTransactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTransaction200Response>> {
+    async getTransactionRaw(requestParameters: GetTransactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTransaction201Response>> {
         if (requestParameters['transactionId'] == null) {
             throw new runtime.RequiredError(
                 'transactionId',
@@ -487,13 +484,13 @@ export class TransactionsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetTransaction200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTransaction201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a transaction
      */
-    async getTransaction(requestParameters: GetTransactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTransaction200Response> {
+    async getTransaction(requestParameters: GetTransactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTransaction201Response> {
         const response = await this.getTransactionRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -869,7 +866,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     /**
      * Submit dispute defense evidence
      */
-    async submitTransactionDisputeRaw(requestParameters: SubmitTransactionDisputeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTransaction200Response>> {
+    async submitTransactionDisputeRaw(requestParameters: SubmitTransactionDisputeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTransaction201Response>> {
         if (requestParameters['transactionId'] == null) {
             throw new runtime.RequiredError(
                 'transactionId',
@@ -914,13 +911,13 @@ export class TransactionsApi extends runtime.BaseAPI {
             body: SubmitTransactionDisputeRequestToJSON(requestParameters['submitTransactionDisputeRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetTransaction200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTransaction201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Submit dispute defense evidence
      */
-    async submitTransactionDispute(requestParameters: SubmitTransactionDisputeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTransaction200Response> {
+    async submitTransactionDispute(requestParameters: SubmitTransactionDisputeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTransaction201Response> {
         const response = await this.submitTransactionDisputeRaw(requestParameters, initOverrides);
         return await response.value();
     }

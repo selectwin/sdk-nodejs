@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListBalanceHistory200ResponseDataInnerSourceAnyOf } from './ListBalanceHistory200ResponseDataInnerSourceAnyOf';
-import {
-    ListBalanceHistory200ResponseDataInnerSourceAnyOfFromJSON,
-    ListBalanceHistory200ResponseDataInnerSourceAnyOfFromJSONTyped,
-    ListBalanceHistory200ResponseDataInnerSourceAnyOfToJSON,
-    ListBalanceHistory200ResponseDataInnerSourceAnyOfToJSONTyped,
-} from './ListBalanceHistory200ResponseDataInnerSourceAnyOf';
-
 /**
- * The object behind the movement, to open its detail; `null` on movements without a recorded source.
+ * 
  * @export
  * @interface ListBalanceHistory200ResponseDataInnerSource
  */

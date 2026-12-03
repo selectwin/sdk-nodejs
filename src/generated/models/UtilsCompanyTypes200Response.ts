@@ -27,7 +27,6 @@ import {
  * @interface UtilsCompanyTypes200Response
  */
 export interface UtilsCompanyTypes200Response {
-    [key: string]: any | any;
     /**
      * The business categories a company can register with.
      * @type {Array<UtilsCompanyTypes200ResponseDataInner>}
@@ -54,7 +53,6 @@ export function UtilsCompanyTypes200ResponseFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-            ...json,
         'data': ((json['data'] as Array<any>).map(UtilsCompanyTypes200ResponseDataInnerFromJSON)),
     };
 }
@@ -70,7 +68,6 @@ export function UtilsCompanyTypes200ResponseToJSONTyped(value?: UtilsCompanyType
 
     return {
         
-            ...value,
         'data': ((value['data'] as Array<any>).map(UtilsCompanyTypes200ResponseDataInnerToJSON)),
     };
 }

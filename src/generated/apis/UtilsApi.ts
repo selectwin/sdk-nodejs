@@ -15,7 +15,7 @@
 
 import * as runtime from '../runtime';
 import type {
-  ListCustomers403Response,
+  ListCustomers401Response,
   UtilsCardBinValidation200Response,
   UtilsCompanyTypes200Response,
   UtilsCorporateDocumentCheck200Response,
@@ -28,8 +28,8 @@ import type {
   UtilsTypesOfWebhooks200Response,
 } from '../models/index';
 import {
-    ListCustomers403ResponseFromJSON,
-    ListCustomers403ResponseToJSON,
+    ListCustomers401ResponseFromJSON,
+    ListCustomers401ResponseToJSON,
     UtilsCardBinValidation200ResponseFromJSON,
     UtilsCardBinValidation200ResponseToJSON,
     UtilsCompanyTypes200ResponseFromJSON,

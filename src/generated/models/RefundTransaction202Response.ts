@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface RefundTransaction202Response
  */
 export interface RefundTransaction202Response {
-    [key: string]: any | any;
     /**
      * Public identifier (tra_/trx_…)
      * @type {string}
@@ -37,7 +36,7 @@ export interface RefundTransaction202Response {
      * @type {boolean}
      * @memberof RefundTransaction202Response
      */
-    accepted: RefundTransaction202ResponseAcceptedEnum;
+    accepted: boolean;
     /**
      * The refund this request opened (a refund only): find it in `GET /v1/transactions/{id}/refunds`.
      * @type {string}
@@ -66,14 +65,6 @@ export const RefundTransaction202ResponseStatusEnum = {
 } as const;
 export type RefundTransaction202ResponseStatusEnum = typeof RefundTransaction202ResponseStatusEnum[keyof typeof RefundTransaction202ResponseStatusEnum];
 
-/**
- * @export
- */
-export const RefundTransaction202ResponseAcceptedEnum = {
-    True: true
-} as const;
-export type RefundTransaction202ResponseAcceptedEnum = typeof RefundTransaction202ResponseAcceptedEnum[keyof typeof RefundTransaction202ResponseAcceptedEnum];
-
 
 /**
  * Check if a given object implements the RefundTransaction202Response interface.
@@ -95,7 +86,6 @@ export function RefundTransaction202ResponseFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-            ...json,
         'transactionId': json['transactionId'],
         'status': json['status'],
         'accepted': json['accepted'],
@@ -114,7 +104,6 @@ export function RefundTransaction202ResponseToJSONTyped(value?: RefundTransactio
 
     return {
         
-            ...value,
         'transactionId': value['transactionId'],
         'status': value['status'],
         'accepted': value['accepted'],

@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { PreviewKycLink200ResponseRequestedByAnyOf } from './PreviewKycLink200ResponseRequestedByAnyOf';
-import {
-    PreviewKycLink200ResponseRequestedByAnyOfFromJSON,
-    PreviewKycLink200ResponseRequestedByAnyOfFromJSONTyped,
-    PreviewKycLink200ResponseRequestedByAnyOfToJSON,
-    PreviewKycLink200ResponseRequestedByAnyOfToJSONTyped,
-} from './PreviewKycLink200ResponseRequestedByAnyOf';
-
 /**
- * The platform that asked for the documents; `null` when it has no name.
+ * 
  * @export
  * @interface PreviewKycLink200ResponseRequestedBy
  */

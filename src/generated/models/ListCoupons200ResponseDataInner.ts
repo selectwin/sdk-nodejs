@@ -13,77 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListCoupons200ResponseDataInnerMaxCartItems } from './ListCoupons200ResponseDataInnerMaxCartItems';
-import {
-    ListCoupons200ResponseDataInnerMaxCartItemsFromJSON,
-    ListCoupons200ResponseDataInnerMaxCartItemsFromJSONTyped,
-    ListCoupons200ResponseDataInnerMaxCartItemsToJSON,
-    ListCoupons200ResponseDataInnerMaxCartItemsToJSONTyped,
-} from './ListCoupons200ResponseDataInnerMaxCartItems';
-import type { ListCoupons200ResponseDataInnerUsageQuantity } from './ListCoupons200ResponseDataInnerUsageQuantity';
-import {
-    ListCoupons200ResponseDataInnerUsageQuantityFromJSON,
-    ListCoupons200ResponseDataInnerUsageQuantityFromJSONTyped,
-    ListCoupons200ResponseDataInnerUsageQuantityToJSON,
-    ListCoupons200ResponseDataInnerUsageQuantityToJSONTyped,
-} from './ListCoupons200ResponseDataInnerUsageQuantity';
-import type { ListCoupons200ResponseDataInnerAllowedItemIds } from './ListCoupons200ResponseDataInnerAllowedItemIds';
-import {
-    ListCoupons200ResponseDataInnerAllowedItemIdsFromJSON,
-    ListCoupons200ResponseDataInnerAllowedItemIdsFromJSONTyped,
-    ListCoupons200ResponseDataInnerAllowedItemIdsToJSON,
-    ListCoupons200ResponseDataInnerAllowedItemIdsToJSONTyped,
-} from './ListCoupons200ResponseDataInnerAllowedItemIds';
-import type { ListCoupons200ResponseDataInnerUsageLimit } from './ListCoupons200ResponseDataInnerUsageLimit';
-import {
-    ListCoupons200ResponseDataInnerUsageLimitFromJSON,
-    ListCoupons200ResponseDataInnerUsageLimitFromJSONTyped,
-    ListCoupons200ResponseDataInnerUsageLimitToJSON,
-    ListCoupons200ResponseDataInnerUsageLimitToJSONTyped,
-} from './ListCoupons200ResponseDataInnerUsageLimit';
-import type { ListCoupons200ResponseDataInnerRecurringCycles } from './ListCoupons200ResponseDataInnerRecurringCycles';
-import {
-    ListCoupons200ResponseDataInnerRecurringCyclesFromJSON,
-    ListCoupons200ResponseDataInnerRecurringCyclesFromJSONTyped,
-    ListCoupons200ResponseDataInnerRecurringCyclesToJSON,
-    ListCoupons200ResponseDataInnerRecurringCyclesToJSONTyped,
-} from './ListCoupons200ResponseDataInnerRecurringCycles';
-import type { ListCoupons200ResponseDataInnerAllowedCustomerIds } from './ListCoupons200ResponseDataInnerAllowedCustomerIds';
-import {
-    ListCoupons200ResponseDataInnerAllowedCustomerIdsFromJSON,
-    ListCoupons200ResponseDataInnerAllowedCustomerIdsFromJSONTyped,
-    ListCoupons200ResponseDataInnerAllowedCustomerIdsToJSON,
-    ListCoupons200ResponseDataInnerAllowedCustomerIdsToJSONTyped,
-} from './ListCoupons200ResponseDataInnerAllowedCustomerIds';
-import type { ListCoupons200ResponseDataInnerMinCartAmount } from './ListCoupons200ResponseDataInnerMinCartAmount';
-import {
-    ListCoupons200ResponseDataInnerMinCartAmountFromJSON,
-    ListCoupons200ResponseDataInnerMinCartAmountFromJSONTyped,
-    ListCoupons200ResponseDataInnerMinCartAmountToJSON,
-    ListCoupons200ResponseDataInnerMinCartAmountToJSONTyped,
-} from './ListCoupons200ResponseDataInnerMinCartAmount';
-import type { ListCoupons200ResponseDataInnerMaxCartAmount } from './ListCoupons200ResponseDataInnerMaxCartAmount';
-import {
-    ListCoupons200ResponseDataInnerMaxCartAmountFromJSON,
-    ListCoupons200ResponseDataInnerMaxCartAmountFromJSONTyped,
-    ListCoupons200ResponseDataInnerMaxCartAmountToJSON,
-    ListCoupons200ResponseDataInnerMaxCartAmountToJSONTyped,
-} from './ListCoupons200ResponseDataInnerMaxCartAmount';
-import type { ListCoupons200ResponseDataInnerMinCartItems } from './ListCoupons200ResponseDataInnerMinCartItems';
-import {
-    ListCoupons200ResponseDataInnerMinCartItemsFromJSON,
-    ListCoupons200ResponseDataInnerMinCartItemsFromJSONTyped,
-    ListCoupons200ResponseDataInnerMinCartItemsToJSON,
-    ListCoupons200ResponseDataInnerMinCartItemsToJSONTyped,
-} from './ListCoupons200ResponseDataInnerMinCartItems';
-
 /**
  * 
  * @export
  * @interface ListCoupons200ResponseDataInner
  */
 export interface ListCoupons200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Public identifier (dis_/coup_…)
      * @type {string}
@@ -95,13 +30,13 @@ export interface ListCoupons200ResponseDataInner {
      * @type {string}
      * @memberof ListCoupons200ResponseDataInner
      */
-    name: string;
+    name: string | null;
     /**
      * The code the buyer types.
      * @type {string}
      * @memberof ListCoupons200ResponseDataInner
      */
-    code: string;
+    code: string | null;
     /**
      * `flat` (a fixed amount) or `percentage`.
      * @type {string}
@@ -122,40 +57,40 @@ export interface ListCoupons200ResponseDataInner {
     enabled: boolean;
     /**
      * 
-     * @type {ListCoupons200ResponseDataInnerMinCartAmount}
+     * @type {number}
      * @memberof ListCoupons200ResponseDataInner
      */
-    minCartAmount: ListCoupons200ResponseDataInnerMinCartAmount;
+    minCartAmount: number | null;
     /**
      * 
-     * @type {ListCoupons200ResponseDataInnerMaxCartAmount}
+     * @type {number}
      * @memberof ListCoupons200ResponseDataInner
      */
-    maxCartAmount: ListCoupons200ResponseDataInnerMaxCartAmount;
+    maxCartAmount: number | null;
     /**
      * 
-     * @type {ListCoupons200ResponseDataInnerMinCartItems}
+     * @type {number}
      * @memberof ListCoupons200ResponseDataInner
      */
-    minCartItems: ListCoupons200ResponseDataInnerMinCartItems;
+    minCartItems: number | null;
     /**
      * 
-     * @type {ListCoupons200ResponseDataInnerMaxCartItems}
+     * @type {number}
      * @memberof ListCoupons200ResponseDataInner
      */
-    maxCartItems: ListCoupons200ResponseDataInnerMaxCartItems;
+    maxCartItems: number | null;
     /**
      * 
-     * @type {ListCoupons200ResponseDataInnerUsageLimit}
+     * @type {number}
      * @memberof ListCoupons200ResponseDataInner
      */
-    usageLimit: ListCoupons200ResponseDataInnerUsageLimit;
+    usageLimit: number | null;
     /**
      * 
-     * @type {ListCoupons200ResponseDataInnerUsageQuantity}
+     * @type {number}
      * @memberof ListCoupons200ResponseDataInner
      */
-    usageQuantity: ListCoupons200ResponseDataInnerUsageQuantity;
+    usageQuantity: number | null;
     /**
      * Each customer can use the coupon once.
      * @type {boolean}
@@ -173,25 +108,25 @@ export interface ListCoupons200ResponseDataInner {
      * @type {string}
      * @memberof ListCoupons200ResponseDataInner
      */
-    initDate: string;
+    initDate: string | null;
     /**
      * Until when the coupon is valid; `null` = no end.
      * @type {string}
      * @memberof ListCoupons200ResponseDataInner
      */
-    endDate: string;
+    endDate: string | null;
     /**
      * 
-     * @type {ListCoupons200ResponseDataInnerAllowedItemIds}
+     * @type {Array<any>}
      * @memberof ListCoupons200ResponseDataInner
      */
-    allowedItemIds: ListCoupons200ResponseDataInnerAllowedItemIds;
+    allowedItemIds: Array<any> | null;
     /**
      * 
-     * @type {ListCoupons200ResponseDataInnerAllowedCustomerIds}
+     * @type {Array<any>}
      * @memberof ListCoupons200ResponseDataInner
      */
-    allowedCustomerIds: ListCoupons200ResponseDataInnerAllowedCustomerIds;
+    allowedCustomerIds: Array<any> | null;
     /**
      * On a subscription: `firstCharge` (first charge only) or `recurring` (every cycle, up to `recurringCycles`).
      * @type {string}
@@ -200,10 +135,10 @@ export interface ListCoupons200ResponseDataInner {
     scope: ListCoupons200ResponseDataInnerScopeEnum;
     /**
      * 
-     * @type {ListCoupons200ResponseDataInnerRecurringCycles}
+     * @type {number}
      * @memberof ListCoupons200ResponseDataInner
      */
-    recurringCycles: ListCoupons200ResponseDataInnerRecurringCycles;
+    recurringCycles: number | null;
     /**
      * How many times the coupon was used (held and confirmed). Exhausted when `usageLimit > 0` and this reaches it.
      * @type {number}
@@ -284,27 +219,26 @@ export function ListCoupons200ResponseDataInnerFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'id': json['id'],
         'name': json['name'],
         'code': json['code'],
         'type': json['type'],
         'value': json['value'],
         'enabled': json['enabled'],
-        'minCartAmount': ListCoupons200ResponseDataInnerMinCartAmountFromJSON(json['minCartAmount']),
-        'maxCartAmount': ListCoupons200ResponseDataInnerMaxCartAmountFromJSON(json['maxCartAmount']),
-        'minCartItems': ListCoupons200ResponseDataInnerMinCartItemsFromJSON(json['minCartItems']),
-        'maxCartItems': ListCoupons200ResponseDataInnerMaxCartItemsFromJSON(json['maxCartItems']),
-        'usageLimit': ListCoupons200ResponseDataInnerUsageLimitFromJSON(json['usageLimit']),
-        'usageQuantity': ListCoupons200ResponseDataInnerUsageQuantityFromJSON(json['usageQuantity']),
+        'minCartAmount': json['minCartAmount'],
+        'maxCartAmount': json['maxCartAmount'],
+        'minCartItems': json['minCartItems'],
+        'maxCartItems': json['maxCartItems'],
+        'usageLimit': json['usageLimit'],
+        'usageQuantity': json['usageQuantity'],
         'limitOneUsePerCustomer': json['limitOneUsePerCustomer'],
         'isCumulative': json['isCumulative'],
         'initDate': json['initDate'],
         'endDate': json['endDate'],
-        'allowedItemIds': ListCoupons200ResponseDataInnerAllowedItemIdsFromJSON(json['allowedItemIds']),
-        'allowedCustomerIds': ListCoupons200ResponseDataInnerAllowedCustomerIdsFromJSON(json['allowedCustomerIds']),
+        'allowedItemIds': json['allowedItemIds'] == null ? null : json['allowedItemIds'],
+        'allowedCustomerIds': json['allowedCustomerIds'] == null ? null : json['allowedCustomerIds'],
         'scope': json['scope'],
-        'recurringCycles': ListCoupons200ResponseDataInnerRecurringCyclesFromJSON(json['recurringCycles']),
+        'recurringCycles': json['recurringCycles'],
         'redemptionsCount': json['redemptionsCount'],
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
@@ -322,27 +256,26 @@ export function ListCoupons200ResponseDataInnerToJSONTyped(value?: ListCoupons20
 
     return {
         
-            ...value,
         'id': value['id'],
         'name': value['name'],
         'code': value['code'],
         'type': value['type'],
         'value': value['value'],
         'enabled': value['enabled'],
-        'minCartAmount': ListCoupons200ResponseDataInnerMinCartAmountToJSON(value['minCartAmount']),
-        'maxCartAmount': ListCoupons200ResponseDataInnerMaxCartAmountToJSON(value['maxCartAmount']),
-        'minCartItems': ListCoupons200ResponseDataInnerMinCartItemsToJSON(value['minCartItems']),
-        'maxCartItems': ListCoupons200ResponseDataInnerMaxCartItemsToJSON(value['maxCartItems']),
-        'usageLimit': ListCoupons200ResponseDataInnerUsageLimitToJSON(value['usageLimit']),
-        'usageQuantity': ListCoupons200ResponseDataInnerUsageQuantityToJSON(value['usageQuantity']),
+        'minCartAmount': value['minCartAmount'],
+        'maxCartAmount': value['maxCartAmount'],
+        'minCartItems': value['minCartItems'],
+        'maxCartItems': value['maxCartItems'],
+        'usageLimit': value['usageLimit'],
+        'usageQuantity': value['usageQuantity'],
         'limitOneUsePerCustomer': value['limitOneUsePerCustomer'],
         'isCumulative': value['isCumulative'],
         'initDate': value['initDate'],
         'endDate': value['endDate'],
-        'allowedItemIds': ListCoupons200ResponseDataInnerAllowedItemIdsToJSON(value['allowedItemIds']),
-        'allowedCustomerIds': ListCoupons200ResponseDataInnerAllowedCustomerIdsToJSON(value['allowedCustomerIds']),
+        'allowedItemIds': value['allowedItemIds'],
+        'allowedCustomerIds': value['allowedCustomerIds'],
         'scope': value['scope'],
-        'recurringCycles': ListCoupons200ResponseDataInnerRecurringCyclesToJSON(value['recurringCycles']),
+        'recurringCycles': value['recurringCycles'],
         'redemptionsCount': value['redemptionsCount'],
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],

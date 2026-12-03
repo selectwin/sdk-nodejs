@@ -55,7 +55,6 @@ import {
  * @interface SimulateInstallment200Response
  */
 export interface SimulateInstallment200Response {
-    [key: string]: any | any;
     /**
      * The method simulated.
      * @type {string}
@@ -134,7 +133,6 @@ export function SimulateInstallment200ResponseFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-            ...json,
         'resource': json['resource'],
         'isCustom': json['isCustom'],
         'amount': SimulatePaymentMethods200ResponseAmountFromJSON(json['amount']),
@@ -156,7 +154,6 @@ export function SimulateInstallment200ResponseToJSONTyped(value?: SimulateInstal
 
     return {
         
-            ...value,
         'resource': value['resource'],
         'isCustom': value['isCustom'],
         'amount': SimulatePaymentMethods200ResponseAmountToJSON(value['amount']),

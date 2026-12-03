@@ -20,13 +20,13 @@ import {
     ListMarketplacePlans200ResponseDataInnerPixToJSON,
     ListMarketplacePlans200ResponseDataInnerPixToJSONTyped,
 } from './ListMarketplacePlans200ResponseDataInnerPix';
-import type { ListMarketplacePlans200ResponseDataInnerCardBrandFees } from './ListMarketplacePlans200ResponseDataInnerCardBrandFees';
+import type { ListMarketplacePlans200ResponseDataInnerCardBrandFeesInner } from './ListMarketplacePlans200ResponseDataInnerCardBrandFeesInner';
 import {
-    ListMarketplacePlans200ResponseDataInnerCardBrandFeesFromJSON,
-    ListMarketplacePlans200ResponseDataInnerCardBrandFeesFromJSONTyped,
-    ListMarketplacePlans200ResponseDataInnerCardBrandFeesToJSON,
-    ListMarketplacePlans200ResponseDataInnerCardBrandFeesToJSONTyped,
-} from './ListMarketplacePlans200ResponseDataInnerCardBrandFees';
+    ListMarketplacePlans200ResponseDataInnerCardBrandFeesInnerFromJSON,
+    ListMarketplacePlans200ResponseDataInnerCardBrandFeesInnerFromJSONTyped,
+    ListMarketplacePlans200ResponseDataInnerCardBrandFeesInnerToJSON,
+    ListMarketplacePlans200ResponseDataInnerCardBrandFeesInnerToJSONTyped,
+} from './ListMarketplacePlans200ResponseDataInnerCardBrandFeesInner';
 import type { ListMarketplacePlans200ResponseDataInnerCredit } from './ListMarketplacePlans200ResponseDataInnerCredit';
 import {
     ListMarketplacePlans200ResponseDataInnerCreditFromJSON,
@@ -41,19 +41,18 @@ import {
  * @interface ListMarketplacePlans200ResponseDataInner
  */
 export interface ListMarketplacePlans200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Public identifier (rate_…)
      * @type {string}
      * @memberof ListMarketplacePlans200ResponseDataInner
      */
-    id: string | null;
+    id: string;
     /**
      * Plan name.
      * @type {string}
      * @memberof ListMarketplacePlans200ResponseDataInner
      */
-    name: string;
+    name: string | null;
     /**
      * 
      * @type {ListMarketplacePlans200ResponseDataInnerPix}
@@ -80,16 +79,16 @@ export interface ListMarketplacePlans200ResponseDataInner {
     debit: ListMarketplacePlans200ResponseDataInnerPix;
     /**
      * 
-     * @type {ListMarketplacePlans200ResponseDataInnerCardBrandFees}
+     * @type {Array<ListMarketplacePlans200ResponseDataInnerCardBrandFeesInner>}
      * @memberof ListMarketplacePlans200ResponseDataInner
      */
-    cardBrandFees: ListMarketplacePlans200ResponseDataInnerCardBrandFees;
+    cardBrandFees: Array<ListMarketplacePlans200ResponseDataInnerCardBrandFeesInner> | null;
     /**
      * Flat fee charged to the sub-account on each withdrawal, in cents; `null` when none.
      * @type {number}
      * @memberof ListMarketplacePlans200ResponseDataInner
      */
-    withdrawalFee: number;
+    withdrawalFee: number | null;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -124,14 +123,13 @@ export function ListMarketplacePlans200ResponseDataInnerFromJSONTyped(json: any,
     }
     return {
         
-            ...json,
         'id': json['id'],
         'name': json['name'],
         'pix': ListMarketplacePlans200ResponseDataInnerPixFromJSON(json['pix']),
         'boleto': ListMarketplacePlans200ResponseDataInnerPixFromJSON(json['boleto']),
         'credit': ListMarketplacePlans200ResponseDataInnerCreditFromJSON(json['credit']),
         'debit': ListMarketplacePlans200ResponseDataInnerPixFromJSON(json['debit']),
-        'cardBrandFees': ListMarketplacePlans200ResponseDataInnerCardBrandFeesFromJSON(json['cardBrandFees']),
+        'cardBrandFees': (json['cardBrandFees'] == null ? null : (json['cardBrandFees'] as Array<any>).map(ListMarketplacePlans200ResponseDataInnerCardBrandFeesInnerFromJSON)),
         'withdrawalFee': json['withdrawalFee'],
         'createdAt': json['createdAt'],
     };
@@ -148,14 +146,13 @@ export function ListMarketplacePlans200ResponseDataInnerToJSONTyped(value?: List
 
     return {
         
-            ...value,
         'id': value['id'],
         'name': value['name'],
         'pix': ListMarketplacePlans200ResponseDataInnerPixToJSON(value['pix']),
         'boleto': ListMarketplacePlans200ResponseDataInnerPixToJSON(value['boleto']),
         'credit': ListMarketplacePlans200ResponseDataInnerCreditToJSON(value['credit']),
         'debit': ListMarketplacePlans200ResponseDataInnerPixToJSON(value['debit']),
-        'cardBrandFees': ListMarketplacePlans200ResponseDataInnerCardBrandFeesToJSON(value['cardBrandFees']),
+        'cardBrandFees': (value['cardBrandFees'] == null ? null : (value['cardBrandFees'] as Array<any>).map(ListMarketplacePlans200ResponseDataInnerCardBrandFeesInnerToJSON)),
         'withdrawalFee': value['withdrawalFee'],
         'createdAt': value['createdAt'],
     };

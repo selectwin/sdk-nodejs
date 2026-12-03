@@ -13,66 +13,36 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateCheckoutSession201ResponseTotalsTax } from './CreateCheckoutSession201ResponseTotalsTax';
-import {
-    CreateCheckoutSession201ResponseTotalsTaxFromJSON,
-    CreateCheckoutSession201ResponseTotalsTaxFromJSONTyped,
-    CreateCheckoutSession201ResponseTotalsTaxToJSON,
-    CreateCheckoutSession201ResponseTotalsTaxToJSONTyped,
-} from './CreateCheckoutSession201ResponseTotalsTax';
-import type { CreateCheckoutSession201ResponseTotalsShipping } from './CreateCheckoutSession201ResponseTotalsShipping';
-import {
-    CreateCheckoutSession201ResponseTotalsShippingFromJSON,
-    CreateCheckoutSession201ResponseTotalsShippingFromJSONTyped,
-    CreateCheckoutSession201ResponseTotalsShippingToJSON,
-    CreateCheckoutSession201ResponseTotalsShippingToJSONTyped,
-} from './CreateCheckoutSession201ResponseTotalsShipping';
-import type { CreateCheckoutSession201ResponseTotalsAmount } from './CreateCheckoutSession201ResponseTotalsAmount';
-import {
-    CreateCheckoutSession201ResponseTotalsAmountFromJSON,
-    CreateCheckoutSession201ResponseTotalsAmountFromJSONTyped,
-    CreateCheckoutSession201ResponseTotalsAmountToJSON,
-    CreateCheckoutSession201ResponseTotalsAmountToJSONTyped,
-} from './CreateCheckoutSession201ResponseTotalsAmount';
-import type { CreateCheckoutSession201ResponseTotalsDiscount } from './CreateCheckoutSession201ResponseTotalsDiscount';
-import {
-    CreateCheckoutSession201ResponseTotalsDiscountFromJSON,
-    CreateCheckoutSession201ResponseTotalsDiscountFromJSONTyped,
-    CreateCheckoutSession201ResponseTotalsDiscountToJSON,
-    CreateCheckoutSession201ResponseTotalsDiscountToJSONTyped,
-} from './CreateCheckoutSession201ResponseTotalsDiscount';
-
 /**
  * The totals of the cart; all `null` when it was never priced.
  * @export
  * @interface CreateCheckoutSession201ResponseTotals
  */
 export interface CreateCheckoutSession201ResponseTotals {
-    [key: string]: any | any;
     /**
      * 
-     * @type {CreateCheckoutSession201ResponseTotalsAmount}
+     * @type {number}
      * @memberof CreateCheckoutSession201ResponseTotals
      */
-    amount: CreateCheckoutSession201ResponseTotalsAmount;
+    amount: number | null;
     /**
      * 
-     * @type {CreateCheckoutSession201ResponseTotalsDiscount}
+     * @type {number}
      * @memberof CreateCheckoutSession201ResponseTotals
      */
-    discount: CreateCheckoutSession201ResponseTotalsDiscount;
+    discount: number | null;
     /**
      * 
-     * @type {CreateCheckoutSession201ResponseTotalsShipping}
+     * @type {number}
      * @memberof CreateCheckoutSession201ResponseTotals
      */
-    shipping: CreateCheckoutSession201ResponseTotalsShipping;
+    shipping: number | null;
     /**
      * 
-     * @type {CreateCheckoutSession201ResponseTotalsTax}
+     * @type {number}
      * @memberof CreateCheckoutSession201ResponseTotals
      */
-    tax: CreateCheckoutSession201ResponseTotalsTax;
+    tax: number | null;
 }
 
 /**
@@ -96,11 +66,10 @@ export function CreateCheckoutSession201ResponseTotalsFromJSONTyped(json: any, i
     }
     return {
         
-            ...json,
-        'amount': CreateCheckoutSession201ResponseTotalsAmountFromJSON(json['amount']),
-        'discount': CreateCheckoutSession201ResponseTotalsDiscountFromJSON(json['discount']),
-        'shipping': CreateCheckoutSession201ResponseTotalsShippingFromJSON(json['shipping']),
-        'tax': CreateCheckoutSession201ResponseTotalsTaxFromJSON(json['tax']),
+        'amount': json['amount'],
+        'discount': json['discount'],
+        'shipping': json['shipping'],
+        'tax': json['tax'],
     };
 }
 
@@ -115,11 +84,10 @@ export function CreateCheckoutSession201ResponseTotalsToJSONTyped(value?: Create
 
     return {
         
-            ...value,
-        'amount': CreateCheckoutSession201ResponseTotalsAmountToJSON(value['amount']),
-        'discount': CreateCheckoutSession201ResponseTotalsDiscountToJSON(value['discount']),
-        'shipping': CreateCheckoutSession201ResponseTotalsShippingToJSON(value['shipping']),
-        'tax': CreateCheckoutSession201ResponseTotalsTaxToJSON(value['tax']),
+        'amount': value['amount'],
+        'discount': value['discount'],
+        'shipping': value['shipping'],
+        'tax': value['tax'],
     };
 }
 

@@ -77,9 +77,17 @@ function parseInterface(src, name) {
 const isId = (p) => !p.optional && p.type === 'string' && /Id$/.test(p.name);
 const isBody = (p) => !p.optional && /^[A-Z][A-Za-z0-9]*$/.test(p.type) && !PRIMITIVE.test(p.type);
 
+/**
+ * The optional `X-Selectwin-Account` header (the marketplace sub-account, on every operation since the 03/12/2026 spec) does
+ * not count for the shape: it is a client-level choice, not a per-call argument. Counting it turned every flattened method
+ * (`retrieve(id)`, `create(body)`, `update(id, body)`) into the raw request object — a breaking change for every caller.
+ */
+const SHAPE_IGNORED = new Set(['xSelectwinAccount']);
+
 /** Decide the flattening pattern from the request interface's properties. */
-function classify(props, returnType) {
-  if (!props) return { kind: 'passthrough' };
+function classify(allProps, returnType) {
+  if (!allProps) return { kind: 'passthrough' };
+  const props = allProps.filter((p) => !(p.optional && SHAPE_IGNORED.has(p.name)));
   const required = props.filter((p) => !p.optional);
   // Top-level paginated list: offset+limit, no required path/body params, and a
   // page-envelope return (NOT a bare `X[]` — some "listall" endpoints return arrays).

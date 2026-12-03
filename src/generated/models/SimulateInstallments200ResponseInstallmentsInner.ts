@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface SimulateInstallments200ResponseInstallmentsInner
  */
 export interface SimulateInstallments200ResponseInstallmentsInner {
-    [key: string]: any | any;
     /**
      * Number of installments.
      * @type {number}
@@ -74,7 +73,6 @@ export function SimulateInstallments200ResponseInstallmentsInnerFromJSONTyped(js
     }
     return {
         
-            ...json,
         'installment': json['installment'],
         'installmentAmountCents': json['installmentAmountCents'],
         'totalAmountCents': json['totalAmountCents'],
@@ -94,7 +92,6 @@ export function SimulateInstallments200ResponseInstallmentsInnerToJSONTyped(valu
 
     return {
         
-            ...value,
         'installment': value['installment'],
         'installmentAmountCents': value['installmentAmountCents'],
         'totalAmountCents': value['totalAmountCents'],

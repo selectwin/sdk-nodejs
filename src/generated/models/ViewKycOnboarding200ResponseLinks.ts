@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface ViewKycOnboarding200ResponseLinks
  */
 export interface ViewKycOnboarding200ResponseLinks {
-    [key: string]: any | any;
     /**
      * URL of this company.
      * @type {string}
@@ -53,7 +52,6 @@ export function ViewKycOnboarding200ResponseLinksFromJSONTyped(json: any, ignore
     }
     return {
         
-            ...json,
         'self': json['self'],
         'onboarding': json['onboarding'],
     };
@@ -70,7 +68,6 @@ export function ViewKycOnboarding200ResponseLinksToJSONTyped(value?: ViewKycOnbo
 
     return {
         
-            ...value,
         'self': value['self'],
         'onboarding': value['onboarding'],
     };

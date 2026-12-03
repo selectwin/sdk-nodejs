@@ -20,13 +20,13 @@ import {
     ListSubAccounts200ResponseDataInnerToJSON,
     ListSubAccounts200ResponseDataInnerToJSONTyped,
 } from './ListSubAccounts200ResponseDataInner';
-import type { ListSubAccounts200ResponsePage } from './ListSubAccounts200ResponsePage';
+import type { ListCustomers200ResponsePage } from './ListCustomers200ResponsePage';
 import {
-    ListSubAccounts200ResponsePageFromJSON,
-    ListSubAccounts200ResponsePageFromJSONTyped,
-    ListSubAccounts200ResponsePageToJSON,
-    ListSubAccounts200ResponsePageToJSONTyped,
-} from './ListSubAccounts200ResponsePage';
+    ListCustomers200ResponsePageFromJSON,
+    ListCustomers200ResponsePageFromJSONTyped,
+    ListCustomers200ResponsePageToJSON,
+    ListCustomers200ResponsePageToJSONTyped,
+} from './ListCustomers200ResponsePage';
 
 /**
  * 
@@ -34,7 +34,6 @@ import {
  * @interface ListSubAccounts200Response
  */
 export interface ListSubAccounts200Response {
-    [key: string]: any | any;
     /**
      * Offset of the first item of this page, as requested.
      * @type {number}
@@ -55,10 +54,10 @@ export interface ListSubAccounts200Response {
     total: number;
     /**
      * 
-     * @type {ListSubAccounts200ResponsePage}
+     * @type {ListCustomers200ResponsePage}
      * @memberof ListSubAccounts200Response
      */
-    page: ListSubAccounts200ResponsePage;
+    page: ListCustomers200ResponsePage;
     /**
      * `true` when there are more items after this page.
      * @type {boolean}
@@ -96,11 +95,10 @@ export function ListSubAccounts200ResponseFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-            ...json,
         'offset': json['offset'],
         'limit': json['limit'],
         'total': json['total'],
-        'page': ListSubAccounts200ResponsePageFromJSON(json['page']),
+        'page': ListCustomers200ResponsePageFromJSON(json['page']),
         'hasMore': json['hasMore'],
         'data': ((json['data'] as Array<any>).map(ListSubAccounts200ResponseDataInnerFromJSON)),
     };
@@ -117,11 +115,10 @@ export function ListSubAccounts200ResponseToJSONTyped(value?: ListSubAccounts200
 
     return {
         
-            ...value,
         'offset': value['offset'],
         'limit': value['limit'],
         'total': value['total'],
-        'page': ListSubAccounts200ResponsePageToJSON(value['page']),
+        'page': ListCustomers200ResponsePageToJSON(value['page']),
         'hasMore': value['hasMore'],
         'data': ((value['data'] as Array<any>).map(ListSubAccounts200ResponseDataInnerToJSON)),
     };

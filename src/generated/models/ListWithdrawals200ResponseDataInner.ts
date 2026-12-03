@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListWithdrawals200ResponseDataInnerWalletId } from './ListWithdrawals200ResponseDataInnerWalletId';
-import {
-    ListWithdrawals200ResponseDataInnerWalletIdFromJSON,
-    ListWithdrawals200ResponseDataInnerWalletIdFromJSONTyped,
-    ListWithdrawals200ResponseDataInnerWalletIdToJSON,
-    ListWithdrawals200ResponseDataInnerWalletIdToJSONTyped,
-} from './ListWithdrawals200ResponseDataInnerWalletId';
 import type { ListWithdrawals200ResponseDataInnerReceivingBankAccount } from './ListWithdrawals200ResponseDataInnerReceivingBankAccount';
 import {
     ListWithdrawals200ResponseDataInnerReceivingBankAccountFromJSON,
@@ -48,7 +41,6 @@ import {
  * @interface ListWithdrawals200ResponseDataInner
  */
 export interface ListWithdrawals200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Public identifier (cash_…)
      * @type {string}
@@ -56,11 +48,11 @@ export interface ListWithdrawals200ResponseDataInner {
      */
     id: string;
     /**
-     * 
-     * @type {ListWithdrawals200ResponseDataInnerWalletId}
+     * Public identifier (wall_…)
+     * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
-    walletId: ListWithdrawals200ResponseDataInnerWalletId;
+    walletId: string | null;
     /**
      * Amount withdrawn, in cents.
      * @type {number}
@@ -84,7 +76,7 @@ export interface ListWithdrawals200ResponseDataInner {
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
-    method: string;
+    method: string | null;
     /**
      * Currency (ISO 4217).
      * @type {string}
@@ -96,19 +88,19 @@ export interface ListWithdrawals200ResponseDataInner {
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
-    transferCode: string;
+    transferCode: string | null;
     /**
      * When it was paid; `null` until then.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
-    paidAt: string;
+    paidAt: string | null;
     /**
      * When it was approved for payment; `null` until then.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
-    approvedAt: string;
+    approvedAt: string | null;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -126,13 +118,13 @@ export interface ListWithdrawals200ResponseDataInner {
      * @type {ListWithdrawals200ResponseDataInnerReceivingBankAccount}
      * @memberof ListWithdrawals200ResponseDataInner
      */
-    receivingBankAccount?: ListWithdrawals200ResponseDataInnerReceivingBankAccount;
+    receivingBankAccount?: ListWithdrawals200ResponseDataInnerReceivingBankAccount | null;
     /**
      * When the payout is scheduled to go out, for a TED requested outside the banking window (weekend, bank holiday, or after the daily cutoff) — TED runs on bank clearing, which does not. `null` when it is not waiting for the window.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
-    scheduledFor?: string;
+    scheduledFor?: string | null;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -176,9 +168,8 @@ export function ListWithdrawals200ResponseDataInnerFromJSONTyped(json: any, igno
     }
     return {
         
-            ...json,
         'id': json['id'],
-        'walletId': ListWithdrawals200ResponseDataInnerWalletIdFromJSON(json['walletId']),
+        'walletId': json['walletId'],
         'amount': json['amount'],
         'fee': json['fee'],
         'status': json['status'],
@@ -207,9 +198,8 @@ export function ListWithdrawals200ResponseDataInnerToJSONTyped(value?: ListWithd
 
     return {
         
-            ...value,
         'id': value['id'],
-        'walletId': ListWithdrawals200ResponseDataInnerWalletIdToJSON(value['walletId']),
+        'walletId': value['walletId'],
         'amount': value['amount'],
         'fee': value['fee'],
         'status': value['status'],

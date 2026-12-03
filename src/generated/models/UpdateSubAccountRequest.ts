@@ -27,13 +27,12 @@ import {
  * @interface UpdateSubAccountRequest
  */
 export interface UpdateSubAccountRequest {
-    [key: string]: any | any;
     /**
      * 
      * @type {UpdateSubAccountRequestPlatformFee}
      * @memberof UpdateSubAccountRequest
      */
-    platformFee?: UpdateSubAccountRequestPlatformFee;
+    platformFee?: UpdateSubAccountRequestPlatformFee | null;
     /**
      * Name of the seller — only while its registration was not submitted yet.
      * @type {string}
@@ -59,7 +58,6 @@ export function UpdateSubAccountRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-            ...json,
         'platformFee': json['platformFee'] == null ? undefined : UpdateSubAccountRequestPlatformFeeFromJSON(json['platformFee']),
         'name': json['name'] == null ? undefined : json['name'],
     };
@@ -76,7 +74,6 @@ export function UpdateSubAccountRequestToJSONTyped(value?: UpdateSubAccountReque
 
     return {
         
-            ...value,
         'platformFee': UpdateSubAccountRequestPlatformFeeToJSON(value['platformFee']),
         'name': value['name'],
     };

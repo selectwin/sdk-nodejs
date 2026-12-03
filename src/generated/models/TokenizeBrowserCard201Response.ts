@@ -27,7 +27,6 @@ import {
  * @interface TokenizeBrowserCard201Response
  */
 export interface TokenizeBrowserCard201Response {
-    [key: string]: any | any;
     /**
      * The single-use card token — what `POST /v1/cards` (`token`) and `payment.card.token` take.
      * @type {string}
@@ -68,7 +67,6 @@ export function TokenizeBrowserCard201ResponseFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-            ...json,
         'token': json['token'],
         'ttlSeconds': json['ttlSeconds'],
         'card': TokenizeBrowserCard201ResponseCardFromJSON(json['card']),
@@ -86,7 +84,6 @@ export function TokenizeBrowserCard201ResponseToJSONTyped(value?: TokenizeBrowse
 
     return {
         
-            ...value,
         'token': value['token'],
         'ttlSeconds': value['ttlSeconds'],
         'card': TokenizeBrowserCard201ResponseCardToJSON(value['card']),

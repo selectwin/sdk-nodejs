@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateTransaction201ResponsePaymentGroupAnyOf } from './CreateTransaction201ResponsePaymentGroupAnyOf';
-import {
-    CreateTransaction201ResponsePaymentGroupAnyOfFromJSON,
-    CreateTransaction201ResponsePaymentGroupAnyOfFromJSONTyped,
-    CreateTransaction201ResponsePaymentGroupAnyOfToJSON,
-    CreateTransaction201ResponsePaymentGroupAnyOfToJSONTyped,
-} from './CreateTransaction201ResponsePaymentGroupAnyOf';
-
 /**
- * Combined payment: this charge is ONE PART of an order paid with two cards or card + Pix. `null` = ordinary sale.
+ * 
  * @export
  * @interface CreateTransaction201ResponsePaymentGroup
  */

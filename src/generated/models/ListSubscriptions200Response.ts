@@ -13,20 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListSubAccounts200ResponsePage } from './ListSubAccounts200ResponsePage';
+import type { ListCustomers200ResponsePage } from './ListCustomers200ResponsePage';
 import {
-    ListSubAccounts200ResponsePageFromJSON,
-    ListSubAccounts200ResponsePageFromJSONTyped,
-    ListSubAccounts200ResponsePageToJSON,
-    ListSubAccounts200ResponsePageToJSONTyped,
-} from './ListSubAccounts200ResponsePage';
-import type { ListSubscriptions200ResponseDataInner } from './ListSubscriptions200ResponseDataInner';
-import {
-    ListSubscriptions200ResponseDataInnerFromJSON,
-    ListSubscriptions200ResponseDataInnerFromJSONTyped,
-    ListSubscriptions200ResponseDataInnerToJSON,
-    ListSubscriptions200ResponseDataInnerToJSONTyped,
-} from './ListSubscriptions200ResponseDataInner';
+    ListCustomers200ResponsePageFromJSON,
+    ListCustomers200ResponsePageFromJSONTyped,
+    ListCustomers200ResponsePageToJSON,
+    ListCustomers200ResponsePageToJSONTyped,
+} from './ListCustomers200ResponsePage';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -34,6 +27,13 @@ import {
     ListCustomers200ResponseDataInnerLinksValueToJSON,
     ListCustomers200ResponseDataInnerLinksValueToJSONTyped,
 } from './ListCustomers200ResponseDataInnerLinksValue';
+import type { GetCustomer200ResponseSubscriptionsInner } from './GetCustomer200ResponseSubscriptionsInner';
+import {
+    GetCustomer200ResponseSubscriptionsInnerFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerToJSON,
+    GetCustomer200ResponseSubscriptionsInnerToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInner';
 import type { ListCustomers200ResponseDataInnerMerchant } from './ListCustomers200ResponseDataInnerMerchant';
 import {
     ListCustomers200ResponseDataInnerMerchantFromJSON,
@@ -48,7 +48,6 @@ import {
  * @interface ListSubscriptions200Response
  */
 export interface ListSubscriptions200Response {
-    [key: string]: any | any;
     /**
      * Offset of the first item of this page, as requested.
      * @type {number}
@@ -69,10 +68,10 @@ export interface ListSubscriptions200Response {
     total: number;
     /**
      * 
-     * @type {ListSubAccounts200ResponsePage}
+     * @type {ListCustomers200ResponsePage}
      * @memberof ListSubscriptions200Response
      */
-    page: ListSubAccounts200ResponsePage;
+    page: ListCustomers200ResponsePage;
     /**
      * `true` when there are more items after this page.
      * @type {boolean}
@@ -81,10 +80,10 @@ export interface ListSubscriptions200Response {
     hasMore: boolean;
     /**
      * The items of this page.
-     * @type {Array<ListSubscriptions200ResponseDataInner>}
+     * @type {Array<GetCustomer200ResponseSubscriptionsInner>}
      * @memberof ListSubscriptions200Response
      */
-    data: Array<ListSubscriptions200ResponseDataInner>;
+    data: Array<GetCustomer200ResponseSubscriptionsInner>;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -122,13 +121,12 @@ export function ListSubscriptions200ResponseFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-            ...json,
         'offset': json['offset'],
         'limit': json['limit'],
         'total': json['total'],
-        'page': ListSubAccounts200ResponsePageFromJSON(json['page']),
+        'page': ListCustomers200ResponsePageFromJSON(json['page']),
         'hasMore': json['hasMore'],
-        'data': ((json['data'] as Array<any>).map(ListSubscriptions200ResponseDataInnerFromJSON)),
+        'data': ((json['data'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerFromJSON)),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
         'links': json['_links'] == null ? undefined : (mapValues(json['_links'], ListCustomers200ResponseDataInnerLinksValueFromJSON)),
     };
@@ -145,13 +143,12 @@ export function ListSubscriptions200ResponseToJSONTyped(value?: ListSubscription
 
     return {
         
-            ...value,
         'offset': value['offset'],
         'limit': value['limit'],
         'total': value['total'],
-        'page': ListSubAccounts200ResponsePageToJSON(value['page']),
+        'page': ListCustomers200ResponsePageToJSON(value['page']),
         'hasMore': value['hasMore'],
-        'data': ((value['data'] as Array<any>).map(ListSubscriptions200ResponseDataInnerToJSON)),
+        'data': ((value['data'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerToJSON)),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),
         '_links': value['links'] == null ? undefined : (mapValues(value['links'], ListCustomers200ResponseDataInnerLinksValueToJSON)),
     };

@@ -20,20 +20,13 @@ import {
     ViewKycOnboarding200ResponseTeamManagersInnerToJSON,
     ViewKycOnboarding200ResponseTeamManagersInnerToJSONTyped,
 } from './ViewKycOnboarding200ResponseTeamManagersInner';
-import type { SubmitKycStep1200ResponseOnboarding } from './SubmitKycStep1200ResponseOnboarding';
+import type { ViewKycOnboarding200ResponseOnboarding } from './ViewKycOnboarding200ResponseOnboarding';
 import {
-    SubmitKycStep1200ResponseOnboardingFromJSON,
-    SubmitKycStep1200ResponseOnboardingFromJSONTyped,
-    SubmitKycStep1200ResponseOnboardingToJSON,
-    SubmitKycStep1200ResponseOnboardingToJSONTyped,
-} from './SubmitKycStep1200ResponseOnboarding';
-import type { SubmitKycStep1200ResponseLegalRepresentative } from './SubmitKycStep1200ResponseLegalRepresentative';
-import {
-    SubmitKycStep1200ResponseLegalRepresentativeFromJSON,
-    SubmitKycStep1200ResponseLegalRepresentativeFromJSONTyped,
-    SubmitKycStep1200ResponseLegalRepresentativeToJSON,
-    SubmitKycStep1200ResponseLegalRepresentativeToJSONTyped,
-} from './SubmitKycStep1200ResponseLegalRepresentative';
+    ViewKycOnboarding200ResponseOnboardingFromJSON,
+    ViewKycOnboarding200ResponseOnboardingFromJSONTyped,
+    ViewKycOnboarding200ResponseOnboardingToJSON,
+    ViewKycOnboarding200ResponseOnboardingToJSONTyped,
+} from './ViewKycOnboarding200ResponseOnboarding';
 import type { ViewKycOnboarding200ResponseStatusReason } from './ViewKycOnboarding200ResponseStatusReason';
 import {
     ViewKycOnboarding200ResponseStatusReasonFromJSON,
@@ -48,6 +41,13 @@ import {
     ViewKycOnboarding200ResponseLinksToJSON,
     ViewKycOnboarding200ResponseLinksToJSONTyped,
 } from './ViewKycOnboarding200ResponseLinks';
+import type { ViewKycOnboarding200ResponseLegalRepresentative } from './ViewKycOnboarding200ResponseLegalRepresentative';
+import {
+    ViewKycOnboarding200ResponseLegalRepresentativeFromJSON,
+    ViewKycOnboarding200ResponseLegalRepresentativeFromJSONTyped,
+    ViewKycOnboarding200ResponseLegalRepresentativeToJSON,
+    ViewKycOnboarding200ResponseLegalRepresentativeToJSONTyped,
+} from './ViewKycOnboarding200ResponseLegalRepresentative';
 
 /**
  * The company after the step.
@@ -55,7 +55,6 @@ import {
  * @interface SubmitKycStep5200ResponseCompany
  */
 export interface SubmitKycStep5200ResponseCompany {
-    [key: string]: any | any;
     /**
      * Public identifier (bus_…)
      * @type {string}
@@ -73,91 +72,91 @@ export interface SubmitKycStep5200ResponseCompany {
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    reviewDueAt?: string;
+    reviewDueAt?: string | null;
     /**
      * 
      * @type {ViewKycOnboarding200ResponseStatusReason}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    statusReason?: ViewKycOnboarding200ResponseStatusReason;
+    statusReason?: ViewKycOnboarding200ResponseStatusReason | null;
     /**
      * URL of the logo; `null` when none was uploaded.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    logo: string;
+    logo: string | null;
     /**
      * Registered legal name (razão social); `null` for an individual (CPF).
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    legalBusinessName: string;
+    legalBusinessName: string | null;
     /**
      * Contact e-mail of the company; `null` until step 4.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    email: string;
+    email: string | null;
     /**
      * Contact phone the buyer sees, digits only: the support phone of step 4 (the company phone of step 2 until then); `null` before both.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    cellphone: string;
+    cellphone: string | null;
     /**
      * CPF or CNPJ, digits only; `null` until step 2.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    document: string;
+    document: string | null;
     /**
      * `cpf` or `cnpj`; `null` until step 1.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    documentType: string;
+    documentType: string | null;
     /**
      * Country code (ISO 3166-1); `null` until step 1.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    country: string;
+    country: string | null;
     /**
      * Website URL; `null` when none.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    website: string;
+    website: string | null;
     /**
      * What the company sells, in its own words; `null` until step 6.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    description: string;
+    description: string | null;
     /**
      * How the company heard of the platform; `null` when not informed.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    referrer: string;
+    referrer: string | null;
     /**
      * Declared monthly revenue, in cents; `null` until step 1.
      * @type {number}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    revenue: number;
+    revenue: number | null;
     /**
      * Expected monthly sales volume, in cents (as a string); `null` until step 6.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    monthlyBillingEstimate: string;
+    monthlyBillingEstimate: string | null;
     /**
      * What appears on the buyer card statement; `null` until step 4.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    softdescriptor: string;
+    softdescriptor: string | null;
     /**
      * Whether combined payments (two cards, card + Pix) are blocked for this company; omitted on seller reads.
      * @type {boolean}
@@ -169,25 +168,25 @@ export interface SubmitKycStep5200ResponseCompany {
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    mcc: string;
+    mcc: string | null;
     /**
      * Main economic activity code (CNAE) of the company; `null` when unknown; omitted on seller reads.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    corporateCnae?: string;
+    corporateCnae?: string | null;
     /**
      * Date the company was opened (`YYYY-MM-DD`); `null` when unknown; omitted on seller reads.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    corporateOpenDate?: string;
+    corporateOpenDate?: string | null;
     /**
      * 
-     * @type {SubmitKycStep1200ResponseLegalRepresentative}
+     * @type {ViewKycOnboarding200ResponseLegalRepresentative}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    legalRepresentative?: SubmitKycStep1200ResponseLegalRepresentative;
+    legalRepresentative?: ViewKycOnboarding200ResponseLegalRepresentative | null;
     /**
      * Who can grant access in the team: the owner and the active admins, owner first, up to 3 — display name only. Only on `GET /v1/companies/status` and only for a person of the company (a dashboard or app session); omitted for API keys and external apps.
      * @type {Array<ViewKycOnboarding200ResponseTeamManagersInner>}
@@ -199,7 +198,7 @@ export interface SubmitKycStep5200ResponseCompany {
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    status: string;
+    status: string | null;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -214,10 +213,10 @@ export interface SubmitKycStep5200ResponseCompany {
     updatedAt: string;
     /**
      * 
-     * @type {SubmitKycStep1200ResponseOnboarding}
+     * @type {ViewKycOnboarding200ResponseOnboarding}
      * @memberof SubmitKycStep5200ResponseCompany
      */
-    onboarding: SubmitKycStep1200ResponseOnboarding;
+    onboarding: ViewKycOnboarding200ResponseOnboarding;
     /**
      * 
      * @type {ViewKycOnboarding200ResponseLinks}
@@ -264,7 +263,6 @@ export function SubmitKycStep5200ResponseCompanyFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'id': json['id'],
         'name': json['name'],
         'reviewDueAt': json['reviewDueAt'] == null ? undefined : json['reviewDueAt'],
@@ -286,12 +284,12 @@ export function SubmitKycStep5200ResponseCompanyFromJSONTyped(json: any, ignoreD
         'mcc': json['mcc'],
         'corporateCnae': json['corporateCnae'] == null ? undefined : json['corporateCnae'],
         'corporateOpenDate': json['corporateOpenDate'] == null ? undefined : json['corporateOpenDate'],
-        'legalRepresentative': json['legalRepresentative'] == null ? undefined : SubmitKycStep1200ResponseLegalRepresentativeFromJSON(json['legalRepresentative']),
+        'legalRepresentative': json['legalRepresentative'] == null ? undefined : ViewKycOnboarding200ResponseLegalRepresentativeFromJSON(json['legalRepresentative']),
         'teamManagers': json['teamManagers'] == null ? undefined : ((json['teamManagers'] as Array<any>).map(ViewKycOnboarding200ResponseTeamManagersInnerFromJSON)),
         'status': json['status'],
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
-        'onboarding': SubmitKycStep1200ResponseOnboardingFromJSON(json['onboarding']),
+        'onboarding': ViewKycOnboarding200ResponseOnboardingFromJSON(json['onboarding']),
         'links': ViewKycOnboarding200ResponseLinksFromJSON(json['_links']),
     };
 }
@@ -307,7 +305,6 @@ export function SubmitKycStep5200ResponseCompanyToJSONTyped(value?: SubmitKycSte
 
     return {
         
-            ...value,
         'id': value['id'],
         'name': value['name'],
         'reviewDueAt': value['reviewDueAt'],
@@ -329,12 +326,12 @@ export function SubmitKycStep5200ResponseCompanyToJSONTyped(value?: SubmitKycSte
         'mcc': value['mcc'],
         'corporateCnae': value['corporateCnae'],
         'corporateOpenDate': value['corporateOpenDate'],
-        'legalRepresentative': SubmitKycStep1200ResponseLegalRepresentativeToJSON(value['legalRepresentative']),
+        'legalRepresentative': ViewKycOnboarding200ResponseLegalRepresentativeToJSON(value['legalRepresentative']),
         'teamManagers': value['teamManagers'] == null ? undefined : ((value['teamManagers'] as Array<any>).map(ViewKycOnboarding200ResponseTeamManagersInnerToJSON)),
         'status': value['status'],
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
-        'onboarding': SubmitKycStep1200ResponseOnboardingToJSON(value['onboarding']),
+        'onboarding': ViewKycOnboarding200ResponseOnboardingToJSON(value['onboarding']),
         '_links': ViewKycOnboarding200ResponseLinksToJSON(value['links']),
     };
 }

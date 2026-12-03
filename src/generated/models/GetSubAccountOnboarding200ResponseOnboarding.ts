@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface GetSubAccountOnboarding200ResponseOnboarding
  */
 export interface GetSubAccountOnboarding200ResponseOnboarding {
-    [key: string]: any | any;
     /**
      * The step the registration is at.
      * @type {string}
@@ -37,7 +36,7 @@ export interface GetSubAccountOnboarding200ResponseOnboarding {
      * @type {string}
      * @memberof GetSubAccountOnboarding200ResponseOnboarding
      */
-    completedAt: string;
+    completedAt: string | null;
 }
 
 /**
@@ -60,7 +59,6 @@ export function GetSubAccountOnboarding200ResponseOnboardingFromJSONTyped(json: 
     }
     return {
         
-            ...json,
         'currentStep': json['currentStep'],
         'isCompleted': json['isCompleted'],
         'completedAt': json['completedAt'],
@@ -78,7 +76,6 @@ export function GetSubAccountOnboarding200ResponseOnboardingToJSONTyped(value?: 
 
     return {
         
-            ...value,
         'currentStep': value['currentStep'],
         'isCompleted': value['isCompleted'],
         'completedAt': value['completedAt'],

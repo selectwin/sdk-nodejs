@@ -15,21 +15,21 @@
 
 import * as runtime from '../runtime';
 import type {
-  GetReceivable200Response,
-  ListCustomers403Response,
+  ListCustomers401Response,
   ListCustomersDaterangeParameter,
   ListReceivables200Response,
+  ListReceivables200ResponseDataInner,
   ReceivablesSchedule200Response,
 } from '../models/index';
 import {
-    GetReceivable200ResponseFromJSON,
-    GetReceivable200ResponseToJSON,
-    ListCustomers403ResponseFromJSON,
-    ListCustomers403ResponseToJSON,
+    ListCustomers401ResponseFromJSON,
+    ListCustomers401ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     ListReceivables200ResponseFromJSON,
     ListReceivables200ResponseToJSON,
+    ListReceivables200ResponseDataInnerFromJSON,
+    ListReceivables200ResponseDataInnerToJSON,
     ReceivablesSchedule200ResponseFromJSON,
     ReceivablesSchedule200ResponseToJSON,
 } from '../models/index';
@@ -72,7 +72,7 @@ export class ReceivablesApi extends runtime.BaseAPI {
     /**
      * Retrieve a receivable
      */
-    async getReceivableRaw(requestParameters: GetReceivableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetReceivable200Response>> {
+    async getReceivableRaw(requestParameters: GetReceivableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListReceivables200ResponseDataInner>> {
         if (requestParameters['receivableId'] == null) {
             throw new runtime.RequiredError(
                 'receivableId',
@@ -107,13 +107,13 @@ export class ReceivablesApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetReceivable200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListReceivables200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a receivable
      */
-    async getReceivable(requestParameters: GetReceivableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetReceivable200Response> {
+    async getReceivable(requestParameters: GetReceivableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListReceivables200ResponseDataInner> {
         const response = await this.getReceivableRaw(requestParameters, initOverrides);
         return await response.value();
     }

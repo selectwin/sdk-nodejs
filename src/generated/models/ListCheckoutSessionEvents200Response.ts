@@ -27,7 +27,6 @@ import {
  * @interface ListCheckoutSessionEvents200Response
  */
 export interface ListCheckoutSessionEvents200Response {
-    [key: string]: any | any;
     /**
      * Always `list`.
      * @type {string}
@@ -92,7 +91,6 @@ export function ListCheckoutSessionEvents200ResponseFromJSONTyped(json: any, ign
     }
     return {
         
-            ...json,
         'object': json['object'],
         'id': json['id'],
         'total': json['total'],
@@ -112,7 +110,6 @@ export function ListCheckoutSessionEvents200ResponseToJSONTyped(value?: ListChec
 
     return {
         
-            ...value,
         'object': value['object'],
         'id': value['id'],
         'total': value['total'],

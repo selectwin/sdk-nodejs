@@ -19,25 +19,24 @@ import { mapValues } from '../runtime';
  * @interface UtilsCorporateDocumentCheck200ResponsePartnersInner
  */
 export interface UtilsCorporateDocumentCheck200ResponsePartnersInner {
-    [key: string]: any | any;
     /**
      * Partner name.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponsePartnersInner
      */
-    name: string;
+    name: string | null;
     /**
      * Role of the partner.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponsePartnersInner
      */
-    qualification: string;
+    qualification: string | null;
     /**
      * Since when.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponsePartnersInner
      */
-    since: string;
+    since: string | null;
 }
 
 /**
@@ -60,7 +59,6 @@ export function UtilsCorporateDocumentCheck200ResponsePartnersInnerFromJSONTyped
     }
     return {
         
-            ...json,
         'name': json['name'],
         'qualification': json['qualification'],
         'since': json['since'],
@@ -78,7 +76,6 @@ export function UtilsCorporateDocumentCheck200ResponsePartnersInnerToJSONTyped(v
 
     return {
         
-            ...value,
         'name': value['name'],
         'qualification': value['qualification'],
         'since': value['since'],

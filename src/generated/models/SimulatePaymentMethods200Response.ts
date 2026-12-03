@@ -55,13 +55,12 @@ import {
  * @interface SimulatePaymentMethods200Response
  */
 export interface SimulatePaymentMethods200Response {
-    [key: string]: any | any;
     /**
      * The fee plan used; `null` when the account has none.
      * @type {string}
      * @memberof SimulatePaymentMethods200Response
      */
-    planId: string;
+    planId: string | null;
     /**
      * The method simulated.
      * @type {string}
@@ -143,7 +142,6 @@ export function SimulatePaymentMethods200ResponseFromJSONTyped(json: any, ignore
     }
     return {
         
-            ...json,
         'planId': json['planId'],
         'resource': json['resource'],
         'isCustom': json['isCustom'],
@@ -166,7 +164,6 @@ export function SimulatePaymentMethods200ResponseToJSONTyped(value?: SimulatePay
 
     return {
         
-            ...value,
         'planId': value['planId'],
         'resource': value['resource'],
         'isCustom': value['isCustom'],

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListSubAccounts200ResponsePage } from './ListSubAccounts200ResponsePage';
+import type { ListCustomers200ResponsePage } from './ListCustomers200ResponsePage';
 import {
-    ListSubAccounts200ResponsePageFromJSON,
-    ListSubAccounts200ResponsePageFromJSONTyped,
-    ListSubAccounts200ResponsePageToJSON,
-    ListSubAccounts200ResponsePageToJSONTyped,
-} from './ListSubAccounts200ResponsePage';
+    ListCustomers200ResponsePageFromJSON,
+    ListCustomers200ResponsePageFromJSONTyped,
+    ListCustomers200ResponsePageToJSON,
+    ListCustomers200ResponsePageToJSONTyped,
+} from './ListCustomers200ResponsePage';
 import type { ListCheckoutSessions200ResponseDataInner } from './ListCheckoutSessions200ResponseDataInner';
 import {
     ListCheckoutSessions200ResponseDataInnerFromJSON,
@@ -34,7 +34,6 @@ import {
  * @interface ListCheckoutSessions200Response
  */
 export interface ListCheckoutSessions200Response {
-    [key: string]: any | any;
     /**
      * Offset of the first item of this page, as requested.
      * @type {number}
@@ -55,10 +54,10 @@ export interface ListCheckoutSessions200Response {
     total: number;
     /**
      * 
-     * @type {ListSubAccounts200ResponsePage}
+     * @type {ListCustomers200ResponsePage}
      * @memberof ListCheckoutSessions200Response
      */
-    page: ListSubAccounts200ResponsePage;
+    page: ListCustomers200ResponsePage;
     /**
      * `true` when there are more items after this page.
      * @type {boolean}
@@ -96,11 +95,10 @@ export function ListCheckoutSessions200ResponseFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'offset': json['offset'],
         'limit': json['limit'],
         'total': json['total'],
-        'page': ListSubAccounts200ResponsePageFromJSON(json['page']),
+        'page': ListCustomers200ResponsePageFromJSON(json['page']),
         'hasMore': json['hasMore'],
         'data': ((json['data'] as Array<any>).map(ListCheckoutSessions200ResponseDataInnerFromJSON)),
     };
@@ -117,11 +115,10 @@ export function ListCheckoutSessions200ResponseToJSONTyped(value?: ListCheckoutS
 
     return {
         
-            ...value,
         'offset': value['offset'],
         'limit': value['limit'],
         'total': value['total'],
-        'page': ListSubAccounts200ResponsePageToJSON(value['page']),
+        'page': ListCustomers200ResponsePageToJSON(value['page']),
         'hasMore': value['hasMore'],
         'data': ((value['data'] as Array<any>).map(ListCheckoutSessions200ResponseDataInnerToJSON)),
     };

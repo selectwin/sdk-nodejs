@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListSubAccounts200ResponseDataInnerPlatformFeeAnyOf } from './ListSubAccounts200ResponseDataInnerPlatformFeeAnyOf';
-import {
-    ListSubAccounts200ResponseDataInnerPlatformFeeAnyOfFromJSON,
-    ListSubAccounts200ResponseDataInnerPlatformFeeAnyOfFromJSONTyped,
-    ListSubAccounts200ResponseDataInnerPlatformFeeAnyOfToJSON,
-    ListSubAccounts200ResponseDataInnerPlatformFeeAnyOfToJSONTyped,
-} from './ListSubAccounts200ResponseDataInnerPlatformFeeAnyOf';
-
 /**
- * The platform fee on the sales of the sub-account; `null` when none (or when a fee plan applies).
+ * 
  * @export
  * @interface ListSubAccounts200ResponseDataInnerPlatformFee
  */

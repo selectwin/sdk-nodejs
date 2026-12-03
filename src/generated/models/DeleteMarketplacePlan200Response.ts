@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface DeleteMarketplacePlan200Response
  */
 export interface DeleteMarketplacePlan200Response {
-    [key: string]: any | any;
     /**
      * Public id of the deleted plan.
      * @type {string}
@@ -31,18 +30,8 @@ export interface DeleteMarketplacePlan200Response {
      * @type {boolean}
      * @memberof DeleteMarketplacePlan200Response
      */
-    deleted: DeleteMarketplacePlan200ResponseDeletedEnum;
+    deleted: boolean;
 }
-
-
-/**
- * @export
- */
-export const DeleteMarketplacePlan200ResponseDeletedEnum = {
-    True: true
-} as const;
-export type DeleteMarketplacePlan200ResponseDeletedEnum = typeof DeleteMarketplacePlan200ResponseDeletedEnum[keyof typeof DeleteMarketplacePlan200ResponseDeletedEnum];
-
 
 /**
  * Check if a given object implements the DeleteMarketplacePlan200Response interface.
@@ -63,7 +52,6 @@ export function DeleteMarketplacePlan200ResponseFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'id': json['id'],
         'deleted': json['deleted'],
     };
@@ -80,7 +68,6 @@ export function DeleteMarketplacePlan200ResponseToJSONTyped(value?: DeleteMarket
 
     return {
         
-            ...value,
         'id': value['id'],
         'deleted': value['deleted'],
     };

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListSubAccounts200ResponsePage } from './ListSubAccounts200ResponsePage';
+import type { ListCustomers200ResponsePage } from './ListCustomers200ResponsePage';
 import {
-    ListSubAccounts200ResponsePageFromJSON,
-    ListSubAccounts200ResponsePageFromJSONTyped,
-    ListSubAccounts200ResponsePageToJSON,
-    ListSubAccounts200ResponsePageToJSONTyped,
-} from './ListSubAccounts200ResponsePage';
+    ListCustomers200ResponsePageFromJSON,
+    ListCustomers200ResponsePageFromJSONTyped,
+    ListCustomers200ResponsePageToJSON,
+    ListCustomers200ResponsePageToJSONTyped,
+} from './ListCustomers200ResponsePage';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -34,13 +34,13 @@ import {
     ListCustomers200ResponseDataInnerMerchantToJSON,
     ListCustomers200ResponseDataInnerMerchantToJSONTyped,
 } from './ListCustomers200ResponseDataInnerMerchant';
-import type { ListTransactions200ResponseDataInner } from './ListTransactions200ResponseDataInner';
+import type { GetCustomer200ResponseTransactionsInner } from './GetCustomer200ResponseTransactionsInner';
 import {
-    ListTransactions200ResponseDataInnerFromJSON,
-    ListTransactions200ResponseDataInnerFromJSONTyped,
-    ListTransactions200ResponseDataInnerToJSON,
-    ListTransactions200ResponseDataInnerToJSONTyped,
-} from './ListTransactions200ResponseDataInner';
+    GetCustomer200ResponseTransactionsInnerFromJSON,
+    GetCustomer200ResponseTransactionsInnerFromJSONTyped,
+    GetCustomer200ResponseTransactionsInnerToJSON,
+    GetCustomer200ResponseTransactionsInnerToJSONTyped,
+} from './GetCustomer200ResponseTransactionsInner';
 
 /**
  * 
@@ -48,7 +48,6 @@ import {
  * @interface ListTransactions200Response
  */
 export interface ListTransactions200Response {
-    [key: string]: any | any;
     /**
      * Offset of the first item of this page, as requested.
      * @type {number}
@@ -69,10 +68,10 @@ export interface ListTransactions200Response {
     total: number;
     /**
      * 
-     * @type {ListSubAccounts200ResponsePage}
+     * @type {ListCustomers200ResponsePage}
      * @memberof ListTransactions200Response
      */
-    page: ListSubAccounts200ResponsePage;
+    page: ListCustomers200ResponsePage;
     /**
      * `true` when there are more items after this page.
      * @type {boolean}
@@ -81,10 +80,10 @@ export interface ListTransactions200Response {
     hasMore: boolean;
     /**
      * The items of this page.
-     * @type {Array<ListTransactions200ResponseDataInner>}
+     * @type {Array<GetCustomer200ResponseTransactionsInner>}
      * @memberof ListTransactions200Response
      */
-    data: Array<ListTransactions200ResponseDataInner>;
+    data: Array<GetCustomer200ResponseTransactionsInner>;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -122,13 +121,12 @@ export function ListTransactions200ResponseFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
-            ...json,
         'offset': json['offset'],
         'limit': json['limit'],
         'total': json['total'],
-        'page': ListSubAccounts200ResponsePageFromJSON(json['page']),
+        'page': ListCustomers200ResponsePageFromJSON(json['page']),
         'hasMore': json['hasMore'],
-        'data': ((json['data'] as Array<any>).map(ListTransactions200ResponseDataInnerFromJSON)),
+        'data': ((json['data'] as Array<any>).map(GetCustomer200ResponseTransactionsInnerFromJSON)),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
         'links': json['_links'] == null ? undefined : (mapValues(json['_links'], ListCustomers200ResponseDataInnerLinksValueFromJSON)),
     };
@@ -145,13 +143,12 @@ export function ListTransactions200ResponseToJSONTyped(value?: ListTransactions2
 
     return {
         
-            ...value,
         'offset': value['offset'],
         'limit': value['limit'],
         'total': value['total'],
-        'page': ListSubAccounts200ResponsePageToJSON(value['page']),
+        'page': ListCustomers200ResponsePageToJSON(value['page']),
         'hasMore': value['hasMore'],
-        'data': ((value['data'] as Array<any>).map(ListTransactions200ResponseDataInnerToJSON)),
+        'data': ((value['data'] as Array<any>).map(GetCustomer200ResponseTransactionsInnerToJSON)),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),
         '_links': value['links'] == null ? undefined : (mapValues(value['links'], ListCustomers200ResponseDataInnerLinksValueToJSON)),
     };

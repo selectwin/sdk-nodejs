@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface UtilsCompanyTypes200ResponseDataInner
  */
 export interface UtilsCompanyTypes200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Id of the category.
      * @type {number}
@@ -31,25 +30,25 @@ export interface UtilsCompanyTypes200ResponseDataInner {
      * @type {string}
      * @memberof UtilsCompanyTypes200ResponseDataInner
      */
-    mcc: string;
+    mcc: string | null;
     /**
      * Code of the category.
      * @type {string}
      * @memberof UtilsCompanyTypes200ResponseDataInner
      */
-    code: string;
+    code: string | null;
     /**
      * Name of the category.
      * @type {string}
      * @memberof UtilsCompanyTypes200ResponseDataInner
      */
-    name: string;
+    name: string | null;
     /**
      * Description.
      * @type {string}
      * @memberof UtilsCompanyTypes200ResponseDataInner
      */
-    description: string;
+    description: string | null;
 }
 
 /**
@@ -74,7 +73,6 @@ export function UtilsCompanyTypes200ResponseDataInnerFromJSONTyped(json: any, ig
     }
     return {
         
-            ...json,
         'categoryId': json['categoryId'],
         'mcc': json['mcc'],
         'code': json['code'],
@@ -94,7 +92,6 @@ export function UtilsCompanyTypes200ResponseDataInnerToJSONTyped(value?: UtilsCo
 
     return {
         
-            ...value,
         'categoryId': value['categoryId'],
         'mcc': value['mcc'],
         'code': value['code'],

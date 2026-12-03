@@ -13,23 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYear } from './ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYear';
-import {
-    ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYearFromJSON,
-    ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYearFromJSONTyped,
-    ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYearToJSON,
-    ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYearToJSONTyped,
-} from './ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYear';
-import type { ViewKycOnboarding200ResponseLegalRepresentativeAnyOf } from './ViewKycOnboarding200ResponseLegalRepresentativeAnyOf';
-import {
-    ViewKycOnboarding200ResponseLegalRepresentativeAnyOfFromJSON,
-    ViewKycOnboarding200ResponseLegalRepresentativeAnyOfFromJSONTyped,
-    ViewKycOnboarding200ResponseLegalRepresentativeAnyOfToJSON,
-    ViewKycOnboarding200ResponseLegalRepresentativeAnyOfToJSONTyped,
-} from './ViewKycOnboarding200ResponseLegalRepresentativeAnyOf';
-
 /**
- * The current legal representative; `null` when the company has none; omitted on seller reads.
+ * 
  * @export
  * @interface ViewKycOnboarding200ResponseLegalRepresentative
  */
@@ -39,31 +24,31 @@ export interface ViewKycOnboarding200ResponseLegalRepresentative {
      * @type {string}
      * @memberof ViewKycOnboarding200ResponseLegalRepresentative
      */
-    firstName: string;
+    firstName: string | null;
     /**
      * Last name.
      * @type {string}
      * @memberof ViewKycOnboarding200ResponseLegalRepresentative
      */
-    lastName: string;
+    lastName: string | null;
     /**
      * CPF, masked unless revealed.
      * @type {string}
      * @memberof ViewKycOnboarding200ResponseLegalRepresentative
      */
-    document: string;
+    document: string | null;
     /**
      * 
-     * @type {ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYear}
+     * @type {number}
      * @memberof ViewKycOnboarding200ResponseLegalRepresentative
      */
-    birthYear: ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYear;
+    birthYear: number | null;
     /**
      * Date of birth (`YYYY-MM-DD`); `null` when masked.
      * @type {string}
      * @memberof ViewKycOnboarding200ResponseLegalRepresentative
      */
-    birthDate: string;
+    birthDate: string | null;
     /**
      * Whether the fields are masked.
      * @type {boolean}
@@ -98,7 +83,7 @@ export function ViewKycOnboarding200ResponseLegalRepresentativeFromJSONTyped(jso
         'firstName': json['firstName'],
         'lastName': json['lastName'],
         'document': json['document'],
-        'birthYear': ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYearFromJSON(json['birthYear']),
+        'birthYear': json['birthYear'],
         'birthDate': json['birthDate'],
         'redacted': json['redacted'],
     };
@@ -118,7 +103,7 @@ export function ViewKycOnboarding200ResponseLegalRepresentativeToJSONTyped(value
         'firstName': value['firstName'],
         'lastName': value['lastName'],
         'document': value['document'],
-        'birthYear': ViewKycOnboarding200ResponseLegalRepresentativeAnyOfBirthYearToJSON(value['birthYear']),
+        'birthYear': value['birthYear'],
         'birthDate': value['birthDate'],
         'redacted': value['redacted'],
     };

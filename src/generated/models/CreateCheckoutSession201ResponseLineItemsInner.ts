@@ -13,33 +13,24 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata';
-import {
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataToJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata';
-
 /**
  * A cart line.
  * @export
  * @interface CreateCheckoutSession201ResponseLineItemsInner
  */
 export interface CreateCheckoutSession201ResponseLineItemsInner {
-    [key: string]: any | any;
     /**
      * The catalog variant; `null` for an ad hoc item.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
-    id: string;
+    id: string | null;
     /**
      * Item name.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
-    name: string;
+    name: string | null;
     /**
      * Quantity.
      * @type {number}
@@ -51,7 +42,7 @@ export interface CreateCheckoutSession201ResponseLineItemsInner {
      * @type {number}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
-    unitPrice: number;
+    unitPrice: number | null;
     /**
      * Currency (ISO 4217).
      * @type {string}
@@ -72,16 +63,16 @@ export interface CreateCheckoutSession201ResponseLineItemsInner {
     isUpsell: boolean;
     /**
      * 
-     * @type {GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata}
+     * @type {{ [key: string]: any; }}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
-    metadata: GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata;
+    metadata: { [key: string]: any; } | null;
     /**
      * Your own identifier for the item; `null` when none.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
-    externalReference: string;
+    externalReference: string | null;
 }
 
 /**
@@ -110,7 +101,6 @@ export function CreateCheckoutSession201ResponseLineItemsInnerFromJSONTyped(json
     }
     return {
         
-            ...json,
         'id': json['id'],
         'name': json['name'],
         'quantity': json['quantity'],
@@ -118,7 +108,7 @@ export function CreateCheckoutSession201ResponseLineItemsInnerFromJSONTyped(json
         'currency': json['currency'],
         'isOrderbump': json['isOrderbump'],
         'isUpsell': json['isUpsell'],
-        'metadata': GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataFromJSON(json['metadata']),
+        'metadata': json['metadata'],
         'externalReference': json['externalReference'],
     };
 }
@@ -134,7 +124,6 @@ export function CreateCheckoutSession201ResponseLineItemsInnerToJSONTyped(value?
 
     return {
         
-            ...value,
         'id': value['id'],
         'name': value['name'],
         'quantity': value['quantity'],
@@ -142,7 +131,7 @@ export function CreateCheckoutSession201ResponseLineItemsInnerToJSONTyped(value?
         'currency': value['currency'],
         'isOrderbump': value['isOrderbump'],
         'isUpsell': value['isUpsell'],
-        'metadata': GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataToJSON(value['metadata']),
+        'metadata': value['metadata'],
         'externalReference': value['externalReference'],
     };
 }

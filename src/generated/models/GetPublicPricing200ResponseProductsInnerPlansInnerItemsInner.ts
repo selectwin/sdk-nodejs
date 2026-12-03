@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInner } from './GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInner';
-import {
-    GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInnerFromJSON,
-    GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInnerFromJSONTyped,
-    GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInnerToJSON,
-    GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInnerToJSONTyped,
-} from './GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInner';
 import type { GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProduct } from './GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProduct';
 import {
     GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProductFromJSON,
@@ -27,6 +20,13 @@ import {
     GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProductToJSON,
     GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProductToJSONTyped,
 } from './GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProduct';
+import type { GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner } from './GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner';
+import {
+    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerFromJSON,
+    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerFromJSONTyped,
+    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerToJSON,
+    GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerToJSONTyped,
+} from './GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner';
 import type { GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerPlan } from './GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerPlan';
 import {
     GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerPlanFromJSON,
@@ -41,7 +41,6 @@ import {
  * @interface GetPublicPricing200ResponseProductsInnerPlansInnerItemsInner
  */
 export interface GetPublicPricing200ResponseProductsInnerPlansInnerItemsInner {
-    [key: string]: any | any;
     /**
      * 
      * @type {GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProduct}
@@ -56,10 +55,10 @@ export interface GetPublicPricing200ResponseProductsInnerPlansInnerItemsInner {
     plan: GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerPlan;
     /**
      * The meters of that plan.
-     * @type {Array<GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInner>}
+     * @type {Array<GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner>}
      * @memberof GetPublicPricing200ResponseProductsInnerPlansInnerItemsInner
      */
-    meters: Array<GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInner>;
+    meters: Array<GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner>;
 }
 
 /**
@@ -82,10 +81,9 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerFrom
     }
     return {
         
-            ...json,
         'product': GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProductFromJSON(json['product']),
         'plan': GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerPlanFromJSON(json['plan']),
-        'meters': ((json['meters'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInnerFromJSON)),
+        'meters': ((json['meters'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerFromJSON)),
     };
 }
 
@@ -100,10 +98,9 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerToJS
 
     return {
         
-            ...value,
         'product': GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProductToJSON(value['product']),
         'plan': GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerPlanToJSON(value['plan']),
-        'meters': ((value['meters'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInnerToJSON)),
+        'meters': ((value['meters'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerToJSON)),
     };
 }
 

@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface UtilsTypesOfRefund200ResponseDataInner
  */
 export interface UtilsTypesOfRefund200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Id of the category.
      * @type {number}
@@ -31,7 +30,7 @@ export interface UtilsTypesOfRefund200ResponseDataInner {
      * @type {string}
      * @memberof UtilsTypesOfRefund200ResponseDataInner
      */
-    name: string;
+    name: string | null;
 }
 
 /**
@@ -53,7 +52,6 @@ export function UtilsTypesOfRefund200ResponseDataInnerFromJSONTyped(json: any, i
     }
     return {
         
-            ...json,
         'categoryId': json['categoryId'],
         'name': json['name'],
     };
@@ -70,7 +68,6 @@ export function UtilsTypesOfRefund200ResponseDataInnerToJSONTyped(value?: UtilsT
 
     return {
         
-            ...value,
         'categoryId': value['categoryId'],
         'name': value['name'],
     };

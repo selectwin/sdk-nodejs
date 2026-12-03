@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface GetTokenizationConfig200ResponseElements
  */
 export interface GetTokenizationConfig200ResponseElements {
-    [key: string]: any | any;
     /**
      * The script your page loads to mount the card element.
      * @type {string}
@@ -53,7 +52,6 @@ export function GetTokenizationConfig200ResponseElementsFromJSONTyped(json: any,
     }
     return {
         
-            ...json,
         'scriptUrl': json['scriptUrl'],
         'fieldsUrl': json['fieldsUrl'],
     };
@@ -70,7 +68,6 @@ export function GetTokenizationConfig200ResponseElementsToJSONTyped(value?: GetT
 
     return {
         
-            ...value,
         'scriptUrl': value['scriptUrl'],
         'fieldsUrl': value['fieldsUrl'],
     };

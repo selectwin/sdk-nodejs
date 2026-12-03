@@ -20,27 +20,6 @@ import {
     GetCustomer200ResponseSubscriptionsInnerBillingAddressToJSON,
     GetCustomer200ResponseSubscriptionsInnerBillingAddressToJSONTyped,
 } from './GetCustomer200ResponseSubscriptionsInnerBillingAddress';
-import type { GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCount } from './GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCount';
-import {
-    GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCountFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCountFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCountToJSON,
-    GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCountToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCount';
-import type { GetCustomer200ResponseSubscriptionsInnerBillingExactDay } from './GetCustomer200ResponseSubscriptionsInnerBillingExactDay';
-import {
-    GetCustomer200ResponseSubscriptionsInnerBillingExactDayFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerBillingExactDayFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerBillingExactDayToJSON,
-    GetCustomer200ResponseSubscriptionsInnerBillingExactDayToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerBillingExactDay';
-import type { GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDays } from './GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDays';
-import {
-    GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDaysFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDaysFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDaysToJSON,
-    GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDaysToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDays';
 
 /**
  * Billing schedule and payer address.
@@ -48,37 +27,36 @@ import {
  * @interface GetCustomer200ResponseSubscriptionsInnerBilling
  */
 export interface GetCustomer200ResponseSubscriptionsInnerBilling {
-    [key: string]: any | any;
     /**
      * Billing interval unit: `daily`, `weekly`, `monthly` or `yearly`.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBilling
      */
-    frequency: string;
+    frequency: string | null;
     /**
      * 
-     * @type {GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCount}
+     * @type {number}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBilling
      */
-    frequencyCount: GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCount;
+    frequencyCount: number | null;
     /**
      * When the subscription ends; `null` = never.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBilling
      */
-    endDate: string;
+    endDate: string | null;
     /**
      * 
-     * @type {GetCustomer200ResponseSubscriptionsInnerBillingExactDay}
+     * @type {number}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBilling
      */
-    exactDay: GetCustomer200ResponseSubscriptionsInnerBillingExactDay;
+    exactDay: number | null;
     /**
      * 
-     * @type {GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDays}
+     * @type {number}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBilling
      */
-    freeTrialDays: GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDays;
+    freeTrialDays: number | null;
     /**
      * Whether the subscription renews itself at the end of each period (`false` after a cancellation at period end).
      * @type {boolean}
@@ -117,12 +95,11 @@ export function GetCustomer200ResponseSubscriptionsInnerBillingFromJSONTyped(jso
     }
     return {
         
-            ...json,
         'frequency': json['frequency'],
-        'frequencyCount': GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCountFromJSON(json['frequencyCount']),
+        'frequencyCount': json['frequencyCount'],
         'endDate': json['endDate'],
-        'exactDay': GetCustomer200ResponseSubscriptionsInnerBillingExactDayFromJSON(json['exactDay']),
-        'freeTrialDays': GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDaysFromJSON(json['freeTrialDays']),
+        'exactDay': json['exactDay'],
+        'freeTrialDays': json['freeTrialDays'],
         'autoRenew': json['autoRenew'],
         'address': GetCustomer200ResponseSubscriptionsInnerBillingAddressFromJSON(json['address']),
     };
@@ -139,12 +116,11 @@ export function GetCustomer200ResponseSubscriptionsInnerBillingToJSONTyped(value
 
     return {
         
-            ...value,
         'frequency': value['frequency'],
-        'frequencyCount': GetCustomer200ResponseSubscriptionsInnerBillingFrequencyCountToJSON(value['frequencyCount']),
+        'frequencyCount': value['frequencyCount'],
         'endDate': value['endDate'],
-        'exactDay': GetCustomer200ResponseSubscriptionsInnerBillingExactDayToJSON(value['exactDay']),
-        'freeTrialDays': GetCustomer200ResponseSubscriptionsInnerBillingFreeTrialDaysToJSON(value['freeTrialDays']),
+        'exactDay': value['exactDay'],
+        'freeTrialDays': value['freeTrialDays'],
         'autoRenew': value['autoRenew'],
         'address': GetCustomer200ResponseSubscriptionsInnerBillingAddressToJSON(value['address']),
     };

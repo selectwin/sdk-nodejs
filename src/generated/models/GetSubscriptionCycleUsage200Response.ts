@@ -27,7 +27,6 @@ import {
  * @interface GetSubscriptionCycleUsage200Response
  */
 export interface GetSubscriptionCycleUsage200Response {
-    [key: string]: any | any;
     /**
      * The cycle.
      * @type {string}
@@ -39,25 +38,25 @@ export interface GetSubscriptionCycleUsage200Response {
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200Response
      */
-    windowStart: string;
+    windowStart: string | null;
     /**
      * End of the usage window.
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200Response
      */
-    windowEnd: string;
+    windowEnd: string | null;
     /**
      * What the cycle was charged, in cents; `null` until charged.
      * @type {number}
      * @memberof GetSubscriptionCycleUsage200Response
      */
-    billedAmount: number;
+    billedAmount: number | null;
     /**
      * Currency (ISO 4217).
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200Response
      */
-    currency: string;
+    currency: string | null;
     /**
      * Usage and amount per line item.
      * @type {Array<GetSubscriptionCycleUsage200ResponseAggregatedByItemInner>}
@@ -96,7 +95,6 @@ export function GetSubscriptionCycleUsage200ResponseFromJSONTyped(json: any, ign
     }
     return {
         
-            ...json,
         'cycleId': json['cycleId'],
         'windowStart': json['windowStart'],
         'windowEnd': json['windowEnd'],
@@ -118,7 +116,6 @@ export function GetSubscriptionCycleUsage200ResponseToJSONTyped(value?: GetSubsc
 
     return {
         
-            ...value,
         'cycleId': value['cycleId'],
         'windowStart': value['windowStart'],
         'windowEnd': value['windowEnd'],

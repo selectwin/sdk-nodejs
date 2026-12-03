@@ -13,28 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListCheckoutSessionEvents200ResponseDataInnerPayload } from './ListCheckoutSessionEvents200ResponseDataInnerPayload';
-import {
-    ListCheckoutSessionEvents200ResponseDataInnerPayloadFromJSON,
-    ListCheckoutSessionEvents200ResponseDataInnerPayloadFromJSONTyped,
-    ListCheckoutSessionEvents200ResponseDataInnerPayloadToJSON,
-    ListCheckoutSessionEvents200ResponseDataInnerPayloadToJSONTyped,
-} from './ListCheckoutSessionEvents200ResponseDataInnerPayload';
-import type { ListCheckoutSessionEvents200ResponseDataInnerStep } from './ListCheckoutSessionEvents200ResponseDataInnerStep';
-import {
-    ListCheckoutSessionEvents200ResponseDataInnerStepFromJSON,
-    ListCheckoutSessionEvents200ResponseDataInnerStepFromJSONTyped,
-    ListCheckoutSessionEvents200ResponseDataInnerStepToJSON,
-    ListCheckoutSessionEvents200ResponseDataInnerStepToJSONTyped,
-} from './ListCheckoutSessionEvents200ResponseDataInnerStep';
-
 /**
  * 
  * @export
  * @interface ListCheckoutSessionEvents200ResponseDataInner
  */
 export interface ListCheckoutSessionEvents200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Sequence number of the event in the session (the paging cursor).
      * @type {number}
@@ -49,16 +33,16 @@ export interface ListCheckoutSessionEvents200ResponseDataInner {
     type: string;
     /**
      * 
-     * @type {ListCheckoutSessionEvents200ResponseDataInnerStep}
+     * @type {number}
      * @memberof ListCheckoutSessionEvents200ResponseDataInner
      */
-    step: ListCheckoutSessionEvents200ResponseDataInnerStep;
+    step: number | null;
     /**
      * 
-     * @type {ListCheckoutSessionEvents200ResponseDataInnerPayload}
+     * @type {{ [key: string]: any; }}
      * @memberof ListCheckoutSessionEvents200ResponseDataInner
      */
-    payload: ListCheckoutSessionEvents200ResponseDataInnerPayload;
+    payload: { [key: string]: any; } | null;
     /**
      * When it happened (buyer clock).
      * @type {string}
@@ -96,11 +80,10 @@ export function ListCheckoutSessionEvents200ResponseDataInnerFromJSONTyped(json:
     }
     return {
         
-            ...json,
         'seq': json['seq'],
         'type': json['type'],
-        'step': ListCheckoutSessionEvents200ResponseDataInnerStepFromJSON(json['step']),
-        'payload': ListCheckoutSessionEvents200ResponseDataInnerPayloadFromJSON(json['payload']),
+        'step': json['step'],
+        'payload': json['payload'],
         'occurredAt': json['occurredAt'],
         'receivedAt': json['receivedAt'],
     };
@@ -117,11 +100,10 @@ export function ListCheckoutSessionEvents200ResponseDataInnerToJSONTyped(value?:
 
     return {
         
-            ...value,
         'seq': value['seq'],
         'type': value['type'],
-        'step': ListCheckoutSessionEvents200ResponseDataInnerStepToJSON(value['step']),
-        'payload': ListCheckoutSessionEvents200ResponseDataInnerPayloadToJSON(value['payload']),
+        'step': value['step'],
+        'payload': value['payload'],
         'occurredAt': value['occurredAt'],
         'receivedAt': value['receivedAt'],
     };

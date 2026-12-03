@@ -20,20 +20,6 @@ import {
     UtilsCorporateDocumentCheck200ResponsePartnersInnerToJSON,
     UtilsCorporateDocumentCheck200ResponsePartnersInnerToJSONTyped,
 } from './UtilsCorporateDocumentCheck200ResponsePartnersInner';
-import type { UtilsCorporateDocumentCheck200ResponseType } from './UtilsCorporateDocumentCheck200ResponseType';
-import {
-    UtilsCorporateDocumentCheck200ResponseTypeFromJSON,
-    UtilsCorporateDocumentCheck200ResponseTypeFromJSONTyped,
-    UtilsCorporateDocumentCheck200ResponseTypeToJSON,
-    UtilsCorporateDocumentCheck200ResponseTypeToJSONTyped,
-} from './UtilsCorporateDocumentCheck200ResponseType';
-import type { UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId } from './UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId';
-import {
-    UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdFromJSON,
-    UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdFromJSONTyped,
-    UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdToJSON,
-    UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdToJSONTyped,
-} from './UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId';
 import type { UtilsCorporateDocumentCheck200ResponseAddress } from './UtilsCorporateDocumentCheck200ResponseAddress';
 import {
     UtilsCorporateDocumentCheck200ResponseAddressFromJSON,
@@ -62,7 +48,6 @@ import {
  * @interface UtilsCorporateDocumentCheck200Response
  */
 export interface UtilsCorporateDocumentCheck200Response {
-    [key: string]: any | any;
     /**
      * Whether the document passes the check-digit validation.
      * @type {boolean}
@@ -77,106 +62,106 @@ export interface UtilsCorporateDocumentCheck200Response {
     document: string;
     /**
      * 
-     * @type {UtilsCorporateDocumentCheck200ResponseType}
+     * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    type: UtilsCorporateDocumentCheck200ResponseType;
+    type: UtilsCorporateDocumentCheck200ResponseTypeEnum | null;
     /**
      * Legal name of the company (CNPJ only).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    name: string;
+    name: string | null;
     /**
      * Trade name (CNPJ only).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    fantasyName: string;
+    fantasyName: string | null;
     /**
      * Registered e-mail (CNPJ only).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    email: string;
+    email: string | null;
     /**
      * Registered phone (CNPJ only).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    telephone: string;
+    telephone: string | null;
     /**
      * Main activity code (CNAE).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    cnae: string;
+    cnae: string | null;
     /**
      * Description of the main activity.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    cnaeDescription: string;
+    cnaeDescription: string | null;
     /**
      * Legal nature of the company.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    legalNature: string;
+    legalNature: string | null;
     /**
      * When the company was opened.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    openingDate: string;
+    openingDate: string | null;
     /**
      * Status at the registry (e.g. `ATIVA`).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    registrationStatus: string;
+    registrationStatus: string | null;
     /**
      * When that status was set.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    registrationStatusDate: string;
+    registrationStatusDate: string | null;
     /**
      * Whether the company is active at the registry.
      * @type {boolean}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    active: boolean;
+    active: boolean | null;
     /**
      * Share capital, in reais.
      * @type {number}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    shareCapital: number;
+    shareCapital: number | null;
     /**
      * Company size (e.g. `ME`, `EPP`).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    size: string;
+    size: string | null;
     /**
      * Whether it opted into the Simples Nacional tax regime.
      * @type {boolean}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    simplesOptant: boolean;
+    simplesOptant: boolean | null;
     /**
      * Whether it is registered as MEI.
      * @type {boolean}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    meiOptant: boolean;
+    meiOptant: boolean | null;
     /**
      * 
      * @type {UtilsCorporateDocumentCheck200ResponseAddress}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    address: UtilsCorporateDocumentCheck200ResponseAddress;
+    address: UtilsCorporateDocumentCheck200ResponseAddress | null;
     /**
      * Secondary activities.
      * @type {Array<UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner>}
@@ -191,10 +176,10 @@ export interface UtilsCorporateDocumentCheck200Response {
     partners: Array<UtilsCorporateDocumentCheck200ResponsePartnersInner>;
     /**
      * 
-     * @type {UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId}
+     * @type {number}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    suggestedCategoryId: UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId;
+    suggestedCategoryId: number | null;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -202,6 +187,17 @@ export interface UtilsCorporateDocumentCheck200Response {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
 }
+
+
+/**
+ * @export
+ */
+export const UtilsCorporateDocumentCheck200ResponseTypeEnum = {
+    Cpf: 'cpf',
+    Cnpj: 'cnpj'
+} as const;
+export type UtilsCorporateDocumentCheck200ResponseTypeEnum = typeof UtilsCorporateDocumentCheck200ResponseTypeEnum[keyof typeof UtilsCorporateDocumentCheck200ResponseTypeEnum];
+
 
 /**
  * Check if a given object implements the UtilsCorporateDocumentCheck200Response interface.
@@ -242,10 +238,9 @@ export function UtilsCorporateDocumentCheck200ResponseFromJSONTyped(json: any, i
     }
     return {
         
-            ...json,
         'valid': json['valid'],
         'document': json['document'],
-        'type': UtilsCorporateDocumentCheck200ResponseTypeFromJSON(json['type']),
+        'type': json['type'],
         'name': json['name'],
         'fantasyName': json['fantasyName'],
         'email': json['email'],
@@ -264,7 +259,7 @@ export function UtilsCorporateDocumentCheck200ResponseFromJSONTyped(json: any, i
         'address': UtilsCorporateDocumentCheck200ResponseAddressFromJSON(json['address']),
         'secondaryCnaes': ((json['secondaryCnaes'] as Array<any>).map(UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInnerFromJSON)),
         'partners': ((json['partners'] as Array<any>).map(UtilsCorporateDocumentCheck200ResponsePartnersInnerFromJSON)),
-        'suggestedCategoryId': UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdFromJSON(json['suggestedCategoryId']),
+        'suggestedCategoryId': json['suggestedCategoryId'],
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
     };
 }
@@ -280,10 +275,9 @@ export function UtilsCorporateDocumentCheck200ResponseToJSONTyped(value?: UtilsC
 
     return {
         
-            ...value,
         'valid': value['valid'],
         'document': value['document'],
-        'type': UtilsCorporateDocumentCheck200ResponseTypeToJSON(value['type']),
+        'type': value['type'],
         'name': value['name'],
         'fantasyName': value['fantasyName'],
         'email': value['email'],
@@ -302,7 +296,7 @@ export function UtilsCorporateDocumentCheck200ResponseToJSONTyped(value?: UtilsC
         'address': UtilsCorporateDocumentCheck200ResponseAddressToJSON(value['address']),
         'secondaryCnaes': ((value['secondaryCnaes'] as Array<any>).map(UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInnerToJSON)),
         'partners': ((value['partners'] as Array<any>).map(UtilsCorporateDocumentCheck200ResponsePartnersInnerToJSON)),
-        'suggestedCategoryId': UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdToJSON(value['suggestedCategoryId']),
+        'suggestedCategoryId': value['suggestedCategoryId'],
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),
     };
 }

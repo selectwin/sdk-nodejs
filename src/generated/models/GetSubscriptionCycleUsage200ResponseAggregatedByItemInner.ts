@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface GetSubscriptionCycleUsage200ResponseAggregatedByItemInner
  */
 export interface GetSubscriptionCycleUsage200ResponseAggregatedByItemInner {
-    [key: string]: any | any;
     /**
      * The line item.
      * @type {string}
@@ -31,13 +30,13 @@ export interface GetSubscriptionCycleUsage200ResponseAggregatedByItemInner {
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200ResponseAggregatedByItemInner
      */
-    name: string;
+    name: string | null;
     /**
      * Name of the meter of the item.
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200ResponseAggregatedByItemInner
      */
-    meterEventName: string;
+    meterEventName: string | null;
     /**
      * Aggregated usage of the cycle, in units of the meter.
      * @type {number}
@@ -74,7 +73,6 @@ export function GetSubscriptionCycleUsage200ResponseAggregatedByItemInnerFromJSO
     }
     return {
         
-            ...json,
         'itemId': json['itemId'],
         'name': json['name'],
         'meterEventName': json['meterEventName'],
@@ -94,7 +92,6 @@ export function GetSubscriptionCycleUsage200ResponseAggregatedByItemInnerToJSONT
 
     return {
         
-            ...value,
         'itemId': value['itemId'],
         'name': value['name'],
         'meterEventName': value['meterEventName'],

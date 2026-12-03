@@ -13,21 +13,12 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetMarketplaceStatus200ResponseApprovalStatus } from './GetMarketplaceStatus200ResponseApprovalStatus';
-import {
-    GetMarketplaceStatus200ResponseApprovalStatusFromJSON,
-    GetMarketplaceStatus200ResponseApprovalStatusFromJSONTyped,
-    GetMarketplaceStatus200ResponseApprovalStatusToJSON,
-    GetMarketplaceStatus200ResponseApprovalStatusToJSONTyped,
-} from './GetMarketplaceStatus200ResponseApprovalStatus';
-
 /**
  * 
  * @export
  * @interface GetMarketplaceStatus200Response
  */
 export interface GetMarketplaceStatus200Response {
-    [key: string]: any | any;
     /**
      * Whether the marketplace function is enabled on your account.
      * @type {boolean}
@@ -54,11 +45,23 @@ export interface GetMarketplaceStatus200Response {
     isSubAccount: boolean;
     /**
      * 
-     * @type {GetMarketplaceStatus200ResponseApprovalStatus}
+     * @type {string}
      * @memberof GetMarketplaceStatus200Response
      */
-    approvalStatus: GetMarketplaceStatus200ResponseApprovalStatus;
+    approvalStatus: GetMarketplaceStatus200ResponseApprovalStatusEnum | null;
 }
+
+
+/**
+ * @export
+ */
+export const GetMarketplaceStatus200ResponseApprovalStatusEnum = {
+    Pending: 'pending',
+    Approved: 'approved',
+    Rejected: 'rejected'
+} as const;
+export type GetMarketplaceStatus200ResponseApprovalStatusEnum = typeof GetMarketplaceStatus200ResponseApprovalStatusEnum[keyof typeof GetMarketplaceStatus200ResponseApprovalStatusEnum];
+
 
 /**
  * Check if a given object implements the GetMarketplaceStatus200Response interface.
@@ -82,12 +85,11 @@ export function GetMarketplaceStatus200ResponseFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'enabled': json['enabled'],
         'subAccountCount': json['subAccountCount'],
         'subAccountLimit': json['subAccountLimit'],
         'isSubAccount': json['isSubAccount'],
-        'approvalStatus': GetMarketplaceStatus200ResponseApprovalStatusFromJSON(json['approvalStatus']),
+        'approvalStatus': json['approvalStatus'],
     };
 }
 
@@ -102,12 +104,11 @@ export function GetMarketplaceStatus200ResponseToJSONTyped(value?: GetMarketplac
 
     return {
         
-            ...value,
         'enabled': value['enabled'],
         'subAccountCount': value['subAccountCount'],
         'subAccountLimit': value['subAccountLimit'],
         'isSubAccount': value['isSubAccount'],
-        'approvalStatus': GetMarketplaceStatus200ResponseApprovalStatusToJSON(value['approvalStatus']),
+        'approvalStatus': value['approvalStatus'],
     };
 }
 

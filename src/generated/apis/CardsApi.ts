@@ -19,7 +19,7 @@ import type {
   DeleteCustomer200Response,
   GetCustomer200ResponseCardsInner,
   ListCards200Response,
-  ListCustomers403Response,
+  ListCustomers401Response,
   ListCustomersDaterangeParameter,
 } from '../models/index';
 import {
@@ -31,8 +31,8 @@ import {
     GetCustomer200ResponseCardsInnerToJSON,
     ListCards200ResponseFromJSON,
     ListCards200ResponseToJSON,
-    ListCustomers403ResponseFromJSON,
-    ListCustomers403ResponseToJSON,
+    ListCustomers401ResponseFromJSON,
+    ListCustomers401ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
 } from '../models/index';

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Null } from './Null';
+import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
 import {
-    NullFromJSON,
-    NullFromJSONTyped,
-    NullToJSON,
-    NullToJSONTyped,
-} from './Null';
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
 import type { CreateCheckoutSession201ResponseCouponsInner } from './CreateCheckoutSession201ResponseCouponsInner';
 import {
     CreateCheckoutSession201ResponseCouponsInnerFromJSON,
@@ -27,34 +27,6 @@ import {
     CreateCheckoutSession201ResponseCouponsInnerToJSON,
     CreateCheckoutSession201ResponseCouponsInnerToJSONTyped,
 } from './CreateCheckoutSession201ResponseCouponsInner';
-import type { CreateCheckoutSession201ResponseLineItemsInner } from './CreateCheckoutSession201ResponseLineItemsInner';
-import {
-    CreateCheckoutSession201ResponseLineItemsInnerFromJSON,
-    CreateCheckoutSession201ResponseLineItemsInnerFromJSONTyped,
-    CreateCheckoutSession201ResponseLineItemsInnerToJSON,
-    CreateCheckoutSession201ResponseLineItemsInnerToJSONTyped,
-} from './CreateCheckoutSession201ResponseLineItemsInner';
-import type { CreateCheckoutSession201ResponseInstallments } from './CreateCheckoutSession201ResponseInstallments';
-import {
-    CreateCheckoutSession201ResponseInstallmentsFromJSON,
-    CreateCheckoutSession201ResponseInstallmentsFromJSONTyped,
-    CreateCheckoutSession201ResponseInstallmentsToJSON,
-    CreateCheckoutSession201ResponseInstallmentsToJSONTyped,
-} from './CreateCheckoutSession201ResponseInstallments';
-import type { CreateCheckoutSession201ResponseCustomer } from './CreateCheckoutSession201ResponseCustomer';
-import {
-    CreateCheckoutSession201ResponseCustomerFromJSON,
-    CreateCheckoutSession201ResponseCustomerFromJSONTyped,
-    CreateCheckoutSession201ResponseCustomerToJSON,
-    CreateCheckoutSession201ResponseCustomerToJSONTyped,
-} from './CreateCheckoutSession201ResponseCustomer';
-import type { CreateCheckoutSession201ResponseUtm } from './CreateCheckoutSession201ResponseUtm';
-import {
-    CreateCheckoutSession201ResponseUtmFromJSON,
-    CreateCheckoutSession201ResponseUtmFromJSONTyped,
-    CreateCheckoutSession201ResponseUtmToJSON,
-    CreateCheckoutSession201ResponseUtmToJSONTyped,
-} from './CreateCheckoutSession201ResponseUtm';
 import type { CreateCheckoutSession201ResponseRedirectUrls } from './CreateCheckoutSession201ResponseRedirectUrls';
 import {
     CreateCheckoutSession201ResponseRedirectUrlsFromJSON,
@@ -69,41 +41,20 @@ import {
     CreateCheckoutSession201ResponsePaymentSelectionToJSON,
     CreateCheckoutSession201ResponsePaymentSelectionToJSONTyped,
 } from './CreateCheckoutSession201ResponsePaymentSelection';
-import type { CreateCheckoutSession201ResponseCookies } from './CreateCheckoutSession201ResponseCookies';
+import type { CreateCheckoutSession201ResponseLineItemsInner } from './CreateCheckoutSession201ResponseLineItemsInner';
 import {
-    CreateCheckoutSession201ResponseCookiesFromJSON,
-    CreateCheckoutSession201ResponseCookiesFromJSONTyped,
-    CreateCheckoutSession201ResponseCookiesToJSON,
-    CreateCheckoutSession201ResponseCookiesToJSONTyped,
-} from './CreateCheckoutSession201ResponseCookies';
-import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner';
+    CreateCheckoutSession201ResponseLineItemsInnerFromJSON,
+    CreateCheckoutSession201ResponseLineItemsInnerFromJSONTyped,
+    CreateCheckoutSession201ResponseLineItemsInnerToJSON,
+    CreateCheckoutSession201ResponseLineItemsInnerToJSONTyped,
+} from './CreateCheckoutSession201ResponseLineItemsInner';
+import type { CreateCheckoutSession201ResponseInstallments } from './CreateCheckoutSession201ResponseInstallments';
 import {
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner';
-import type { CreateCheckoutSession201ResponseCustomFields } from './CreateCheckoutSession201ResponseCustomFields';
-import {
-    CreateCheckoutSession201ResponseCustomFieldsFromJSON,
-    CreateCheckoutSession201ResponseCustomFieldsFromJSONTyped,
-    CreateCheckoutSession201ResponseCustomFieldsToJSON,
-    CreateCheckoutSession201ResponseCustomFieldsToJSONTyped,
-} from './CreateCheckoutSession201ResponseCustomFields';
-import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
-import {
-    ListCustomers200ResponseDataInnerMetadataFromJSON,
-    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
-    ListCustomers200ResponseDataInnerMetadataToJSON,
-    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
-} from './ListCustomers200ResponseDataInnerMetadata';
-import type { CreateCheckoutSession201ResponseAddress } from './CreateCheckoutSession201ResponseAddress';
-import {
-    CreateCheckoutSession201ResponseAddressFromJSON,
-    CreateCheckoutSession201ResponseAddressFromJSONTyped,
-    CreateCheckoutSession201ResponseAddressToJSON,
-    CreateCheckoutSession201ResponseAddressToJSONTyped,
-} from './CreateCheckoutSession201ResponseAddress';
+    CreateCheckoutSession201ResponseInstallmentsFromJSON,
+    CreateCheckoutSession201ResponseInstallmentsFromJSONTyped,
+    CreateCheckoutSession201ResponseInstallmentsToJSON,
+    CreateCheckoutSession201ResponseInstallmentsToJSONTyped,
+} from './CreateCheckoutSession201ResponseInstallments';
 import type { CreateCheckoutSession201ResponseTotals } from './CreateCheckoutSession201ResponseTotals';
 import {
     CreateCheckoutSession201ResponseTotalsFromJSON,
@@ -118,7 +69,6 @@ import {
  * @interface CreateCheckoutSession201Response
  */
 export interface CreateCheckoutSession201Response {
-    [key: string]: any | any;
     /**
      * Always `checkout.session`.
      * @type {string}
@@ -136,7 +86,7 @@ export interface CreateCheckoutSession201Response {
      * @type {string}
      * @memberof CreateCheckoutSession201Response
      */
-    url: string;
+    url: string | null;
     /**
      * `active` (the buyer is in the checkout), `completed` (paid), `cancelled`, `abandoned` or `expired`.
      * @type {string}
@@ -148,7 +98,7 @@ export interface CreateCheckoutSession201Response {
      * @type {string}
      * @memberof CreateCheckoutSession201Response
      */
-    abandonReason: string;
+    abandonReason: string | null;
     /**
      * Environment: `live` or `sandbox`.
      * @type {string}
@@ -160,7 +110,7 @@ export interface CreateCheckoutSession201Response {
      * @type {string}
      * @memberof CreateCheckoutSession201Response
      */
-    source: string;
+    source: string | null;
     /**
      * Always `BRL`.
      * @type {string}
@@ -187,34 +137,34 @@ export interface CreateCheckoutSession201Response {
     coupons: Array<CreateCheckoutSession201ResponseCouponsInner>;
     /**
      * 
-     * @type {CreateCheckoutSession201ResponseCustomer}
+     * @type {{ [key: string]: any; }}
      * @memberof CreateCheckoutSession201Response
      */
-    customer: CreateCheckoutSession201ResponseCustomer;
+    customer: { [key: string]: any; } | null;
     /**
      * 
-     * @type {CreateCheckoutSession201ResponseAddress}
+     * @type {{ [key: string]: any; }}
      * @memberof CreateCheckoutSession201Response
      */
-    address: CreateCheckoutSession201ResponseAddress;
+    address: { [key: string]: any; } | null;
     /**
      * Payment methods offered.
-     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>}
+     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>}
      * @memberof CreateCheckoutSession201Response
      */
-    paymentMethods: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>;
+    paymentMethods: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>;
     /**
      * 
      * @type {CreateCheckoutSession201ResponsePaymentSelection}
      * @memberof CreateCheckoutSession201Response
      */
-    paymentSelection: CreateCheckoutSession201ResponsePaymentSelection;
+    paymentSelection: CreateCheckoutSession201ResponsePaymentSelection | null;
     /**
      * 
      * @type {CreateCheckoutSession201ResponseInstallments}
      * @memberof CreateCheckoutSession201Response
      */
-    installments: CreateCheckoutSession201ResponseInstallments;
+    installments: CreateCheckoutSession201ResponseInstallments | null;
     /**
      * 
      * @type {CreateCheckoutSession201ResponseRedirectUrls}
@@ -223,52 +173,52 @@ export interface CreateCheckoutSession201Response {
     redirectUrls: CreateCheckoutSession201ResponseRedirectUrls;
     /**
      * 
-     * @type {CreateCheckoutSession201ResponseUtm}
+     * @type {{ [key: string]: any; }}
      * @memberof CreateCheckoutSession201Response
      */
-    utm: CreateCheckoutSession201ResponseUtm;
+    utm: { [key: string]: any; } | null;
     /**
      * 
-     * @type {CreateCheckoutSession201ResponseCookies}
+     * @type {{ [key: string]: any; }}
      * @memberof CreateCheckoutSession201Response
      */
-    cookies: CreateCheckoutSession201ResponseCookies;
+    cookies: { [key: string]: any; } | null;
     /**
      * 
-     * @type {ListCustomers200ResponseDataInnerMetadata}
+     * @type {{ [key: string]: any; }}
      * @memberof CreateCheckoutSession201Response
      */
-    metadata: ListCustomers200ResponseDataInnerMetadata;
+    metadata: { [key: string]: any; } | null;
     /**
      * Always `null`.
-     * @type {Null}
+     * @type {any}
      * @memberof CreateCheckoutSession201Response
      */
-    customInputs: Null;
+    customInputs: any | null;
     /**
      * 
-     * @type {CreateCheckoutSession201ResponseCustomFields}
+     * @type {{ [key: string]: any; }}
      * @memberof CreateCheckoutSession201Response
      */
-    customFields: CreateCheckoutSession201ResponseCustomFields;
+    customFields: { [key: string]: any; } | null;
     /**
      * Type of the integration the session belongs to; `null` when none.
      * @type {string}
      * @memberof CreateCheckoutSession201Response
      */
-    integrationType: string;
+    integrationType: string | null;
     /**
      * Public id of that integration; `null` when none.
      * @type {string}
      * @memberof CreateCheckoutSession201Response
      */
-    integrationId: string;
+    integrationId: string | null;
     /**
      * Your own order id; `null` when none.
      * @type {string}
      * @memberof CreateCheckoutSession201Response
      */
-    externalTransactionId: string;
+    externalTransactionId: string | null;
     /**
      * Whether this is the first time the session was initialized.
      * @type {boolean}
@@ -286,7 +236,7 @@ export interface CreateCheckoutSession201Response {
      * @type {string}
      * @memberof CreateCheckoutSession201Response
      */
-    expiresAt: string;
+    expiresAt: string | null;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -378,7 +328,6 @@ export function CreateCheckoutSession201ResponseFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'object': json['object'],
         'id': json['id'],
         'url': json['url'],
@@ -390,17 +339,17 @@ export function CreateCheckoutSession201ResponseFromJSONTyped(json: any, ignoreD
         'lineItems': ((json['lineItems'] as Array<any>).map(CreateCheckoutSession201ResponseLineItemsInnerFromJSON)),
         'totals': CreateCheckoutSession201ResponseTotalsFromJSON(json['totals']),
         'coupons': ((json['coupons'] as Array<any>).map(CreateCheckoutSession201ResponseCouponsInnerFromJSON)),
-        'customer': CreateCheckoutSession201ResponseCustomerFromJSON(json['customer']),
-        'address': CreateCheckoutSession201ResponseAddressFromJSON(json['address']),
-        'paymentMethods': ((json['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSON)),
+        'customer': json['customer'],
+        'address': json['address'],
+        'paymentMethods': ((json['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON)),
         'paymentSelection': CreateCheckoutSession201ResponsePaymentSelectionFromJSON(json['paymentSelection']),
         'installments': CreateCheckoutSession201ResponseInstallmentsFromJSON(json['installments']),
         'redirectUrls': CreateCheckoutSession201ResponseRedirectUrlsFromJSON(json['redirectUrls']),
-        'utm': CreateCheckoutSession201ResponseUtmFromJSON(json['utm']),
-        'cookies': CreateCheckoutSession201ResponseCookiesFromJSON(json['cookies']),
-        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
-        'customInputs': NullFromJSON(json['customInputs']),
-        'customFields': CreateCheckoutSession201ResponseCustomFieldsFromJSON(json['customFields']),
+        'utm': json['utm'],
+        'cookies': json['cookies'],
+        'metadata': json['metadata'],
+        'customInputs': json['customInputs'],
+        'customFields': json['customFields'],
         'integrationType': json['integrationType'],
         'integrationId': json['integrationId'],
         'externalTransactionId': json['externalTransactionId'],
@@ -423,7 +372,6 @@ export function CreateCheckoutSession201ResponseToJSONTyped(value?: CreateChecko
 
     return {
         
-            ...value,
         'object': value['object'],
         'id': value['id'],
         'url': value['url'],
@@ -435,17 +383,17 @@ export function CreateCheckoutSession201ResponseToJSONTyped(value?: CreateChecko
         'lineItems': ((value['lineItems'] as Array<any>).map(CreateCheckoutSession201ResponseLineItemsInnerToJSON)),
         'totals': CreateCheckoutSession201ResponseTotalsToJSON(value['totals']),
         'coupons': ((value['coupons'] as Array<any>).map(CreateCheckoutSession201ResponseCouponsInnerToJSON)),
-        'customer': CreateCheckoutSession201ResponseCustomerToJSON(value['customer']),
-        'address': CreateCheckoutSession201ResponseAddressToJSON(value['address']),
-        'paymentMethods': ((value['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSON)),
+        'customer': value['customer'],
+        'address': value['address'],
+        'paymentMethods': ((value['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON)),
         'paymentSelection': CreateCheckoutSession201ResponsePaymentSelectionToJSON(value['paymentSelection']),
         'installments': CreateCheckoutSession201ResponseInstallmentsToJSON(value['installments']),
         'redirectUrls': CreateCheckoutSession201ResponseRedirectUrlsToJSON(value['redirectUrls']),
-        'utm': CreateCheckoutSession201ResponseUtmToJSON(value['utm']),
-        'cookies': CreateCheckoutSession201ResponseCookiesToJSON(value['cookies']),
-        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
-        'customInputs': NullToJSON(value['customInputs']),
-        'customFields': CreateCheckoutSession201ResponseCustomFieldsToJSON(value['customFields']),
+        'utm': value['utm'],
+        'cookies': value['cookies'],
+        'metadata': value['metadata'],
+        'customInputs': value['customInputs'],
+        'customFields': value['customFields'],
         'integrationType': value['integrationType'],
         'integrationId': value['integrationId'],
         'externalTransactionId': value['externalTransactionId'],

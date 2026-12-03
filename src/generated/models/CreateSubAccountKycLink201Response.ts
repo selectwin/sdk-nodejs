@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface CreateSubAccountKycLink201Response
  */
 export interface CreateSubAccountKycLink201Response {
-    [key: string]: any | any;
     /**
      * Public identifier (kycl_…)
      * @type {string}
@@ -84,7 +83,6 @@ export function CreateSubAccountKycLink201ResponseFromJSONTyped(json: any, ignor
     }
     return {
         
-            ...json,
         'id': json['id'],
         'token': json['token'],
         'url': json['url'],
@@ -104,7 +102,6 @@ export function CreateSubAccountKycLink201ResponseToJSONTyped(value?: CreateSubA
 
     return {
         
-            ...value,
         'id': value['id'],
         'token': value['token'],
         'url': value['url'],

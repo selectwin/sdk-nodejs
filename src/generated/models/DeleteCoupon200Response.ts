@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface DeleteCoupon200Response
  */
 export interface DeleteCoupon200Response {
-    [key: string]: any | any;
     /**
      * Public id of the deleted resource.
      * @type {string}
@@ -37,7 +36,7 @@ export interface DeleteCoupon200Response {
      * @type {boolean}
      * @memberof DeleteCoupon200Response
      */
-    deleted: DeleteCoupon200ResponseDeletedEnum;
+    deleted: boolean;
 }
 
 
@@ -48,14 +47,6 @@ export const DeleteCoupon200ResponseResourceEnum = {
     Coupon: 'coupon'
 } as const;
 export type DeleteCoupon200ResponseResourceEnum = typeof DeleteCoupon200ResponseResourceEnum[keyof typeof DeleteCoupon200ResponseResourceEnum];
-
-/**
- * @export
- */
-export const DeleteCoupon200ResponseDeletedEnum = {
-    True: true
-} as const;
-export type DeleteCoupon200ResponseDeletedEnum = typeof DeleteCoupon200ResponseDeletedEnum[keyof typeof DeleteCoupon200ResponseDeletedEnum];
 
 
 /**
@@ -78,7 +69,6 @@ export function DeleteCoupon200ResponseFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-            ...json,
         'id': json['id'],
         'resource': json['resource'],
         'deleted': json['deleted'],
@@ -96,7 +86,6 @@ export function DeleteCoupon200ResponseToJSONTyped(value?: DeleteCoupon200Respon
 
     return {
         
-            ...value,
         'id': value['id'],
         'resource': value['resource'],
         'deleted': value['deleted'],

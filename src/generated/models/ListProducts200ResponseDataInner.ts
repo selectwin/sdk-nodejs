@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
+import {
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
 import type { ListProducts200ResponseDataInnerVariantsInner } from './ListProducts200ResponseDataInnerVariantsInner';
 import {
     ListProducts200ResponseDataInnerVariantsInnerFromJSON,
@@ -27,27 +34,6 @@ import {
     ListProducts200ResponseDataInnerFiscalToJSON,
     ListProducts200ResponseDataInnerFiscalToJSONTyped,
 } from './ListProducts200ResponseDataInnerFiscal';
-import type { ListProducts200ResponseDataInnerSalesQty } from './ListProducts200ResponseDataInnerSalesQty';
-import {
-    ListProducts200ResponseDataInnerSalesQtyFromJSON,
-    ListProducts200ResponseDataInnerSalesQtyFromJSONTyped,
-    ListProducts200ResponseDataInnerSalesQtyToJSON,
-    ListProducts200ResponseDataInnerSalesQtyToJSONTyped,
-} from './ListProducts200ResponseDataInnerSalesQty';
-import type { ListProducts200ResponseDataInnerImageAssetIds } from './ListProducts200ResponseDataInnerImageAssetIds';
-import {
-    ListProducts200ResponseDataInnerImageAssetIdsFromJSON,
-    ListProducts200ResponseDataInnerImageAssetIdsFromJSONTyped,
-    ListProducts200ResponseDataInnerImageAssetIdsToJSON,
-    ListProducts200ResponseDataInnerImageAssetIdsToJSONTyped,
-} from './ListProducts200ResponseDataInnerImageAssetIds';
-import type { ListProducts200ResponseDataInnerImages } from './ListProducts200ResponseDataInnerImages';
-import {
-    ListProducts200ResponseDataInnerImagesFromJSON,
-    ListProducts200ResponseDataInnerImagesFromJSONTyped,
-    ListProducts200ResponseDataInnerImagesToJSON,
-    ListProducts200ResponseDataInnerImagesToJSONTyped,
-} from './ListProducts200ResponseDataInnerImages';
 
 /**
  * 
@@ -55,7 +41,6 @@ import {
  * @interface ListProducts200ResponseDataInner
  */
 export interface ListProducts200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Public identifier (prd_/pro_…)
      * @type {string}
@@ -73,25 +58,25 @@ export interface ListProducts200ResponseDataInner {
      * @type {string}
      * @memberof ListProducts200ResponseDataInner
      */
-    slug: string;
+    slug: string | null;
     /**
      * URL of the sales page; `null` when none.
      * @type {string}
      * @memberof ListProducts200ResponseDataInner
      */
-    salesPage: string;
+    salesPage: string | null;
     /**
      * Description; `null` when none.
      * @type {string}
      * @memberof ListProducts200ResponseDataInner
      */
-    description: string;
+    description: string | null;
     /**
      * Language of the product.
      * @type {string}
      * @memberof ListProducts200ResponseDataInner
      */
-    language: string;
+    language: string | null;
     /**
      * Whether the product is on sale.
      * @type {boolean}
@@ -106,10 +91,10 @@ export interface ListProducts200ResponseDataInner {
     takenDown: boolean;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerSalesQty}
+     * @type {number}
      * @memberof ListProducts200ResponseDataInner
      */
-    salesQty: ListProducts200ResponseDataInnerSalesQty;
+    salesQty: number | null;
     /**
      * `physical`, `digital` or `other`.
      * @type {string}
@@ -127,7 +112,7 @@ export interface ListProducts200ResponseDataInner {
      * @type {string}
      * @memberof ListProducts200ResponseDataInner
      */
-    externalReference: string;
+    externalReference: string | null;
     /**
      * Warranty offered to the buyer, in days.
      * @type {number}
@@ -136,22 +121,22 @@ export interface ListProducts200ResponseDataInner {
     warrantyDays: number;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerImages}
+     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>}
      * @memberof ListProducts200ResponseDataInner
      */
-    images: ListProducts200ResponseDataInnerImages;
+    images: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner> | null;
     /**
-     * 
-     * @type {ListProducts200ResponseDataInnerImageAssetIds}
+     * Ids of the image assets; `null` when none.
+     * @type {}
      * @memberof ListProducts200ResponseDataInner
      */
-    imageAssetIds?: ListProducts200ResponseDataInnerImageAssetIds;
+    imageAssetIds?:  | null;
     /**
      * 
      * @type {ListProducts200ResponseDataInnerFiscal}
      * @memberof ListProducts200ResponseDataInner
      */
-    fiscal: ListProducts200ResponseDataInnerFiscal;
+    fiscal: ListProducts200ResponseDataInnerFiscal | null;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -219,7 +204,6 @@ export function ListProducts200ResponseDataInnerFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'id': json['id'],
         'name': json['name'],
         'slug': json['slug'],
@@ -228,13 +212,13 @@ export function ListProducts200ResponseDataInnerFromJSONTyped(json: any, ignoreD
         'language': json['language'],
         'enabled': json['enabled'],
         'takenDown': json['takenDown'],
-        'salesQty': ListProducts200ResponseDataInnerSalesQtyFromJSON(json['salesQty']),
+        'salesQty': json['salesQty'],
         'type': json['type'],
         'category': json['category'],
         'externalReference': json['externalReference'],
         'warrantyDays': json['warrantyDays'],
-        'images': ListProducts200ResponseDataInnerImagesFromJSON(json['images']),
-        'imageAssetIds': json['imageAssetIds'] == null ? undefined : ListProducts200ResponseDataInnerImageAssetIdsFromJSON(json['imageAssetIds']),
+        'images': (json['images'] == null ? null : (json['images'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON)),
+        'imageAssetIds': json['imageAssetIds'] == null ? undefined : FromJSON(json['imageAssetIds']),
         'fiscal': ListProducts200ResponseDataInnerFiscalFromJSON(json['fiscal']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
@@ -253,7 +237,6 @@ export function ListProducts200ResponseDataInnerToJSONTyped(value?: ListProducts
 
     return {
         
-            ...value,
         'id': value['id'],
         'name': value['name'],
         'slug': value['slug'],
@@ -262,13 +245,13 @@ export function ListProducts200ResponseDataInnerToJSONTyped(value?: ListProducts
         'language': value['language'],
         'enabled': value['enabled'],
         'takenDown': value['takenDown'],
-        'salesQty': ListProducts200ResponseDataInnerSalesQtyToJSON(value['salesQty']),
+        'salesQty': value['salesQty'],
         'type': value['type'],
         'category': value['category'],
         'externalReference': value['externalReference'],
         'warrantyDays': value['warrantyDays'],
-        'images': ListProducts200ResponseDataInnerImagesToJSON(value['images']),
-        'imageAssetIds': ListProducts200ResponseDataInnerImageAssetIdsToJSON(value['imageAssetIds']),
+        'images': (value['images'] == null ? null : (value['images'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON)),
+        'imageAssetIds': ToJSON(value['imageAssetIds']),
         'fiscal': ListProducts200ResponseDataInnerFiscalToJSON(value['fiscal']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],

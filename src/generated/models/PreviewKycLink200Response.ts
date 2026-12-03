@@ -27,13 +27,12 @@ import {
  * @interface PreviewKycLink200Response
  */
 export interface PreviewKycLink200Response {
-    [key: string]: any | any;
     /**
      * Name of the sub-account, for the form header.
      * @type {string}
      * @memberof PreviewKycLink200Response
      */
-    companyName: string;
+    companyName: string | null;
     /**
      * When the link expires.
      * @type {string}
@@ -45,7 +44,7 @@ export interface PreviewKycLink200Response {
      * @type {PreviewKycLink200ResponseRequestedBy}
      * @memberof PreviewKycLink200Response
      */
-    requestedBy: PreviewKycLink200ResponseRequestedBy;
+    requestedBy: PreviewKycLink200ResponseRequestedBy | null;
 }
 
 /**
@@ -68,7 +67,6 @@ export function PreviewKycLink200ResponseFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-            ...json,
         'companyName': json['companyName'],
         'expiresAt': json['expiresAt'],
         'requestedBy': PreviewKycLink200ResponseRequestedByFromJSON(json['requestedBy']),
@@ -86,7 +84,6 @@ export function PreviewKycLink200ResponseToJSONTyped(value?: PreviewKycLink200Re
 
     return {
         
-            ...value,
         'companyName': value['companyName'],
         'expiresAt': value['expiresAt'],
         'requestedBy': PreviewKycLink200ResponseRequestedByToJSON(value['requestedBy']),

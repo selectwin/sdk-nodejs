@@ -18,13 +18,13 @@ import type {
   CreateWebhookEndpoint201Response,
   CreateWebhookEndpointRequest,
   DeleteCustomer200Response,
-  GetWebhookEndpoint200Response,
-  GetWebhookEvent200Response,
-  ListCustomers403Response,
+  ListCustomers401Response,
   ListCustomersDaterangeParameter,
   ListWebhookDispatches200Response,
   ListWebhookEndpoints200Response,
+  ListWebhookEndpoints200ResponseDataInner,
   ListWebhookEvents200Response,
+  ListWebhookEvents200ResponseDataInner,
   ResendWebhookEvent202Response,
   UpdateWebhookEndpointRequest,
 } from '../models/index';
@@ -35,20 +35,20 @@ import {
     CreateWebhookEndpointRequestToJSON,
     DeleteCustomer200ResponseFromJSON,
     DeleteCustomer200ResponseToJSON,
-    GetWebhookEndpoint200ResponseFromJSON,
-    GetWebhookEndpoint200ResponseToJSON,
-    GetWebhookEvent200ResponseFromJSON,
-    GetWebhookEvent200ResponseToJSON,
-    ListCustomers403ResponseFromJSON,
-    ListCustomers403ResponseToJSON,
+    ListCustomers401ResponseFromJSON,
+    ListCustomers401ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     ListWebhookDispatches200ResponseFromJSON,
     ListWebhookDispatches200ResponseToJSON,
     ListWebhookEndpoints200ResponseFromJSON,
     ListWebhookEndpoints200ResponseToJSON,
+    ListWebhookEndpoints200ResponseDataInnerFromJSON,
+    ListWebhookEndpoints200ResponseDataInnerToJSON,
     ListWebhookEvents200ResponseFromJSON,
     ListWebhookEvents200ResponseToJSON,
+    ListWebhookEvents200ResponseDataInnerFromJSON,
+    ListWebhookEvents200ResponseDataInnerToJSON,
     ResendWebhookEvent202ResponseFromJSON,
     ResendWebhookEvent202ResponseToJSON,
     UpdateWebhookEndpointRequestFromJSON,
@@ -265,7 +265,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     /**
      * Retrieve a webhook endpoint
      */
-    async getWebhookEndpointRaw(requestParameters: GetWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetWebhookEndpoint200Response>> {
+    async getWebhookEndpointRaw(requestParameters: GetWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWebhookEndpoints200ResponseDataInner>> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -300,13 +300,13 @@ export class WebhooksApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetWebhookEndpoint200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListWebhookEndpoints200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a webhook endpoint
      */
-    async getWebhookEndpoint(requestParameters: GetWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetWebhookEndpoint200Response> {
+    async getWebhookEndpoint(requestParameters: GetWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWebhookEndpoints200ResponseDataInner> {
         const response = await this.getWebhookEndpointRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -314,7 +314,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     /**
      * Retrieve a webhook event + its dispatches
      */
-    async getWebhookEventRaw(requestParameters: GetWebhookEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetWebhookEvent200Response>> {
+    async getWebhookEventRaw(requestParameters: GetWebhookEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWebhookEvents200ResponseDataInner>> {
         if (requestParameters['eventId'] == null) {
             throw new runtime.RequiredError(
                 'eventId',
@@ -349,13 +349,13 @@ export class WebhooksApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetWebhookEvent200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListWebhookEvents200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a webhook event + its dispatches
      */
-    async getWebhookEvent(requestParameters: GetWebhookEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetWebhookEvent200Response> {
+    async getWebhookEvent(requestParameters: GetWebhookEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWebhookEvents200ResponseDataInner> {
         const response = await this.getWebhookEventRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -863,7 +863,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     /**
      * Update a webhook endpoint
      */
-    async updateWebhookEndpointRaw(requestParameters: UpdateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetWebhookEndpoint200Response>> {
+    async updateWebhookEndpointRaw(requestParameters: UpdateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWebhookEndpoints200ResponseDataInner>> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -908,13 +908,13 @@ export class WebhooksApi extends runtime.BaseAPI {
             body: UpdateWebhookEndpointRequestToJSON(requestParameters['updateWebhookEndpointRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetWebhookEndpoint200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListWebhookEndpoints200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Update a webhook endpoint
      */
-    async updateWebhookEndpoint(requestParameters: UpdateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetWebhookEndpoint200Response> {
+    async updateWebhookEndpoint(requestParameters: UpdateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWebhookEndpoints200ResponseDataInner> {
         const response = await this.updateWebhookEndpointRaw(requestParameters, initOverrides);
         return await response.value();
     }

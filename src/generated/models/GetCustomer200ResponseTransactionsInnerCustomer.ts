@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseTransactionsInnerCustomerAnyOf } from './GetCustomer200ResponseTransactionsInnerCustomerAnyOf';
-import {
-    GetCustomer200ResponseTransactionsInnerCustomerAnyOfFromJSON,
-    GetCustomer200ResponseTransactionsInnerCustomerAnyOfFromJSONTyped,
-    GetCustomer200ResponseTransactionsInnerCustomerAnyOfToJSON,
-    GetCustomer200ResponseTransactionsInnerCustomerAnyOfToJSONTyped,
-} from './GetCustomer200ResponseTransactionsInnerCustomerAnyOf';
-
 /**
- * The buyer, in short (the full block, with the document and the phone, is on the read); `null` when the charge has none.
+ * 
  * @export
  * @interface GetCustomer200ResponseTransactionsInnerCustomer
  */
@@ -38,13 +30,13 @@ export interface GetCustomer200ResponseTransactionsInnerCustomer {
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInnerCustomer
      */
-    name: string;
+    name: string | null;
     /**
      * The buyer's e-mail; `null` when unknown.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInnerCustomer
      */
-    email: string;
+    email: string | null;
 }
 
 /**

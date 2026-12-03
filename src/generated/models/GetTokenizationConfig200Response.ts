@@ -34,7 +34,6 @@ import {
  * @interface GetTokenizationConfig200Response
  */
 export interface GetTokenizationConfig200Response {
-    [key: string]: any | any;
     /**
      * The environment the key belongs to.
      * @type {string}
@@ -46,7 +45,7 @@ export interface GetTokenizationConfig200Response {
      * @type {string}
      * @memberof GetTokenizationConfig200Response
      */
-    publicKey: string;
+    publicKey: string | null;
     /**
      * 
      * @type {GetTokenizationConfig200ResponseTokenization}
@@ -100,7 +99,6 @@ export function GetTokenizationConfig200ResponseFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'environment': json['environment'],
         'publicKey': json['publicKey'],
         'tokenization': GetTokenizationConfig200ResponseTokenizationFromJSON(json['tokenization']),
@@ -120,7 +118,6 @@ export function GetTokenizationConfig200ResponseToJSONTyped(value?: GetTokenizat
 
     return {
         
-            ...value,
         'environment': value['environment'],
         'publicKey': value['publicKey'],
         'tokenization': GetTokenizationConfig200ResponseTokenizationToJSON(value['tokenization']),

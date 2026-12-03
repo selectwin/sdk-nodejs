@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
+import {
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
 import type { CreateCheckoutSessionRequestRedirectUrlsValue } from './CreateCheckoutSessionRequestRedirectUrlsValue';
 import {
     CreateCheckoutSessionRequestRedirectUrlsValueFromJSON,
@@ -27,13 +34,6 @@ import {
     CreateCheckoutSessionRequestInstallmentsToJSON,
     CreateCheckoutSessionRequestInstallmentsToJSONTyped,
 } from './CreateCheckoutSessionRequestInstallments';
-import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner';
-import {
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner';
 
 /**
  * 
@@ -85,16 +85,16 @@ export interface CreateCheckoutSessionRequest {
     cookies?: { [key: string]: any; };
     /**
      * Coupons applied: codes, or objects with `code`.
-     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>}
+     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>}
      * @memberof CreateCheckoutSessionRequest
      */
-    coupons?: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>;
+    coupons?: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>;
     /**
      * Payment methods offered in this session.
-     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>}
+     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>}
      * @memberof CreateCheckoutSessionRequest
      */
-    paymentMethods?: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>;
+    paymentMethods?: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>;
     /**
      * Where the buyer is sent after the payment, by outcome (`paid`, `refused`, `pending`): `https://` URLs; empty or `null` = not set.
      * @type {{ [key: string]: CreateCheckoutSessionRequestRedirectUrlsValue; }}
@@ -234,8 +234,8 @@ export function CreateCheckoutSessionRequestFromJSONTyped(json: any, ignoreDiscr
         'address': json['address'] == null ? undefined : json['address'],
         'client': json['client'] == null ? undefined : json['client'],
         'cookies': json['cookies'] == null ? undefined : json['cookies'],
-        'coupons': json['coupons'] == null ? undefined : ((json['coupons'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSON)),
-        'paymentMethods': json['paymentMethods'] == null ? undefined : ((json['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSON)),
+        'coupons': json['coupons'] == null ? undefined : ((json['coupons'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON)),
+        'paymentMethods': json['paymentMethods'] == null ? undefined : ((json['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON)),
         'redirectUrls': json['redirectUrls'] == null ? undefined : (mapValues(json['redirectUrls'], CreateCheckoutSessionRequestRedirectUrlsValueFromJSON)),
         'shippingDelivery': json['shippingDelivery'] == null ? undefined : json['shippingDelivery'],
         'source': json['source'] == null ? undefined : json['source'],
@@ -274,8 +274,8 @@ export function CreateCheckoutSessionRequestToJSONTyped(value?: CreateCheckoutSe
         'address': value['address'],
         'client': value['client'],
         'cookies': value['cookies'],
-        'coupons': value['coupons'] == null ? undefined : ((value['coupons'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSON)),
-        'paymentMethods': value['paymentMethods'] == null ? undefined : ((value['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSON)),
+        'coupons': value['coupons'] == null ? undefined : ((value['coupons'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON)),
+        'paymentMethods': value['paymentMethods'] == null ? undefined : ((value['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON)),
         'redirectUrls': value['redirectUrls'] == null ? undefined : (mapValues(value['redirectUrls'], CreateCheckoutSessionRequestRedirectUrlsValueToJSON)),
         'shippingDelivery': value['shippingDelivery'],
         'source': value['source'],

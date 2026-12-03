@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface GetTokenizationConfig200ResponseTokenizationFields
  */
 export interface GetTokenizationConfig200ResponseTokenizationFields {
-    [key: string]: any | any;
     /**
      * Body field for the name on the card.
      * @type {string}
@@ -74,7 +73,6 @@ export function GetTokenizationConfig200ResponseTokenizationFieldsFromJSONTyped(
     }
     return {
         
-            ...json,
         'holderName': json['holderName'],
         'number': json['number'],
         'expirationMonth': json['expirationMonth'],
@@ -94,7 +92,6 @@ export function GetTokenizationConfig200ResponseTokenizationFieldsToJSONTyped(va
 
     return {
         
-            ...value,
         'holderName': value['holderName'],
         'number': value['number'],
         'expirationMonth': value['expirationMonth'],

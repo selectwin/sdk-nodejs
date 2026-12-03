@@ -28,15 +28,12 @@ import type {
   ListCheckoutPaymentLinksTemplateIdParameter,
   ListCheckoutSessionEvents200Response,
   ListCheckoutSessions200Response,
-  ListCustomers403Response,
+  ListCustomers401Response,
   ListCustomersDaterangeParameter,
   SubmitCheckoutPayment202Response,
   SubmitCheckoutPaymentRequest,
   TestCheckoutPaymentLink200Response,
-  TestCheckoutPaymentLink201Response,
-  UpdateCheckoutPaymentLinkPatchRequest,
   UpdateCheckoutPaymentLinkRequest,
-  UpdateCheckoutSession200Response,
   UpdateCheckoutSessionRequest,
 } from '../models/index';
 import {
@@ -66,8 +63,8 @@ import {
     ListCheckoutSessionEvents200ResponseToJSON,
     ListCheckoutSessions200ResponseFromJSON,
     ListCheckoutSessions200ResponseToJSON,
-    ListCustomers403ResponseFromJSON,
-    ListCustomers403ResponseToJSON,
+    ListCustomers401ResponseFromJSON,
+    ListCustomers401ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     SubmitCheckoutPayment202ResponseFromJSON,
@@ -76,14 +73,8 @@ import {
     SubmitCheckoutPaymentRequestToJSON,
     TestCheckoutPaymentLink200ResponseFromJSON,
     TestCheckoutPaymentLink200ResponseToJSON,
-    TestCheckoutPaymentLink201ResponseFromJSON,
-    TestCheckoutPaymentLink201ResponseToJSON,
-    UpdateCheckoutPaymentLinkPatchRequestFromJSON,
-    UpdateCheckoutPaymentLinkPatchRequestToJSON,
     UpdateCheckoutPaymentLinkRequestFromJSON,
     UpdateCheckoutPaymentLinkRequestToJSON,
-    UpdateCheckoutSession200ResponseFromJSON,
-    UpdateCheckoutSession200ResponseToJSON,
     UpdateCheckoutSessionRequestFromJSON,
     UpdateCheckoutSessionRequestToJSON,
 } from '../models/index';
@@ -185,9 +176,9 @@ export interface UpdateCheckoutPaymentLinkOperationRequest {
     xSelectwinAccount?: string;
 }
 
-export interface UpdateCheckoutPaymentLinkPatchOperationRequest {
+export interface UpdateCheckoutPaymentLinkPatchRequest {
     paymentLinkId: string;
-    updateCheckoutPaymentLinkPatchRequest: UpdateCheckoutPaymentLinkPatchRequest;
+    updateCheckoutPaymentLinkRequest: UpdateCheckoutPaymentLinkRequest;
     xSelectwinAccount?: string;
 }
 
@@ -1011,7 +1002,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     /**
      * Update a payment link
      */
-    async updateCheckoutPaymentLinkPatchRaw(requestParameters: UpdateCheckoutPaymentLinkPatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
+    async updateCheckoutPaymentLinkPatchRaw(requestParameters: UpdateCheckoutPaymentLinkPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
         if (requestParameters['paymentLinkId'] == null) {
             throw new runtime.RequiredError(
                 'paymentLinkId',
@@ -1019,10 +1010,10 @@ export class CheckoutApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['updateCheckoutPaymentLinkPatchRequest'] == null) {
+        if (requestParameters['updateCheckoutPaymentLinkRequest'] == null) {
             throw new runtime.RequiredError(
-                'updateCheckoutPaymentLinkPatchRequest',
-                'Required parameter "updateCheckoutPaymentLinkPatchRequest" was null or undefined when calling updateCheckoutPaymentLinkPatch().'
+                'updateCheckoutPaymentLinkRequest',
+                'Required parameter "updateCheckoutPaymentLinkRequest" was null or undefined when calling updateCheckoutPaymentLinkPatch().'
             );
         }
 
@@ -1053,7 +1044,7 @@ export class CheckoutApi extends runtime.BaseAPI {
             method: 'PATCH',
             headers: headerParameters,
             query: queryParameters,
-            body: UpdateCheckoutPaymentLinkPatchRequestToJSON(requestParameters['updateCheckoutPaymentLinkPatchRequest']),
+            body: UpdateCheckoutPaymentLinkRequestToJSON(requestParameters['updateCheckoutPaymentLinkRequest']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ListCheckoutPaymentLinks200ResponseDataInnerFromJSON(jsonValue));
@@ -1062,7 +1053,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     /**
      * Update a payment link
      */
-    async updateCheckoutPaymentLinkPatch(requestParameters: UpdateCheckoutPaymentLinkPatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
+    async updateCheckoutPaymentLinkPatch(requestParameters: UpdateCheckoutPaymentLinkPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
         const response = await this.updateCheckoutPaymentLinkPatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1070,7 +1061,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     /**
      * Update a checkout session
      */
-    async updateCheckoutSessionRaw(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateCheckoutSession200Response>> {
+    async updateCheckoutSessionRaw(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCheckoutSession201Response>> {
         if (requestParameters['sessionId'] == null) {
             throw new runtime.RequiredError(
                 'sessionId',
@@ -1115,13 +1106,13 @@ export class CheckoutApi extends runtime.BaseAPI {
             body: UpdateCheckoutSessionRequestToJSON(requestParameters['updateCheckoutSessionRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => UpdateCheckoutSession200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCheckoutSession201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Update a checkout session
      */
-    async updateCheckoutSession(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateCheckoutSession200Response> {
+    async updateCheckoutSession(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCheckoutSession201Response> {
         const response = await this.updateCheckoutSessionRaw(requestParameters, initOverrides);
         return await response.value();
     }

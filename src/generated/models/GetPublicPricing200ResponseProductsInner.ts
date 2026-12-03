@@ -27,7 +27,6 @@ import {
  * @interface GetPublicPricing200ResponseProductsInner
  */
 export interface GetPublicPricing200ResponseProductsInner {
-    [key: string]: any | any;
     /**
      * Product code (stable identifier).
      * @type {string}
@@ -89,7 +88,6 @@ export function GetPublicPricing200ResponseProductsInnerFromJSONTyped(json: any,
     }
     return {
         
-            ...json,
         'code': json['code'],
         'name': json['name'],
         'kind': json['kind'],
@@ -108,7 +106,6 @@ export function GetPublicPricing200ResponseProductsInnerToJSONTyped(value?: GetP
 
     return {
         
-            ...value,
         'code': value['code'],
         'name': value['name'],
         'kind': value['kind'],

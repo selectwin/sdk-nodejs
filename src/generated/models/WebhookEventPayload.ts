@@ -27,7 +27,6 @@ import {
  * @interface WebhookEventPayload
  */
 export interface WebhookEventPayload {
-    [key: string]: any | any;
     /**
      * Public identifier of the event.
      * @type {string}
@@ -102,7 +101,6 @@ export function WebhookEventPayloadFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-            ...json,
         'id': json['id'],
         'type': json['type'],
         'source': json['source'],
@@ -125,7 +123,6 @@ export function WebhookEventPayloadToJSONTyped(value?: WebhookEventPayload | nul
 
     return {
         
-            ...value,
         'id': value['id'],
         'type': value['type'],
         'source': value['source'],

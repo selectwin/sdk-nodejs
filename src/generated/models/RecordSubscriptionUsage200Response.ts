@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface RecordSubscriptionUsage200Response
  */
 export interface RecordSubscriptionUsage200Response {
-    [key: string]: any | any;
     /**
      * Public identifier (usg_…)
      * @type {string}
@@ -43,7 +42,7 @@ export interface RecordSubscriptionUsage200Response {
      * @type {string}
      * @memberof RecordSubscriptionUsage200Response
      */
-    meterEventName: string;
+    meterEventName: string | null;
     /**
      * The usage recorded.
      * @type {number}
@@ -88,7 +87,6 @@ export function RecordSubscriptionUsage200ResponseFromJSONTyped(json: any, ignor
     }
     return {
         
-            ...json,
         'id': json['id'],
         'subscriptionId': json['subscriptionId'],
         'itemId': json['itemId'],
@@ -110,7 +108,6 @@ export function RecordSubscriptionUsage200ResponseToJSONTyped(value?: RecordSubs
 
     return {
         
-            ...value,
         'id': value['id'],
         'subscriptionId': value['subscriptionId'],
         'itemId': value['itemId'],

@@ -13,53 +13,55 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledBy } from './GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledBy';
-import {
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledByFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledByFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledByToJSON,
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledByToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledBy';
-import type { GetCustomer200ResponseSubscriptionsInnerCancellationAnyOf } from './GetCustomer200ResponseSubscriptionsInnerCancellationAnyOf';
-import {
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfToJSON,
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerCancellationAnyOf';
-import type { GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCode } from './GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCode';
-import {
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCodeFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCodeFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCodeToJSON,
-    GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCodeToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCode';
-
 /**
- * Why it was canceled; `null` while nobody asked to cancel it.
+ * 
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerCancellation
  */
 export interface GetCustomer200ResponseSubscriptionsInnerCancellation {
     /**
      * 
-     * @type {GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCode}
+     * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCancellation
      */
-    reasonCode: GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCode;
+    reasonCode: GetCustomer200ResponseSubscriptionsInnerCancellationReasonCodeEnum | null;
     /**
      * The free text written by whoever canceled.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCancellation
      */
-    reason: string;
+    reason: string | null;
     /**
      * 
-     * @type {GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledBy}
+     * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCancellation
      */
-    canceledBy: GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledBy;
+    canceledBy: GetCustomer200ResponseSubscriptionsInnerCancellationCanceledByEnum | null;
 }
+
+
+/**
+ * @export
+ */
+export const GetCustomer200ResponseSubscriptionsInnerCancellationReasonCodeEnum = {
+    Price: 'price',
+    NotUsing: 'not_using',
+    TechnicalIssue: 'technical_issue',
+    SwitchedProvider: 'switched_provider',
+    Other: 'other'
+} as const;
+export type GetCustomer200ResponseSubscriptionsInnerCancellationReasonCodeEnum = typeof GetCustomer200ResponseSubscriptionsInnerCancellationReasonCodeEnum[keyof typeof GetCustomer200ResponseSubscriptionsInnerCancellationReasonCodeEnum];
+
+/**
+ * @export
+ */
+export const GetCustomer200ResponseSubscriptionsInnerCancellationCanceledByEnum = {
+    Seller: 'seller',
+    Customer: 'customer',
+    Platform: 'platform'
+} as const;
+export type GetCustomer200ResponseSubscriptionsInnerCancellationCanceledByEnum = typeof GetCustomer200ResponseSubscriptionsInnerCancellationCanceledByEnum[keyof typeof GetCustomer200ResponseSubscriptionsInnerCancellationCanceledByEnum];
+
 
 /**
  * Check if a given object implements the GetCustomer200ResponseSubscriptionsInnerCancellation interface.
@@ -81,9 +83,9 @@ export function GetCustomer200ResponseSubscriptionsInnerCancellationFromJSONType
     }
     return {
         
-        'reasonCode': GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCodeFromJSON(json['reasonCode']),
+        'reasonCode': json['reasonCode'],
         'reason': json['reason'],
-        'canceledBy': GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledByFromJSON(json['canceledBy']),
+        'canceledBy': json['canceledBy'],
     };
 }
 
@@ -98,9 +100,9 @@ export function GetCustomer200ResponseSubscriptionsInnerCancellationToJSONTyped(
 
     return {
         
-        'reasonCode': GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfReasonCodeToJSON(value['reasonCode']),
+        'reasonCode': value['reasonCode'],
         'reason': value['reason'],
-        'canceledBy': GetCustomer200ResponseSubscriptionsInnerCancellationAnyOfCanceledByToJSON(value['canceledBy']),
+        'canceledBy': value['canceledBy'],
     };
 }
 

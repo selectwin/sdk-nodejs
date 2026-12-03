@@ -19,19 +19,18 @@ import { mapValues } from '../runtime';
  * @interface ListDisputes200ResponseDataInnerDeadline
  */
 export interface ListDisputes200ResponseDataInnerDeadline {
-    [key: string]: any | any;
     /**
      * When the store's window to send documents closes; `null` once the dispute is decided.
      * @type {string}
      * @memberof ListDisputes200ResponseDataInnerDeadline
      */
-    deadlineAt: string;
+    deadlineAt: string | null;
     /**
      * Whole hours left in that window (negative once it closed).
      * @type {number}
      * @memberof ListDisputes200ResponseDataInnerDeadline
      */
-    hoursRemaining: number;
+    hoursRemaining: number | null;
     /**
      * The store's window to send documents closed.
      * @type {boolean}
@@ -67,7 +66,6 @@ export function ListDisputes200ResponseDataInnerDeadlineFromJSONTyped(json: any,
     }
     return {
         
-            ...json,
         'deadlineAt': json['deadlineAt'],
         'hoursRemaining': json['hoursRemaining'],
         'expired': json['expired'],
@@ -86,7 +84,6 @@ export function ListDisputes200ResponseDataInnerDeadlineToJSONTyped(value?: List
 
     return {
         
-            ...value,
         'deadlineAt': value['deadlineAt'],
         'hoursRemaining': value['hoursRemaining'],
         'expired': value['expired'],

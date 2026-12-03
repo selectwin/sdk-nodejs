@@ -41,13 +41,12 @@ import {
  * @interface SimulateInstallments200Response
  */
 export interface SimulateInstallments200Response {
-    [key: string]: any | any;
     /**
      * The fee plan used; `null` when the account has none.
      * @type {string}
      * @memberof SimulateInstallments200Response
      */
-    planId: string;
+    planId: string | null;
     /**
      * The method simulated.
      * @type {string}
@@ -106,7 +105,6 @@ export function SimulateInstallments200ResponseFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'planId': json['planId'],
         'resource': json['resource'],
         'installments': ((json['installments'] as Array<any>).map(SimulateInstallments200ResponseInstallmentsInnerFromJSON)),
@@ -126,7 +124,6 @@ export function SimulateInstallments200ResponseToJSONTyped(value?: SimulateInsta
 
     return {
         
-            ...value,
         'planId': value['planId'],
         'resource': value['resource'],
         'installments': ((value['installments'] as Array<any>).map(SimulateInstallments200ResponseInstallmentsInnerToJSON)),

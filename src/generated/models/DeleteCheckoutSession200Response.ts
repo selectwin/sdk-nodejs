@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface DeleteCheckoutSession200Response
  */
 export interface DeleteCheckoutSession200Response {
-    [key: string]: any | any;
     /**
      * Public id of the deleted resource.
      * @type {string}
@@ -37,7 +36,7 @@ export interface DeleteCheckoutSession200Response {
      * @type {boolean}
      * @memberof DeleteCheckoutSession200Response
      */
-    deleted: DeleteCheckoutSession200ResponseDeletedEnum;
+    deleted: boolean;
 }
 
 
@@ -48,14 +47,6 @@ export const DeleteCheckoutSession200ResponseResourceEnum = {
     CheckoutSession: 'checkoutSession'
 } as const;
 export type DeleteCheckoutSession200ResponseResourceEnum = typeof DeleteCheckoutSession200ResponseResourceEnum[keyof typeof DeleteCheckoutSession200ResponseResourceEnum];
-
-/**
- * @export
- */
-export const DeleteCheckoutSession200ResponseDeletedEnum = {
-    True: true
-} as const;
-export type DeleteCheckoutSession200ResponseDeletedEnum = typeof DeleteCheckoutSession200ResponseDeletedEnum[keyof typeof DeleteCheckoutSession200ResponseDeletedEnum];
 
 
 /**
@@ -78,7 +69,6 @@ export function DeleteCheckoutSession200ResponseFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'id': json['id'],
         'resource': json['resource'],
         'deleted': json['deleted'],
@@ -96,7 +86,6 @@ export function DeleteCheckoutSession200ResponseToJSONTyped(value?: DeleteChecko
 
     return {
         
-            ...value,
         'id': value['id'],
         'resource': value['resource'],
         'deleted': value['deleted'],

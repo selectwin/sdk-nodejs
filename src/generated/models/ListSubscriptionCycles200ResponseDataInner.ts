@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListSubscriptionCycles200ResponseDataInnerExpectedAmount } from './ListSubscriptionCycles200ResponseDataInnerExpectedAmount';
-import {
-    ListSubscriptionCycles200ResponseDataInnerExpectedAmountFromJSON,
-    ListSubscriptionCycles200ResponseDataInnerExpectedAmountFromJSONTyped,
-    ListSubscriptionCycles200ResponseDataInnerExpectedAmountToJSON,
-    ListSubscriptionCycles200ResponseDataInnerExpectedAmountToJSONTyped,
-} from './ListSubscriptionCycles200ResponseDataInnerExpectedAmount';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -27,13 +20,6 @@ import {
     ListCustomers200ResponseDataInnerLinksValueToJSON,
     ListCustomers200ResponseDataInnerLinksValueToJSONTyped,
 } from './ListCustomers200ResponseDataInnerLinksValue';
-import type { ListSubscriptionCycles200ResponseDataInnerAmount } from './ListSubscriptionCycles200ResponseDataInnerAmount';
-import {
-    ListSubscriptionCycles200ResponseDataInnerAmountFromJSON,
-    ListSubscriptionCycles200ResponseDataInnerAmountFromJSONTyped,
-    ListSubscriptionCycles200ResponseDataInnerAmountToJSON,
-    ListSubscriptionCycles200ResponseDataInnerAmountToJSONTyped,
-} from './ListSubscriptionCycles200ResponseDataInnerAmount';
 import type { ListCustomers200ResponseDataInnerMerchant } from './ListCustomers200ResponseDataInnerMerchant';
 import {
     ListCustomers200ResponseDataInnerMerchantFromJSON,
@@ -55,7 +41,6 @@ import {
  * @interface ListSubscriptionCycles200ResponseDataInner
  */
 export interface ListSubscriptionCycles200ResponseDataInner {
-    [key: string]: any | any;
     /**
      * Public identifier (scy_/cycle_…)
      * @type {string}
@@ -85,7 +70,7 @@ export interface ListSubscriptionCycles200ResponseDataInner {
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
-    endDate: string;
+    endDate: string | null;
     /**
      * When the cycle is charged (or due).
      * @type {string}
@@ -97,7 +82,7 @@ export interface ListSubscriptionCycles200ResponseDataInner {
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
-    billedAt: string;
+    billedAt: string | null;
     /**
      * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
@@ -112,28 +97,28 @@ export interface ListSubscriptionCycles200ResponseDataInner {
     createdAt: string;
     /**
      * 
-     * @type {ListSubscriptionCycles200ResponseDataInnerAmount}
+     * @type {number}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
-    amount: ListSubscriptionCycles200ResponseDataInnerAmount;
+    amount: number | null;
     /**
      * The latest charge linked to the cycle; `null` when none.
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
-    transactionId: string;
+    transactionId: string | null;
     /**
      * Payment method of that charge; `null` when none.
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
-    method: string;
+    method: string | null;
     /**
      * 
-     * @type {ListSubscriptionCycles200ResponseDataInnerExpectedAmount}
+     * @type {number}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
-    expectedAmount: ListSubscriptionCycles200ResponseDataInnerExpectedAmount;
+    expectedAmount: number | null;
     /**
      * Charge attempts so far (the retry budget is 5).
      * @type {number}
@@ -145,13 +130,13 @@ export interface ListSubscriptionCycles200ResponseDataInner {
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
-    nextAttemptAt: string;
+    nextAttemptAt: string | null;
     /**
      * 
      * @type {ListSubscriptionCycles200ResponseDataInnerFailure}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
-    failure: ListSubscriptionCycles200ResponseDataInnerFailure;
+    failure: ListSubscriptionCycles200ResponseDataInnerFailure | null;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -199,7 +184,6 @@ export function ListSubscriptionCycles200ResponseDataInnerFromJSONTyped(json: an
     }
     return {
         
-            ...json,
         'id': json['id'],
         'cycle': json['cycle'],
         'status': json['status'],
@@ -209,10 +193,10 @@ export function ListSubscriptionCycles200ResponseDataInnerFromJSONTyped(json: an
         'billedAt': json['billedAt'],
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
-        'amount': ListSubscriptionCycles200ResponseDataInnerAmountFromJSON(json['amount']),
+        'amount': json['amount'],
         'transactionId': json['transactionId'],
         'method': json['method'],
-        'expectedAmount': ListSubscriptionCycles200ResponseDataInnerExpectedAmountFromJSON(json['expectedAmount']),
+        'expectedAmount': json['expectedAmount'],
         'attempts': json['attempts'],
         'nextAttemptAt': json['nextAttemptAt'],
         'failure': ListSubscriptionCycles200ResponseDataInnerFailureFromJSON(json['failure']),
@@ -232,7 +216,6 @@ export function ListSubscriptionCycles200ResponseDataInnerToJSONTyped(value?: Li
 
     return {
         
-            ...value,
         'id': value['id'],
         'cycle': value['cycle'],
         'status': value['status'],
@@ -242,10 +225,10 @@ export function ListSubscriptionCycles200ResponseDataInnerToJSONTyped(value?: Li
         'billedAt': value['billedAt'],
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],
-        'amount': ListSubscriptionCycles200ResponseDataInnerAmountToJSON(value['amount']),
+        'amount': value['amount'],
         'transactionId': value['transactionId'],
         'method': value['method'],
-        'expectedAmount': ListSubscriptionCycles200ResponseDataInnerExpectedAmountToJSON(value['expectedAmount']),
+        'expectedAmount': value['expectedAmount'],
         'attempts': value['attempts'],
         'nextAttemptAt': value['nextAttemptAt'],
         'failure': ListSubscriptionCycles200ResponseDataInnerFailureToJSON(value['failure']),

@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface SubmitCheckoutPayment202Response
  */
 export interface SubmitCheckoutPayment202Response {
-    [key: string]: any | any;
     /**
      * Public identifier (payjob_…)
      * @type {string}
@@ -74,7 +73,6 @@ export function SubmitCheckoutPayment202ResponseFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'jobId': json['jobId'],
         'status': json['status'],
         'sessionId': json['sessionId'],
@@ -92,7 +90,6 @@ export function SubmitCheckoutPayment202ResponseToJSONTyped(value?: SubmitChecko
 
     return {
         
-            ...value,
         'jobId': value['jobId'],
         'status': value['status'],
         'sessionId': value['sessionId'],

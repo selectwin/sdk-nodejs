@@ -13,23 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethod } from './GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethod';
-import {
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethodFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethodFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethodToJSON,
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethodToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethod';
-import type { GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOf } from './GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOf';
-import {
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfToJSON,
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOf';
-
 /**
- * What each renewal charges besides the items, frozen at creation; `null` = nothing frozen (renewals charge items minus coupons).
+ * What each renewal charges besides the items, frozen when the subscription was created.
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerRenewalTerms
  */
@@ -54,10 +39,10 @@ export interface GetCustomer200ResponseSubscriptionsInnerRenewalTerms {
     methodDiscount: boolean;
     /**
      * 
-     * @type {GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethod}
+     * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerRenewalTerms
      */
-    discountMethod: GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethod;
+    discountMethod: GetCustomer200ResponseSubscriptionsInnerRenewalTermsDiscountMethodEnum | null;
     /**
      * The discount of that method, as a percentage (e.g. 5 = 5%).
      * @type {number}
@@ -65,6 +50,18 @@ export interface GetCustomer200ResponseSubscriptionsInnerRenewalTerms {
      */
     discountPercentage: number;
 }
+
+
+/**
+ * @export
+ */
+export const GetCustomer200ResponseSubscriptionsInnerRenewalTermsDiscountMethodEnum = {
+    Credit: 'credit',
+    Pix: 'pix',
+    Billet: 'billet'
+} as const;
+export type GetCustomer200ResponseSubscriptionsInnerRenewalTermsDiscountMethodEnum = typeof GetCustomer200ResponseSubscriptionsInnerRenewalTermsDiscountMethodEnum[keyof typeof GetCustomer200ResponseSubscriptionsInnerRenewalTermsDiscountMethodEnum];
+
 
 /**
  * Check if a given object implements the GetCustomer200ResponseSubscriptionsInnerRenewalTerms interface.
@@ -91,7 +88,7 @@ export function GetCustomer200ResponseSubscriptionsInnerRenewalTermsFromJSONType
         'shipping': json['shipping'],
         'shippingAmount': json['shippingAmount'],
         'methodDiscount': json['methodDiscount'],
-        'discountMethod': GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethodFromJSON(json['discountMethod']),
+        'discountMethod': json['discountMethod'],
         'discountPercentage': json['discountPercentage'],
     };
 }
@@ -110,7 +107,7 @@ export function GetCustomer200ResponseSubscriptionsInnerRenewalTermsToJSONTyped(
         'shipping': value['shipping'],
         'shippingAmount': value['shippingAmount'],
         'methodDiscount': value['methodDiscount'],
-        'discountMethod': GetCustomer200ResponseSubscriptionsInnerRenewalTermsAnyOfDiscountMethodToJSON(value['discountMethod']),
+        'discountMethod': value['discountMethod'],
         'discountPercentage': value['discountPercentage'],
     };
 }

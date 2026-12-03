@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProduct
  */
 export interface GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProduct {
-    [key: string]: any | any;
     /**
      * Product code.
      * @type {string}
@@ -74,7 +73,6 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProd
     }
     return {
         
-            ...json,
         'code': json['code'],
         'name': json['name'],
         'kind': json['kind'],
@@ -92,7 +90,6 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerProd
 
     return {
         
-            ...value,
         'code': value['code'],
         'name': value['name'],
         'kind': value['kind'],

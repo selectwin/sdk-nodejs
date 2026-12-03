@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ValidateCoupon200ResponseDiscountAnyOf } from './ValidateCoupon200ResponseDiscountAnyOf';
-import {
-    ValidateCoupon200ResponseDiscountAnyOfFromJSON,
-    ValidateCoupon200ResponseDiscountAnyOfFromJSONTyped,
-    ValidateCoupon200ResponseDiscountAnyOfToJSON,
-    ValidateCoupon200ResponseDiscountAnyOfToJSONTyped,
-} from './ValidateCoupon200ResponseDiscountAnyOf';
-
 /**
- * The discount the coupon would apply; `null` when not valid.
+ * 
  * @export
  * @interface ValidateCoupon200ResponseDiscount
  */

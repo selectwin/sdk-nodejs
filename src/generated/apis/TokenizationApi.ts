@@ -16,15 +16,15 @@
 import * as runtime from '../runtime';
 import type {
   GetTokenizationConfig200Response,
-  ListCustomers403Response,
+  ListCustomers401Response,
   TokenizeBrowserCard201Response,
   TokenizeBrowserCardRequest,
 } from '../models/index';
 import {
     GetTokenizationConfig200ResponseFromJSON,
     GetTokenizationConfig200ResponseToJSON,
-    ListCustomers403ResponseFromJSON,
-    ListCustomers403ResponseToJSON,
+    ListCustomers401ResponseFromJSON,
+    ListCustomers401ResponseToJSON,
     TokenizeBrowserCard201ResponseFromJSON,
     TokenizeBrowserCard201ResponseToJSON,
     TokenizeBrowserCardRequestFromJSON,

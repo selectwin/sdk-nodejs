@@ -19,7 +19,6 @@ import { mapValues } from '../runtime';
  * @interface WebhookEventPayloadPayload
  */
 export interface WebhookEventPayloadPayload {
-    [key: string]: any | any;
     /**
      * Resource attached to the event.
      * @type {object}
@@ -46,7 +45,6 @@ export function WebhookEventPayloadPayloadFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-            ...json,
         'object': json['object'],
     };
 }
@@ -62,7 +60,6 @@ export function WebhookEventPayloadPayloadToJSONTyped(value?: WebhookEventPayloa
 
     return {
         
-            ...value,
         'object': value['object'],
     };
 }

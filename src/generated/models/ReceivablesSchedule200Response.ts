@@ -41,7 +41,6 @@ import {
  * @interface ReceivablesSchedule200Response
  */
 export interface ReceivablesSchedule200Response {
-    [key: string]: any | any;
     /**
      * The environment of the schedule: `live` or `sandbox`.
      * @type {string}
@@ -114,7 +113,6 @@ export function ReceivablesSchedule200ResponseFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-            ...json,
         'environment': json['environment'],
         'from': json['from'],
         'to': json['to'],
@@ -135,7 +133,6 @@ export function ReceivablesSchedule200ResponseToJSONTyped(value?: ReceivablesSch
 
     return {
         
-            ...value,
         'environment': value['environment'],
         'from': value['from'],
         'to': value['to'],

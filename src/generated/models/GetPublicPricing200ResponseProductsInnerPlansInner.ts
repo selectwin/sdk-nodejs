@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValue } from './GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValue';
+import {
+    GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValueFromJSON,
+    GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValueFromJSONTyped,
+    GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValueToJSON,
+    GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValueToJSONTyped,
+} from './GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValue';
 import type { GetPublicPricing200ResponseProductsInnerPlansInnerItemsInner } from './GetPublicPricing200ResponseProductsInnerPlansInnerItemsInner';
 import {
     GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerFromJSON,
@@ -34,7 +41,6 @@ import {
  * @interface GetPublicPricing200ResponseProductsInnerPlansInner
  */
 export interface GetPublicPricing200ResponseProductsInnerPlansInner {
-    [key: string]: any | any;
     /**
      * Plan code (stable identifier).
      * @type {string}
@@ -52,7 +58,7 @@ export interface GetPublicPricing200ResponseProductsInnerPlansInner {
      * @type {string}
      * @memberof GetPublicPricing200ResponseProductsInnerPlansInner
      */
-    description: string;
+    description: string | null;
     /**
      * The product's INITIAL plan: every account starts on it at sign-up.
      * @type {boolean}
@@ -85,10 +91,10 @@ export interface GetPublicPricing200ResponseProductsInnerPlansInner {
     meters: Array<GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner>;
     /**
      * Only the keys tier, maxUploadBytes, maxVideoDurationSec, monthlyDispatchQuota.
-     * @type {{ [key: string]: string; }}
+     * @type {{ [key: string]: GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValue; }}
      * @memberof GetPublicPricing200ResponseProductsInnerPlansInner
      */
-    features: { [key: string]: string; };
+    features: { [key: string]: GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValue; };
     /**
      * Bundle: one plan of each product it covers. Empty on the other plans.
      * @type {Array<GetPublicPricing200ResponseProductsInnerPlansInnerItemsInner>}
@@ -134,7 +140,6 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerFromJSONTyped(
     }
     return {
         
-            ...json,
         'code': json['code'],
         'name': json['name'],
         'description': json['description'],
@@ -143,7 +148,7 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerFromJSONTyped(
         'interval': json['interval'],
         'trialDays': json['trialDays'],
         'meters': ((json['meters'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerFromJSON)),
-        'features': json['features'],
+        'features': (mapValues(json['features'], GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValueFromJSON)),
         'items': ((json['items'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerFromJSON)),
     };
 }
@@ -159,7 +164,6 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerToJSONTyped(va
 
     return {
         
-            ...value,
         'code': value['code'],
         'name': value['name'],
         'description': value['description'],
@@ -168,7 +172,7 @@ export function GetPublicPricing200ResponseProductsInnerPlansInnerToJSONTyped(va
         'interval': value['interval'],
         'trialDays': value['trialDays'],
         'meters': ((value['meters'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerPlansInnerMetersInnerToJSON)),
-        'features': value['features'],
+        'features': (mapValues(value['features'], GetPublicPricing200ResponseProductsInnerPlansInnerFeaturesValueToJSON)),
         'items': ((value['items'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerToJSON)),
     };
 }

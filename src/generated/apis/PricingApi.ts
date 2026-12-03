@@ -16,13 +16,13 @@
 import * as runtime from '../runtime';
 import type {
   GetPublicPricing200Response,
-  ListCustomers403Response,
+  ListCustomers401Response,
 } from '../models/index';
 import {
     GetPublicPricing200ResponseFromJSON,
     GetPublicPricing200ResponseToJSON,
-    ListCustomers403ResponseFromJSON,
-    ListCustomers403ResponseToJSON,
+    ListCustomers401ResponseFromJSON,
+    ListCustomers401ResponseToJSON,
 } from '../models/index';
 
 export interface GetPublicPricingRequest {

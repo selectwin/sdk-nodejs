@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateProduct201ResponseVariantsInner } from './CreateProduct201ResponseVariantsInner';
+import type { ListProducts200ResponseDataInnerVariantsInner } from './ListProducts200ResponseDataInnerVariantsInner';
 import {
-    CreateProduct201ResponseVariantsInnerFromJSON,
-    CreateProduct201ResponseVariantsInnerFromJSONTyped,
-    CreateProduct201ResponseVariantsInnerToJSON,
-    CreateProduct201ResponseVariantsInnerToJSONTyped,
-} from './CreateProduct201ResponseVariantsInner';
-import type { ListSubAccounts200ResponsePage } from './ListSubAccounts200ResponsePage';
+    ListProducts200ResponseDataInnerVariantsInnerFromJSON,
+    ListProducts200ResponseDataInnerVariantsInnerFromJSONTyped,
+    ListProducts200ResponseDataInnerVariantsInnerToJSON,
+    ListProducts200ResponseDataInnerVariantsInnerToJSONTyped,
+} from './ListProducts200ResponseDataInnerVariantsInner';
+import type { ListCustomers200ResponsePage } from './ListCustomers200ResponsePage';
 import {
-    ListSubAccounts200ResponsePageFromJSON,
-    ListSubAccounts200ResponsePageFromJSONTyped,
-    ListSubAccounts200ResponsePageToJSON,
-    ListSubAccounts200ResponsePageToJSONTyped,
-} from './ListSubAccounts200ResponsePage';
+    ListCustomers200ResponsePageFromJSON,
+    ListCustomers200ResponsePageFromJSONTyped,
+    ListCustomers200ResponsePageToJSON,
+    ListCustomers200ResponsePageToJSONTyped,
+} from './ListCustomers200ResponsePage';
 
 /**
  * 
@@ -34,7 +34,6 @@ import {
  * @interface ListProductVariants200Response
  */
 export interface ListProductVariants200Response {
-    [key: string]: any | any;
     /**
      * Offset of the first item of this page, as requested.
      * @type {number}
@@ -55,10 +54,10 @@ export interface ListProductVariants200Response {
     total: number;
     /**
      * 
-     * @type {ListSubAccounts200ResponsePage}
+     * @type {ListCustomers200ResponsePage}
      * @memberof ListProductVariants200Response
      */
-    page: ListSubAccounts200ResponsePage;
+    page: ListCustomers200ResponsePage;
     /**
      * `true` when there are more items after this page.
      * @type {boolean}
@@ -67,10 +66,10 @@ export interface ListProductVariants200Response {
     hasMore: boolean;
     /**
      * The items of this page.
-     * @type {Array<CreateProduct201ResponseVariantsInner>}
+     * @type {Array<ListProducts200ResponseDataInnerVariantsInner>}
      * @memberof ListProductVariants200Response
      */
-    data: Array<CreateProduct201ResponseVariantsInner>;
+    data: Array<ListProducts200ResponseDataInnerVariantsInner>;
 }
 
 /**
@@ -96,13 +95,12 @@ export function ListProductVariants200ResponseFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-            ...json,
         'offset': json['offset'],
         'limit': json['limit'],
         'total': json['total'],
-        'page': ListSubAccounts200ResponsePageFromJSON(json['page']),
+        'page': ListCustomers200ResponsePageFromJSON(json['page']),
         'hasMore': json['hasMore'],
-        'data': ((json['data'] as Array<any>).map(CreateProduct201ResponseVariantsInnerFromJSON)),
+        'data': ((json['data'] as Array<any>).map(ListProducts200ResponseDataInnerVariantsInnerFromJSON)),
     };
 }
 
@@ -117,13 +115,12 @@ export function ListProductVariants200ResponseToJSONTyped(value?: ListProductVar
 
     return {
         
-            ...value,
         'offset': value['offset'],
         'limit': value['limit'],
         'total': value['total'],
-        'page': ListSubAccounts200ResponsePageToJSON(value['page']),
+        'page': ListCustomers200ResponsePageToJSON(value['page']),
         'hasMore': value['hasMore'],
-        'data': ((value['data'] as Array<any>).map(CreateProduct201ResponseVariantsInnerToJSON)),
+        'data': ((value['data'] as Array<any>).map(ListProducts200ResponseDataInnerVariantsInnerToJSON)),
     };
 }
 
