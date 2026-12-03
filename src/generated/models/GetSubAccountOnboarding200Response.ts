@@ -55,7 +55,7 @@ export interface GetSubAccountOnboarding200Response {
      */
     status: string;
     /**
-     * Until when the review answers; `null` outside a review.
+     * Until when the review answers; under review, it restarts when a refused document is sent again; `null` outside a review.
      * @type {string}
      * @memberof GetSubAccountOnboarding200Response
      */

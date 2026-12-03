@@ -82,6 +82,12 @@ export interface SubmitKycStep2RequestAnyOfOwner {
      * @memberof SubmitKycStep2RequestAnyOfOwner
      */
     nacionality?: string;
+    /**
+     * Whether the legal representative is a politically exposed person (PEP).
+     * @type {boolean}
+     * @memberof SubmitKycStep2RequestAnyOfOwner
+     */
+    isPoliticallyExposed?: boolean;
 }
 
 /**
@@ -114,6 +120,7 @@ export function SubmitKycStep2RequestAnyOfOwnerFromJSONTyped(json: any, ignoreDi
         'address': json['address'] == null ? undefined : SubmitKycStep2RequestAnyOfOwnerAddressFromJSON(json['address']),
         'position': json['position'] == null ? undefined : json['position'],
         'nacionality': json['nacionality'] == null ? undefined : json['nacionality'],
+        'isPoliticallyExposed': json['isPoliticallyExposed'] == null ? undefined : json['isPoliticallyExposed'],
     };
 }
 
@@ -136,6 +143,7 @@ export function SubmitKycStep2RequestAnyOfOwnerToJSONTyped(value?: SubmitKycStep
         'address': SubmitKycStep2RequestAnyOfOwnerAddressToJSON(value['address']),
         'position': value['position'],
         'nacionality': value['nacionality'],
+        'isPoliticallyExposed': value['isPoliticallyExposed'],
     };
 }
 

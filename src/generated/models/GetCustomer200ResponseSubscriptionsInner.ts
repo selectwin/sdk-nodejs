@@ -83,6 +83,13 @@ import {
     GetCustomer200ResponseSubscriptionsInnerCurrentCycleToJSON,
     GetCustomer200ResponseSubscriptionsInnerCurrentCycleToJSONTyped,
 } from './GetCustomer200ResponseSubscriptionsInnerCurrentCycle';
+import type { GetCustomer200ResponseSubscriptionsInnerPause } from './GetCustomer200ResponseSubscriptionsInnerPause';
+import {
+    GetCustomer200ResponseSubscriptionsInnerPauseFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerPauseFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerPauseToJSON,
+    GetCustomer200ResponseSubscriptionsInnerPauseToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerPause';
 import type { GetCustomer200ResponseSubscriptionsInnerRenewalTerms } from './GetCustomer200ResponseSubscriptionsInnerRenewalTerms';
 import {
     GetCustomer200ResponseSubscriptionsInnerRenewalTermsFromJSON,
@@ -186,6 +193,12 @@ export interface GetCustomer200ResponseSubscriptionsInner {
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
     cancellation: GetCustomer200ResponseSubscriptionsInnerCancellation;
+    /**
+     * 
+     * @type {GetCustomer200ResponseSubscriptionsInnerPause}
+     * @memberof GetCustomer200ResponseSubscriptionsInner
+     */
+    pause: GetCustomer200ResponseSubscriptionsInnerPause;
     /**
      * 
      * @type {GetCustomer200ResponseSubscriptionsInnerDiscount}
@@ -314,6 +327,7 @@ export function instanceOfGetCustomer200ResponseSubscriptionsInner(value: object
     if (!('billing' in value) || value['billing'] === undefined) return false;
     if (!('canceledAt' in value) || value['canceledAt'] === undefined) return false;
     if (!('cancellation' in value) || value['cancellation'] === undefined) return false;
+    if (!('pause' in value) || value['pause'] === undefined) return false;
     if (!('discount' in value) || value['discount'] === undefined) return false;
     if (!('discounts' in value) || value['discounts'] === undefined) return false;
     if (!('renewalTerms' in value) || value['renewalTerms'] === undefined) return false;
@@ -352,6 +366,7 @@ export function GetCustomer200ResponseSubscriptionsInnerFromJSONTyped(json: any,
         'billing': GetCustomer200ResponseSubscriptionsInnerBillingFromJSON(json['billing']),
         'canceledAt': json['canceledAt'],
         'cancellation': GetCustomer200ResponseSubscriptionsInnerCancellationFromJSON(json['cancellation']),
+        'pause': GetCustomer200ResponseSubscriptionsInnerPauseFromJSON(json['pause']),
         'discount': GetCustomer200ResponseSubscriptionsInnerDiscountFromJSON(json['discount']),
         'discounts': GetCustomer200ResponseSubscriptionsInnerDiscountsFromJSON(json['discounts']),
         'renewalTerms': GetCustomer200ResponseSubscriptionsInnerRenewalTermsFromJSON(json['renewalTerms']),
@@ -393,6 +408,7 @@ export function GetCustomer200ResponseSubscriptionsInnerToJSONTyped(value?: GetC
         'billing': GetCustomer200ResponseSubscriptionsInnerBillingToJSON(value['billing']),
         'canceledAt': value['canceledAt'],
         'cancellation': GetCustomer200ResponseSubscriptionsInnerCancellationToJSON(value['cancellation']),
+        'pause': GetCustomer200ResponseSubscriptionsInnerPauseToJSON(value['pause']),
         'discount': GetCustomer200ResponseSubscriptionsInnerDiscountToJSON(value['discount']),
         'discounts': GetCustomer200ResponseSubscriptionsInnerDiscountsToJSON(value['discounts']),
         'renewalTerms': GetCustomer200ResponseSubscriptionsInnerRenewalTermsToJSON(value['renewalTerms']),

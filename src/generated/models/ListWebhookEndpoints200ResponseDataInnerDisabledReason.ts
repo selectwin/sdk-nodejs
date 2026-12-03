@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * Who disabled it: `seller` (you), `circuitBreaker` (the automatic protection, after repeated failures), `staff`, or `appRevoked` (you revoked the access of the app that created it); `null` while enabled.
+ * Who disabled it: `seller` (you), `app` (the app that created it, through its own token), `circuitBreaker` (the automatic protection, after repeated failures), `staff`, or `appRevoked` (you revoked the access of the app that created it); `null` while enabled.
  * @export
  * @interface ListWebhookEndpoints200ResponseDataInnerDisabledReason
  */
