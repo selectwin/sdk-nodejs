@@ -19,33 +19,32 @@ import { mapValues } from '../runtime';
  * @interface RecordSubscriptionUsageRequest
  */
 export interface RecordSubscriptionUsageRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * O uso, na unidade do medidor.
      * @type {number}
      * @memberof RecordSubscriptionUsageRequest
      */
     quantity: number;
     /**
-     * 
+     * `increment` (padrão) soma ao uso do ciclo; `set` substitui.
      * @type {string}
      * @memberof RecordSubscriptionUsageRequest
      */
     action?: RecordSubscriptionUsageRequestActionEnum;
     /**
-     * 
+     * Quando o uso aconteceu (padrão agora) — decide em que ciclo ele cai.
      * @type {Date}
      * @memberof RecordSubscriptionUsageRequest
      */
     occurredAt?: Date;
     /**
-     * 
+     * A sua chave para este registro: reenviá-la não conta o uso duas vezes.
      * @type {string}
      * @memberof RecordSubscriptionUsageRequest
      */
     idempotencyKey?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof RecordSubscriptionUsageRequest
      */
@@ -81,7 +80,6 @@ export function RecordSubscriptionUsageRequestFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-            ...json,
         'quantity': json['quantity'],
         'action': json['action'] == null ? undefined : json['action'],
         'occurredAt': json['occurredAt'] == null ? undefined : (new Date(json['occurredAt'])),
@@ -101,7 +99,6 @@ export function RecordSubscriptionUsageRequestToJSONTyped(value?: RecordSubscrip
 
     return {
         
-            ...value,
         'quantity': value['quantity'],
         'action': value['action'],
         'occurredAt': value['occurredAt'] == null ? undefined : ((value['occurredAt']).toISOString()),

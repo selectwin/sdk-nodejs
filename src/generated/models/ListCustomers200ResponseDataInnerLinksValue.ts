@@ -14,26 +14,26 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Um link para uma operação relacionada.
  * @export
  * @interface ListCustomers200ResponseDataInnerLinksValue
  */
 export interface ListCustomers200ResponseDataInnerLinksValue {
     [key: string]: any | any;
     /**
-     * 
+     * URL absoluta da operação.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerLinksValue
      */
     href: string;
     /**
-     * 
+     * Método HTTP da operação.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerLinksValue
      */
     method: string;
     /**
-     * 
+     * O que a operação faz.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerLinksValue
      */

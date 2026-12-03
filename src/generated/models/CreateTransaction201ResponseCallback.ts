@@ -13,21 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateTransaction201ResponseCallbackAnyOf } from './CreateTransaction201ResponseCallbackAnyOf';
+import {
+    CreateTransaction201ResponseCallbackAnyOfFromJSON,
+    CreateTransaction201ResponseCallbackAnyOfFromJSONTyped,
+    CreateTransaction201ResponseCallbackAnyOfToJSON,
+    CreateTransaction201ResponseCallbackAnyOfToJSONTyped,
+} from './CreateTransaction201ResponseCallbackAnyOf';
+
 /**
- * 
+ * Webhook só desta cobrança; `null` quando não há.
  * @export
  * @interface CreateTransaction201ResponseCallback
  */
 export interface CreateTransaction201ResponseCallback {
-    [key: string]: any | any;
     /**
-     * 
+     * URL que recebe os webhooks desta cobrança.
      * @type {string}
      * @memberof CreateTransaction201ResponseCallback
      */
     webhookUrl: string;
     /**
-     * 
+     * Se o webhook próprio está ativo.
      * @type {boolean}
      * @memberof CreateTransaction201ResponseCallback
      */
@@ -53,7 +60,6 @@ export function CreateTransaction201ResponseCallbackFromJSONTyped(json: any, ign
     }
     return {
         
-            ...json,
         'webhookUrl': json['webhookUrl'],
         'active': json['active'],
     };
@@ -70,7 +76,6 @@ export function CreateTransaction201ResponseCallbackToJSONTyped(value?: CreateTr
 
     return {
         
-            ...value,
         'webhookUrl': value['webhookUrl'],
         'active': value['active'],
     };

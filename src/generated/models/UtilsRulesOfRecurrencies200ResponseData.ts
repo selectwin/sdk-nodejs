@@ -22,14 +22,14 @@ import {
 } from './UtilsRulesOfRecurrencies200ResponseDataFrequencyCount';
 
 /**
- * 
+ * As regras de recorrência que o catálogo e as assinaturas aceitam.
  * @export
  * @interface UtilsRulesOfRecurrencies200ResponseData
  */
 export interface UtilsRulesOfRecurrencies200ResponseData {
     [key: string]: any | any;
     /**
-     * 
+     * Unidades do intervalo de cobrança (`daily`, `weekly`, `monthly`, `yearly`).
      * @type {Array<string>}
      * @memberof UtilsRulesOfRecurrencies200ResponseData
      */
@@ -41,25 +41,25 @@ export interface UtilsRulesOfRecurrencies200ResponseData {
      */
     frequencyCount: UtilsRulesOfRecurrencies200ResponseDataFrequencyCount;
     /**
-     * 
+     * Tipos de preço (`oneTime`, `recurring`).
      * @type {Array<string>}
      * @memberof UtilsRulesOfRecurrencies200ResponseData
      */
     pricingTypes: Array<string>;
     /**
-     * 
+     * Esquemas de preço (`unit`, `tiered`, `package`).
      * @type {Array<string>}
      * @memberof UtilsRulesOfRecurrencies200ResponseData
      */
     pricingSchemas: Array<string>;
     /**
-     * 
+     * Tipos de cobrança (`prepaid`, `postpaid`, `exactday`).
      * @type {Array<string>}
      * @memberof UtilsRulesOfRecurrencies200ResponseData
      */
     billingTypes: Array<string>;
     /**
-     * 
+     * Unidades do intervalo de teste.
      * @type {Array<string>}
      * @memberof UtilsRulesOfRecurrencies200ResponseData
      */

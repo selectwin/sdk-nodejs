@@ -21,19 +21,19 @@ import { mapValues } from '../runtime';
 export interface UtilsCorporateDocumentCheck200ResponsePartnersInner {
     [key: string]: any | any;
     /**
-     * 
+     * Nome do sócio.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponsePartnersInner
      */
     name: string;
     /**
-     * 
+     * Qualificação do sócio.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponsePartnersInner
      */
     qualification: string;
     /**
-     * 
+     * Desde quando.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponsePartnersInner
      */

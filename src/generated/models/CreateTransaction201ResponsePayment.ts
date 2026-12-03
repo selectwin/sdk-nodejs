@@ -13,145 +13,178 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListTransactions200ResponseDataInnerInstallments } from './ListTransactions200ResponseDataInnerInstallments';
+import {
+    ListTransactions200ResponseDataInnerInstallmentsFromJSON,
+    ListTransactions200ResponseDataInnerInstallmentsFromJSONTyped,
+    ListTransactions200ResponseDataInnerInstallmentsToJSON,
+    ListTransactions200ResponseDataInnerInstallmentsToJSONTyped,
+} from './ListTransactions200ResponseDataInnerInstallments';
+import type { CreateTransaction201ResponsePaymentRefused } from './CreateTransaction201ResponsePaymentRefused';
+import {
+    CreateTransaction201ResponsePaymentRefusedFromJSON,
+    CreateTransaction201ResponsePaymentRefusedFromJSONTyped,
+    CreateTransaction201ResponsePaymentRefusedToJSON,
+    CreateTransaction201ResponsePaymentRefusedToJSONTyped,
+} from './CreateTransaction201ResponsePaymentRefused';
+
 /**
- * 
+ * Como a cobrança é paga: o código Pix, o boleto, o cartão usado, a recusa.
  * @export
  * @interface CreateTransaction201ResponsePayment
  */
 export interface CreateTransaction201ResponsePayment {
     [key: string]: any | any;
     /**
-     * 
+     * Sempre `selectwin`.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     provider: CreateTransaction201ResponsePaymentProviderEnum;
     /**
-     * 
+     * Versão do objeto de pagamento.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     version: CreateTransaction201ResponsePaymentVersionEnum;
     /**
      * 
-     * @type {any}
+     * @type {CreateTransaction201ResponsePaymentRefused}
      * @memberof CreateTransaction201ResponsePayment
      */
-    refused?: any | null;
+    refused: CreateTransaction201ResponsePaymentRefused;
     /**
-     * 
+     * Se o pagamento pode ser reutilizado (hoje sempre `false`).
      * @type {boolean}
      * @memberof CreateTransaction201ResponsePayment
      */
     reusable: boolean;
     /**
-     * 
+     * URL do boleto (PDF); `null` nos outros meios e até ser emitido.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     billetUrl: string;
     /**
-     * 
+     * Linha digitável do boleto.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     billetBarcode: string;
     /**
-     * 
+     * Número sequencial do boleto.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     billetSequence: string;
     /**
-     * 
+     * Número do documento do boleto.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     billetDocumentNumber: string;
     /**
-     * 
+     * Número de referência do boleto.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     billetReferenceNumber: string;
     /**
-     * 
+     * Código copia e cola do Pix (EMV); `null` até ser emitido.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     pixQrCodeEmv: string;
     /**
-     * 
+     * URL da imagem do QR code do Pix.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     pixQrCodeUrl: string;
     /**
-     * 
+     * NuPay: o link de aprovação no app do Nubank, para onde o comprador é enviado. `null` nos outros meios.
+     * @type {string}
+     * @memberof CreateTransaction201ResponsePayment
+     */
+    nupayPaymentUrl?: string;
+    /**
+     * Imagem do QR code do Pix (base64); `null` quando não disponível.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     pixQrCodeImage: string;
     /**
-     * 
+     * Número da cobrança no provedor de pagamento (NSU).
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     acquirerTransactionNumber: string;
     /**
-     * 
+     * Seis primeiros dígitos do cartão; `null` nos outros meios.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     cardFirstDigits: string;
     /**
-     * 
+     * Quatro últimos dígitos do cartão.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     cardLastDigits: string;
     /**
-     * 
+     * Bandeira do cartão.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     cardBrand: string;
     /**
-     * 
+     * Se o cartão foi salvo no cliente.
      * @type {boolean}
      * @memberof CreateTransaction201ResponsePayment
      */
     cardRegistered: boolean;
     /**
-     * 
-     * @type {number}
+     * Id público (`card_…`) do cartão que esta cobrança usou, quando ficou salvo no cliente — o mesmo que `GET /v1/cards` lista. Use-o para cobrar renovações com `payment.card.id`. `null` sem cartão.
+     * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
-    installments: number;
+    cardId: string;
     /**
      * 
+     * @type {ListTransactions200ResponseDataInnerInstallments}
+     * @memberof CreateTransaction201ResponsePayment
+     */
+    installments: ListTransactions200ResponseDataInnerInstallments;
+    /**
+     * Quando o Pix ou o boleto expira; `null` em cartão.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     expirationDate: string;
     /**
-     * 
+     * Quando a cobrança foi paga; `null` até lá.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     paidAt: string;
     /**
-     * 
+     * Se um novo Pix/boleto pode ser emitido para esta cobrança (`true` nesses meios).
      * @type {boolean}
      * @memberof CreateTransaction201ResponsePayment
      */
     allowRenewPayment: boolean;
     /**
-     * 
+     * URL do comprovante hospedado desta cobrança (`{host}/r/…`), no seu domínio de checkout em que a venda foi feita (senão o seu domínio de checkout pronto; o domínio da plataforma só quando a sua loja não tem nenhum). `null` na resposta da criação — preenchido na leitura e nos webhooks.
      * @type {string}
      * @memberof CreateTransaction201ResponsePayment
      */
     invoiceLink: string;
+    /**
+     * O mesmo comprovante, como caminho (`/r/{env}/{token}`) para renderizar no seu próprio domínio. `null` só quando o comprovante não pode ser assinado, e na resposta da criação.
+     * @type {string}
+     * @memberof CreateTransaction201ResponsePayment
+     */
+    invoicePathLink: string;
 }
 
 
@@ -178,6 +211,7 @@ export type CreateTransaction201ResponsePaymentVersionEnum = typeof CreateTransa
 export function instanceOfCreateTransaction201ResponsePayment(value: object): value is CreateTransaction201ResponsePayment {
     if (!('provider' in value) || value['provider'] === undefined) return false;
     if (!('version' in value) || value['version'] === undefined) return false;
+    if (!('refused' in value) || value['refused'] === undefined) return false;
     if (!('reusable' in value) || value['reusable'] === undefined) return false;
     if (!('billetUrl' in value) || value['billetUrl'] === undefined) return false;
     if (!('billetBarcode' in value) || value['billetBarcode'] === undefined) return false;
@@ -192,11 +226,13 @@ export function instanceOfCreateTransaction201ResponsePayment(value: object): va
     if (!('cardLastDigits' in value) || value['cardLastDigits'] === undefined) return false;
     if (!('cardBrand' in value) || value['cardBrand'] === undefined) return false;
     if (!('cardRegistered' in value) || value['cardRegistered'] === undefined) return false;
+    if (!('cardId' in value) || value['cardId'] === undefined) return false;
     if (!('installments' in value) || value['installments'] === undefined) return false;
     if (!('expirationDate' in value) || value['expirationDate'] === undefined) return false;
     if (!('paidAt' in value) || value['paidAt'] === undefined) return false;
     if (!('allowRenewPayment' in value) || value['allowRenewPayment'] === undefined) return false;
     if (!('invoiceLink' in value) || value['invoiceLink'] === undefined) return false;
+    if (!('invoicePathLink' in value) || value['invoicePathLink'] === undefined) return false;
     return true;
 }
 
@@ -213,7 +249,7 @@ export function CreateTransaction201ResponsePaymentFromJSONTyped(json: any, igno
             ...json,
         'provider': json['provider'],
         'version': json['version'],
-        'refused': json['refused'] == null ? undefined : json['refused'],
+        'refused': CreateTransaction201ResponsePaymentRefusedFromJSON(json['refused']),
         'reusable': json['reusable'],
         'billetUrl': json['billetUrl'],
         'billetBarcode': json['billetBarcode'],
@@ -222,17 +258,20 @@ export function CreateTransaction201ResponsePaymentFromJSONTyped(json: any, igno
         'billetReferenceNumber': json['billetReferenceNumber'],
         'pixQrCodeEmv': json['pixQrCodeEmv'],
         'pixQrCodeUrl': json['pixQrCodeUrl'],
+        'nupayPaymentUrl': json['nupayPaymentUrl'] == null ? undefined : json['nupayPaymentUrl'],
         'pixQrCodeImage': json['pixQrCodeImage'],
         'acquirerTransactionNumber': json['acquirerTransactionNumber'],
         'cardFirstDigits': json['cardFirstDigits'],
         'cardLastDigits': json['cardLastDigits'],
         'cardBrand': json['cardBrand'],
         'cardRegistered': json['cardRegistered'],
-        'installments': json['installments'],
+        'cardId': json['cardId'],
+        'installments': ListTransactions200ResponseDataInnerInstallmentsFromJSON(json['installments']),
         'expirationDate': json['expirationDate'],
         'paidAt': json['paidAt'],
         'allowRenewPayment': json['allowRenewPayment'],
         'invoiceLink': json['invoiceLink'],
+        'invoicePathLink': json['invoicePathLink'],
     };
 }
 
@@ -250,7 +289,7 @@ export function CreateTransaction201ResponsePaymentToJSONTyped(value?: CreateTra
             ...value,
         'provider': value['provider'],
         'version': value['version'],
-        'refused': value['refused'],
+        'refused': CreateTransaction201ResponsePaymentRefusedToJSON(value['refused']),
         'reusable': value['reusable'],
         'billetUrl': value['billetUrl'],
         'billetBarcode': value['billetBarcode'],
@@ -259,17 +298,20 @@ export function CreateTransaction201ResponsePaymentToJSONTyped(value?: CreateTra
         'billetReferenceNumber': value['billetReferenceNumber'],
         'pixQrCodeEmv': value['pixQrCodeEmv'],
         'pixQrCodeUrl': value['pixQrCodeUrl'],
+        'nupayPaymentUrl': value['nupayPaymentUrl'],
         'pixQrCodeImage': value['pixQrCodeImage'],
         'acquirerTransactionNumber': value['acquirerTransactionNumber'],
         'cardFirstDigits': value['cardFirstDigits'],
         'cardLastDigits': value['cardLastDigits'],
         'cardBrand': value['cardBrand'],
         'cardRegistered': value['cardRegistered'],
-        'installments': value['installments'],
+        'cardId': value['cardId'],
+        'installments': ListTransactions200ResponseDataInnerInstallmentsToJSON(value['installments']),
         'expirationDate': value['expirationDate'],
         'paidAt': value['paidAt'],
         'allowRenewPayment': value['allowRenewPayment'],
         'invoiceLink': value['invoiceLink'],
+        'invoicePathLink': value['invoicePathLink'],
     };
 }
 

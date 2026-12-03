@@ -22,20 +22,19 @@ import {
 } from './CreateTransactionRequestPaymentPixBillingInstructions';
 
 /**
- * 
+ * Opções do Pix.
  * @export
  * @interface CreateTransactionRequestPaymentPix
  */
 export interface CreateTransactionRequestPaymentPix {
-    [key: string]: any | any;
     /**
-     * 
+     * Por quanto tempo o QR code fica pagável, em minutos (padrão das configurações da sua conta).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPix
      */
     expiresInMinutes?: number;
     /**
-     * 
+     * Presente = um Pix com vencimento (vence em tantos dias, como um boleto) no lugar do QR code imediato.
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPix
      */
@@ -65,7 +64,6 @@ export function CreateTransactionRequestPaymentPixFromJSONTyped(json: any, ignor
     }
     return {
         
-            ...json,
         'expiresInMinutes': json['expiresInMinutes'] == null ? undefined : json['expiresInMinutes'],
         'expiresInDays': json['expiresInDays'] == null ? undefined : json['expiresInDays'],
         'billingInstructions': json['billingInstructions'] == null ? undefined : CreateTransactionRequestPaymentPixBillingInstructionsFromJSON(json['billingInstructions']),
@@ -83,7 +81,6 @@ export function CreateTransactionRequestPaymentPixToJSONTyped(value?: CreateTran
 
     return {
         
-            ...value,
         'expiresInMinutes': value['expiresInMinutes'],
         'expiresInDays': value['expiresInDays'],
         'billingInstructions': CreateTransactionRequestPaymentPixBillingInstructionsToJSON(value['billingInstructions']),

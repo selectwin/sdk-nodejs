@@ -13,33 +13,40 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListCustomers200ResponseDataInnerTelephoneAnyOf } from './ListCustomers200ResponseDataInnerTelephoneAnyOf';
+import {
+    ListCustomers200ResponseDataInnerTelephoneAnyOfFromJSON,
+    ListCustomers200ResponseDataInnerTelephoneAnyOfFromJSONTyped,
+    ListCustomers200ResponseDataInnerTelephoneAnyOfToJSON,
+    ListCustomers200ResponseDataInnerTelephoneAnyOfToJSONTyped,
+} from './ListCustomers200ResponseDataInnerTelephoneAnyOf';
+
 /**
- * 
+ * Telefone do comprador, em partes; `null` quando não há.
  * @export
  * @interface ListCustomers200ResponseDataInnerTelephone
  */
 export interface ListCustomers200ResponseDataInnerTelephone {
-    [key: string]: any | any;
     /**
-     * 
+     * Código do país.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerTelephone
      */
     countryCode: string;
     /**
-     * 
+     * DDD.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerTelephone
      */
     areaCode: string;
     /**
-     * 
+     * Número local.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerTelephone
      */
     number: string;
     /**
-     * 
+     * O número inteiro com código do país e DDD.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerTelephone
      */
@@ -67,7 +74,6 @@ export function ListCustomers200ResponseDataInnerTelephoneFromJSONTyped(json: an
     }
     return {
         
-            ...json,
         'countryCode': json['countryCode'],
         'areaCode': json['areaCode'],
         'number': json['number'],
@@ -86,7 +92,6 @@ export function ListCustomers200ResponseDataInnerTelephoneToJSONTyped(value?: Li
 
     return {
         
-            ...value,
         'countryCode': value['countryCode'],
         'areaCode': value['areaCode'],
         'number': value['number'],

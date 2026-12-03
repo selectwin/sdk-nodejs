@@ -47,6 +47,12 @@ export interface WebhookEventPayload {
      */
     source: string;
     /**
+     * Só nos eventos que uma plataforma de marketplace recebe de uma SUB-CONTA dela: o `id` (`bus_…`) da sub-conta a que o evento pertence. Ausente nos eventos da própria conta.
+     * @type {string}
+     * @memberof WebhookEventPayload
+     */
+    account?: string;
+    /**
      * 
      * @type {WebhookEventPayloadPayload}
      * @memberof WebhookEventPayload
@@ -100,6 +106,7 @@ export function WebhookEventPayloadFromJSONTyped(json: any, ignoreDiscriminator:
         'id': json['id'],
         'type': json['type'],
         'source': json['source'],
+        'account': json['account'] == null ? undefined : json['account'],
         'payload': WebhookEventPayloadPayloadFromJSON(json['payload']),
         'createdAt': (new Date(json['createdAt'])),
         'updatedAt': (new Date(json['updatedAt'])),
@@ -122,6 +129,7 @@ export function WebhookEventPayloadToJSONTyped(value?: WebhookEventPayload | nul
         'id': value['id'],
         'type': value['type'],
         'source': value['source'],
+        'account': value['account'],
         'payload': WebhookEventPayloadPayloadToJSON(value['payload']),
         'createdAt': ((value['createdAt']).toISOString()),
         'updatedAt': ((value['updatedAt']).toISOString()),

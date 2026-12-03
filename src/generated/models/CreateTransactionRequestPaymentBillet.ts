@@ -22,14 +22,13 @@ import {
 } from './CreateTransactionRequestPaymentBilletBillingInstructions';
 
 /**
- * 
+ * Opções do boleto.
  * @export
  * @interface CreateTransactionRequestPaymentBillet
  */
 export interface CreateTransactionRequestPaymentBillet {
-    [key: string]: any | any;
     /**
-     * 
+     * Dias até o vencimento do boleto (padrão das configurações da sua conta).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentBillet
      */
@@ -59,7 +58,6 @@ export function CreateTransactionRequestPaymentBilletFromJSONTyped(json: any, ig
     }
     return {
         
-            ...json,
         'expiresInDays': json['expiresInDays'] == null ? undefined : json['expiresInDays'],
         'billingInstructions': json['billingInstructions'] == null ? undefined : CreateTransactionRequestPaymentBilletBillingInstructionsFromJSON(json['billingInstructions']),
     };
@@ -76,7 +74,6 @@ export function CreateTransactionRequestPaymentBilletToJSONTyped(value?: CreateT
 
     return {
         
-            ...value,
         'expiresInDays': value['expiresInDays'],
         'billingInstructions': CreateTransactionRequestPaymentBilletBillingInstructionsToJSON(value['billingInstructions']),
     };

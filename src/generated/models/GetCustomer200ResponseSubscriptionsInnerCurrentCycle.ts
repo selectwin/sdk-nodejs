@@ -13,63 +13,70 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOf } from './GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOf';
+import {
+    GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOfFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOfFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOfToJSON,
+    GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOfToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerCurrentCycleAnyOf';
+
 /**
- * 
+ * O ciclo de cobrança atual; `null` quando não há.
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerCurrentCycle
  */
 export interface GetCustomer200ResponseSubscriptionsInnerCurrentCycle {
-    [key: string]: any | any;
     /**
-     * Public identifier (scy_/cycle_…)
+     * Identificador público (scy_/cycle_…)
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
     id: string;
     /**
-     * 
+     * Número do ciclo (1 = o primeiro).
      * @type {number}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
     cycle: number;
     /**
-     * 
+     * Status do ciclo: `scheduled`, `processing`, `paid`, `failed` ou `canceled`.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
     status: string;
     /**
-     * 
+     * Quando o ciclo começa.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
     startDate: string;
     /**
-     * 
+     * Quando o ciclo termina; `null` enquanto aberto.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
     endDate: string;
     /**
-     * 
+     * Quando o ciclo é cobrado (ou vence).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
     dueDate: string;
     /**
-     * 
+     * Quando o ciclo foi cobrado; `null` até lá.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
     billedAt: string;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
     updatedAt: string;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCurrentCycle
      */
@@ -102,7 +109,6 @@ export function GetCustomer200ResponseSubscriptionsInnerCurrentCycleFromJSONType
     }
     return {
         
-            ...json,
         'id': json['id'],
         'cycle': json['cycle'],
         'status': json['status'],
@@ -126,7 +132,6 @@ export function GetCustomer200ResponseSubscriptionsInnerCurrentCycleToJSONTyped(
 
     return {
         
-            ...value,
         'id': value['id'],
         'cycle': value['cycle'],
         'status': value['status'],

@@ -15,15 +15,17 @@
 
 import * as runtime from '../runtime';
 import type {
+  CreateProduct201Response,
   CreateProductRequest,
   DeleteProduct200Response,
   ListCustomers403Response,
   ListCustomersDaterangeParameter,
   ListProducts200Response,
-  ListProducts200ResponseDataInner,
   UpdateProductPutRequest,
 } from '../models/index';
 import {
+    CreateProduct201ResponseFromJSON,
+    CreateProduct201ResponseToJSON,
     CreateProductRequestFromJSON,
     CreateProductRequestToJSON,
     DeleteProduct200ResponseFromJSON,
@@ -34,22 +36,23 @@ import {
     ListCustomersDaterangeParameterToJSON,
     ListProducts200ResponseFromJSON,
     ListProducts200ResponseToJSON,
-    ListProducts200ResponseDataInnerFromJSON,
-    ListProducts200ResponseDataInnerToJSON,
     UpdateProductPutRequestFromJSON,
     UpdateProductPutRequestToJSON,
 } from '../models/index';
 
 export interface CreateProductOperationRequest {
     createProductRequest: CreateProductRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteProductRequest {
     productId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetProductRequest {
     productId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListProductsRequest {
@@ -68,16 +71,19 @@ export interface ListProductsRequest {
     category?: string;
     enabled?: boolean;
     externalreference?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateProductRequest {
     productId: string;
     updateProductPutRequest: UpdateProductPutRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateProductPutOperationRequest {
     productId: string;
     updateProductPutRequest: UpdateProductPutRequest;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -86,9 +92,9 @@ export interface UpdateProductPutOperationRequest {
 export class ProductsApi extends runtime.BaseAPI {
 
     /**
-     * Create a product
+     * Cria um produto
      */
-    async createProductRaw(requestParameters: CreateProductOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInner>> {
+    async createProductRaw(requestParameters: CreateProductOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201Response>> {
         if (requestParameters['createProductRequest'] == null) {
             throw new runtime.RequiredError(
                 'createProductRequest',
@@ -101,6 +107,10 @@ export class ProductsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -122,19 +132,19 @@ export class ProductsApi extends runtime.BaseAPI {
             body: CreateProductRequestToJSON(requestParameters['createProductRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Create a product
+     * Cria um produto
      */
-    async createProduct(requestParameters: CreateProductOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInner> {
+    async createProduct(requestParameters: CreateProductOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201Response> {
         const response = await this.createProductRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Delete a product
+     * Exclui um produto
      */
     async deleteProductRaw(requestParameters: DeleteProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteProduct200Response>> {
         if (requestParameters['productId'] == null) {
@@ -147,6 +157,10 @@ export class ProductsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -171,7 +185,7 @@ export class ProductsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a product
+     * Exclui um produto
      */
     async deleteProduct(requestParameters: DeleteProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteProduct200Response> {
         const response = await this.deleteProductRaw(requestParameters, initOverrides);
@@ -179,9 +193,9 @@ export class ProductsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a product
+     * Consulta um produto
      */
-    async getProductRaw(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInner>> {
+    async getProductRaw(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201Response>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -192,6 +206,10 @@ export class ProductsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -212,19 +230,19 @@ export class ProductsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Retrieve a product
+     * Consulta um produto
      */
-    async getProduct(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInner> {
+    async getProduct(requestParameters: GetProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201Response> {
         const response = await this.getProductRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * List products
+     * Lista os produtos
      */
     async listProductsRaw(requestParameters: ListProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200Response>> {
         const queryParameters: any = {};
@@ -291,6 +309,10 @@ export class ProductsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -314,7 +336,7 @@ export class ProductsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List products
+     * Lista os produtos
      */
     async listProducts(requestParameters: ListProductsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200Response> {
         const response = await this.listProductsRaw(requestParameters, initOverrides);
@@ -322,9 +344,9 @@ export class ProductsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a product
+     * Atualiza um produto
      */
-    async updateProductRaw(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInner>> {
+    async updateProductRaw(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201Response>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -344,6 +366,10 @@ export class ProductsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -365,21 +391,21 @@ export class ProductsApi extends runtime.BaseAPI {
             body: UpdateProductPutRequestToJSON(requestParameters['updateProductPutRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Update a product
+     * Atualiza um produto
      */
-    async updateProduct(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInner> {
+    async updateProduct(requestParameters: UpdateProductRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201Response> {
         const response = await this.updateProductRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Update a product
+     * Atualiza um produto
      */
-    async updateProductPutRaw(requestParameters: UpdateProductPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInner>> {
+    async updateProductPutRaw(requestParameters: UpdateProductPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201Response>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -399,6 +425,10 @@ export class ProductsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -420,13 +450,13 @@ export class ProductsApi extends runtime.BaseAPI {
             body: UpdateProductPutRequestToJSON(requestParameters['updateProductPutRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Update a product
+     * Atualiza um produto
      */
-    async updateProductPut(requestParameters: UpdateProductPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInner> {
+    async updateProductPut(requestParameters: UpdateProductPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201Response> {
         const response = await this.updateProductPutRaw(requestParameters, initOverrides);
         return await response.value();
     }

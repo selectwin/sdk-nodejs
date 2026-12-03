@@ -13,6 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs } from './ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs';
+import {
+    ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsFromJSON,
+    ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsFromJSONTyped,
+    ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsToJSON,
+    ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsToJSONTyped,
+} from './ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs';
+import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
+import {
+    ListCustomers200ResponseDataInnerMetadataFromJSON,
+    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
+    ListCustomers200ResponseDataInnerMetadataToJSON,
+    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
+} from './ListCustomers200ResponseDataInnerMetadata';
+import type { ListCheckoutPaymentLinks200ResponseDataInnerDiscounts } from './ListCheckoutPaymentLinks200ResponseDataInnerDiscounts';
+import {
+    ListCheckoutPaymentLinks200ResponseDataInnerDiscountsFromJSON,
+    ListCheckoutPaymentLinks200ResponseDataInnerDiscountsFromJSONTyped,
+    ListCheckoutPaymentLinks200ResponseDataInnerDiscountsToJSON,
+    ListCheckoutPaymentLinks200ResponseDataInnerDiscountsToJSONTyped,
+} from './ListCheckoutPaymentLinks200ResponseDataInnerDiscounts';
+
 /**
  * 
  * @export
@@ -21,121 +43,121 @@ import { mapValues } from '../runtime';
 export interface ListCheckoutPaymentLinks200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Public identifier (link_…)
+     * Identificador público (link_…)
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     id: string;
     /**
-     * 
+     * Nome do link.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     name: string;
     /**
-     * 
+     * Tipo do link (histórico; sempre o tipo persistido).
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     type: string;
     /**
-     * 
+     * Se o link abre.
      * @type {boolean}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     enabled: boolean;
     /**
-     * 
+     * O id público de acesso na URL.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     accessId: string;
     /**
-     * 
+     * A assinatura da URL.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     signature: string;
     /**
-     * 
+     * A URL para compartilhar com os compradores.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     accessFullUrl: string;
     /**
-     * 
+     * A sessão de checkout ligada ao link, quando há.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     sessionId: string;
     /**
-     * 
+     * Se o comprador pode mudar as quantidades.
      * @type {boolean}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     editable: boolean;
     /**
-     * 
+     * O carrinho fixo do link.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     items: Array<{ [key: string]: any; }>;
     /**
      * 
-     * @type {Array<any>}
+     * @type {ListCheckoutPaymentLinks200ResponseDataInnerDiscounts}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
-    discounts: Array<any>;
+    discounts: ListCheckoutPaymentLinks200ResponseDataInnerDiscounts;
     /**
      * 
-     * @type {Array<{ [key: string]: any; }>}
+     * @type {ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
-    customInputs: Array<{ [key: string]: any; }>;
+    customInputs: ListCheckoutPaymentLinks200ResponseDataInnerCustomInputs;
     /**
-     * 
+     * Quando o link deixa de abrir; `null` = nunca.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     expiresAt: string;
     /**
-     * 
+     * Quando o link passa a abrir; `null` = já abre.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     availableAt: string;
     /**
-     * 
+     * O template de checkout; `null` = o checkout padrão.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     templateId: string;
     /**
-     * 
+     * A integração a que uma venda pelo link pertence; `null` quando não há.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     integrationId: string;
     /**
-     * 
+     * O host em que a URL é montada; `null` = a escolha automática.
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     domainId: string;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {ListCustomers200ResponseDataInnerMetadata}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
-    metadata: { [key: string]: any; };
+    metadata: ListCustomers200ResponseDataInnerMetadata;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
     createdAt: string;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof ListCheckoutPaymentLinks200ResponseDataInner
      */
@@ -190,14 +212,14 @@ export function ListCheckoutPaymentLinks200ResponseDataInnerFromJSONTyped(json: 
         'sessionId': json['sessionId'],
         'editable': json['editable'],
         'items': json['items'],
-        'discounts': json['discounts'],
-        'customInputs': json['customInputs'],
+        'discounts': ListCheckoutPaymentLinks200ResponseDataInnerDiscountsFromJSON(json['discounts']),
+        'customInputs': ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsFromJSON(json['customInputs']),
         'expiresAt': json['expiresAt'],
         'availableAt': json['availableAt'],
         'templateId': json['templateId'],
         'integrationId': json['integrationId'],
         'domainId': json['domainId'],
-        'metadata': json['metadata'],
+        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
     };
@@ -225,14 +247,14 @@ export function ListCheckoutPaymentLinks200ResponseDataInnerToJSONTyped(value?: 
         'sessionId': value['sessionId'],
         'editable': value['editable'],
         'items': value['items'],
-        'discounts': value['discounts'],
-        'customInputs': value['customInputs'],
+        'discounts': ListCheckoutPaymentLinks200ResponseDataInnerDiscountsToJSON(value['discounts']),
+        'customInputs': ListCheckoutPaymentLinks200ResponseDataInnerCustomInputsToJSON(value['customInputs']),
         'expiresAt': value['expiresAt'],
         'availableAt': value['availableAt'],
         'templateId': value['templateId'],
         'integrationId': value['integrationId'],
         'domainId': value['domainId'],
-        'metadata': value['metadata'],
+        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
     };

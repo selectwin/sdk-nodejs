@@ -25,6 +25,7 @@ import type {
   UtilsRulesOfRecurrencies200Response,
   UtilsTypesOfBankAccounts200Response,
   UtilsTypesOfRefund200Response,
+  UtilsTypesOfWebhooks200Response,
 } from '../models/index';
 import {
     ListCustomers403ResponseFromJSON,
@@ -47,6 +48,8 @@ import {
     UtilsTypesOfBankAccounts200ResponseToJSON,
     UtilsTypesOfRefund200ResponseFromJSON,
     UtilsTypesOfRefund200ResponseToJSON,
+    UtilsTypesOfWebhooks200ResponseFromJSON,
+    UtilsTypesOfWebhooks200ResponseToJSON,
 } from '../models/index';
 
 export interface UtilsCardBinValidationRequest {
@@ -69,7 +72,7 @@ export interface UtilsPostcodeValidationRequest {
 export class UtilsApi extends runtime.BaseAPI {
 
     /**
-     * Detect a card brand from its BIN
+     * Detecta a bandeira de um cartão pelo BIN
      */
     async utilsCardBinValidationRaw(requestParameters: UtilsCardBinValidationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsCardBinValidation200Response>> {
         if (requestParameters['numbering'] == null) {
@@ -114,7 +117,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Detect a card brand from its BIN
+     * Detecta a bandeira de um cartão pelo BIN
      */
     async utilsCardBinValidation(requestParameters: UtilsCardBinValidationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsCardBinValidation200Response> {
         const response = await this.utilsCardBinValidationRaw(requestParameters, initOverrides);
@@ -122,7 +125,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List company categories
+     * Lista as categorias de empresa
      */
     async utilsCompanyTypesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsCompanyTypes200Response>> {
         const queryParameters: any = {};
@@ -152,7 +155,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List company categories
+     * Lista as categorias de empresa
      */
     async utilsCompanyTypes(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsCompanyTypes200Response> {
         const response = await this.utilsCompanyTypesRaw(initOverrides);
@@ -160,7 +163,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Validate a CPF/CNPJ (checksum) and, for a CNPJ, enrich it with the company registration
+     * Valida um CPF/CNPJ (dígitos verificadores) e, para um CNPJ, enriquece com o cadastro da empresa
      */
     async utilsCorporateDocumentCheckRaw(requestParameters: UtilsCorporateDocumentCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsCorporateDocumentCheck200Response>> {
         if (requestParameters['document'] == null) {
@@ -201,7 +204,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Validate a CPF/CNPJ (checksum) and, for a CNPJ, enrich it with the company registration
+     * Valida um CPF/CNPJ (dígitos verificadores) e, para um CNPJ, enriquece com o cadastro da empresa
      */
     async utilsCorporateDocumentCheck(requestParameters: UtilsCorporateDocumentCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsCorporateDocumentCheck200Response> {
         const response = await this.utilsCorporateDocumentCheckRaw(requestParameters, initOverrides);
@@ -209,7 +212,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * API capabilities (currencies, payment methods, document types)
+     * Capacidades da API (moedas, meios de pagamento, tipos de documento)
      */
     async utilsMetadataRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsMetadata200Response>> {
         const queryParameters: any = {};
@@ -239,7 +242,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * API capabilities (currencies, payment methods, document types)
+     * Capacidades da API (moedas, meios de pagamento, tipos de documento)
      */
     async utilsMetadata(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsMetadata200Response> {
         const response = await this.utilsMetadataRaw(initOverrides);
@@ -247,7 +250,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Validate a postal code (BR CEP format)
+     * Valida um CEP (formato brasileiro)
      */
     async utilsPostcodeValidationRaw(requestParameters: UtilsPostcodeValidationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsPostcodeValidation200Response>> {
         if (requestParameters['postcode'] == null) {
@@ -292,7 +295,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Validate a postal code (BR CEP format)
+     * Valida um CEP (formato brasileiro)
      */
     async utilsPostcodeValidation(requestParameters: UtilsPostcodeValidationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsPostcodeValidation200Response> {
         const response = await this.utilsPostcodeValidationRaw(requestParameters, initOverrides);
@@ -300,7 +303,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the user role catalog
+     * Lista o catálogo de papéis de usuário
      */
     async utilsRolesOfUserRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsRolesOfUser200Response>> {
         const queryParameters: any = {};
@@ -330,7 +333,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the user role catalog
+     * Lista o catálogo de papéis de usuário
      */
     async utilsRolesOfUser(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsRolesOfUser200Response> {
         const response = await this.utilsRolesOfUserRaw(initOverrides);
@@ -338,7 +341,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Supported subscription/pricing recurrence rules
+     * Regras de recorrência suportadas (assinaturas/preços)
      */
     async utilsRulesOfRecurrenciesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsRulesOfRecurrencies200Response>> {
         const queryParameters: any = {};
@@ -368,7 +371,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Supported subscription/pricing recurrence rules
+     * Regras de recorrência suportadas (assinaturas/preços)
      */
     async utilsRulesOfRecurrencies(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsRulesOfRecurrencies200Response> {
         const response = await this.utilsRulesOfRecurrenciesRaw(initOverrides);
@@ -376,7 +379,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List supported banks
+     * Lista os bancos suportados
      */
     async utilsTypesOfBankAccountsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsTypesOfBankAccounts200Response>> {
         const queryParameters: any = {};
@@ -406,7 +409,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List supported banks
+     * Lista os bancos suportados
      */
     async utilsTypesOfBankAccounts(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsTypesOfBankAccounts200Response> {
         const response = await this.utilsTypesOfBankAccountsRaw(initOverrides);
@@ -414,7 +417,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List company categories
+     * Lista as categorias de empresa
      */
     async utilsTypesOfCompanyRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsCompanyTypes200Response>> {
         const queryParameters: any = {};
@@ -444,7 +447,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List company categories
+     * Lista as categorias de empresa
      */
     async utilsTypesOfCompany(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsCompanyTypes200Response> {
         const response = await this.utilsTypesOfCompanyRaw(initOverrides);
@@ -452,7 +455,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List refund categories
+     * Lista as categorias de estorno
      */
     async utilsTypesOfRefundRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsTypesOfRefund200Response>> {
         const queryParameters: any = {};
@@ -482,7 +485,7 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List refund categories
+     * Lista as categorias de estorno
      */
     async utilsTypesOfRefund(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsTypesOfRefund200Response> {
         const response = await this.utilsTypesOfRefundRaw(initOverrides);
@@ -490,9 +493,9 @@ export class UtilsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the available webhook event types
+     * Lista os tipos de evento de webhook disponíveis
      */
-    async utilsTypesOfWebhooksRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsRolesOfUser200Response>> {
+    async utilsTypesOfWebhooksRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UtilsTypesOfWebhooks200Response>> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -516,13 +519,13 @@ export class UtilsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => UtilsRolesOfUser200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => UtilsTypesOfWebhooks200ResponseFromJSON(jsonValue));
     }
 
     /**
-     * List the available webhook event types
+     * Lista os tipos de evento de webhook disponíveis
      */
-    async utilsTypesOfWebhooks(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsRolesOfUser200Response> {
+    async utilsTypesOfWebhooks(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UtilsTypesOfWebhooks200Response> {
         const response = await this.utilsTypesOfWebhooksRaw(initOverrides);
         return await response.value();
     }

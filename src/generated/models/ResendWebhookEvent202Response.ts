@@ -21,13 +21,13 @@ import { mapValues } from '../runtime';
 export interface ResendWebhookEvent202Response {
     [key: string]: any | any;
     /**
-     * 
+     * Sempre `true`: o pedido foi aceito; a entrega acontece em segundo plano.
      * @type {boolean}
      * @memberof ResendWebhookEvent202Response
      */
     accepted: ResendWebhookEvent202ResponseAcceptedEnum;
     /**
-     * 
+     * Id público do evento ou da entrega que será enviada.
      * @type {string}
      * @memberof ResendWebhookEvent202Response
      */

@@ -13,21 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseSubscriptionsInnerCallbackAnyOf } from './GetCustomer200ResponseSubscriptionsInnerCallbackAnyOf';
+import {
+    GetCustomer200ResponseSubscriptionsInnerCallbackAnyOfFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerCallbackAnyOfFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerCallbackAnyOfToJSON,
+    GetCustomer200ResponseSubscriptionsInnerCallbackAnyOfToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerCallbackAnyOf';
+
 /**
- * 
+ * Webhook próprio; `null` quando não há.
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerCallback
  */
 export interface GetCustomer200ResponseSubscriptionsInnerCallback {
-    [key: string]: any | any;
     /**
-     * 
+     * URL que recebe os webhooks desta assinatura.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCallback
      */
     webhookUrl: string;
     /**
-     * 
+     * Se o webhook próprio está ativo.
      * @type {boolean}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCallback
      */
@@ -53,7 +60,6 @@ export function GetCustomer200ResponseSubscriptionsInnerCallbackFromJSONTyped(js
     }
     return {
         
-            ...json,
         'webhookUrl': json['webhookUrl'],
         'active': json['active'],
     };
@@ -70,7 +76,6 @@ export function GetCustomer200ResponseSubscriptionsInnerCallbackToJSONTyped(valu
 
     return {
         
-            ...value,
         'webhookUrl': value['webhookUrl'],
         'active': value['active'],
     };

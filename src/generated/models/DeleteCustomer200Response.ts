@@ -36,19 +36,19 @@ import {
 export interface DeleteCustomer200Response {
     [key: string]: any | any;
     /**
-     * 
+     * Id público do recurso excluído.
      * @type {string}
      * @memberof DeleteCustomer200Response
      */
     id: string;
     /**
-     * 
+     * Nome do recurso que foi excluído.
      * @type {string}
      * @memberof DeleteCustomer200Response
      */
     resource: string;
     /**
-     * 
+     * Sempre `true`: a exclusão foi feita.
      * @type {boolean}
      * @memberof DeleteCustomer200Response
      */
@@ -60,7 +60,7 @@ export interface DeleteCustomer200Response {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof DeleteCustomer200Response
      */

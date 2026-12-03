@@ -13,6 +13,35 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCode } from './ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCode';
+import {
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCodeFromJSON,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCodeFromJSONTyped,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCodeToJSON,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCodeToJSONTyped,
+} from './ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCode';
+import type { ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTime } from './ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTime';
+import {
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTimeFromJSON,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTimeFromJSONTyped,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTimeToJSON,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTimeToJSONTyped,
+} from './ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTime';
+import type { ListWebhookEvents200ResponseDataInnerDispatchesInnerEventId } from './ListWebhookEvents200ResponseDataInnerDispatchesInnerEventId';
+import {
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerEventIdFromJSON,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerEventIdFromJSONTyped,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerEventIdToJSON,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerEventIdToJSONTyped,
+} from './ListWebhookEvents200ResponseDataInnerDispatchesInnerEventId';
+import type { ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointId } from './ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointId';
+import {
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointIdFromJSON,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointIdFromJSONTyped,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointIdToJSON,
+    ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointIdToJSONTyped,
+} from './ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointId';
+
 /**
  * 
  * @export
@@ -21,73 +50,85 @@ import { mapValues } from '../runtime';
 export interface ListWebhookEvents200ResponseDataInnerDispatchesInner {
     [key: string]: any | any;
     /**
-     * Public identifier (wdi_…)
+     * Identificador público (wdi_…)
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
     id: string;
     /**
-     * Public identifier (wbh_…)
-     * @type {string}
+     * 
+     * @type {ListWebhookEvents200ResponseDataInnerDispatchesInnerEventId}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
-    eventId: string;
+    eventId: ListWebhookEvents200ResponseDataInnerDispatchesInnerEventId;
     /**
-     * Public identifier (wbe_/wbh_…)
+     * Tipo do evento entregue (ex.: `transaction.approved`); `null` numa entrega sintética.
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
-    endpointId: string;
+    eventType: string;
     /**
      * 
+     * @type {ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointId}
+     * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
+     */
+    endpointId: ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointId;
+    /**
+     * A URL para onde foi entregue.
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
     endpoint: string;
     /**
-     * 
+     * `pending`, `success`, `failed`, `retrying` ou `canceled`.
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
     status: ListWebhookEvents200ResponseDataInnerDispatchesInnerStatusEnum;
     /**
-     * 
+     * Tentativas feitas até agora.
      * @type {number}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
     attempts: number;
     /**
      * 
-     * @type {number}
+     * @type {ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCode}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
-    responseStatusCode: number;
+    responseStatusCode: ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCode;
     /**
-     * 
-     * @type {number}
+     * Corpo que o seu endpoint respondeu (primeiros 8 KB); `null` quando não houve.
+     * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
-    responseTime: number;
+    responseBody: string;
     /**
      * 
+     * @type {ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTime}
+     * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
+     */
+    responseTime: ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTime;
+    /**
+     * Quando a próxima tentativa está marcada; `null` quando não há.
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
     nextAttemptAt: string;
     /**
-     * 
+     * Quando a última tentativa foi feita.
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
     lastAttemptAt: string;
     /**
-     * 
+     * Quando a entrega deu certo; `null` até lá.
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
     successAt: string;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInnerDispatchesInner
      */
@@ -114,11 +155,13 @@ export type ListWebhookEvents200ResponseDataInnerDispatchesInnerStatusEnum = typ
 export function instanceOfListWebhookEvents200ResponseDataInnerDispatchesInner(value: object): value is ListWebhookEvents200ResponseDataInnerDispatchesInner {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('eventId' in value) || value['eventId'] === undefined) return false;
+    if (!('eventType' in value) || value['eventType'] === undefined) return false;
     if (!('endpointId' in value) || value['endpointId'] === undefined) return false;
     if (!('endpoint' in value) || value['endpoint'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('attempts' in value) || value['attempts'] === undefined) return false;
     if (!('responseStatusCode' in value) || value['responseStatusCode'] === undefined) return false;
+    if (!('responseBody' in value) || value['responseBody'] === undefined) return false;
     if (!('responseTime' in value) || value['responseTime'] === undefined) return false;
     if (!('nextAttemptAt' in value) || value['nextAttemptAt'] === undefined) return false;
     if (!('lastAttemptAt' in value) || value['lastAttemptAt'] === undefined) return false;
@@ -139,13 +182,15 @@ export function ListWebhookEvents200ResponseDataInnerDispatchesInnerFromJSONType
         
             ...json,
         'id': json['id'],
-        'eventId': json['eventId'],
-        'endpointId': json['endpointId'],
+        'eventId': ListWebhookEvents200ResponseDataInnerDispatchesInnerEventIdFromJSON(json['eventId']),
+        'eventType': json['eventType'],
+        'endpointId': ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointIdFromJSON(json['endpointId']),
         'endpoint': json['endpoint'],
         'status': json['status'],
         'attempts': json['attempts'],
-        'responseStatusCode': json['responseStatusCode'],
-        'responseTime': json['responseTime'],
+        'responseStatusCode': ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCodeFromJSON(json['responseStatusCode']),
+        'responseBody': json['responseBody'],
+        'responseTime': ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTimeFromJSON(json['responseTime']),
         'nextAttemptAt': json['nextAttemptAt'],
         'lastAttemptAt': json['lastAttemptAt'],
         'successAt': json['successAt'],
@@ -166,13 +211,15 @@ export function ListWebhookEvents200ResponseDataInnerDispatchesInnerToJSONTyped(
         
             ...value,
         'id': value['id'],
-        'eventId': value['eventId'],
-        'endpointId': value['endpointId'],
+        'eventId': ListWebhookEvents200ResponseDataInnerDispatchesInnerEventIdToJSON(value['eventId']),
+        'eventType': value['eventType'],
+        'endpointId': ListWebhookEvents200ResponseDataInnerDispatchesInnerEndpointIdToJSON(value['endpointId']),
         'endpoint': value['endpoint'],
         'status': value['status'],
         'attempts': value['attempts'],
-        'responseStatusCode': value['responseStatusCode'],
-        'responseTime': value['responseTime'],
+        'responseStatusCode': ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseStatusCodeToJSON(value['responseStatusCode']),
+        'responseBody': value['responseBody'],
+        'responseTime': ListWebhookEvents200ResponseDataInnerDispatchesInnerResponseTimeToJSON(value['responseTime']),
         'nextAttemptAt': value['nextAttemptAt'],
         'lastAttemptAt': value['lastAttemptAt'],
         'successAt': value['successAt'],

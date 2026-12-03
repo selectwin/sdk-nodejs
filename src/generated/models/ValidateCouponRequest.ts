@@ -19,33 +19,32 @@ import { mapValues } from '../runtime';
  * @interface ValidateCouponRequest
  */
 export interface ValidateCouponRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * O código do cupom.
      * @type {string}
      * @memberof ValidateCouponRequest
      */
     code: string;
     /**
-     * 
+     * Valor do carrinho em centavos, antes do desconto.
      * @type {number}
      * @memberof ValidateCouponRequest
      */
     amount: number;
     /**
-     * 
+     * Número de itens no carrinho.
      * @type {number}
      * @memberof ValidateCouponRequest
      */
     itemCount?: number;
     /**
-     * 
+     * Ids das variantes no carrinho — para cupons restritos a itens específicos.
      * @type {Array<string>}
      * @memberof ValidateCouponRequest
      */
     itemIds?: Array<string>;
     /**
-     * Public identifier (cus_…)
+     * O comprador — para cupons limitados a um uso por cliente ou a clientes específicos.
      * @type {string}
      * @memberof ValidateCouponRequest
      */
@@ -71,7 +70,6 @@ export function ValidateCouponRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-            ...json,
         'code': json['code'],
         'amount': json['amount'],
         'itemCount': json['itemCount'] == null ? undefined : json['itemCount'],
@@ -91,7 +89,6 @@ export function ValidateCouponRequestToJSONTyped(value?: ValidateCouponRequest |
 
     return {
         
-            ...value,
         'code': value['code'],
         'amount': value['amount'],
         'itemCount': value['itemCount'],

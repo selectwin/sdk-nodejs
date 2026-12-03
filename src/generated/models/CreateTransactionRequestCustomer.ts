@@ -29,38 +29,39 @@ import {
 } from './CreateTransactionRequestCustomerTelephone';
 
 /**
+ * O comprador: um cliente salvo (`id`), ou os dados inline (`firstName`, `lastName` e `email`), que é encontrado ou criado.
+ * 
  * **Regra:** Obrigatório informar `id` (cliente salvo) **OU** os dados inline `firstName` + `lastName` + `email` (a API faz find-or-create). Enviar `customer: {}` é rejeitado.
  * @export
  * @interface CreateTransactionRequestCustomer
  */
 export interface CreateTransactionRequestCustomer {
-    [key: string]: any | any;
     /**
-     * Public identifier (cus_…)
+     * Um cliente salvo. Sem ele, o comprador é encontrado ou criado pelos campos inline.
      * @type {string}
      * @memberof CreateTransactionRequestCustomer
      */
     id?: string;
     /**
-     * 
+     * Nome (obrigatório para criar o comprador inline).
      * @type {string}
      * @memberof CreateTransactionRequestCustomer
      */
     firstName?: string;
     /**
-     * 
+     * Sobrenome (obrigatório para criar o comprador inline).
      * @type {string}
      * @memberof CreateTransactionRequestCustomer
      */
     lastName?: string;
     /**
-     * 
+     * Nome completo, como alternativa a nome + sobrenome.
      * @type {string}
      * @memberof CreateTransactionRequestCustomer
      */
     fullName?: string;
     /**
-     * 
+     * Endereço de e-mail (obrigatório para criar o comprador inline).
      * @type {string}
      * @memberof CreateTransactionRequestCustomer
      */
@@ -78,31 +79,31 @@ export interface CreateTransactionRequestCustomer {
      */
     telephone?: CreateTransactionRequestCustomerTelephone;
     /**
-     * 
+     * O seu próprio identificador do comprador.
      * @type {string}
      * @memberof CreateTransactionRequestCustomer
      */
     externalReference?: string;
     /**
-     * 
+     * Gênero: `male`, `female` ou `other`.
      * @type {string}
      * @memberof CreateTransactionRequestCustomer
      */
     gender?: CreateTransactionRequestCustomerGenderEnum;
     /**
-     * 
+     * Data de nascimento, `YYYY-MM-DD`.
      * @type {string}
      * @memberof CreateTransactionRequestCustomer
      */
     birthdate?: string;
     /**
-     * 
+     * Outros e-mails do comprador (até 20).
      * @type {Array<string>}
      * @memberof CreateTransactionRequestCustomer
      */
     additionalEmails?: Array<string>;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof CreateTransactionRequestCustomer
      */
@@ -138,7 +139,6 @@ export function CreateTransactionRequestCustomerFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'id': json['id'] == null ? undefined : json['id'],
         'firstName': json['firstName'] == null ? undefined : json['firstName'],
         'lastName': json['lastName'] == null ? undefined : json['lastName'],
@@ -165,7 +165,6 @@ export function CreateTransactionRequestCustomerToJSONTyped(value?: CreateTransa
 
     return {
         
-            ...value,
         'id': value['id'],
         'firstName': value['firstName'],
         'lastName': value['lastName'],

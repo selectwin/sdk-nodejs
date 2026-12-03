@@ -27,20 +27,27 @@ import {
     CreateSubscriptionRequestBillingToJSON,
     CreateSubscriptionRequestBillingToJSONTyped,
 } from './CreateSubscriptionRequestBilling';
-import type { CreateTransactionRequestCallback } from './CreateTransactionRequestCallback';
+import type { CreateSubscriptionRequestDiscountsInner } from './CreateSubscriptionRequestDiscountsInner';
 import {
-    CreateTransactionRequestCallbackFromJSON,
-    CreateTransactionRequestCallbackFromJSONTyped,
-    CreateTransactionRequestCallbackToJSON,
-    CreateTransactionRequestCallbackToJSONTyped,
-} from './CreateTransactionRequestCallback';
-import type { CreateTransactionRequestDiscountsInner } from './CreateTransactionRequestDiscountsInner';
+    CreateSubscriptionRequestDiscountsInnerFromJSON,
+    CreateSubscriptionRequestDiscountsInnerFromJSONTyped,
+    CreateSubscriptionRequestDiscountsInnerToJSON,
+    CreateSubscriptionRequestDiscountsInnerToJSONTyped,
+} from './CreateSubscriptionRequestDiscountsInner';
+import type { CreateTransactionRequestCustomer } from './CreateTransactionRequestCustomer';
 import {
-    CreateTransactionRequestDiscountsInnerFromJSON,
-    CreateTransactionRequestDiscountsInnerFromJSONTyped,
-    CreateTransactionRequestDiscountsInnerToJSON,
-    CreateTransactionRequestDiscountsInnerToJSONTyped,
-} from './CreateTransactionRequestDiscountsInner';
+    CreateTransactionRequestCustomerFromJSON,
+    CreateTransactionRequestCustomerFromJSONTyped,
+    CreateTransactionRequestCustomerToJSON,
+    CreateTransactionRequestCustomerToJSONTyped,
+} from './CreateTransactionRequestCustomer';
+import type { CreateSubscriptionRequestCallback } from './CreateSubscriptionRequestCallback';
+import {
+    CreateSubscriptionRequestCallbackFromJSON,
+    CreateSubscriptionRequestCallbackFromJSONTyped,
+    CreateSubscriptionRequestCallbackToJSON,
+    CreateSubscriptionRequestCallbackToJSONTyped,
+} from './CreateSubscriptionRequestCallback';
 import type { CreateSubscriptionRequestPayment } from './CreateSubscriptionRequestPayment';
 import {
     CreateSubscriptionRequestPaymentFromJSON,
@@ -48,20 +55,6 @@ import {
     CreateSubscriptionRequestPaymentToJSON,
     CreateSubscriptionRequestPaymentToJSONTyped,
 } from './CreateSubscriptionRequestPayment';
-import type { CreateSubscriptionRequestFreeTrial } from './CreateSubscriptionRequestFreeTrial';
-import {
-    CreateSubscriptionRequestFreeTrialFromJSON,
-    CreateSubscriptionRequestFreeTrialFromJSONTyped,
-    CreateSubscriptionRequestFreeTrialToJSON,
-    CreateSubscriptionRequestFreeTrialToJSONTyped,
-} from './CreateSubscriptionRequestFreeTrial';
-import type { CreateSubscriptionRequestCustomer } from './CreateSubscriptionRequestCustomer';
-import {
-    CreateSubscriptionRequestCustomerFromJSON,
-    CreateSubscriptionRequestCustomerFromJSONTyped,
-    CreateSubscriptionRequestCustomerToJSON,
-    CreateSubscriptionRequestCustomerToJSONTyped,
-} from './CreateSubscriptionRequestCustomer';
 import type { CreateSubscriptionRequestItemsInner } from './CreateSubscriptionRequestItemsInner';
 import {
     CreateSubscriptionRequestItemsInnerFromJSON,
@@ -76,27 +69,26 @@ import {
  * @interface CreateSubscriptionRequest
  */
 export interface CreateSubscriptionRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome da assinatura, para a sua referência.
      * @type {string}
      * @memberof CreateSubscriptionRequest
      */
     name?: string;
     /**
-     * 
+     * Descrição.
      * @type {string}
      * @memberof CreateSubscriptionRequest
      */
     description?: string;
     /**
      * 
-     * @type {CreateSubscriptionRequestCustomer}
+     * @type {CreateTransactionRequestCustomer}
      * @memberof CreateSubscriptionRequest
      */
-    customer: CreateSubscriptionRequestCustomer;
+    customer: CreateTransactionRequestCustomer;
     /**
-     * 
+     * Os itens (1 a 20), cada um de uma variante recorrente.
      * @type {Array<CreateSubscriptionRequestItemsInner>}
      * @memberof CreateSubscriptionRequest
      */
@@ -115,120 +107,107 @@ export interface CreateSubscriptionRequest {
     billing?: CreateSubscriptionRequestBilling;
     /**
      * 
-     * @type {string}
+     * @type {any}
      * @memberof CreateSubscriptionRequest
      */
-    frequency?: CreateSubscriptionRequestFrequencyEnum;
+    frequency?: any | null;
     /**
      * 
-     * @type {number}
+     * @type {any}
      * @memberof CreateSubscriptionRequest
      */
-    frequencyCount?: number;
+    frequencyCount?: any | null;
     /**
      * 
-     * @type {number}
+     * @type {any}
      * @memberof CreateSubscriptionRequest
      */
-    exactDay?: number;
+    exactDay?: any | null;
     /**
      * 
-     * @type {CreateSubscriptionRequestFreeTrial}
+     * @type {any}
      * @memberof CreateSubscriptionRequest
      */
-    freeTrial?: CreateSubscriptionRequestFreeTrial;
+    startDate?: any | null;
     /**
      * 
-     * @type {string}
+     * @type {any}
      * @memberof CreateSubscriptionRequest
      */
-    startDate?: string;
+    endDate?: any | null;
     /**
      * 
-     * @type {string}
+     * @type {any}
      * @memberof CreateSubscriptionRequest
      */
-    endDate?: string;
+    freeTrial?: any | null;
     /**
-     * 
+     * Se a assinatura se renova sozinha no fim de cada período (padrão `true`).
      * @type {boolean}
      * @memberof CreateSubscriptionRequest
      */
     autoRenew?: boolean;
     /**
-     * 
+     * O seu próprio identificador da assinatura, devolvido como veio.
      * @type {string}
      * @memberof CreateSubscriptionRequest
      */
     externalReference?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof CreateSubscriptionRequest
      */
     metadata?: { [key: string]: any; };
     /**
-     * 
-     * @type {Array<CreateTransactionRequestDiscountsInner>}
+     * Códigos de cupom (até 20): um cupom `recurring` é reaplicado a cada ciclo; um `firstCharge`, só no primeiro.
+     * @type {Array<CreateSubscriptionRequestDiscountsInner>}
      * @memberof CreateSubscriptionRequest
      */
-    discounts?: Array<CreateTransactionRequestDiscountsInner>;
+    discounts?: Array<CreateSubscriptionRequestDiscountsInner>;
     /**
-     * 
+     * Splits de cada cobrança de ciclo (até 20).
      * @type {Array<CreateSubscriptionRequestSplitsInner>}
      * @memberof CreateSubscriptionRequest
      */
     splits?: Array<CreateSubscriptionRequestSplitsInner>;
     /**
-     * 
+     * Retrato do frete (JSON livre), guardado e devolvido como veio.
      * @type {{ [key: string]: any; }}
      * @memberof CreateSubscriptionRequest
      */
     shipping?: { [key: string]: any; };
     /**
      * 
-     * @type {CreateTransactionRequestCallback}
+     * @type {CreateSubscriptionRequestCallback}
      * @memberof CreateSubscriptionRequest
      */
-    callback?: CreateTransactionRequestCallback;
+    callback?: CreateSubscriptionRequestCallback;
     /**
-     * 
+     * Sinais de dispositivo e localização do comprador (JSON livre), para a análise de fraude.
      * @type {{ [key: string]: any; }}
      * @memberof CreateSubscriptionRequest
      */
     geolocation?: { [key: string]: any; };
     /**
-     * 
+     * A sessão de checkout de que a assinatura veio, se houver.
      * @type {string}
      * @memberof CreateSubscriptionRequest
      */
     sessionId?: string;
     /**
-     * 
+     * A integração de que a assinatura veio, se houver.
      * @type {string}
      * @memberof CreateSubscriptionRequest
      */
     integrationId?: string;
     /**
-     * Public identifier (prefix_value)
+     * Marketplace: criar a assinatura NA sub-conta sua indicada — ela passa a ser a vendedora de registro e a sua taxa de plataforma é recolhida em cada ciclo.
      * @type {string}
      * @memberof CreateSubscriptionRequest
      */
     onBehalfOf?: string;
 }
-
-
-/**
- * @export
- */
-export const CreateSubscriptionRequestFrequencyEnum = {
-    Daily: 'daily',
-    Weekly: 'weekly',
-    Monthly: 'monthly',
-    Yearly: 'yearly'
-} as const;
-export type CreateSubscriptionRequestFrequencyEnum = typeof CreateSubscriptionRequestFrequencyEnum[keyof typeof CreateSubscriptionRequestFrequencyEnum];
-
 
 /**
  * Check if a given object implements the CreateSubscriptionRequest interface.
@@ -250,26 +229,25 @@ export function CreateSubscriptionRequestFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-            ...json,
         'name': json['name'] == null ? undefined : json['name'],
         'description': json['description'] == null ? undefined : json['description'],
-        'customer': CreateSubscriptionRequestCustomerFromJSON(json['customer']),
+        'customer': CreateTransactionRequestCustomerFromJSON(json['customer']),
         'items': ((json['items'] as Array<any>).map(CreateSubscriptionRequestItemsInnerFromJSON)),
         'payment': CreateSubscriptionRequestPaymentFromJSON(json['payment']),
         'billing': json['billing'] == null ? undefined : CreateSubscriptionRequestBillingFromJSON(json['billing']),
         'frequency': json['frequency'] == null ? undefined : json['frequency'],
         'frequencyCount': json['frequencyCount'] == null ? undefined : json['frequencyCount'],
         'exactDay': json['exactDay'] == null ? undefined : json['exactDay'],
-        'freeTrial': json['freeTrial'] == null ? undefined : CreateSubscriptionRequestFreeTrialFromJSON(json['freeTrial']),
         'startDate': json['startDate'] == null ? undefined : json['startDate'],
         'endDate': json['endDate'] == null ? undefined : json['endDate'],
+        'freeTrial': json['freeTrial'] == null ? undefined : json['freeTrial'],
         'autoRenew': json['autoRenew'] == null ? undefined : json['autoRenew'],
         'externalReference': json['externalReference'] == null ? undefined : json['externalReference'],
         'metadata': json['metadata'] == null ? undefined : json['metadata'],
-        'discounts': json['discounts'] == null ? undefined : ((json['discounts'] as Array<any>).map(CreateTransactionRequestDiscountsInnerFromJSON)),
+        'discounts': json['discounts'] == null ? undefined : ((json['discounts'] as Array<any>).map(CreateSubscriptionRequestDiscountsInnerFromJSON)),
         'splits': json['splits'] == null ? undefined : ((json['splits'] as Array<any>).map(CreateSubscriptionRequestSplitsInnerFromJSON)),
         'shipping': json['shipping'] == null ? undefined : json['shipping'],
-        'callback': json['callback'] == null ? undefined : CreateTransactionRequestCallbackFromJSON(json['callback']),
+        'callback': json['callback'] == null ? undefined : CreateSubscriptionRequestCallbackFromJSON(json['callback']),
         'geolocation': json['geolocation'] == null ? undefined : json['geolocation'],
         'sessionId': json['sessionId'] == null ? undefined : json['sessionId'],
         'integrationId': json['integrationId'] == null ? undefined : json['integrationId'],
@@ -288,26 +266,25 @@ export function CreateSubscriptionRequestToJSONTyped(value?: CreateSubscriptionR
 
     return {
         
-            ...value,
         'name': value['name'],
         'description': value['description'],
-        'customer': CreateSubscriptionRequestCustomerToJSON(value['customer']),
+        'customer': CreateTransactionRequestCustomerToJSON(value['customer']),
         'items': ((value['items'] as Array<any>).map(CreateSubscriptionRequestItemsInnerToJSON)),
         'payment': CreateSubscriptionRequestPaymentToJSON(value['payment']),
         'billing': CreateSubscriptionRequestBillingToJSON(value['billing']),
         'frequency': value['frequency'],
         'frequencyCount': value['frequencyCount'],
         'exactDay': value['exactDay'],
-        'freeTrial': CreateSubscriptionRequestFreeTrialToJSON(value['freeTrial']),
         'startDate': value['startDate'],
         'endDate': value['endDate'],
+        'freeTrial': value['freeTrial'],
         'autoRenew': value['autoRenew'],
         'externalReference': value['externalReference'],
         'metadata': value['metadata'],
-        'discounts': value['discounts'] == null ? undefined : ((value['discounts'] as Array<any>).map(CreateTransactionRequestDiscountsInnerToJSON)),
+        'discounts': value['discounts'] == null ? undefined : ((value['discounts'] as Array<any>).map(CreateSubscriptionRequestDiscountsInnerToJSON)),
         'splits': value['splits'] == null ? undefined : ((value['splits'] as Array<any>).map(CreateSubscriptionRequestSplitsInnerToJSON)),
         'shipping': value['shipping'],
-        'callback': CreateTransactionRequestCallbackToJSON(value['callback']),
+        'callback': CreateSubscriptionRequestCallbackToJSON(value['callback']),
         'geolocation': value['geolocation'],
         'sessionId': value['sessionId'],
         'integrationId': value['integrationId'],

@@ -19,33 +19,32 @@ import { mapValues } from '../runtime';
  * @interface AddSubscriptionItemRequest
  */
 export interface AddSubscriptionItemRequest {
-    [key: string]: any | any;
     /**
-     * Public identifier (var_/prv_…)
+     * Uma variante recorrente do seu catálogo — o preço vem dela.
      * @type {string}
      * @memberof AddSubscriptionItemRequest
      */
     variantId: string;
     /**
-     * 
+     * Quantidade.
      * @type {number}
      * @memberof AddSubscriptionItemRequest
      */
     quantity?: number;
     /**
-     * 
+     * A sua nota sobre o item.
      * @type {string}
      * @memberof AddSubscriptionItemRequest
      */
     description?: string;
     /**
-     * 
+     * O seu próprio identificador do item.
      * @type {string}
      * @memberof AddSubscriptionItemRequest
      */
     externalReference?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof AddSubscriptionItemRequest
      */
@@ -70,7 +69,6 @@ export function AddSubscriptionItemRequestFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-            ...json,
         'variantId': json['variantId'],
         'quantity': json['quantity'] == null ? undefined : json['quantity'],
         'description': json['description'] == null ? undefined : json['description'],
@@ -90,7 +88,6 @@ export function AddSubscriptionItemRequestToJSONTyped(value?: AddSubscriptionIte
 
     return {
         
-            ...value,
         'variantId': value['variantId'],
         'quantity': value['quantity'],
         'description': value['description'],

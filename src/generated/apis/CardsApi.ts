@@ -39,14 +39,17 @@ import {
 
 export interface CreateCardOperationRequest {
     createCardRequest: CreateCardRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteCardRequest {
     cardId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetCardRequest {
     cardId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListCardsRequest {
@@ -60,6 +63,7 @@ export interface ListCardsRequest {
     sort?: ListCardsSortEnum;
     holderid?: string;
     id?: string;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -68,7 +72,7 @@ export interface ListCardsRequest {
 export class CardsApi extends runtime.BaseAPI {
 
     /**
-     * Create a card
+     * Cria um cartão
      */
     async createCardRaw(requestParameters: CreateCardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseCardsInner>> {
         if (requestParameters['createCardRequest'] == null) {
@@ -83,6 +87,10 @@ export class CardsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -108,7 +116,7 @@ export class CardsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a card
+     * Cria um cartão
      */
     async createCard(requestParameters: CreateCardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseCardsInner> {
         const response = await this.createCardRaw(requestParameters, initOverrides);
@@ -116,7 +124,7 @@ export class CardsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a card
+     * Exclui um cartão
      */
     async deleteCardRaw(requestParameters: DeleteCardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCustomer200Response>> {
         if (requestParameters['cardId'] == null) {
@@ -129,6 +137,10 @@ export class CardsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -153,7 +165,7 @@ export class CardsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a card
+     * Exclui um cartão
      */
     async deleteCard(requestParameters: DeleteCardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCustomer200Response> {
         const response = await this.deleteCardRaw(requestParameters, initOverrides);
@@ -161,7 +173,7 @@ export class CardsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a card
+     * Consulta um cartão
      */
     async getCardRaw(requestParameters: GetCardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseCardsInner>> {
         if (requestParameters['cardId'] == null) {
@@ -174,6 +186,10 @@ export class CardsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -198,7 +214,7 @@ export class CardsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a card
+     * Consulta um cartão
      */
     async getCard(requestParameters: GetCardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseCardsInner> {
         const response = await this.getCardRaw(requestParameters, initOverrides);
@@ -206,7 +222,7 @@ export class CardsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List cards
+     * Lista os cartões
      */
     async listCardsRaw(requestParameters: ListCardsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCards200Response>> {
         const queryParameters: any = {};
@@ -253,6 +269,10 @@ export class CardsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -276,7 +296,7 @@ export class CardsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List cards
+     * Lista os cartões
      */
     async listCards(requestParameters: ListCardsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCards200Response> {
         const response = await this.listCardsRaw(requestParameters, initOverrides);

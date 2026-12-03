@@ -21,13 +21,13 @@ import { mapValues } from '../runtime';
 export interface RemoveSubscriptionThreshold200Response {
     [key: string]: any | any;
     /**
-     * Public identifier (sbt_…)
+     * Id público do limiar excluído.
      * @type {string}
      * @memberof RemoveSubscriptionThreshold200Response
      */
     id: string;
     /**
-     * 
+     * Sempre `true`: a exclusão foi feita.
      * @type {boolean}
      * @memberof RemoveSubscriptionThreshold200Response
      */

@@ -22,7 +22,7 @@ import {
 } from './SimulateInstallments200ResponseLinksSelf';
 
 /**
- * 
+ * Links para os outros simuladores.
  * @export
  * @interface SimulateInstallment200ResponseLinks
  */

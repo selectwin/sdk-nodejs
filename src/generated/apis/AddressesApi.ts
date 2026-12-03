@@ -42,14 +42,17 @@ import {
 
 export interface CreateAddressOperationRequest {
     createAddressRequest: CreateAddressRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteAddressRequest {
     addressId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetAddressRequest {
     addressId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListAddressesRequest {
@@ -62,16 +65,19 @@ export interface ListAddressesRequest {
     daterangelt?: Date;
     daterangelte?: Date;
     customerid?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateAddressOperationRequest {
     addressId: string;
     updateAddressRequest: UpdateAddressRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateAddressPatchRequest {
     addressId: string;
     updateAddressRequest: UpdateAddressRequest;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -80,7 +86,7 @@ export interface UpdateAddressPatchRequest {
 export class AddressesApi extends runtime.BaseAPI {
 
     /**
-     * Create an address
+     * Cria um endereço
      */
     async createAddressRaw(requestParameters: CreateAddressOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseAddressesInner>> {
         if (requestParameters['createAddressRequest'] == null) {
@@ -95,6 +101,10 @@ export class AddressesApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -120,7 +130,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create an address
+     * Cria um endereço
      */
     async createAddress(requestParameters: CreateAddressOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseAddressesInner> {
         const response = await this.createAddressRaw(requestParameters, initOverrides);
@@ -128,7 +138,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete an address
+     * Exclui um endereço
      */
     async deleteAddressRaw(requestParameters: DeleteAddressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCustomer200Response>> {
         if (requestParameters['addressId'] == null) {
@@ -141,6 +151,10 @@ export class AddressesApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -165,7 +179,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete an address
+     * Exclui um endereço
      */
     async deleteAddress(requestParameters: DeleteAddressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCustomer200Response> {
         const response = await this.deleteAddressRaw(requestParameters, initOverrides);
@@ -173,7 +187,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve an address
+     * Consulta um endereço
      */
     async getAddressRaw(requestParameters: GetAddressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseAddressesInner>> {
         if (requestParameters['addressId'] == null) {
@@ -186,6 +200,10 @@ export class AddressesApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -210,7 +228,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve an address
+     * Consulta um endereço
      */
     async getAddress(requestParameters: GetAddressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseAddressesInner> {
         const response = await this.getAddressRaw(requestParameters, initOverrides);
@@ -218,7 +236,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * List addresses
+     * Lista os endereços
      */
     async listAddressesRaw(requestParameters: ListAddressesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListAddresses200Response>> {
         const queryParameters: any = {};
@@ -261,6 +279,10 @@ export class AddressesApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -284,7 +306,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * List addresses
+     * Lista os endereços
      */
     async listAddresses(requestParameters: ListAddressesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListAddresses200Response> {
         const response = await this.listAddressesRaw(requestParameters, initOverrides);
@@ -292,7 +314,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update an address
+     * Atualiza um endereço
      */
     async updateAddressRaw(requestParameters: UpdateAddressOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseAddressesInner>> {
         if (requestParameters['addressId'] == null) {
@@ -314,6 +336,10 @@ export class AddressesApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -339,7 +365,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update an address
+     * Atualiza um endereço
      */
     async updateAddress(requestParameters: UpdateAddressOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseAddressesInner> {
         const response = await this.updateAddressRaw(requestParameters, initOverrides);
@@ -347,7 +373,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update an address
+     * Atualiza um endereço
      */
     async updateAddressPatchRaw(requestParameters: UpdateAddressPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseAddressesInner>> {
         if (requestParameters['addressId'] == null) {
@@ -369,6 +395,10 @@ export class AddressesApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -394,7 +424,7 @@ export class AddressesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update an address
+     * Atualiza um endereço
      */
     async updateAddressPatch(requestParameters: UpdateAddressPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseAddressesInner> {
         const response = await this.updateAddressPatchRaw(requestParameters, initOverrides);

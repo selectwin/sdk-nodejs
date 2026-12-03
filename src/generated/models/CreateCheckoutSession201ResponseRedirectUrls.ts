@@ -14,26 +14,26 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Para onde o comprador é enviado depois do pagamento, por desfecho.
  * @export
  * @interface CreateCheckoutSession201ResponseRedirectUrls
  */
 export interface CreateCheckoutSession201ResponseRedirectUrls {
     [key: string]: any | any;
     /**
-     * 
+     * Para onde o comprador vai depois de um pedido pago.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseRedirectUrls
      */
     paid: string;
     /**
-     * 
+     * Para onde o comprador vai depois de uma recusa.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseRedirectUrls
      */
     refused: string;
     /**
-     * 
+     * Para onde o comprador vai enquanto o pagamento está pendente.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseRedirectUrls
      */

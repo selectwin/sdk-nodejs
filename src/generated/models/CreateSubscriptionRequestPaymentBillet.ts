@@ -14,14 +14,13 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Opções do boleto.
  * @export
  * @interface CreateSubscriptionRequestPaymentBillet
  */
 export interface CreateSubscriptionRequestPaymentBillet {
-    [key: string]: any | any;
     /**
-     * 
+     * Dias até o vencimento do boleto de cada ciclo.
      * @type {number}
      * @memberof CreateSubscriptionRequestPaymentBillet
      */
@@ -45,7 +44,6 @@ export function CreateSubscriptionRequestPaymentBilletFromJSONTyped(json: any, i
     }
     return {
         
-            ...json,
         'expiresInDays': json['expiresInDays'] == null ? undefined : json['expiresInDays'],
     };
 }
@@ -61,7 +59,6 @@ export function CreateSubscriptionRequestPaymentBilletToJSONTyped(value?: Create
 
     return {
         
-            ...value,
         'expiresInDays': value['expiresInDays'],
     };
 }

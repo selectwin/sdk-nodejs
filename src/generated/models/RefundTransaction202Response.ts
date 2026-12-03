@@ -21,23 +21,29 @@ import { mapValues } from '../runtime';
 export interface RefundTransaction202Response {
     [key: string]: any | any;
     /**
-     * Public identifier (tra_/trx_…)
+     * Identificador público (tra_/trx_…)
      * @type {string}
      * @memberof RefundTransaction202Response
      */
     transactionId: string;
     /**
-     * 
+     * Status da cobrança depois de a ação ser aceita — o desfecho chega por webhook.
      * @type {string}
      * @memberof RefundTransaction202Response
      */
     status: RefundTransaction202ResponseStatusEnum;
     /**
-     * 
+     * Sempre `true`: a ação foi aceita.
      * @type {boolean}
      * @memberof RefundTransaction202Response
      */
     accepted: RefundTransaction202ResponseAcceptedEnum;
+    /**
+     * O estorno que este pedido abriu (só num estorno): ache-o em `GET /v1/transactions/{id}/refunds`.
+     * @type {string}
+     * @memberof RefundTransaction202Response
+     */
+    refundId?: string;
 }
 
 
@@ -93,6 +99,7 @@ export function RefundTransaction202ResponseFromJSONTyped(json: any, ignoreDiscr
         'transactionId': json['transactionId'],
         'status': json['status'],
         'accepted': json['accepted'],
+        'refundId': json['refundId'] == null ? undefined : json['refundId'],
     };
 }
 
@@ -111,6 +118,7 @@ export function RefundTransaction202ResponseToJSONTyped(value?: RefundTransactio
         'transactionId': value['transactionId'],
         'status': value['status'],
         'accepted': value['accepted'],
+        'refundId': value['refundId'],
     };
 }
 

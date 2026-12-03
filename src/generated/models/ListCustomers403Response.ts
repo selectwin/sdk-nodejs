@@ -22,7 +22,7 @@ import {
 } from './ListCustomers403ResponseError';
 
 /**
- * Standard error envelope
+ * Envelope de erro padrão
  * @export
  * @interface ListCustomers403Response
  */

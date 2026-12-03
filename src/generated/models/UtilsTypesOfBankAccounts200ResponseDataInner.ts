@@ -21,19 +21,19 @@ import { mapValues } from '../runtime';
 export interface UtilsTypesOfBankAccounts200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * 
+     * Id interno do banco.
      * @type {number}
      * @memberof UtilsTypesOfBankAccounts200ResponseDataInner
      */
     bankId: number;
     /**
-     * 
+     * Código do banco (COMPE).
      * @type {string}
      * @memberof UtilsTypesOfBankAccounts200ResponseDataInner
      */
     bankCode: string;
     /**
-     * 
+     * Nome do banco.
      * @type {string}
      * @memberof UtilsTypesOfBankAccounts200ResponseDataInner
      */

@@ -27,6 +27,13 @@ import {
     CreateTransactionRequestPaymentBilletToJSON,
     CreateTransactionRequestPaymentBilletToJSONTyped,
 } from './CreateTransactionRequestPaymentBillet';
+import type { CreateTransactionRequestPaymentNupay } from './CreateTransactionRequestPaymentNupay';
+import {
+    CreateTransactionRequestPaymentNupayFromJSON,
+    CreateTransactionRequestPaymentNupayFromJSONTyped,
+    CreateTransactionRequestPaymentNupayToJSON,
+    CreateTransactionRequestPaymentNupayToJSONTyped,
+} from './CreateTransactionRequestPaymentNupay';
 import type { CreateTransactionRequestPaymentPix } from './CreateTransactionRequestPaymentPix';
 import {
     CreateTransactionRequestPaymentPixFromJSON,
@@ -36,38 +43,39 @@ import {
 } from './CreateTransactionRequestPaymentPix';
 
 /**
+ * Como cobrar.
+ * 
  * **Regra:** Com `method=credit`, `card` é **obrigatório** (`card.id` de um cartão salvo, ou cartão completo inline: holderName, expirationMonth, expirationYear, numbering, securityCode).
  * @export
  * @interface CreateTransactionRequestPayment
  */
 export interface CreateTransactionRequestPayment {
-    [key: string]: any | any;
     /**
-     * 
+     * Meio de pagamento: `credit` (cartão), `pix`, `billet` (boleto) ou `nupay`.
      * @type {string}
      * @memberof CreateTransactionRequestPayment
      */
     method: CreateTransactionRequestPaymentMethodEnum;
     /**
-     * ISO 4217 currency code
+     * Código de moeda ISO 4217
      * @type {string}
      * @memberof CreateTransactionRequestPayment
      */
     currency?: string;
     /**
-     * 
+     * Número de parcelas (só cartão). O teto é o configurado na sua conta.
      * @type {number}
      * @memberof CreateTransactionRequestPayment
      */
     installments?: number;
     /**
-     * 
+     * `true` (padrão) captura na hora; `false` só pré-autoriza — capture depois com `POST /v1/transactions/{id}/capture`.
      * @type {boolean}
      * @memberof CreateTransactionRequestPayment
      */
     capture?: boolean;
     /**
-     * 
+     * `true` (padrão): o comprador paga os juros de parcelamento configurados na sua conta, então `amount` é inflado até o total financiado — exatamente como o simulador mostra. Mande `false` só quando `amount` já for o total financiado.
      * @type {boolean}
      * @memberof CreateTransactionRequestPayment
      */
@@ -86,6 +94,12 @@ export interface CreateTransactionRequestPayment {
     pix?: CreateTransactionRequestPaymentPix;
     /**
      * 
+     * @type {CreateTransactionRequestPaymentNupay}
+     * @memberof CreateTransactionRequestPayment
+     */
+    nupay?: CreateTransactionRequestPaymentNupay;
+    /**
+     * 
      * @type {CreateTransactionRequestPaymentBillet}
      * @memberof CreateTransactionRequestPayment
      */
@@ -99,7 +113,8 @@ export interface CreateTransactionRequestPayment {
 export const CreateTransactionRequestPaymentMethodEnum = {
     Credit: 'credit',
     Pix: 'pix',
-    Billet: 'billet'
+    Billet: 'billet',
+    Nupay: 'nupay'
 } as const;
 export type CreateTransactionRequestPaymentMethodEnum = typeof CreateTransactionRequestPaymentMethodEnum[keyof typeof CreateTransactionRequestPaymentMethodEnum];
 
@@ -122,7 +137,6 @@ export function CreateTransactionRequestPaymentFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'method': json['method'],
         'currency': json['currency'] == null ? undefined : json['currency'],
         'installments': json['installments'] == null ? undefined : json['installments'],
@@ -130,6 +144,7 @@ export function CreateTransactionRequestPaymentFromJSONTyped(json: any, ignoreDi
         'financeInstallments': json['financeInstallments'] == null ? undefined : json['financeInstallments'],
         'card': json['card'] == null ? undefined : CreateTransactionRequestPaymentCardFromJSON(json['card']),
         'pix': json['pix'] == null ? undefined : CreateTransactionRequestPaymentPixFromJSON(json['pix']),
+        'nupay': json['nupay'] == null ? undefined : CreateTransactionRequestPaymentNupayFromJSON(json['nupay']),
         'billet': json['billet'] == null ? undefined : CreateTransactionRequestPaymentBilletFromJSON(json['billet']),
     };
 }
@@ -145,7 +160,6 @@ export function CreateTransactionRequestPaymentToJSONTyped(value?: CreateTransac
 
     return {
         
-            ...value,
         'method': value['method'],
         'currency': value['currency'],
         'installments': value['installments'],
@@ -153,6 +167,7 @@ export function CreateTransactionRequestPaymentToJSONTyped(value?: CreateTransac
         'financeInstallments': value['financeInstallments'],
         'card': CreateTransactionRequestPaymentCardToJSON(value['card']),
         'pix': CreateTransactionRequestPaymentPixToJSON(value['pix']),
+        'nupay': CreateTransactionRequestPaymentNupayToJSON(value['nupay']),
         'billet': CreateTransactionRequestPaymentBilletToJSON(value['billet']),
     };
 }

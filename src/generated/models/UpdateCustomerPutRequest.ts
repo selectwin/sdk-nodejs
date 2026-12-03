@@ -34,21 +34,20 @@ import {
  * @interface UpdateCustomerPutRequest
  */
 export interface UpdateCustomerPutRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome.
      * @type {string}
      * @memberof UpdateCustomerPutRequest
      */
     firstName?: string;
     /**
-     * 
+     * Sobrenome.
      * @type {string}
      * @memberof UpdateCustomerPutRequest
      */
     lastName?: string;
     /**
-     * 
+     * Endereço de e-mail do comprador.
      * @type {string}
      * @memberof UpdateCustomerPutRequest
      */
@@ -66,31 +65,31 @@ export interface UpdateCustomerPutRequest {
      */
     telephone?: CreateCustomerRequestTelephone;
     /**
-     * 
+     * O seu próprio identificador deste cliente (texto livre, devolvido como veio).
      * @type {string}
      * @memberof UpdateCustomerPutRequest
      */
     externalReference?: string;
     /**
-     * 
+     * Gênero: `male`, `female` ou `other`.
      * @type {string}
      * @memberof UpdateCustomerPutRequest
      */
     gender?: UpdateCustomerPutRequestGenderEnum;
     /**
-     * 
+     * Data de nascimento, `YYYY-MM-DD`.
      * @type {string}
      * @memberof UpdateCustomerPutRequest
      */
     birthdate?: string;
     /**
-     * 
+     * Outros e-mails do comprador (até 20).
      * @type {Array<string>}
      * @memberof UpdateCustomerPutRequest
      */
     additionalEmails?: Array<string>;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateCustomerPutRequest
      */
@@ -126,7 +125,6 @@ export function UpdateCustomerPutRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-            ...json,
         'firstName': json['firstName'] == null ? undefined : json['firstName'],
         'lastName': json['lastName'] == null ? undefined : json['lastName'],
         'email': json['email'] == null ? undefined : json['email'],
@@ -151,7 +149,6 @@ export function UpdateCustomerPutRequestToJSONTyped(value?: UpdateCustomerPutReq
 
     return {
         
-            ...value,
         'firstName': value['firstName'],
         'lastName': value['lastName'],
         'email': value['email'],

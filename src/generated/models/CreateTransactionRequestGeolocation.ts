@@ -13,53 +13,44 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateTransactionRequestGeolocationIpAddress } from './CreateTransactionRequestGeolocationIpAddress';
-import {
-    CreateTransactionRequestGeolocationIpAddressFromJSON,
-    CreateTransactionRequestGeolocationIpAddressFromJSONTyped,
-    CreateTransactionRequestGeolocationIpAddressToJSON,
-    CreateTransactionRequestGeolocationIpAddressToJSONTyped,
-} from './CreateTransactionRequestGeolocationIpAddress';
-
 /**
- * 
+ * Sinais de dispositivo e localização do comprador, para a análise de fraude. Todos opcionais: os cabeçalhos da requisição são usados quando omitidos.
  * @export
  * @interface CreateTransactionRequestGeolocation
  */
 export interface CreateTransactionRequestGeolocation {
-    [key: string]: any | any;
     /**
-     * 
-     * @type {CreateTransactionRequestGeolocationIpAddress}
+     * Endereço IP do comprador.
+     * @type {string}
      * @memberof CreateTransactionRequestGeolocation
      */
-    ipAddress?: CreateTransactionRequestGeolocationIpAddress;
+    ipAddress?: string;
     /**
-     * 
+     * Latitude do comprador.
      * @type {number}
      * @memberof CreateTransactionRequestGeolocation
      */
     latitude?: number;
     /**
-     * 
+     * Longitude do comprador.
      * @type {number}
      * @memberof CreateTransactionRequestGeolocation
      */
     longitude?: number;
     /**
-     * 
+     * Impressão digital do dispositivo, coletada pelo seu front-end.
      * @type {string}
      * @memberof CreateTransactionRequestGeolocation
      */
     deviceFingerprint?: string;
     /**
-     * 
+     * `User-Agent` do navegador do comprador.
      * @type {string}
      * @memberof CreateTransactionRequestGeolocation
      */
     userAgent?: string;
     /**
-     * 
+     * `Accept-Language` do navegador do comprador.
      * @type {string}
      * @memberof CreateTransactionRequestGeolocation
      */
@@ -83,8 +74,7 @@ export function CreateTransactionRequestGeolocationFromJSONTyped(json: any, igno
     }
     return {
         
-            ...json,
-        'ipAddress': json['ipAddress'] == null ? undefined : CreateTransactionRequestGeolocationIpAddressFromJSON(json['ipAddress']),
+        'ipAddress': json['ipAddress'] == null ? undefined : json['ipAddress'],
         'latitude': json['latitude'] == null ? undefined : json['latitude'],
         'longitude': json['longitude'] == null ? undefined : json['longitude'],
         'deviceFingerprint': json['deviceFingerprint'] == null ? undefined : json['deviceFingerprint'],
@@ -104,8 +94,7 @@ export function CreateTransactionRequestGeolocationToJSONTyped(value?: CreateTra
 
     return {
         
-            ...value,
-        'ipAddress': CreateTransactionRequestGeolocationIpAddressToJSON(value['ipAddress']),
+        'ipAddress': value['ipAddress'],
         'latitude': value['latitude'],
         'longitude': value['longitude'],
         'deviceFingerprint': value['deviceFingerprint'],

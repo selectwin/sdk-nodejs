@@ -27,21 +27,20 @@ import {
  * @interface SubmitTransactionDisputeRequest
  */
 export interface SubmitTransactionDisputeRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * A sua defesa, em texto.
      * @type {string}
      * @memberof SubmitTransactionDisputeRequest
      */
     description?: string;
     /**
-     * 
+     * E-mail que recebe o desfecho da disputa.
      * @type {string}
      * @memberof SubmitTransactionDisputeRequest
      */
     returnEmail?: string;
     /**
-     * 
+     * As provas (1 a 50 documentos). Cada envio SUBSTITUI o conjunto anterior.
      * @type {Array<SubmitTransactionDisputeRequestDocumentsInner>}
      * @memberof SubmitTransactionDisputeRequest
      */
@@ -66,7 +65,6 @@ export function SubmitTransactionDisputeRequestFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'description': json['description'] == null ? undefined : json['description'],
         'returnEmail': json['returnEmail'] == null ? undefined : json['returnEmail'],
         'documents': ((json['documents'] as Array<any>).map(SubmitTransactionDisputeRequestDocumentsInnerFromJSON)),
@@ -84,7 +82,6 @@ export function SubmitTransactionDisputeRequestToJSONTyped(value?: SubmitTransac
 
     return {
         
-            ...value,
         'description': value['description'],
         'returnEmail': value['returnEmail'],
         'documents': ((value['documents'] as Array<any>).map(SubmitTransactionDisputeRequestDocumentsInnerToJSON)),

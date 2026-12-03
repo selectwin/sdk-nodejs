@@ -14,32 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * A escolha do pagamento; o carrinho e o comprador vêm da sessão.
  * @export
  * @interface SubmitCheckoutPaymentRequestPayment
  */
 export interface SubmitCheckoutPaymentRequestPayment {
-    [key: string]: any | any;
     /**
-     * 
+     * Método de pagamento: `credit`, `pix` ou `billet`.
      * @type {string}
      * @memberof SubmitCheckoutPaymentRequestPayment
      */
     method: SubmitCheckoutPaymentRequestPaymentMethodEnum;
     /**
-     * Public identifier (card_…)
+     * O cartão salvo a cobrar; obrigatório para `credit`.
      * @type {string}
      * @memberof SubmitCheckoutPaymentRequestPayment
      */
     cardId?: string;
     /**
-     * 
+     * Número de parcelas (1–21); o máximo oferecido é o configurado para a conta.
      * @type {number}
      * @memberof SubmitCheckoutPaymentRequestPayment
      */
     installments?: number;
     /**
-     * 
+     * Se a cobrança no cartão é capturada na hora (`true`) ou só autorizada (`false`).
      * @type {boolean}
      * @memberof SubmitCheckoutPaymentRequestPayment
      */
@@ -76,7 +75,6 @@ export function SubmitCheckoutPaymentRequestPaymentFromJSONTyped(json: any, igno
     }
     return {
         
-            ...json,
         'method': json['method'],
         'cardId': json['cardId'] == null ? undefined : json['cardId'],
         'installments': json['installments'] == null ? undefined : json['installments'],
@@ -95,7 +93,6 @@ export function SubmitCheckoutPaymentRequestPaymentToJSONTyped(value?: SubmitChe
 
     return {
         
-            ...value,
         'method': value['method'],
         'cardId': value['cardId'],
         'installments': value['installments'],

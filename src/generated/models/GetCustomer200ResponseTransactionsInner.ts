@@ -13,6 +13,42 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseTransactionsInnerCustomerId } from './GetCustomer200ResponseTransactionsInnerCustomerId';
+import {
+    GetCustomer200ResponseTransactionsInnerCustomerIdFromJSON,
+    GetCustomer200ResponseTransactionsInnerCustomerIdFromJSONTyped,
+    GetCustomer200ResponseTransactionsInnerCustomerIdToJSON,
+    GetCustomer200ResponseTransactionsInnerCustomerIdToJSONTyped,
+} from './GetCustomer200ResponseTransactionsInnerCustomerId';
+import type { GetCustomer200ResponseTransactionsInnerInstallments } from './GetCustomer200ResponseTransactionsInnerInstallments';
+import {
+    GetCustomer200ResponseTransactionsInnerInstallmentsFromJSON,
+    GetCustomer200ResponseTransactionsInnerInstallmentsFromJSONTyped,
+    GetCustomer200ResponseTransactionsInnerInstallmentsToJSON,
+    GetCustomer200ResponseTransactionsInnerInstallmentsToJSONTyped,
+} from './GetCustomer200ResponseTransactionsInnerInstallments';
+import type { GetCustomer200ResponseTransactionsInnerDelivery } from './GetCustomer200ResponseTransactionsInnerDelivery';
+import {
+    GetCustomer200ResponseTransactionsInnerDeliveryFromJSON,
+    GetCustomer200ResponseTransactionsInnerDeliveryFromJSONTyped,
+    GetCustomer200ResponseTransactionsInnerDeliveryToJSON,
+    GetCustomer200ResponseTransactionsInnerDeliveryToJSONTyped,
+} from './GetCustomer200ResponseTransactionsInnerDelivery';
+import type { GetCustomer200ResponseTransactionsInnerItemsSummary } from './GetCustomer200ResponseTransactionsInnerItemsSummary';
+import {
+    GetCustomer200ResponseTransactionsInnerItemsSummaryFromJSON,
+    GetCustomer200ResponseTransactionsInnerItemsSummaryFromJSONTyped,
+    GetCustomer200ResponseTransactionsInnerItemsSummaryToJSON,
+    GetCustomer200ResponseTransactionsInnerItemsSummaryToJSONTyped,
+} from './GetCustomer200ResponseTransactionsInnerItemsSummary';
+import type { GetCustomer200ResponseTransactionsInnerCustomer } from './GetCustomer200ResponseTransactionsInnerCustomer';
+import {
+    GetCustomer200ResponseTransactionsInnerCustomerFromJSON,
+    GetCustomer200ResponseTransactionsInnerCustomerFromJSONTyped,
+    GetCustomer200ResponseTransactionsInnerCustomerToJSON,
+    GetCustomer200ResponseTransactionsInnerCustomerToJSONTyped,
+} from './GetCustomer200ResponseTransactionsInnerCustomer';
+
 /**
  * 
  * @export
@@ -21,89 +57,149 @@ import { mapValues } from '../runtime';
 export interface GetCustomer200ResponseTransactionsInner {
     [key: string]: any | any;
     /**
-     * Public identifier (tra_/trx_…)
+     * Identificador público (tra_/trx_…)
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     id: string;
     /**
-     * 
+     * O seu id personalizado da cobrança; `null` em cobranças antigas.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     customId: string;
     /**
-     * Public identifier (cus_…)
-     * @type {string}
+     * 
+     * @type {GetCustomer200ResponseTransactionsInnerCustomerId}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
-    customerId: string;
+    customerId: GetCustomer200ResponseTransactionsInnerCustomerId;
     /**
-     * 
+     * Bandeira do cartão; `null` nos outros meios.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     cardBrand: string;
     /**
-     * 
+     * Valor cobrado, em centavos (como texto).
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     amount: string;
     /**
-     * 
+     * Valor antes dos descontos, em centavos (como texto).
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     originalAmount: string;
     /**
-     * 
+     * Status da cobrança.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     status: string;
     /**
-     * 
+     * Meio de pagamento.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     method: string;
     /**
-     * 
+     * Moeda (ISO 4217).
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     currency: string;
     /**
-     * 
+     * Total de taxas, em centavos.
      * @type {number}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     fees: number;
     /**
-     * 
+     * Quando a cobrança foi aprovada; `null` nos demais casos.
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     approvedAt: string;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     updatedAt: string;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     createdAt: string;
     /**
-     * 
+     * URLs das imagens dos itens.
      * @type {Array<string>}
      * @memberof GetCustomer200ResponseTransactionsInner
      */
     images: Array<string>;
+    /**
+     * 
+     * @type {GetCustomer200ResponseTransactionsInnerDelivery}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    delivery: GetCustomer200ResponseTransactionsInnerDelivery;
+    /**
+     * O que você recebe: `amount − fees`, em centavos.
+     * @type {number}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    net: number;
+    /**
+     * Quanto desta cobrança já foi estornado, em centavos (os estornos liquidados).
+     * @type {number}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    refundedAmount: number;
+    /**
+     * 
+     * @type {GetCustomer200ResponseTransactionsInnerInstallments}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    installments: GetCustomer200ResponseTransactionsInnerInstallments;
+    /**
+     * De onde a venda veio: `direct` (a página do checkout do seu site), `link` (um link de pagamento), `api`, `checkout`, `subscription`, `upsell`, `platform-billing` ou o texto que a sua integração mandou; `null` quando não foi gravado (vendas antigas).
+     * @type {string}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    source: string;
+    /**
+     * A sessão de checkout de onde a venda veio; `null` quando ela não veio de uma.
+     * @type {string}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    checkoutSessionId: string;
+    /**
+     * O link de pagamento de onde a venda veio; `null` quando ela não veio de um.
+     * @type {string}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    paymentLinkId: string;
+    /**
+     * O que foi comprado: a descrição da cobrança ou, sem ela, o nome do primeiro item; `null` quando não tem nenhum dos dois.
+     * @type {string}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    title: string;
+    /**
+     * 
+     * @type {GetCustomer200ResponseTransactionsInnerCustomer}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    customer: GetCustomer200ResponseTransactionsInnerCustomer;
+    /**
+     * 
+     * @type {GetCustomer200ResponseTransactionsInnerItemsSummary}
+     * @memberof GetCustomer200ResponseTransactionsInner
+     */
+    itemsSummary: GetCustomer200ResponseTransactionsInnerItemsSummary;
 }
 
 /**
@@ -124,6 +220,16 @@ export function instanceOfGetCustomer200ResponseTransactionsInner(value: object)
     if (!('updatedAt' in value) || value['updatedAt'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('images' in value) || value['images'] === undefined) return false;
+    if (!('delivery' in value) || value['delivery'] === undefined) return false;
+    if (!('net' in value) || value['net'] === undefined) return false;
+    if (!('refundedAmount' in value) || value['refundedAmount'] === undefined) return false;
+    if (!('installments' in value) || value['installments'] === undefined) return false;
+    if (!('source' in value) || value['source'] === undefined) return false;
+    if (!('checkoutSessionId' in value) || value['checkoutSessionId'] === undefined) return false;
+    if (!('paymentLinkId' in value) || value['paymentLinkId'] === undefined) return false;
+    if (!('title' in value) || value['title'] === undefined) return false;
+    if (!('customer' in value) || value['customer'] === undefined) return false;
+    if (!('itemsSummary' in value) || value['itemsSummary'] === undefined) return false;
     return true;
 }
 
@@ -140,7 +246,7 @@ export function GetCustomer200ResponseTransactionsInnerFromJSONTyped(json: any, 
             ...json,
         'id': json['id'],
         'customId': json['customId'],
-        'customerId': json['customerId'],
+        'customerId': GetCustomer200ResponseTransactionsInnerCustomerIdFromJSON(json['customerId']),
         'cardBrand': json['cardBrand'],
         'amount': json['amount'],
         'originalAmount': json['originalAmount'],
@@ -152,6 +258,16 @@ export function GetCustomer200ResponseTransactionsInnerFromJSONTyped(json: any, 
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
         'images': json['images'],
+        'delivery': GetCustomer200ResponseTransactionsInnerDeliveryFromJSON(json['delivery']),
+        'net': json['net'],
+        'refundedAmount': json['refundedAmount'],
+        'installments': GetCustomer200ResponseTransactionsInnerInstallmentsFromJSON(json['installments']),
+        'source': json['source'],
+        'checkoutSessionId': json['checkoutSessionId'],
+        'paymentLinkId': json['paymentLinkId'],
+        'title': json['title'],
+        'customer': GetCustomer200ResponseTransactionsInnerCustomerFromJSON(json['customer']),
+        'itemsSummary': GetCustomer200ResponseTransactionsInnerItemsSummaryFromJSON(json['itemsSummary']),
     };
 }
 
@@ -169,7 +285,7 @@ export function GetCustomer200ResponseTransactionsInnerToJSONTyped(value?: GetCu
             ...value,
         'id': value['id'],
         'customId': value['customId'],
-        'customerId': value['customerId'],
+        'customerId': GetCustomer200ResponseTransactionsInnerCustomerIdToJSON(value['customerId']),
         'cardBrand': value['cardBrand'],
         'amount': value['amount'],
         'originalAmount': value['originalAmount'],
@@ -181,6 +297,16 @@ export function GetCustomer200ResponseTransactionsInnerToJSONTyped(value?: GetCu
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],
         'images': value['images'],
+        'delivery': GetCustomer200ResponseTransactionsInnerDeliveryToJSON(value['delivery']),
+        'net': value['net'],
+        'refundedAmount': value['refundedAmount'],
+        'installments': GetCustomer200ResponseTransactionsInnerInstallmentsToJSON(value['installments']),
+        'source': value['source'],
+        'checkoutSessionId': value['checkoutSessionId'],
+        'paymentLinkId': value['paymentLinkId'],
+        'title': value['title'],
+        'customer': GetCustomer200ResponseTransactionsInnerCustomerToJSON(value['customer']),
+        'itemsSummary': GetCustomer200ResponseTransactionsInnerItemsSummaryToJSON(value['itemsSummary']),
     };
 }
 

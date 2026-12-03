@@ -29,43 +29,43 @@ import {
 export interface GetBalance200Response {
     [key: string]: any | any;
     /**
-     * 
+     * O que você pode sacar agora, em centavos.
      * @type {number}
      * @memberof GetBalance200Response
      */
     availableBalance: number;
     /**
-     * 
+     * O que aguarda a data de liberação, em centavos.
      * @type {number}
      * @memberof GetBalance200Response
      */
     pendingBalance: number;
     /**
-     * 
+     * O que está retido (disputas, análise de fraude, retenção da Selectwin), em centavos.
      * @type {number}
      * @memberof GetBalance200Response
      */
     blockedBalance: number;
     /**
-     * 
+     * O que foi estornado a compradores, em centavos.
      * @type {number}
      * @memberof GetBalance200Response
      */
     refundedBalance: number;
     /**
-     * 
+     * Moeda (ISO 4217).
      * @type {string}
      * @memberof GetBalance200Response
      */
     currency: string;
     /**
-     * 
+     * O que está retido como garantia (liberado depois do prazo de garantia de cada venda), em centavos.
      * @type {number}
      * @memberof GetBalance200Response
      */
     warrantyBalance: number;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof GetBalance200Response
      */

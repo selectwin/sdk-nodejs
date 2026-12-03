@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListSubscriptionThresholds200ResponseDataInnerItemId } from './ListSubscriptionThresholds200ResponseDataInnerItemId';
+import {
+    ListSubscriptionThresholds200ResponseDataInnerItemIdFromJSON,
+    ListSubscriptionThresholds200ResponseDataInnerItemIdFromJSONTyped,
+    ListSubscriptionThresholds200ResponseDataInnerItemIdToJSON,
+    ListSubscriptionThresholds200ResponseDataInnerItemIdToJSONTyped,
+} from './ListSubscriptionThresholds200ResponseDataInnerItemId';
+
 /**
  * 
  * @export
@@ -21,43 +29,43 @@ import { mapValues } from '../runtime';
 export interface ListSubscriptionThresholds200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Public identifier (sbt_…)
+     * Identificador público (sbt_…)
      * @type {string}
      * @memberof ListSubscriptionThresholds200ResponseDataInner
      */
     id: string;
     /**
-     * 
+     * O que é medido: `amount` (centavos) ou `quantity` (unidades).
      * @type {string}
      * @memberof ListSubscriptionThresholds200ResponseDataInner
      */
     kind: ListSubscriptionThresholds200ResponseDataInnerKindEnum;
     /**
-     * 
+     * O limiar que dispara uma cobrança.
      * @type {number}
      * @memberof ListSubscriptionThresholds200ResponseDataInner
      */
     value: number;
     /**
-     * 
+     * Se o limiar está ativo.
      * @type {boolean}
      * @memberof ListSubscriptionThresholds200ResponseDataInner
      */
     enabled: boolean;
     /**
-     * Public identifier (sit_/item_…)
-     * @type {string}
+     * 
+     * @type {ListSubscriptionThresholds200ResponseDataInnerItemId}
      * @memberof ListSubscriptionThresholds200ResponseDataInner
      */
-    itemId: string;
+    itemId: ListSubscriptionThresholds200ResponseDataInnerItemId;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListSubscriptionThresholds200ResponseDataInner
      */
     createdAt: string;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof ListSubscriptionThresholds200ResponseDataInner
      */
@@ -104,7 +112,7 @@ export function ListSubscriptionThresholds200ResponseDataInnerFromJSONTyped(json
         'kind': json['kind'],
         'value': json['value'],
         'enabled': json['enabled'],
-        'itemId': json['itemId'],
+        'itemId': ListSubscriptionThresholds200ResponseDataInnerItemIdFromJSON(json['itemId']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
     };
@@ -126,7 +134,7 @@ export function ListSubscriptionThresholds200ResponseDataInnerToJSONTyped(value?
         'kind': value['kind'],
         'value': value['value'],
         'enabled': value['enabled'],
-        'itemId': value['itemId'],
+        'itemId': ListSubscriptionThresholds200ResponseDataInnerItemIdToJSON(value['itemId']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
     };

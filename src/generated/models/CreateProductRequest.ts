@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateProductRequestImagesInner } from './CreateProductRequestImagesInner';
+import type { CreateProductRequestFiscal } from './CreateProductRequestFiscal';
 import {
-    CreateProductRequestImagesInnerFromJSON,
-    CreateProductRequestImagesInnerFromJSONTyped,
-    CreateProductRequestImagesInnerToJSON,
-    CreateProductRequestImagesInnerToJSONTyped,
-} from './CreateProductRequestImagesInner';
+    CreateProductRequestFiscalFromJSON,
+    CreateProductRequestFiscalFromJSONTyped,
+    CreateProductRequestFiscalToJSON,
+    CreateProductRequestFiscalToJSONTyped,
+} from './CreateProductRequestFiscal';
 import type { CreateProductRequestVariantsInner } from './CreateProductRequestVariantsInner';
 import {
     CreateProductRequestVariantsInnerFromJSON,
@@ -34,69 +34,74 @@ import {
  * @interface CreateProductRequest
  */
 export interface CreateProductRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome do produto (o `slug` é derivado dele).
      * @type {string}
      * @memberof CreateProductRequest
      */
     name: string;
     /**
-     * 
+     * URL da página de vendas.
      * @type {string}
      * @memberof CreateProductRequest
      */
     salesPage?: string;
     /**
-     * 
+     * Descrição.
      * @type {string}
      * @memberof CreateProductRequest
      */
     description?: string;
     /**
-     * 
+     * Se o produto está à venda.
      * @type {boolean}
      * @memberof CreateProductRequest
      */
     enabled?: boolean;
     /**
-     * 
+     * `physical` (enviado), `digital` ou `other`.
      * @type {string}
      * @memberof CreateProductRequest
      */
     type: CreateProductRequestTypeEnum;
     /**
-     * 
+     * Idioma do produto (ex.: `pt-BR`).
      * @type {string}
      * @memberof CreateProductRequest
      */
     language?: string;
     /**
-     * 
+     * Categoria, texto livre.
      * @type {string}
      * @memberof CreateProductRequest
      */
     category: string;
     /**
-     * 
+     * O seu próprio identificador do produto.
      * @type {string}
      * @memberof CreateProductRequest
      */
     externalReference?: string;
     /**
-     * 
+     * Garantia oferecida ao comprador, em dias (7 a 3650).
      * @type {number}
      * @memberof CreateProductRequest
      */
     warrantyDays: number;
     /**
-     * 
-     * @type {Array<CreateProductRequestImagesInner>}
+     * URLs de imagem. Para anexar um arquivo, envie-o antes (`POST /v1/assets/uploads` e depois a confirmação) e mande a URL do arquivo.
+     * @type {Array<string>}
      * @memberof CreateProductRequest
      */
-    images?: Array<CreateProductRequestImagesInner>;
+    images?: Array<string>;
     /**
      * 
+     * @type {CreateProductRequestFiscal}
+     * @memberof CreateProductRequest
+     */
+    fiscal?: CreateProductRequestFiscal | null;
+    /**
+     * As variantes (1 a 100). A primeira é a principal.
      * @type {Array<CreateProductRequestVariantsInner>}
      * @memberof CreateProductRequest
      */
@@ -137,7 +142,6 @@ export function CreateProductRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-            ...json,
         'name': json['name'],
         'salesPage': json['salesPage'] == null ? undefined : json['salesPage'],
         'description': json['description'] == null ? undefined : json['description'],
@@ -147,7 +151,8 @@ export function CreateProductRequestFromJSONTyped(json: any, ignoreDiscriminator
         'category': json['category'],
         'externalReference': json['externalReference'] == null ? undefined : json['externalReference'],
         'warrantyDays': json['warrantyDays'],
-        'images': json['images'] == null ? undefined : ((json['images'] as Array<any>).map(CreateProductRequestImagesInnerFromJSON)),
+        'images': json['images'] == null ? undefined : json['images'],
+        'fiscal': json['fiscal'] == null ? undefined : CreateProductRequestFiscalFromJSON(json['fiscal']),
         'variants': ((json['variants'] as Array<any>).map(CreateProductRequestVariantsInnerFromJSON)),
     };
 }
@@ -163,7 +168,6 @@ export function CreateProductRequestToJSONTyped(value?: CreateProductRequest | n
 
     return {
         
-            ...value,
         'name': value['name'],
         'salesPage': value['salesPage'],
         'description': value['description'],
@@ -173,7 +177,8 @@ export function CreateProductRequestToJSONTyped(value?: CreateProductRequest | n
         'category': value['category'],
         'externalReference': value['externalReference'],
         'warrantyDays': value['warrantyDays'],
-        'images': value['images'] == null ? undefined : ((value['images'] as Array<any>).map(CreateProductRequestImagesInnerToJSON)),
+        'images': value['images'],
+        'fiscal': CreateProductRequestFiscalToJSON(value['fiscal']),
         'variants': ((value['variants'] as Array<any>).map(CreateProductRequestVariantsInnerToJSON)),
     };
 }

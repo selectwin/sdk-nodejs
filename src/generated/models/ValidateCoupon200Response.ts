@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ValidateCoupon200ResponseOriginalAmount } from './ValidateCoupon200ResponseOriginalAmount';
+import {
+    ValidateCoupon200ResponseOriginalAmountFromJSON,
+    ValidateCoupon200ResponseOriginalAmountFromJSONTyped,
+    ValidateCoupon200ResponseOriginalAmountToJSON,
+    ValidateCoupon200ResponseOriginalAmountToJSONTyped,
+} from './ValidateCoupon200ResponseOriginalAmount';
 import type { ValidateCoupon200ResponseDiscount } from './ValidateCoupon200ResponseDiscount';
 import {
     ValidateCoupon200ResponseDiscountFromJSON,
@@ -20,6 +27,13 @@ import {
     ValidateCoupon200ResponseDiscountToJSON,
     ValidateCoupon200ResponseDiscountToJSONTyped,
 } from './ValidateCoupon200ResponseDiscount';
+import type { ValidateCoupon200ResponseChargedAmount } from './ValidateCoupon200ResponseChargedAmount';
+import {
+    ValidateCoupon200ResponseChargedAmountFromJSON,
+    ValidateCoupon200ResponseChargedAmountFromJSONTyped,
+    ValidateCoupon200ResponseChargedAmountToJSON,
+    ValidateCoupon200ResponseChargedAmountToJSONTyped,
+} from './ValidateCoupon200ResponseChargedAmount';
 
 /**
  * 
@@ -29,19 +43,19 @@ import {
 export interface ValidateCoupon200Response {
     [key: string]: any | any;
     /**
-     * 
+     * Se o cupom vale para este carrinho.
      * @type {boolean}
      * @memberof ValidateCoupon200Response
      */
     valid: boolean;
     /**
-     * 
+     * Por que não vale; `null` quando válido.
      * @type {string}
      * @memberof ValidateCoupon200Response
      */
     reason: string;
     /**
-     * 
+     * O código do cupom.
      * @type {string}
      * @memberof ValidateCoupon200Response
      */
@@ -54,16 +68,16 @@ export interface ValidateCoupon200Response {
     discount: ValidateCoupon200ResponseDiscount;
     /**
      * 
-     * @type {number}
+     * @type {ValidateCoupon200ResponseOriginalAmount}
      * @memberof ValidateCoupon200Response
      */
-    originalAmount: number;
+    originalAmount: ValidateCoupon200ResponseOriginalAmount;
     /**
      * 
-     * @type {number}
+     * @type {ValidateCoupon200ResponseChargedAmount}
      * @memberof ValidateCoupon200Response
      */
-    chargedAmount: number;
+    chargedAmount: ValidateCoupon200ResponseChargedAmount;
 }
 
 /**
@@ -94,8 +108,8 @@ export function ValidateCoupon200ResponseFromJSONTyped(json: any, ignoreDiscrimi
         'reason': json['reason'],
         'code': json['code'],
         'discount': ValidateCoupon200ResponseDiscountFromJSON(json['discount']),
-        'originalAmount': json['originalAmount'],
-        'chargedAmount': json['chargedAmount'],
+        'originalAmount': ValidateCoupon200ResponseOriginalAmountFromJSON(json['originalAmount']),
+        'chargedAmount': ValidateCoupon200ResponseChargedAmountFromJSON(json['chargedAmount']),
     };
 }
 
@@ -115,8 +129,8 @@ export function ValidateCoupon200ResponseToJSONTyped(value?: ValidateCoupon200Re
         'reason': value['reason'],
         'code': value['code'],
         'discount': ValidateCoupon200ResponseDiscountToJSON(value['discount']),
-        'originalAmount': value['originalAmount'],
-        'chargedAmount': value['chargedAmount'],
+        'originalAmount': ValidateCoupon200ResponseOriginalAmountToJSON(value['originalAmount']),
+        'chargedAmount': ValidateCoupon200ResponseChargedAmountToJSON(value['chargedAmount']),
     };
 }
 

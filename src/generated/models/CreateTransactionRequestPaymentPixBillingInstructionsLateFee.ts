@@ -14,32 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Multa depois do vencimento.
  * @export
  * @interface CreateTransactionRequestPaymentPixBillingInstructionsLateFee
  */
 export interface CreateTransactionRequestPaymentPixBillingInstructionsLateFee {
-    [key: string]: any | any;
     /**
-     * 
+     * `fixed` (um valor) ou `percentage` (do boleto).
      * @type {string}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsLateFee
      */
     mode?: CreateTransactionRequestPaymentPixBillingInstructionsLateFeeModeEnum;
     /**
-     * 
+     * A multa, em centavos (`mode=fixed`).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsLateFee
      */
     amount?: number;
     /**
-     * 
+     * A multa, como percentual do boleto (`mode=percentage`).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsLateFee
      */
     percentage?: number;
     /**
-     * 
+     * Dias depois do vencimento até a multa valer (0 = desde o vencimento).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsLateFee
      */
@@ -74,7 +73,6 @@ export function CreateTransactionRequestPaymentPixBillingInstructionsLateFeeFrom
     }
     return {
         
-            ...json,
         'mode': json['mode'] == null ? undefined : json['mode'],
         'amount': json['amount'] == null ? undefined : json['amount'],
         'percentage': json['percentage'] == null ? undefined : json['percentage'],
@@ -93,7 +91,6 @@ export function CreateTransactionRequestPaymentPixBillingInstructionsLateFeeToJS
 
     return {
         
-            ...value,
         'mode': value['mode'],
         'amount': value['amount'],
         'percentage': value['percentage'],

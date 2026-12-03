@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListCustomers200ResponseDataInnerAdditionalEmails } from './ListCustomers200ResponseDataInnerAdditionalEmails';
+import {
+    ListCustomers200ResponseDataInnerAdditionalEmailsFromJSON,
+    ListCustomers200ResponseDataInnerAdditionalEmailsFromJSONTyped,
+    ListCustomers200ResponseDataInnerAdditionalEmailsToJSON,
+    ListCustomers200ResponseDataInnerAdditionalEmailsToJSONTyped,
+} from './ListCustomers200ResponseDataInnerAdditionalEmails';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -41,6 +48,13 @@ import {
     ListCustomers200ResponseDataInnerMerchantToJSON,
     ListCustomers200ResponseDataInnerMerchantToJSONTyped,
 } from './ListCustomers200ResponseDataInnerMerchant';
+import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
+import {
+    ListCustomers200ResponseDataInnerMetadataFromJSON,
+    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
+    ListCustomers200ResponseDataInnerMetadataToJSON,
+    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
+} from './ListCustomers200ResponseDataInnerMetadata';
 
 /**
  * 
@@ -50,25 +64,25 @@ import {
 export interface ListCustomers200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Public identifier (cus_…)
+     * Identificador público (cus_…)
      * @type {string}
      * @memberof ListCustomers200ResponseDataInner
      */
     id: string;
     /**
-     * 
+     * Nome.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInner
      */
     firstName: string;
     /**
-     * 
+     * Sobrenome.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInner
      */
     lastName: string;
     /**
-     * 
+     * Endereço de e-mail; `null` quando não há.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInner
      */
@@ -86,55 +100,55 @@ export interface ListCustomers200ResponseDataInner {
      */
     telephone: ListCustomers200ResponseDataInnerTelephone;
     /**
-     * 
+     * Data de nascimento (`YYYY-MM-DD`); `null` quando desconhecida.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInner
      */
     birthdate: string;
     /**
-     * 
+     * Gênero (`male`, `female`, `other`); `null` quando desconhecido.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInner
      */
     gender: string;
     /**
-     * 
+     * Se o cliente está ativo e pode ser cobrado.
      * @type {boolean}
      * @memberof ListCustomers200ResponseDataInner
      */
     available: boolean;
     /**
-     * 
+     * Se o cliente tem pagamentos em atraso.
      * @type {boolean}
      * @memberof ListCustomers200ResponseDataInner
      */
     delinquent: boolean;
     /**
-     * 
+     * O seu próprio identificador deste cliente; `null` quando não há.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInner
      */
     externalReference: string;
     /**
      * 
-     * @type {Array<string>}
+     * @type {ListCustomers200ResponseDataInnerAdditionalEmails}
      * @memberof ListCustomers200ResponseDataInner
      */
-    additionalEmails: Array<string>;
+    additionalEmails: ListCustomers200ResponseDataInnerAdditionalEmails;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {ListCustomers200ResponseDataInnerMetadata}
      * @memberof ListCustomers200ResponseDataInner
      */
-    metadata: { [key: string]: any; };
+    metadata: ListCustomers200ResponseDataInnerMetadata;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListCustomers200ResponseDataInner
      */
     createdAt: string;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof ListCustomers200ResponseDataInner
      */
@@ -146,7 +160,7 @@ export interface ListCustomers200ResponseDataInner {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof ListCustomers200ResponseDataInner
      */
@@ -197,8 +211,8 @@ export function ListCustomers200ResponseDataInnerFromJSONTyped(json: any, ignore
         'available': json['available'],
         'delinquent': json['delinquent'],
         'externalReference': json['externalReference'],
-        'additionalEmails': json['additionalEmails'],
-        'metadata': json['metadata'],
+        'additionalEmails': ListCustomers200ResponseDataInnerAdditionalEmailsFromJSON(json['additionalEmails']),
+        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
@@ -229,8 +243,8 @@ export function ListCustomers200ResponseDataInnerToJSONTyped(value?: ListCustome
         'available': value['available'],
         'delinquent': value['delinquent'],
         'externalReference': value['externalReference'],
-        'additionalEmails': value['additionalEmails'],
-        'metadata': value['metadata'],
+        'additionalEmails': ListCustomers200ResponseDataInnerAdditionalEmailsToJSON(value['additionalEmails']),
+        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),

@@ -19,75 +19,74 @@ import { mapValues } from '../runtime';
  * @interface UpdateAddressRequest
  */
 export interface UpdateAddressRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Logradouro.
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     street?: string;
     /**
-     * 
+     * Número.
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     number?: string;
     /**
-     * 
+     * Complemento (apartamento, sala, bloco…).
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     complement?: string;
     /**
-     * 
+     * Bairro.
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     district?: string;
     /**
-     * 
+     * Cidade.
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     city?: string;
     /**
-     * 
+     * Estado (sigla de duas letras, ex.: `SP`).
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     state?: string;
     /**
-     * 
+     * Código do país (ISO 3166-1, ex.: `BR`).
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     country?: string;
     /**
-     * 
+     * CEP, 8 dígitos — o hífen é aceito.
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     postcode?: string;
     /**
-     * 
+     * Latitude, em graus decimais como texto.
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     latitude?: string;
     /**
-     * 
+     * Longitude, em graus decimais como texto.
      * @type {string}
      * @memberof UpdateAddressRequest
      */
     longitude?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateAddressRequest
      */
     metadata?: { [key: string]: any; };
     /**
-     * 
+     * Tornar este o endereço principal do cliente.
      * @type {boolean}
      * @memberof UpdateAddressRequest
      */
@@ -111,7 +110,6 @@ export function UpdateAddressRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-            ...json,
         'street': json['street'] == null ? undefined : json['street'],
         'number': json['number'] == null ? undefined : json['number'],
         'complement': json['complement'] == null ? undefined : json['complement'],
@@ -138,7 +136,6 @@ export function UpdateAddressRequestToJSONTyped(value?: UpdateAddressRequest | n
 
     return {
         
-            ...value,
         'street': value['street'],
         'number': value['number'],
         'complement': value['complement'],

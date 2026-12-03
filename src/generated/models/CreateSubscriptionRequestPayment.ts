@@ -36,14 +36,15 @@ import {
 } from './CreateSubscriptionRequestPaymentPix';
 
 /**
+ * Como cada ciclo é cobrado.
+ * 
  * **Regra:** Com `method=credit`, `card` é **obrigatório** (`card.id` de um cartão salvo, ou cartão completo inline: holderName, expirationMonth, expirationYear, numbering, securityCode).
  * @export
  * @interface CreateSubscriptionRequestPayment
  */
 export interface CreateSubscriptionRequestPayment {
-    [key: string]: any | any;
     /**
-     * 
+     * `credit` cobra o cartão salvo a cada ciclo; `pix` e `billet` emitem um QR code / boleto novo a cada ciclo para o comprador pagar.
      * @type {string}
      * @memberof CreateSubscriptionRequestPayment
      */
@@ -55,7 +56,7 @@ export interface CreateSubscriptionRequestPayment {
      */
     card?: CreateTransactionRequestPaymentCard;
     /**
-     * 
+     * Parcelas de cada cobrança de ciclo (só cartão).
      * @type {number}
      * @memberof CreateSubscriptionRequestPayment
      */
@@ -103,7 +104,6 @@ export function CreateSubscriptionRequestPaymentFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'method': json['method'] == null ? undefined : json['method'],
         'card': json['card'] == null ? undefined : CreateTransactionRequestPaymentCardFromJSON(json['card']),
         'installments': json['installments'] == null ? undefined : json['installments'],
@@ -123,7 +123,6 @@ export function CreateSubscriptionRequestPaymentToJSONTyped(value?: CreateSubscr
 
     return {
         
-            ...value,
         'method': value['method'],
         'card': CreateTransactionRequestPaymentCardToJSON(value['card']),
         'installments': value['installments'],

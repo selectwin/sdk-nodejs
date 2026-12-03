@@ -19,27 +19,26 @@ import { mapValues } from '../runtime';
  * @interface AddSubscriptionThresholdRequest
  */
 export interface AddSubscriptionThresholdRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * O que é medido: o `amount` em centavos, ou a `quantity` de uso.
      * @type {string}
      * @memberof AddSubscriptionThresholdRequest
      */
     kind: AddSubscriptionThresholdRequestKindEnum;
     /**
-     * 
+     * O limiar que dispara uma cobrança (centavos ou unidades, conforme `kind`).
      * @type {number}
      * @memberof AddSubscriptionThresholdRequest
      */
     value: number;
     /**
-     * Public identifier (sit_/item_…)
+     * Só este item; omitido = a assinatura inteira.
      * @type {string}
      * @memberof AddSubscriptionThresholdRequest
      */
     itemId?: string;
     /**
-     * 
+     * Se o limiar está ativo (padrão `true`).
      * @type {boolean}
      * @memberof AddSubscriptionThresholdRequest
      */
@@ -76,7 +75,6 @@ export function AddSubscriptionThresholdRequestFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'kind': json['kind'],
         'value': json['value'],
         'itemId': json['itemId'] == null ? undefined : json['itemId'],
@@ -95,7 +93,6 @@ export function AddSubscriptionThresholdRequestToJSONTyped(value?: AddSubscripti
 
     return {
         
-            ...value,
         'kind': value['kind'],
         'value': value['value'],
         'itemId': value['itemId'],

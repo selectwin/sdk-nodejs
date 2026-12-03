@@ -13,27 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseSubscriptionsInnerDiscountAnyOf } from './GetCustomer200ResponseSubscriptionsInnerDiscountAnyOf';
+import {
+    GetCustomer200ResponseSubscriptionsInnerDiscountAnyOfFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountAnyOfFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerDiscountAnyOfToJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountAnyOfToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerDiscountAnyOf';
+
 /**
- * 
+ * Desconto aplicado; `null` quando não há.
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerDiscount
  */
 export interface GetCustomer200ResponseSubscriptionsInnerDiscount {
-    [key: string]: any | any;
     /**
-     * 
+     * O desconto.
      * @type {number}
      * @memberof GetCustomer200ResponseSubscriptionsInnerDiscount
      */
     value: number;
     /**
-     * 
+     * `flat` ou `percentage`.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerDiscount
      */
     type: string;
     /**
-     * 
+     * O desconto como percentual do valor.
      * @type {number}
      * @memberof GetCustomer200ResponseSubscriptionsInnerDiscount
      */
@@ -60,7 +67,6 @@ export function GetCustomer200ResponseSubscriptionsInnerDiscountFromJSONTyped(js
     }
     return {
         
-            ...json,
         'value': json['value'],
         'type': json['type'],
         'percentageOfAmount': json['percentageOfAmount'],
@@ -78,7 +84,6 @@ export function GetCustomer200ResponseSubscriptionsInnerDiscountToJSONTyped(valu
 
     return {
         
-            ...value,
         'value': value['value'],
         'type': value['type'],
         'percentageOfAmount': value['percentageOfAmount'],

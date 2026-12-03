@@ -14,26 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Apelido dos campos planos do item (`unitPrice`, `quantity`, `currency`), aninhados.
  * @export
  * @interface CreateTransactionRequestItemsInnerPricing
  */
 export interface CreateTransactionRequestItemsInnerPricing {
-    [key: string]: any | any;
     /**
-     * 
+     * Preço unitário, em centavos.
      * @type {number}
      * @memberof CreateTransactionRequestItemsInnerPricing
      */
     unitPrice?: number;
     /**
-     * 
+     * Quantidade.
      * @type {number}
      * @memberof CreateTransactionRequestItemsInnerPricing
      */
     quantity?: number;
     /**
-     * ISO 4217 currency code
+     * Código de moeda ISO 4217
      * @type {string}
      * @memberof CreateTransactionRequestItemsInnerPricing
      */
@@ -57,7 +56,6 @@ export function CreateTransactionRequestItemsInnerPricingFromJSONTyped(json: any
     }
     return {
         
-            ...json,
         'unitPrice': json['unitPrice'] == null ? undefined : json['unitPrice'],
         'quantity': json['quantity'] == null ? undefined : json['quantity'],
         'currency': json['currency'] == null ? undefined : json['currency'],
@@ -75,7 +73,6 @@ export function CreateTransactionRequestItemsInnerPricingToJSONTyped(value?: Cre
 
     return {
         
-            ...value,
         'unitPrice': value['unitPrice'],
         'quantity': value['quantity'],
         'currency': value['currency'],

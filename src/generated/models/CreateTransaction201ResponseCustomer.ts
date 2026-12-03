@@ -13,118 +13,152 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateTransaction201ResponseCustomerDocument } from './CreateTransaction201ResponseCustomerDocument';
+import type { CreateTransaction201ResponseCustomerAnyOfMetadata } from './CreateTransaction201ResponseCustomerAnyOfMetadata';
 import {
-    CreateTransaction201ResponseCustomerDocumentFromJSON,
-    CreateTransaction201ResponseCustomerDocumentFromJSONTyped,
-    CreateTransaction201ResponseCustomerDocumentToJSON,
-    CreateTransaction201ResponseCustomerDocumentToJSONTyped,
-} from './CreateTransaction201ResponseCustomerDocument';
-import type { CreateTransaction201ResponseCustomerTelephone } from './CreateTransaction201ResponseCustomerTelephone';
+    CreateTransaction201ResponseCustomerAnyOfMetadataFromJSON,
+    CreateTransaction201ResponseCustomerAnyOfMetadataFromJSONTyped,
+    CreateTransaction201ResponseCustomerAnyOfMetadataToJSON,
+    CreateTransaction201ResponseCustomerAnyOfMetadataToJSONTyped,
+} from './CreateTransaction201ResponseCustomerAnyOfMetadata';
+import type { CreateTransaction201ResponseCustomerAnyOfTelephone } from './CreateTransaction201ResponseCustomerAnyOfTelephone';
 import {
-    CreateTransaction201ResponseCustomerTelephoneFromJSON,
-    CreateTransaction201ResponseCustomerTelephoneFromJSONTyped,
-    CreateTransaction201ResponseCustomerTelephoneToJSON,
-    CreateTransaction201ResponseCustomerTelephoneToJSONTyped,
-} from './CreateTransaction201ResponseCustomerTelephone';
+    CreateTransaction201ResponseCustomerAnyOfTelephoneFromJSON,
+    CreateTransaction201ResponseCustomerAnyOfTelephoneFromJSONTyped,
+    CreateTransaction201ResponseCustomerAnyOfTelephoneToJSON,
+    CreateTransaction201ResponseCustomerAnyOfTelephoneToJSONTyped,
+} from './CreateTransaction201ResponseCustomerAnyOfTelephone';
+import type { CreateTransaction201ResponseCustomerAnyOfAdditionalEmails } from './CreateTransaction201ResponseCustomerAnyOfAdditionalEmails';
+import {
+    CreateTransaction201ResponseCustomerAnyOfAdditionalEmailsFromJSON,
+    CreateTransaction201ResponseCustomerAnyOfAdditionalEmailsFromJSONTyped,
+    CreateTransaction201ResponseCustomerAnyOfAdditionalEmailsToJSON,
+    CreateTransaction201ResponseCustomerAnyOfAdditionalEmailsToJSONTyped,
+} from './CreateTransaction201ResponseCustomerAnyOfAdditionalEmails';
+import type { CreateTransaction201ResponseCustomerAnyOf } from './CreateTransaction201ResponseCustomerAnyOf';
+import {
+    CreateTransaction201ResponseCustomerAnyOfFromJSON,
+    CreateTransaction201ResponseCustomerAnyOfFromJSONTyped,
+    CreateTransaction201ResponseCustomerAnyOfToJSON,
+    CreateTransaction201ResponseCustomerAnyOfToJSONTyped,
+} from './CreateTransaction201ResponseCustomerAnyOf';
+import type { GetSubAccountClosureRequest200ResponseCreatedAt } from './GetSubAccountClosureRequest200ResponseCreatedAt';
+import {
+    GetSubAccountClosureRequest200ResponseCreatedAtFromJSON,
+    GetSubAccountClosureRequest200ResponseCreatedAtFromJSONTyped,
+    GetSubAccountClosureRequest200ResponseCreatedAtToJSON,
+    GetSubAccountClosureRequest200ResponseCreatedAtToJSONTyped,
+} from './GetSubAccountClosureRequest200ResponseCreatedAt';
+import type { CreateTransaction201ResponseCustomerAnyOfDocument } from './CreateTransaction201ResponseCustomerAnyOfDocument';
+import {
+    CreateTransaction201ResponseCustomerAnyOfDocumentFromJSON,
+    CreateTransaction201ResponseCustomerAnyOfDocumentFromJSONTyped,
+    CreateTransaction201ResponseCustomerAnyOfDocumentToJSON,
+    CreateTransaction201ResponseCustomerAnyOfDocumentToJSONTyped,
+} from './CreateTransaction201ResponseCustomerAnyOfDocument';
+import type { CreateTransaction201ResponseCustomerAnyOfUpdatedAt } from './CreateTransaction201ResponseCustomerAnyOfUpdatedAt';
+import {
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtFromJSON,
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtFromJSONTyped,
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtToJSON,
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtToJSONTyped,
+} from './CreateTransaction201ResponseCustomerAnyOfUpdatedAt';
 
 /**
- * 
+ * O comprador; `null` quando não há.
  * @export
  * @interface CreateTransaction201ResponseCustomer
  */
 export interface CreateTransaction201ResponseCustomer {
-    [key: string]: any | any;
     /**
-     * Public identifier (cus_…)
+     * Identificador público (cus_…)
      * @type {string}
      * @memberof CreateTransaction201ResponseCustomer
      */
     id: string;
     /**
-     * 
+     * Nome.
      * @type {string}
      * @memberof CreateTransaction201ResponseCustomer
      */
     firstName: string;
     /**
-     * 
+     * Sobrenome.
      * @type {string}
      * @memberof CreateTransaction201ResponseCustomer
      */
     lastName: string;
     /**
-     * 
+     * Endereço de e-mail; `null` quando não há.
      * @type {string}
      * @memberof CreateTransaction201ResponseCustomer
      */
     email: string;
     /**
-     * 
+     * Data de nascimento (`YYYY-MM-DD`); `null` quando desconhecida.
      * @type {string}
      * @memberof CreateTransaction201ResponseCustomer
      */
     birthdate: string;
     /**
-     * 
+     * Gênero (`male`, `female`, `other`); `null` quando desconhecido.
      * @type {string}
      * @memberof CreateTransaction201ResponseCustomer
      */
     gender: string;
     /**
      * 
-     * @type {CreateTransaction201ResponseCustomerDocument}
+     * @type {CreateTransaction201ResponseCustomerAnyOfDocument}
      * @memberof CreateTransaction201ResponseCustomer
      */
-    document: CreateTransaction201ResponseCustomerDocument;
+    document: CreateTransaction201ResponseCustomerAnyOfDocument;
     /**
      * 
-     * @type {CreateTransaction201ResponseCustomerTelephone}
+     * @type {CreateTransaction201ResponseCustomerAnyOfTelephone}
      * @memberof CreateTransaction201ResponseCustomer
      */
-    telephone: CreateTransaction201ResponseCustomerTelephone;
+    telephone: CreateTransaction201ResponseCustomerAnyOfTelephone;
     /**
-     * 
+     * Se o cliente está ativo e pode ser cobrado.
      * @type {boolean}
      * @memberof CreateTransaction201ResponseCustomer
      */
     available: boolean;
     /**
-     * 
+     * Se o cliente tem pagamentos em atraso.
      * @type {boolean}
      * @memberof CreateTransaction201ResponseCustomer
      */
     delinquent: boolean;
     /**
-     * 
+     * O seu próprio identificador deste cliente; `null` quando não há.
      * @type {string}
      * @memberof CreateTransaction201ResponseCustomer
      */
     externalReference: string;
     /**
      * 
-     * @type {any}
+     * @type {CreateTransaction201ResponseCustomerAnyOfAdditionalEmails}
      * @memberof CreateTransaction201ResponseCustomer
      */
-    additionalEmails?: any | null;
+    additionalEmails?: CreateTransaction201ResponseCustomerAnyOfAdditionalEmails;
     /**
      * 
-     * @type {any}
+     * @type {CreateTransaction201ResponseCustomerAnyOfMetadata}
      * @memberof CreateTransaction201ResponseCustomer
      */
-    metadata?: any | null;
+    metadata?: CreateTransaction201ResponseCustomerAnyOfMetadata;
     /**
      * 
-     * @type {string}
+     * @type {CreateTransaction201ResponseCustomerAnyOfUpdatedAt}
      * @memberof CreateTransaction201ResponseCustomer
      */
-    updatedAt: string;
+    updatedAt: CreateTransaction201ResponseCustomerAnyOfUpdatedAt;
     /**
      * 
-     * @type {string}
+     * @type {GetSubAccountClosureRequest200ResponseCreatedAt}
      * @memberof CreateTransaction201ResponseCustomer
      */
-    createdAt: string;
+    createdAt: GetSubAccountClosureRequest200ResponseCreatedAt;
 }
 
 /**
@@ -157,22 +191,21 @@ export function CreateTransaction201ResponseCustomerFromJSONTyped(json: any, ign
     }
     return {
         
-            ...json,
         'id': json['id'],
         'firstName': json['firstName'],
         'lastName': json['lastName'],
         'email': json['email'],
         'birthdate': json['birthdate'],
         'gender': json['gender'],
-        'document': CreateTransaction201ResponseCustomerDocumentFromJSON(json['document']),
-        'telephone': CreateTransaction201ResponseCustomerTelephoneFromJSON(json['telephone']),
+        'document': CreateTransaction201ResponseCustomerAnyOfDocumentFromJSON(json['document']),
+        'telephone': CreateTransaction201ResponseCustomerAnyOfTelephoneFromJSON(json['telephone']),
         'available': json['available'],
         'delinquent': json['delinquent'],
         'externalReference': json['externalReference'],
-        'additionalEmails': json['additionalEmails'] == null ? undefined : json['additionalEmails'],
-        'metadata': json['metadata'] == null ? undefined : json['metadata'],
-        'updatedAt': json['updatedAt'],
-        'createdAt': json['createdAt'],
+        'additionalEmails': json['additionalEmails'] == null ? undefined : CreateTransaction201ResponseCustomerAnyOfAdditionalEmailsFromJSON(json['additionalEmails']),
+        'metadata': json['metadata'] == null ? undefined : CreateTransaction201ResponseCustomerAnyOfMetadataFromJSON(json['metadata']),
+        'updatedAt': CreateTransaction201ResponseCustomerAnyOfUpdatedAtFromJSON(json['updatedAt']),
+        'createdAt': GetSubAccountClosureRequest200ResponseCreatedAtFromJSON(json['createdAt']),
     };
 }
 
@@ -187,22 +220,21 @@ export function CreateTransaction201ResponseCustomerToJSONTyped(value?: CreateTr
 
     return {
         
-            ...value,
         'id': value['id'],
         'firstName': value['firstName'],
         'lastName': value['lastName'],
         'email': value['email'],
         'birthdate': value['birthdate'],
         'gender': value['gender'],
-        'document': CreateTransaction201ResponseCustomerDocumentToJSON(value['document']),
-        'telephone': CreateTransaction201ResponseCustomerTelephoneToJSON(value['telephone']),
+        'document': CreateTransaction201ResponseCustomerAnyOfDocumentToJSON(value['document']),
+        'telephone': CreateTransaction201ResponseCustomerAnyOfTelephoneToJSON(value['telephone']),
         'available': value['available'],
         'delinquent': value['delinquent'],
         'externalReference': value['externalReference'],
-        'additionalEmails': value['additionalEmails'],
-        'metadata': value['metadata'],
-        'updatedAt': value['updatedAt'],
-        'createdAt': value['createdAt'],
+        'additionalEmails': CreateTransaction201ResponseCustomerAnyOfAdditionalEmailsToJSON(value['additionalEmails']),
+        'metadata': CreateTransaction201ResponseCustomerAnyOfMetadataToJSON(value['metadata']),
+        'updatedAt': CreateTransaction201ResponseCustomerAnyOfUpdatedAtToJSON(value['updatedAt']),
+        'createdAt': GetSubAccountClosureRequest200ResponseCreatedAtToJSON(value['createdAt']),
     };
 }
 

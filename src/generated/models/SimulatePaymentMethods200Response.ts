@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { SimulatePaymentMethods200ResponseTotalFees } from './SimulatePaymentMethods200ResponseTotalFees';
+import {
+    SimulatePaymentMethods200ResponseTotalFeesFromJSON,
+    SimulatePaymentMethods200ResponseTotalFeesFromJSONTyped,
+    SimulatePaymentMethods200ResponseTotalFeesToJSON,
+    SimulatePaymentMethods200ResponseTotalFeesToJSONTyped,
+} from './SimulatePaymentMethods200ResponseTotalFees';
 import type { SimulatePaymentMethods200ResponseLinks } from './SimulatePaymentMethods200ResponseLinks';
 import {
     SimulatePaymentMethods200ResponseLinksFromJSON,
@@ -20,6 +27,13 @@ import {
     SimulatePaymentMethods200ResponseLinksToJSON,
     SimulatePaymentMethods200ResponseLinksToJSONTyped,
 } from './SimulatePaymentMethods200ResponseLinks';
+import type { SimulatePaymentMethods200ResponseOriginal } from './SimulatePaymentMethods200ResponseOriginal';
+import {
+    SimulatePaymentMethods200ResponseOriginalFromJSON,
+    SimulatePaymentMethods200ResponseOriginalFromJSONTyped,
+    SimulatePaymentMethods200ResponseOriginalToJSON,
+    SimulatePaymentMethods200ResponseOriginalToJSONTyped,
+} from './SimulatePaymentMethods200ResponseOriginal';
 import type { ListCustomers200ResponseDataInnerMerchant } from './ListCustomers200ResponseDataInnerMerchant';
 import {
     ListCustomers200ResponseDataInnerMerchantFromJSON,
@@ -43,19 +57,19 @@ import {
 export interface SimulatePaymentMethods200Response {
     [key: string]: any | any;
     /**
-     * 
+     * O plano de taxas usado; `null` quando a conta não tem.
      * @type {string}
      * @memberof SimulatePaymentMethods200Response
      */
     planId: string;
     /**
-     * 
+     * O meio simulado.
      * @type {string}
      * @memberof SimulatePaymentMethods200Response
      */
     resource: SimulatePaymentMethods200ResponseResourceEnum;
     /**
-     * 
+     * Se um `fee` personalizado foi usado no lugar da configuração da conta.
      * @type {boolean}
      * @memberof SimulatePaymentMethods200Response
      */
@@ -68,16 +82,16 @@ export interface SimulatePaymentMethods200Response {
     amount: SimulatePaymentMethods200ResponseAmount;
     /**
      * 
-     * @type {SimulatePaymentMethods200ResponseAmount}
+     * @type {SimulatePaymentMethods200ResponseOriginal}
      * @memberof SimulatePaymentMethods200Response
      */
-    original: SimulatePaymentMethods200ResponseAmount;
+    original: SimulatePaymentMethods200ResponseOriginal;
     /**
      * 
-     * @type {SimulatePaymentMethods200ResponseAmount}
+     * @type {SimulatePaymentMethods200ResponseTotalFees}
      * @memberof SimulatePaymentMethods200Response
      */
-    totalFees: SimulatePaymentMethods200ResponseAmount;
+    totalFees: SimulatePaymentMethods200ResponseTotalFees;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -134,8 +148,8 @@ export function SimulatePaymentMethods200ResponseFromJSONTyped(json: any, ignore
         'resource': json['resource'],
         'isCustom': json['isCustom'],
         'amount': SimulatePaymentMethods200ResponseAmountFromJSON(json['amount']),
-        'original': SimulatePaymentMethods200ResponseAmountFromJSON(json['original']),
-        'totalFees': SimulatePaymentMethods200ResponseAmountFromJSON(json['totalFees']),
+        'original': SimulatePaymentMethods200ResponseOriginalFromJSON(json['original']),
+        'totalFees': SimulatePaymentMethods200ResponseTotalFeesFromJSON(json['totalFees']),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
         'links': SimulatePaymentMethods200ResponseLinksFromJSON(json['_links']),
     };
@@ -157,8 +171,8 @@ export function SimulatePaymentMethods200ResponseToJSONTyped(value?: SimulatePay
         'resource': value['resource'],
         'isCustom': value['isCustom'],
         'amount': SimulatePaymentMethods200ResponseAmountToJSON(value['amount']),
-        'original': SimulatePaymentMethods200ResponseAmountToJSON(value['original']),
-        'totalFees': SimulatePaymentMethods200ResponseAmountToJSON(value['totalFees']),
+        'original': SimulatePaymentMethods200ResponseOriginalToJSON(value['original']),
+        'totalFees': SimulatePaymentMethods200ResponseTotalFeesToJSON(value['totalFees']),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),
         '_links': SimulatePaymentMethods200ResponseLinksToJSON(value['links']),
     };

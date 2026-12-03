@@ -13,27 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ValidateCoupon200ResponseDiscountAnyOf } from './ValidateCoupon200ResponseDiscountAnyOf';
+import {
+    ValidateCoupon200ResponseDiscountAnyOfFromJSON,
+    ValidateCoupon200ResponseDiscountAnyOfFromJSONTyped,
+    ValidateCoupon200ResponseDiscountAnyOfToJSON,
+    ValidateCoupon200ResponseDiscountAnyOfToJSONTyped,
+} from './ValidateCoupon200ResponseDiscountAnyOf';
+
 /**
- * 
+ * O desconto que o cupom aplicaria; `null` quando não é válido.
  * @export
  * @interface ValidateCoupon200ResponseDiscount
  */
 export interface ValidateCoupon200ResponseDiscount {
-    [key: string]: any | any;
     /**
-     * 
+     * `percentage` ou `flat`.
      * @type {string}
      * @memberof ValidateCoupon200ResponseDiscount
      */
     type: ValidateCoupon200ResponseDiscountTypeEnum;
     /**
-     * 
+     * O desconto, em centavos.
      * @type {number}
      * @memberof ValidateCoupon200ResponseDiscount
      */
     value: number;
     /**
-     * 
+     * O desconto como percentual do valor do carrinho.
      * @type {number}
      * @memberof ValidateCoupon200ResponseDiscount
      */
@@ -71,7 +78,6 @@ export function ValidateCoupon200ResponseDiscountFromJSONTyped(json: any, ignore
     }
     return {
         
-            ...json,
         'type': json['type'],
         'value': json['value'],
         'percentage': json['percentage'],
@@ -89,7 +95,6 @@ export function ValidateCoupon200ResponseDiscountToJSONTyped(value?: ValidateCou
 
     return {
         
-            ...value,
         'type': value['type'],
         'value': value['value'],
         'percentage': value['percentage'],

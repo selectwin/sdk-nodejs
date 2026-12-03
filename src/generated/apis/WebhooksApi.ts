@@ -18,12 +18,12 @@ import type {
   CreateWebhookEndpoint201Response,
   CreateWebhookEndpointRequest,
   DeleteCustomer200Response,
+  GetWebhookEndpoint200Response,
   GetWebhookEvent200Response,
   ListCustomers403Response,
   ListCustomersDaterangeParameter,
   ListWebhookDispatches200Response,
   ListWebhookEndpoints200Response,
-  ListWebhookEndpoints200ResponseDataInner,
   ListWebhookEvents200Response,
   ResendWebhookEvent202Response,
   UpdateWebhookEndpointRequest,
@@ -35,6 +35,8 @@ import {
     CreateWebhookEndpointRequestToJSON,
     DeleteCustomer200ResponseFromJSON,
     DeleteCustomer200ResponseToJSON,
+    GetWebhookEndpoint200ResponseFromJSON,
+    GetWebhookEndpoint200ResponseToJSON,
     GetWebhookEvent200ResponseFromJSON,
     GetWebhookEvent200ResponseToJSON,
     ListCustomers403ResponseFromJSON,
@@ -45,8 +47,6 @@ import {
     ListWebhookDispatches200ResponseToJSON,
     ListWebhookEndpoints200ResponseFromJSON,
     ListWebhookEndpoints200ResponseToJSON,
-    ListWebhookEndpoints200ResponseDataInnerFromJSON,
-    ListWebhookEndpoints200ResponseDataInnerToJSON,
     ListWebhookEvents200ResponseFromJSON,
     ListWebhookEvents200ResponseToJSON,
     ResendWebhookEvent202ResponseFromJSON,
@@ -57,18 +57,22 @@ import {
 
 export interface CreateWebhookEndpointOperationRequest {
     createWebhookEndpointRequest: CreateWebhookEndpointRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteWebhookEndpointRequest {
     id: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetWebhookEndpointRequest {
     id: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetWebhookEventRequest {
     eventId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListWebhookDispatchesRequest {
@@ -84,8 +88,10 @@ export interface ListWebhookDispatchesRequest {
     responseStatus?: number;
     onlyErrored?: boolean;
     endpoint?: string;
+    endpointId?: string;
     responsestatus?: number;
     onlyerrored?: boolean;
+    xSelectwinAccount?: string;
 }
 
 export interface ListWebhookEndpointsRequest {
@@ -100,6 +106,7 @@ export interface ListWebhookEndpointsRequest {
     name?: string;
     endpoint?: string;
     status?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListWebhookEventsRequest {
@@ -119,28 +126,34 @@ export interface ListWebhookEventsRequest {
     endpoint?: string;
     resourceid?: string;
     eventid?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface RedispatchWebhookRequest {
     id: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ResendWebhookEventRequest {
     eventId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface RotateWebhookSecretRequest {
     id: string;
+    xSelectwinAccount?: string;
 }
 
 export interface TestWebhookEndpointRequest {
     id: string;
-    requestBody: { [key: string]: any; } | null;
+    body: object;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateWebhookEndpointOperationRequest {
     id: string;
     updateWebhookEndpointRequest: UpdateWebhookEndpointRequest;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -149,7 +162,7 @@ export interface UpdateWebhookEndpointOperationRequest {
 export class WebhooksApi extends runtime.BaseAPI {
 
     /**
-     * Register a webhook endpoint
+     * Cadastra um endpoint de webhook
      */
     async createWebhookEndpointRaw(requestParameters: CreateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateWebhookEndpoint201Response>> {
         if (requestParameters['createWebhookEndpointRequest'] == null) {
@@ -164,6 +177,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -189,7 +206,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Register a webhook endpoint
+     * Cadastra um endpoint de webhook
      */
     async createWebhookEndpoint(requestParameters: CreateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateWebhookEndpoint201Response> {
         const response = await this.createWebhookEndpointRaw(requestParameters, initOverrides);
@@ -197,7 +214,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a webhook endpoint
+     * Exclui um endpoint de webhook
      */
     async deleteWebhookEndpointRaw(requestParameters: DeleteWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCustomer200Response>> {
         if (requestParameters['id'] == null) {
@@ -210,6 +227,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -234,7 +255,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a webhook endpoint
+     * Exclui um endpoint de webhook
      */
     async deleteWebhookEndpoint(requestParameters: DeleteWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCustomer200Response> {
         const response = await this.deleteWebhookEndpointRaw(requestParameters, initOverrides);
@@ -242,9 +263,9 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a webhook endpoint
+     * Consulta um endpoint de webhook
      */
-    async getWebhookEndpointRaw(requestParameters: GetWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWebhookEndpoints200ResponseDataInner>> {
+    async getWebhookEndpointRaw(requestParameters: GetWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetWebhookEndpoint200Response>> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -255,6 +276,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -275,19 +300,19 @@ export class WebhooksApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListWebhookEndpoints200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetWebhookEndpoint200ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Retrieve a webhook endpoint
+     * Consulta um endpoint de webhook
      */
-    async getWebhookEndpoint(requestParameters: GetWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWebhookEndpoints200ResponseDataInner> {
+    async getWebhookEndpoint(requestParameters: GetWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetWebhookEndpoint200Response> {
         const response = await this.getWebhookEndpointRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Retrieve a webhook event + its dispatches
+     * Consulta um evento de webhook + as entregas dele
      */
     async getWebhookEventRaw(requestParameters: GetWebhookEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetWebhookEvent200Response>> {
         if (requestParameters['eventId'] == null) {
@@ -300,6 +325,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -324,7 +353,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a webhook event + its dispatches
+     * Consulta um evento de webhook + as entregas dele
      */
     async getWebhookEvent(requestParameters: GetWebhookEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetWebhookEvent200Response> {
         const response = await this.getWebhookEventRaw(requestParameters, initOverrides);
@@ -332,7 +361,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * List webhook dispatches
+     * Lista as entregas de webhook
      */
     async listWebhookDispatchesRaw(requestParameters: ListWebhookDispatchesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWebhookDispatches200Response>> {
         const queryParameters: any = {};
@@ -385,6 +414,10 @@ export class WebhooksApi extends runtime.BaseAPI {
             queryParameters['endpoint'] = requestParameters['endpoint'];
         }
 
+        if (requestParameters['endpointId'] != null) {
+            queryParameters['endpointId'] = requestParameters['endpointId'];
+        }
+
         if (requestParameters['responsestatus'] != null) {
             queryParameters['responsestatus'] = requestParameters['responsestatus'];
         }
@@ -394,6 +427,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -418,7 +455,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * List webhook dispatches
+     * Lista as entregas de webhook
      */
     async listWebhookDispatches(requestParameters: ListWebhookDispatchesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWebhookDispatches200Response> {
         const response = await this.listWebhookDispatchesRaw(requestParameters, initOverrides);
@@ -426,7 +463,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * List webhook endpoints
+     * Lista os endpoints de webhook
      */
     async listWebhookEndpointsRaw(requestParameters: ListWebhookEndpointsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWebhookEndpoints200Response>> {
         const queryParameters: any = {};
@@ -477,6 +514,10 @@ export class WebhooksApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -500,7 +541,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * List webhook endpoints
+     * Lista os endpoints de webhook
      */
     async listWebhookEndpoints(requestParameters: ListWebhookEndpointsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWebhookEndpoints200Response> {
         const response = await this.listWebhookEndpointsRaw(requestParameters, initOverrides);
@@ -508,7 +549,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * List webhook events
+     * Lista os eventos de webhook
      */
     async listWebhookEventsRaw(requestParameters: ListWebhookEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWebhookEvents200Response>> {
         const queryParameters: any = {};
@@ -579,6 +620,10 @@ export class WebhooksApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -602,7 +647,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * List webhook events
+     * Lista os eventos de webhook
      */
     async listWebhookEvents(requestParameters: ListWebhookEventsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWebhookEvents200Response> {
         const response = await this.listWebhookEventsRaw(requestParameters, initOverrides);
@@ -610,7 +655,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Re-send one dispatch now
+     * Reenvia uma entrega agora
      */
     async redispatchWebhookRaw(requestParameters: RedispatchWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResendWebhookEvent202Response>> {
         if (requestParameters['id'] == null) {
@@ -623,6 +668,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -647,7 +696,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Re-send one dispatch now
+     * Reenvia uma entrega agora
      */
     async redispatchWebhook(requestParameters: RedispatchWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResendWebhookEvent202Response> {
         const response = await this.redispatchWebhookRaw(requestParameters, initOverrides);
@@ -655,7 +704,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Replay a webhook event
+     * Reenvia um evento de webhook
      */
     async resendWebhookEventRaw(requestParameters: ResendWebhookEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResendWebhookEvent202Response>> {
         if (requestParameters['eventId'] == null) {
@@ -668,6 +717,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -692,7 +745,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Replay a webhook event
+     * Reenvia um evento de webhook
      */
     async resendWebhookEvent(requestParameters: ResendWebhookEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResendWebhookEvent202Response> {
         const response = await this.resendWebhookEventRaw(requestParameters, initOverrides);
@@ -700,7 +753,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Rotate the endpoint signing secret
+     * Rotaciona o segredo de assinatura do endpoint
      */
     async rotateWebhookSecretRaw(requestParameters: RotateWebhookSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateWebhookEndpoint201Response>> {
         if (requestParameters['id'] == null) {
@@ -713,6 +766,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -737,7 +794,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Rotate the endpoint signing secret
+     * Rotaciona o segredo de assinatura do endpoint
      */
     async rotateWebhookSecret(requestParameters: RotateWebhookSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateWebhookEndpoint201Response> {
         const response = await this.rotateWebhookSecretRaw(requestParameters, initOverrides);
@@ -745,7 +802,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Send a synthetic ping to verify wiring
+     * Envia um ping de teste para conferir a integração
      */
     async testWebhookEndpointRaw(requestParameters: TestWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResendWebhookEvent202Response>> {
         if (requestParameters['id'] == null) {
@@ -755,10 +812,10 @@ export class WebhooksApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['requestBody'] == null) {
+        if (requestParameters['body'] == null) {
             throw new runtime.RequiredError(
-                'requestBody',
-                'Required parameter "requestBody" was null or undefined when calling testWebhookEndpoint().'
+                'body',
+                'Required parameter "body" was null or undefined when calling testWebhookEndpoint().'
             );
         }
 
@@ -767,6 +824,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -785,14 +846,14 @@ export class WebhooksApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: requestParameters['requestBody'],
+            body: requestParameters['body'] as any,
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ResendWebhookEvent202ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Send a synthetic ping to verify wiring
+     * Envia um ping de teste para conferir a integração
      */
     async testWebhookEndpoint(requestParameters: TestWebhookEndpointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResendWebhookEvent202Response> {
         const response = await this.testWebhookEndpointRaw(requestParameters, initOverrides);
@@ -800,9 +861,9 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a webhook endpoint
+     * Atualiza um endpoint de webhook
      */
-    async updateWebhookEndpointRaw(requestParameters: UpdateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWebhookEndpoints200ResponseDataInner>> {
+    async updateWebhookEndpointRaw(requestParameters: UpdateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetWebhookEndpoint200Response>> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
@@ -822,6 +883,10 @@ export class WebhooksApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -843,13 +908,13 @@ export class WebhooksApi extends runtime.BaseAPI {
             body: UpdateWebhookEndpointRequestToJSON(requestParameters['updateWebhookEndpointRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListWebhookEndpoints200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetWebhookEndpoint200ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Update a webhook endpoint
+     * Atualiza um endpoint de webhook
      */
-    async updateWebhookEndpoint(requestParameters: UpdateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWebhookEndpoints200ResponseDataInner> {
+    async updateWebhookEndpoint(requestParameters: UpdateWebhookEndpointOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetWebhookEndpoint200Response> {
         const response = await this.updateWebhookEndpointRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -883,6 +948,7 @@ export const ListWebhookEventsTypeEnum = {
     TransactionUnauthorized: 'transaction.unauthorized',
     TransactionAwaiting: 'transaction.awaiting',
     TransactionDispute: 'transaction.dispute',
+    TransactionRefundFailed: 'transaction.refund-failed',
     CustomerCreated: 'customer.created',
     CustomerUpdated: 'customer.updated',
     CustomerDeleted: 'customer.deleted',
@@ -924,6 +990,7 @@ export const ListWebhookEventsTypeEnum = {
     SellerBlocked: 'seller.blocked',
     SellerDisabled: 'seller.disabled',
     SellerReinstated: 'seller.reinstated',
+    SellerKycRequired: 'seller.kycRequired',
     WithdrawalCreated: 'withdrawal.created',
     WithdrawalPending: 'withdrawal.pending',
     WithdrawalConfirmed: 'withdrawal.confirmed',
@@ -942,6 +1009,23 @@ export const ListWebhookEventsTypeEnum = {
     CheckoutSessionReactivated: 'checkout.session.reactivated',
     CheckoutSessionExpired: 'checkout.session.expired',
     CheckoutSessionCompleted: 'checkout.session.completed',
+    ProductCreated: 'product.created',
+    ProductUpdated: 'product.updated',
+    ProductDeleted: 'product.deleted',
+    VariantCreated: 'variant.created',
+    VariantUpdated: 'variant.updated',
+    VariantDeleted: 'variant.deleted',
+    CouponCreated: 'coupon.created',
+    CouponUpdated: 'coupon.updated',
+    CouponDisabled: 'coupon.disabled',
+    AnticipationRequested: 'anticipation.requested',
+    AnticipationExecuted: 'anticipation.executed',
+    AnticipationRejected: 'anticipation.rejected',
+    AnticipationCanceled: 'anticipation.canceled',
+    FiscalDocumentAuthorized: 'fiscal-document.authorized',
+    DisputeOpened: 'dispute.opened',
+    DisputeWon: 'dispute.won',
+    DisputeLost: 'dispute.lost',
     WebhookPing: 'webhook.ping'
 } as const;
 export type ListWebhookEventsTypeEnum = typeof ListWebhookEventsTypeEnum[keyof typeof ListWebhookEventsTypeEnum];

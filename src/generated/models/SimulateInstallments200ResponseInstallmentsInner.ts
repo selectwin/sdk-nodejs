@@ -14,38 +14,38 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Uma opção de parcelamento.
  * @export
  * @interface SimulateInstallments200ResponseInstallmentsInner
  */
 export interface SimulateInstallments200ResponseInstallmentsInner {
     [key: string]: any | any;
     /**
-     * 
+     * Número de parcelas.
      * @type {number}
      * @memberof SimulateInstallments200ResponseInstallmentsInner
      */
     installment: number;
     /**
-     * 
+     * Valor de cada parcela, em centavos.
      * @type {number}
      * @memberof SimulateInstallments200ResponseInstallmentsInner
      */
     installmentAmountCents: number;
     /**
-     * 
+     * Total pago pelo comprador, em centavos (igual a `amount` quando sem juros).
      * @type {number}
      * @memberof SimulateInstallments200ResponseInstallmentsInner
      */
     totalAmountCents: number;
     /**
-     * 
+     * Se o comprador paga juros nesta opção.
      * @type {boolean}
      * @memberof SimulateInstallments200ResponseInstallmentsInner
      */
     extraFee: boolean;
     /**
-     * 
+     * A opção, em texto (ex.: `3x de R$ 17,20`).
      * @type {string}
      * @memberof SimulateInstallments200ResponseInstallmentsInner
      */

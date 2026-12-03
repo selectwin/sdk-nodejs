@@ -13,63 +13,71 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata';
+import {
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataToJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata';
+
 /**
- * 
+ * Uma linha do carrinho.
  * @export
  * @interface CreateCheckoutSession201ResponseLineItemsInner
  */
 export interface CreateCheckoutSession201ResponseLineItemsInner {
     [key: string]: any | any;
     /**
-     * 
+     * A variante do catálogo; `null` num item avulso.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
     id: string;
     /**
-     * 
+     * Nome do item.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
     name: string;
     /**
-     * 
+     * Quantidade.
      * @type {number}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
     quantity: number;
     /**
-     * 
+     * Preço unitário, em centavos; `null` quando ainda não precificado.
      * @type {number}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
     unitPrice: number;
     /**
-     * 
+     * Moeda (ISO 4217).
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
     currency: string;
     /**
-     * 
+     * Se o item foi adicionado por um order bump.
      * @type {boolean}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
     isOrderbump: boolean;
     /**
-     * 
+     * Se o item foi adicionado por uma oferta de upsell.
      * @type {boolean}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
     isUpsell: boolean;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
-    metadata: { [key: string]: any; };
+    metadata: GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata;
     /**
-     * 
+     * O seu próprio identificador do item; `null` quando não há.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseLineItemsInner
      */
@@ -110,7 +118,7 @@ export function CreateCheckoutSession201ResponseLineItemsInnerFromJSONTyped(json
         'currency': json['currency'],
         'isOrderbump': json['isOrderbump'],
         'isUpsell': json['isUpsell'],
-        'metadata': json['metadata'],
+        'metadata': GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataFromJSON(json['metadata']),
         'externalReference': json['externalReference'],
     };
 }
@@ -134,7 +142,7 @@ export function CreateCheckoutSession201ResponseLineItemsInnerToJSONTyped(value?
         'currency': value['currency'],
         'isOrderbump': value['isOrderbump'],
         'isUpsell': value['isUpsell'],
-        'metadata': value['metadata'],
+        'metadata': GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataToJSON(value['metadata']),
         'externalReference': value['externalReference'],
     };
 }

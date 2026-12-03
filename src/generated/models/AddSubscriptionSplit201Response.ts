@@ -43,31 +43,31 @@ import {
 export interface AddSubscriptionSplit201Response {
     [key: string]: any | any;
     /**
-     * Public identifier (subs_/sub_…)
+     * A assinatura.
      * @type {string}
      * @memberof AddSubscriptionSplit201Response
      */
     subscription: string;
     /**
-     * 
+     * Todos os splits da assinatura depois da mudança.
      * @type {Array<ListSubscriptionSplits200ResponseDataInner>}
      * @memberof AddSubscriptionSplit201Response
      */
     splits: Array<ListSubscriptionSplits200ResponseDataInner>;
     /**
-     * 
+     * Soma das fatias percentuais.
      * @type {number}
      * @memberof AddSubscriptionSplit201Response
      */
     totalPercentage: number;
     /**
-     * 
+     * O que sobra de 100% depois das fatias percentuais.
      * @type {number}
      * @memberof AddSubscriptionSplit201Response
      */
     remainingPercentage: number;
     /**
-     * 
+     * O que sobra do valor recorrente depois das fatias fixas, em centavos (como texto).
      * @type {string}
      * @memberof AddSubscriptionSplit201Response
      */
@@ -79,7 +79,7 @@ export interface AddSubscriptionSplit201Response {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof AddSubscriptionSplit201Response
      */

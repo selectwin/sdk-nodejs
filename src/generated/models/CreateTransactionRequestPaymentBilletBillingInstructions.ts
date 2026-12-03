@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateTransactionRequestPaymentPixBillingInstructionsLateFee } from './CreateTransactionRequestPaymentPixBillingInstructionsLateFee';
+import {
+    CreateTransactionRequestPaymentPixBillingInstructionsLateFeeFromJSON,
+    CreateTransactionRequestPaymentPixBillingInstructionsLateFeeFromJSONTyped,
+    CreateTransactionRequestPaymentPixBillingInstructionsLateFeeToJSON,
+    CreateTransactionRequestPaymentPixBillingInstructionsLateFeeToJSONTyped,
+} from './CreateTransactionRequestPaymentPixBillingInstructionsLateFee';
 import type { CreateTransactionRequestPaymentPixBillingInstructionsInterest } from './CreateTransactionRequestPaymentPixBillingInstructionsInterest';
 import {
     CreateTransactionRequestPaymentPixBillingInstructionsInterestFromJSON,
@@ -20,13 +27,6 @@ import {
     CreateTransactionRequestPaymentPixBillingInstructionsInterestToJSON,
     CreateTransactionRequestPaymentPixBillingInstructionsInterestToJSONTyped,
 } from './CreateTransactionRequestPaymentPixBillingInstructionsInterest';
-import type { CreateTransactionRequestPaymentBilletBillingInstructionsLateFee } from './CreateTransactionRequestPaymentBilletBillingInstructionsLateFee';
-import {
-    CreateTransactionRequestPaymentBilletBillingInstructionsLateFeeFromJSON,
-    CreateTransactionRequestPaymentBilletBillingInstructionsLateFeeFromJSONTyped,
-    CreateTransactionRequestPaymentBilletBillingInstructionsLateFeeToJSON,
-    CreateTransactionRequestPaymentBilletBillingInstructionsLateFeeToJSONTyped,
-} from './CreateTransactionRequestPaymentBilletBillingInstructionsLateFee';
 import type { CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner } from './CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner';
 import {
     CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInnerFromJSON,
@@ -36,18 +36,17 @@ import {
 } from './CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner';
 
 /**
- * 
+ * Multa, juros e descontos por antecipação do boleto.
  * @export
  * @interface CreateTransactionRequestPaymentBilletBillingInstructions
  */
 export interface CreateTransactionRequestPaymentBilletBillingInstructions {
-    [key: string]: any | any;
     /**
      * 
-     * @type {CreateTransactionRequestPaymentBilletBillingInstructionsLateFee}
+     * @type {CreateTransactionRequestPaymentPixBillingInstructionsLateFee}
      * @memberof CreateTransactionRequestPaymentBilletBillingInstructions
      */
-    lateFee?: CreateTransactionRequestPaymentBilletBillingInstructionsLateFee;
+    lateFee?: CreateTransactionRequestPaymentPixBillingInstructionsLateFee;
     /**
      * 
      * @type {CreateTransactionRequestPaymentPixBillingInstructionsInterest}
@@ -55,7 +54,7 @@ export interface CreateTransactionRequestPaymentBilletBillingInstructions {
      */
     interest?: CreateTransactionRequestPaymentPixBillingInstructionsInterest;
     /**
-     * 
+     * Descontos por antecipação (1 a 3 faixas). Nem todo banco aplica mais do que a primeira.
      * @type {Array<CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner>}
      * @memberof CreateTransactionRequestPaymentBilletBillingInstructions
      */
@@ -79,8 +78,7 @@ export function CreateTransactionRequestPaymentBilletBillingInstructionsFromJSON
     }
     return {
         
-            ...json,
-        'lateFee': json['lateFee'] == null ? undefined : CreateTransactionRequestPaymentBilletBillingInstructionsLateFeeFromJSON(json['lateFee']),
+        'lateFee': json['lateFee'] == null ? undefined : CreateTransactionRequestPaymentPixBillingInstructionsLateFeeFromJSON(json['lateFee']),
         'interest': json['interest'] == null ? undefined : CreateTransactionRequestPaymentPixBillingInstructionsInterestFromJSON(json['interest']),
         'discounts': json['discounts'] == null ? undefined : ((json['discounts'] as Array<any>).map(CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInnerFromJSON)),
     };
@@ -97,8 +95,7 @@ export function CreateTransactionRequestPaymentBilletBillingInstructionsToJSONTy
 
     return {
         
-            ...value,
-        'lateFee': CreateTransactionRequestPaymentBilletBillingInstructionsLateFeeToJSON(value['lateFee']),
+        'lateFee': CreateTransactionRequestPaymentPixBillingInstructionsLateFeeToJSON(value['lateFee']),
         'interest': CreateTransactionRequestPaymentPixBillingInstructionsInterestToJSON(value['interest']),
         'discounts': value['discounts'] == null ? undefined : ((value['discounts'] as Array<any>).map(CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInnerToJSON)),
     };

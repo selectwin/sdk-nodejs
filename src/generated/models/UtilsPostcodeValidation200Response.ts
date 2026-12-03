@@ -36,49 +36,49 @@ import {
 export interface UtilsPostcodeValidation200Response {
     [key: string]: any | any;
     /**
-     * 
+     * Se o CEP é válido.
      * @type {boolean}
      * @memberof UtilsPostcodeValidation200Response
      */
     valid: boolean;
     /**
-     * 
+     * O CEP, só dígitos.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
     postcode: string;
     /**
-     * 
+     * Código do país.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
     country: string;
     /**
-     * 
+     * Logradouro; `null` quando não resolvido.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
     street: string;
     /**
-     * 
+     * Complemento do logradouro; `null` quando não resolvido.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
     complement: string;
     /**
-     * 
+     * Bairro; `null` quando não resolvido.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
     district: string;
     /**
-     * 
+     * Cidade; `null` quando não resolvida.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */
     city: string;
     /**
-     * 
+     * Estado (sigla de duas letras); `null` quando não resolvido.
      * @type {string}
      * @memberof UtilsPostcodeValidation200Response
      */

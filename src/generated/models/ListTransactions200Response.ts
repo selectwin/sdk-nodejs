@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListAddresses200ResponsePage } from './ListAddresses200ResponsePage';
+import type { ListSubAccounts200ResponsePage } from './ListSubAccounts200ResponsePage';
 import {
-    ListAddresses200ResponsePageFromJSON,
-    ListAddresses200ResponsePageFromJSONTyped,
-    ListAddresses200ResponsePageToJSON,
-    ListAddresses200ResponsePageToJSONTyped,
-} from './ListAddresses200ResponsePage';
+    ListSubAccounts200ResponsePageFromJSON,
+    ListSubAccounts200ResponsePageFromJSONTyped,
+    ListSubAccounts200ResponsePageToJSON,
+    ListSubAccounts200ResponsePageToJSONTyped,
+} from './ListSubAccounts200ResponsePage';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -50,37 +50,37 @@ import {
 export interface ListTransactions200Response {
     [key: string]: any | any;
     /**
-     * 
+     * Posição do primeiro item desta página, como pedido.
      * @type {number}
      * @memberof ListTransactions200Response
      */
     offset: number;
     /**
-     * 
+     * Tamanho da página, como pedido.
      * @type {number}
      * @memberof ListTransactions200Response
      */
     limit: number;
     /**
-     * 
+     * Número total de itens que atendem aos filtros.
      * @type {number}
      * @memberof ListTransactions200Response
      */
     total: number;
     /**
      * 
-     * @type {ListAddresses200ResponsePage}
+     * @type {ListSubAccounts200ResponsePage}
      * @memberof ListTransactions200Response
      */
-    page: ListAddresses200ResponsePage;
+    page: ListSubAccounts200ResponsePage;
     /**
-     * 
+     * `true` quando há mais itens depois desta página.
      * @type {boolean}
      * @memberof ListTransactions200Response
      */
     hasMore: boolean;
     /**
-     * 
+     * Os itens desta página.
      * @type {Array<ListTransactions200ResponseDataInner>}
      * @memberof ListTransactions200Response
      */
@@ -92,7 +92,7 @@ export interface ListTransactions200Response {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof ListTransactions200Response
      */
@@ -126,7 +126,7 @@ export function ListTransactions200ResponseFromJSONTyped(json: any, ignoreDiscri
         'offset': json['offset'],
         'limit': json['limit'],
         'total': json['total'],
-        'page': ListAddresses200ResponsePageFromJSON(json['page']),
+        'page': ListSubAccounts200ResponsePageFromJSON(json['page']),
         'hasMore': json['hasMore'],
         'data': ((json['data'] as Array<any>).map(ListTransactions200ResponseDataInnerFromJSON)),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
@@ -149,7 +149,7 @@ export function ListTransactions200ResponseToJSONTyped(value?: ListTransactions2
         'offset': value['offset'],
         'limit': value['limit'],
         'total': value['total'],
-        'page': ListAddresses200ResponsePageToJSON(value['page']),
+        'page': ListSubAccounts200ResponsePageToJSON(value['page']),
         'hasMore': value['hasMore'],
         'data': ((value['data'] as Array<any>).map(ListTransactions200ResponseDataInnerToJSON)),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),

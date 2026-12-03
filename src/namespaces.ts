@@ -10,11 +10,14 @@ import {
   CouponsApi,
   CustomersApi,
   FinanceApi,
+  MarketplaceApi,
+  PricingApi,
   ProductsApi,
   ProductsVariantsApi,
   ReceivablesApi,
   SimulatorsApi,
   SubscriptionsApi,
+  TokenizationApi,
   TransactionsApi,
   UtilsApi,
   WalletsApi,
@@ -27,18 +30,18 @@ export class AddressesNamespace {
   constructor(private readonly api: AddressesApi) {}
 
   /** `createAddress` */
-  createAddress(body: NonNullable<Parameters<AddressesApi['createAddress']>[0]>['createAddressRequest'], init?: Parameters<AddressesApi['createAddress']>[1]): ReturnType<AddressesApi['createAddress']> {
-    return this.api.createAddress({ createAddressRequest: body }, init);
+  createAddress(...args: Parameters<AddressesApi['createAddress']>): ReturnType<AddressesApi['createAddress']> {
+    return this.api.createAddress(...args);
   }
 
   /** `deleteAddress` */
-  deleteAddress(id: string, init?: Parameters<AddressesApi['deleteAddress']>[1]): ReturnType<AddressesApi['deleteAddress']> {
-    return this.api.deleteAddress({ addressId: id }, init);
+  deleteAddress(...args: Parameters<AddressesApi['deleteAddress']>): ReturnType<AddressesApi['deleteAddress']> {
+    return this.api.deleteAddress(...args);
   }
 
   /** `getAddress` */
-  retrieveAddress(id: string, init?: Parameters<AddressesApi['getAddress']>[1]): ReturnType<AddressesApi['getAddress']> {
-    return this.api.getAddress({ addressId: id }, init);
+  retrieveAddress(...args: Parameters<AddressesApi['getAddress']>): ReturnType<AddressesApi['getAddress']> {
+    return this.api.getAddress(...args);
   }
 
   /** `listAddresses` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
@@ -47,13 +50,13 @@ export class AddressesNamespace {
   }
 
   /** `updateAddress` */
-  updateAddress(id: string, body: NonNullable<Parameters<AddressesApi['updateAddress']>[0]>['updateAddressRequest'], init?: Parameters<AddressesApi['updateAddress']>[1]): ReturnType<AddressesApi['updateAddress']> {
-    return this.api.updateAddress({ addressId: id, updateAddressRequest: body }, init);
+  updateAddress(...args: Parameters<AddressesApi['updateAddress']>): ReturnType<AddressesApi['updateAddress']> {
+    return this.api.updateAddress(...args);
   }
 
   /** `updateAddressPatch` */
-  updateAddressPatch(id: string, body: NonNullable<Parameters<AddressesApi['updateAddressPatch']>[0]>['updateAddressRequest'], init?: Parameters<AddressesApi['updateAddressPatch']>[1]): ReturnType<AddressesApi['updateAddressPatch']> {
-    return this.api.updateAddressPatch({ addressId: id, updateAddressRequest: body }, init);
+  updateAddressPatch(...args: Parameters<AddressesApi['updateAddressPatch']>): ReturnType<AddressesApi['updateAddressPatch']> {
+    return this.api.updateAddressPatch(...args);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -66,18 +69,18 @@ export class CardsNamespace {
   constructor(private readonly api: CardsApi) {}
 
   /** `createCard` */
-  create(body: NonNullable<Parameters<CardsApi['createCard']>[0]>['createCardRequest'], init?: Parameters<CardsApi['createCard']>[1]): ReturnType<CardsApi['createCard']> {
-    return this.api.createCard({ createCardRequest: body }, init);
+  create(...args: Parameters<CardsApi['createCard']>): ReturnType<CardsApi['createCard']> {
+    return this.api.createCard(...args);
   }
 
   /** `deleteCard` */
-  delete(id: string, init?: Parameters<CardsApi['deleteCard']>[1]): ReturnType<CardsApi['deleteCard']> {
-    return this.api.deleteCard({ cardId: id }, init);
+  delete(...args: Parameters<CardsApi['deleteCard']>): ReturnType<CardsApi['deleteCard']> {
+    return this.api.deleteCard(...args);
   }
 
   /** `getCard` */
-  retrieve(id: string, init?: Parameters<CardsApi['getCard']>[1]): ReturnType<CardsApi['getCard']> {
-    return this.api.getCard({ cardId: id }, init);
+  retrieve(...args: Parameters<CardsApi['getCard']>): ReturnType<CardsApi['getCard']> {
+    return this.api.getCard(...args);
   }
 
   /** `listCards` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
@@ -95,38 +98,53 @@ export class CheckoutNamespace {
   constructor(private readonly api: CheckoutApi) {}
 
   /** `createCheckoutPaymentLink` */
-  createPaymentLink(body: NonNullable<Parameters<CheckoutApi['createCheckoutPaymentLink']>[0]>['createCheckoutPaymentLinkRequest'], init?: Parameters<CheckoutApi['createCheckoutPaymentLink']>[1]): ReturnType<CheckoutApi['createCheckoutPaymentLink']> {
-    return this.api.createCheckoutPaymentLink({ createCheckoutPaymentLinkRequest: body }, init);
+  createPaymentLink(...args: Parameters<CheckoutApi['createCheckoutPaymentLink']>): ReturnType<CheckoutApi['createCheckoutPaymentLink']> {
+    return this.api.createCheckoutPaymentLink(...args);
   }
 
   /** `createCheckoutSession` */
-  createSession(body: NonNullable<Parameters<CheckoutApi['createCheckoutSession']>[0]>['createCheckoutSessionRequest'], init?: Parameters<CheckoutApi['createCheckoutSession']>[1]): ReturnType<CheckoutApi['createCheckoutSession']> {
-    return this.api.createCheckoutSession({ createCheckoutSessionRequest: body }, init);
+  createSession(...args: Parameters<CheckoutApi['createCheckoutSession']>): ReturnType<CheckoutApi['createCheckoutSession']> {
+    return this.api.createCheckoutSession(...args);
+  }
+
+  /** `createCheckoutTelemetryToken` */
+  createTelemetryToken(...args: Parameters<CheckoutApi['createCheckoutTelemetryToken']>): ReturnType<CheckoutApi['createCheckoutTelemetryToken']> {
+    return this.api.createCheckoutTelemetryToken(...args);
   }
 
   /** `deleteCheckoutPaymentLink` */
-  deletePaymentLink(id: string, init?: Parameters<CheckoutApi['deleteCheckoutPaymentLink']>[1]): ReturnType<CheckoutApi['deleteCheckoutPaymentLink']> {
-    return this.api.deleteCheckoutPaymentLink({ paymentLinkId: id }, init);
+  deletePaymentLink(...args: Parameters<CheckoutApi['deleteCheckoutPaymentLink']>): ReturnType<CheckoutApi['deleteCheckoutPaymentLink']> {
+    return this.api.deleteCheckoutPaymentLink(...args);
   }
 
   /** `deleteCheckoutSession` */
-  deleteSession(id: string, init?: Parameters<CheckoutApi['deleteCheckoutSession']>[1]): ReturnType<CheckoutApi['deleteCheckoutSession']> {
-    return this.api.deleteCheckoutSession({ sessionId: id }, init);
+  deleteSession(...args: Parameters<CheckoutApi['deleteCheckoutSession']>): ReturnType<CheckoutApi['deleteCheckoutSession']> {
+    return this.api.deleteCheckoutSession(...args);
   }
 
   /** `getCheckoutPaymentLink` */
-  retrievePaymentLink(id: string, init?: Parameters<CheckoutApi['getCheckoutPaymentLink']>[1]): ReturnType<CheckoutApi['getCheckoutPaymentLink']> {
-    return this.api.getCheckoutPaymentLink({ paymentLinkId: id }, init);
+  retrievePaymentLink(...args: Parameters<CheckoutApi['getCheckoutPaymentLink']>): ReturnType<CheckoutApi['getCheckoutPaymentLink']> {
+    return this.api.getCheckoutPaymentLink(...args);
   }
 
   /** `getCheckoutSession` */
-  retrieveSession(id: string, init?: Parameters<CheckoutApi['getCheckoutSession']>[1]): ReturnType<CheckoutApi['getCheckoutSession']> {
-    return this.api.getCheckoutSession({ sessionId: id }, init);
+  retrieveSession(...args: Parameters<CheckoutApi['getCheckoutSession']>): ReturnType<CheckoutApi['getCheckoutSession']> {
+    return this.api.getCheckoutSession(...args);
+  }
+
+  /** `getCheckoutSessionBehavior` */
+  retrieveSessionBehavior(...args: Parameters<CheckoutApi['getCheckoutSessionBehavior']>): ReturnType<CheckoutApi['getCheckoutSessionBehavior']> {
+    return this.api.getCheckoutSessionBehavior(...args);
   }
 
   /** `listCheckoutPaymentLinks` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
   listPaymentLinks(params?: Parameters<CheckoutApi['listCheckoutPaymentLinks']>[0], init?: Parameters<CheckoutApi['listCheckoutPaymentLinks']>[1]): AutoPager<NonNullable<Awaited<ReturnType<CheckoutApi['listCheckoutPaymentLinks']>>['data']>[number], Awaited<ReturnType<CheckoutApi['listCheckoutPaymentLinks']>>> {
     return new AutoPager((p) => this.api.listCheckoutPaymentLinks(p as Parameters<CheckoutApi['listCheckoutPaymentLinks']>[0], init), (params ?? {}) as PaginateParams);
+  }
+
+  /** `listCheckoutSessionEvents` */
+  listSessionEvents(...args: Parameters<CheckoutApi['listCheckoutSessionEvents']>): ReturnType<CheckoutApi['listCheckoutSessionEvents']> {
+    return this.api.listCheckoutSessionEvents(...args);
   }
 
   /** `listCheckoutSessions` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
@@ -135,23 +153,28 @@ export class CheckoutNamespace {
   }
 
   /** `submitCheckoutPayment` */
-  submitPayment(id: string, body: NonNullable<Parameters<CheckoutApi['submitCheckoutPayment']>[0]>['submitCheckoutPaymentRequest'], init?: Parameters<CheckoutApi['submitCheckoutPayment']>[1]): ReturnType<CheckoutApi['submitCheckoutPayment']> {
-    return this.api.submitCheckoutPayment({ sessionId: id, submitCheckoutPaymentRequest: body }, init);
+  submitPayment(...args: Parameters<CheckoutApi['submitCheckoutPayment']>): ReturnType<CheckoutApi['submitCheckoutPayment']> {
+    return this.api.submitCheckoutPayment(...args);
+  }
+
+  /** `testCheckoutPaymentLink` */
+  testPaymentLink(...args: Parameters<CheckoutApi['testCheckoutPaymentLink']>): ReturnType<CheckoutApi['testCheckoutPaymentLink']> {
+    return this.api.testCheckoutPaymentLink(...args);
   }
 
   /** `updateCheckoutPaymentLink` */
-  updatePaymentLink(id: string, body: NonNullable<Parameters<CheckoutApi['updateCheckoutPaymentLink']>[0]>['updateCheckoutPaymentLinkRequest'], init?: Parameters<CheckoutApi['updateCheckoutPaymentLink']>[1]): ReturnType<CheckoutApi['updateCheckoutPaymentLink']> {
-    return this.api.updateCheckoutPaymentLink({ paymentLinkId: id, updateCheckoutPaymentLinkRequest: body }, init);
+  updatePaymentLink(...args: Parameters<CheckoutApi['updateCheckoutPaymentLink']>): ReturnType<CheckoutApi['updateCheckoutPaymentLink']> {
+    return this.api.updateCheckoutPaymentLink(...args);
   }
 
   /** `updateCheckoutPaymentLinkPatch` */
-  updatePaymentLinkPatch(id: string, body: NonNullable<Parameters<CheckoutApi['updateCheckoutPaymentLinkPatch']>[0]>['updateCheckoutPaymentLinkRequest'], init?: Parameters<CheckoutApi['updateCheckoutPaymentLinkPatch']>[1]): ReturnType<CheckoutApi['updateCheckoutPaymentLinkPatch']> {
-    return this.api.updateCheckoutPaymentLinkPatch({ paymentLinkId: id, updateCheckoutPaymentLinkRequest: body }, init);
+  updatePaymentLinkPatch(...args: Parameters<CheckoutApi['updateCheckoutPaymentLinkPatch']>): ReturnType<CheckoutApi['updateCheckoutPaymentLinkPatch']> {
+    return this.api.updateCheckoutPaymentLinkPatch(...args);
   }
 
   /** `updateCheckoutSession` */
-  updateSession(id: string, body: NonNullable<Parameters<CheckoutApi['updateCheckoutSession']>[0]>['updateCheckoutSessionRequest'], init?: Parameters<CheckoutApi['updateCheckoutSession']>[1]): ReturnType<CheckoutApi['updateCheckoutSession']> {
-    return this.api.updateCheckoutSession({ sessionId: id, updateCheckoutSessionRequest: body }, init);
+  updateSession(...args: Parameters<CheckoutApi['updateCheckoutSession']>): ReturnType<CheckoutApi['updateCheckoutSession']> {
+    return this.api.updateCheckoutSession(...args);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -164,18 +187,18 @@ export class CouponsNamespace {
   constructor(private readonly api: CouponsApi) {}
 
   /** `createCoupon` */
-  create(body: NonNullable<Parameters<CouponsApi['createCoupon']>[0]>['createCouponRequest'], init?: Parameters<CouponsApi['createCoupon']>[1]): ReturnType<CouponsApi['createCoupon']> {
-    return this.api.createCoupon({ createCouponRequest: body }, init);
+  create(...args: Parameters<CouponsApi['createCoupon']>): ReturnType<CouponsApi['createCoupon']> {
+    return this.api.createCoupon(...args);
   }
 
   /** `deleteCoupon` */
-  delete(id: string, init?: Parameters<CouponsApi['deleteCoupon']>[1]): ReturnType<CouponsApi['deleteCoupon']> {
-    return this.api.deleteCoupon({ couponId: id }, init);
+  delete(...args: Parameters<CouponsApi['deleteCoupon']>): ReturnType<CouponsApi['deleteCoupon']> {
+    return this.api.deleteCoupon(...args);
   }
 
   /** `getCoupon` */
-  retrieve(id: string, init?: Parameters<CouponsApi['getCoupon']>[1]): ReturnType<CouponsApi['getCoupon']> {
-    return this.api.getCoupon({ couponId: id }, init);
+  retrieve(...args: Parameters<CouponsApi['getCoupon']>): ReturnType<CouponsApi['getCoupon']> {
+    return this.api.getCoupon(...args);
   }
 
   /** `listCoupons` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
@@ -184,18 +207,18 @@ export class CouponsNamespace {
   }
 
   /** `patchCoupon` */
-  patch(id: string, body: NonNullable<Parameters<CouponsApi['patchCoupon']>[0]>['updateCouponRequest'], init?: Parameters<CouponsApi['patchCoupon']>[1]): ReturnType<CouponsApi['patchCoupon']> {
-    return this.api.patchCoupon({ couponId: id, updateCouponRequest: body }, init);
+  patch(...args: Parameters<CouponsApi['patchCoupon']>): ReturnType<CouponsApi['patchCoupon']> {
+    return this.api.patchCoupon(...args);
   }
 
   /** `updateCoupon` */
-  update(id: string, body: NonNullable<Parameters<CouponsApi['updateCoupon']>[0]>['updateCouponRequest'], init?: Parameters<CouponsApi['updateCoupon']>[1]): ReturnType<CouponsApi['updateCoupon']> {
-    return this.api.updateCoupon({ couponId: id, updateCouponRequest: body }, init);
+  update(...args: Parameters<CouponsApi['updateCoupon']>): ReturnType<CouponsApi['updateCoupon']> {
+    return this.api.updateCoupon(...args);
   }
 
   /** `validateCoupon` */
-  validate(body: NonNullable<Parameters<CouponsApi['validateCoupon']>[0]>['validateCouponRequest'], init?: Parameters<CouponsApi['validateCoupon']>[1]): ReturnType<CouponsApi['validateCoupon']> {
-    return this.api.validateCoupon({ validateCouponRequest: body }, init);
+  validate(...args: Parameters<CouponsApi['validateCoupon']>): ReturnType<CouponsApi['validateCoupon']> {
+    return this.api.validateCoupon(...args);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -208,18 +231,18 @@ export class CustomersNamespace {
   constructor(private readonly api: CustomersApi) {}
 
   /** `createCustomer` */
-  create(body: NonNullable<Parameters<CustomersApi['createCustomer']>[0]>['createCustomerRequest'], init?: Parameters<CustomersApi['createCustomer']>[1]): ReturnType<CustomersApi['createCustomer']> {
-    return this.api.createCustomer({ createCustomerRequest: body }, init);
+  create(...args: Parameters<CustomersApi['createCustomer']>): ReturnType<CustomersApi['createCustomer']> {
+    return this.api.createCustomer(...args);
   }
 
   /** `deleteCustomer` */
-  delete(id: string, init?: Parameters<CustomersApi['deleteCustomer']>[1]): ReturnType<CustomersApi['deleteCustomer']> {
-    return this.api.deleteCustomer({ customerId: id }, init);
+  delete(...args: Parameters<CustomersApi['deleteCustomer']>): ReturnType<CustomersApi['deleteCustomer']> {
+    return this.api.deleteCustomer(...args);
   }
 
   /** `getCustomer` */
-  retrieve(id: string, init?: Parameters<CustomersApi['getCustomer']>[1]): ReturnType<CustomersApi['getCustomer']> {
-    return this.api.getCustomer({ customerId: id }, init);
+  retrieve(...args: Parameters<CustomersApi['getCustomer']>): ReturnType<CustomersApi['getCustomer']> {
+    return this.api.getCustomer(...args);
   }
 
   /** `listCustomers` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
@@ -228,13 +251,13 @@ export class CustomersNamespace {
   }
 
   /** `updateCustomer` */
-  update(id: string, body: NonNullable<Parameters<CustomersApi['updateCustomer']>[0]>['updateCustomerPutRequest'], init?: Parameters<CustomersApi['updateCustomer']>[1]): ReturnType<CustomersApi['updateCustomer']> {
-    return this.api.updateCustomer({ customerId: id, updateCustomerPutRequest: body }, init);
+  update(...args: Parameters<CustomersApi['updateCustomer']>): ReturnType<CustomersApi['updateCustomer']> {
+    return this.api.updateCustomer(...args);
   }
 
   /** `updateCustomerPut` */
-  updatePut(id: string, body: NonNullable<Parameters<CustomersApi['updateCustomerPut']>[0]>['updateCustomerPutRequest'], init?: Parameters<CustomersApi['updateCustomerPut']>[1]): ReturnType<CustomersApi['updateCustomerPut']> {
-    return this.api.updateCustomerPut({ customerId: id, updateCustomerPutRequest: body }, init);
+  updatePut(...args: Parameters<CustomersApi['updateCustomerPut']>): ReturnType<CustomersApi['updateCustomerPut']> {
+    return this.api.updateCustomerPut(...args);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -246,6 +269,11 @@ export class CustomersNamespace {
 export class FinanceNamespace {
   constructor(private readonly api: FinanceApi) {}
 
+  /** `createDebtSettlement` */
+  createDebtSettlement(...args: Parameters<FinanceApi['createDebtSettlement']>): ReturnType<FinanceApi['createDebtSettlement']> {
+    return this.api.createDebtSettlement(...args);
+  }
+
   /** `getBalance` */
   retrieveBalance(...args: Parameters<FinanceApi['getBalance']>): ReturnType<FinanceApi['getBalance']> {
     return this.api.getBalance(...args);
@@ -256,8 +284,201 @@ export class FinanceNamespace {
     return new AutoPager((p) => this.api.listBalanceHistory(p as Parameters<FinanceApi['listBalanceHistory']>[0], init), (params ?? {}) as PaginateParams);
   }
 
+  /** `listDebtSettlements` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  listDebtSettlements(params?: Parameters<FinanceApi['listDebtSettlements']>[0], init?: Parameters<FinanceApi['listDebtSettlements']>[1]): AutoPager<NonNullable<Awaited<ReturnType<FinanceApi['listDebtSettlements']>>['data']>[number], Awaited<ReturnType<FinanceApi['listDebtSettlements']>>> {
+    return new AutoPager((p) => this.api.listDebtSettlements(p as Parameters<FinanceApi['listDebtSettlements']>[0], init), (params ?? {}) as PaginateParams);
+  }
+
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
   get raw(): FinanceApi {
+    return this.api;
+  }
+}
+
+export class MarketplaceNamespace {
+  constructor(private readonly api: MarketplaceApi) {}
+
+  /** `assignSubAccountPlan` */
+  assignSubAccountPlan(id: string, body: NonNullable<Parameters<MarketplaceApi['assignSubAccountPlan']>[0]>['assignSubAccountPlanRequest'], init?: Parameters<MarketplaceApi['assignSubAccountPlan']>[1]): ReturnType<MarketplaceApi['assignSubAccountPlan']> {
+    return this.api.assignSubAccountPlan({ companyId: id, assignSubAccountPlanRequest: body }, init);
+  }
+
+  /** `cancelSubAccountClosureRequest` */
+  cancelSubAccountClosureRequest(id: string, init?: Parameters<MarketplaceApi['cancelSubAccountClosureRequest']>[1]): ReturnType<MarketplaceApi['cancelSubAccountClosureRequest']> {
+    return this.api.cancelSubAccountClosureRequest({ companyId: id }, init);
+  }
+
+  /** `confirmKycDocumentUpload` */
+  confirmKycDocumentUpload(...args: Parameters<MarketplaceApi['confirmKycDocumentUpload']>): ReturnType<MarketplaceApi['confirmKycDocumentUpload']> {
+    return this.api.confirmKycDocumentUpload(...args);
+  }
+
+  /** `createKycDocumentUpload` */
+  createKycDocumentUpload(...args: Parameters<MarketplaceApi['createKycDocumentUpload']>): ReturnType<MarketplaceApi['createKycDocumentUpload']> {
+    return this.api.createKycDocumentUpload(...args);
+  }
+
+  /** `createMarketplacePlan` */
+  createPlan(body: NonNullable<Parameters<MarketplaceApi['createMarketplacePlan']>[0]>['createMarketplacePlanRequest'], init?: Parameters<MarketplaceApi['createMarketplacePlan']>[1]): ReturnType<MarketplaceApi['createMarketplacePlan']> {
+    return this.api.createMarketplacePlan({ createMarketplacePlanRequest: body }, init);
+  }
+
+  /** `createSubAccount` */
+  createSubAccount(body: NonNullable<Parameters<MarketplaceApi['createSubAccount']>[0]>['createSubAccountRequest'], init?: Parameters<MarketplaceApi['createSubAccount']>[1]): ReturnType<MarketplaceApi['createSubAccount']> {
+    return this.api.createSubAccount({ createSubAccountRequest: body }, init);
+  }
+
+  /** `createSubAccountKycLink` */
+  createSubAccountKycLink(id: string, init?: Parameters<MarketplaceApi['createSubAccountKycLink']>[1]): ReturnType<MarketplaceApi['createSubAccountKycLink']> {
+    return this.api.createSubAccountKycLink({ companyId: id }, init);
+  }
+
+  /** `deleteMarketplacePlan` */
+  deletePlan(id: string, init?: Parameters<MarketplaceApi['deleteMarketplacePlan']>[1]): ReturnType<MarketplaceApi['deleteMarketplacePlan']> {
+    return this.api.deleteMarketplacePlan({ planId: id }, init);
+  }
+
+  /** `getKycDocumentRequirements` */
+  retrieveKycDocumentRequirements(...args: Parameters<MarketplaceApi['getKycDocumentRequirements']>): ReturnType<MarketplaceApi['getKycDocumentRequirements']> {
+    return this.api.getKycDocumentRequirements(...args);
+  }
+
+  /** `getKycDocumentTypes` */
+  retrieveKycDocumentTypes(...args: Parameters<MarketplaceApi['getKycDocumentTypes']>): ReturnType<MarketplaceApi['getKycDocumentTypes']> {
+    return this.api.getKycDocumentTypes(...args);
+  }
+
+  /** `getMarketplacePlan` */
+  retrievePlan(id: string, init?: Parameters<MarketplaceApi['getMarketplacePlan']>[1]): ReturnType<MarketplaceApi['getMarketplacePlan']> {
+    return this.api.getMarketplacePlan({ planId: id }, init);
+  }
+
+  /** `getMarketplaceStatus` */
+  retrieveStatus(...args: Parameters<MarketplaceApi['getMarketplaceStatus']>): ReturnType<MarketplaceApi['getMarketplaceStatus']> {
+    return this.api.getMarketplaceStatus(...args);
+  }
+
+  /** `getSubAccount` */
+  retrieveSubAccount(id: string, init?: Parameters<MarketplaceApi['getSubAccount']>[1]): ReturnType<MarketplaceApi['getSubAccount']> {
+    return this.api.getSubAccount({ companyId: id }, init);
+  }
+
+  /** `getSubAccountClosureRequest` */
+  retrieveSubAccountClosureRequest(id: string, init?: Parameters<MarketplaceApi['getSubAccountClosureRequest']>[1]): ReturnType<MarketplaceApi['getSubAccountClosureRequest']> {
+    return this.api.getSubAccountClosureRequest({ companyId: id }, init);
+  }
+
+  /** `getSubAccountKycLink` */
+  retrieveSubAccountKycLink(id: string, init?: Parameters<MarketplaceApi['getSubAccountKycLink']>[1]): ReturnType<MarketplaceApi['getSubAccountKycLink']> {
+    return this.api.getSubAccountKycLink({ companyId: id }, init);
+  }
+
+  /** `getSubAccountOnboarding` */
+  retrieveSubAccountOnboarding(id: string, init?: Parameters<MarketplaceApi['getSubAccountOnboarding']>[1]): ReturnType<MarketplaceApi['getSubAccountOnboarding']> {
+    return this.api.getSubAccountOnboarding({ companyId: id }, init);
+  }
+
+  /** `listMarketplacePlans` */
+  listPlans(...args: Parameters<MarketplaceApi['listMarketplacePlans']>): ReturnType<MarketplaceApi['listMarketplacePlans']> {
+    return this.api.listMarketplacePlans(...args);
+  }
+
+  /** `listSubAccounts` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  listSubAccounts(params?: Parameters<MarketplaceApi['listSubAccounts']>[0], init?: Parameters<MarketplaceApi['listSubAccounts']>[1]): AutoPager<NonNullable<Awaited<ReturnType<MarketplaceApi['listSubAccounts']>>['data']>[number], Awaited<ReturnType<MarketplaceApi['listSubAccounts']>>> {
+    return new AutoPager((p) => this.api.listSubAccounts(p as Parameters<MarketplaceApi['listSubAccounts']>[0], init), (params ?? {}) as PaginateParams);
+  }
+
+  /** `previewKycLink` */
+  previewKycLink(...args: Parameters<MarketplaceApi['previewKycLink']>): ReturnType<MarketplaceApi['previewKycLink']> {
+    return this.api.previewKycLink(...args);
+  }
+
+  /** `reinstateSubAccount` */
+  reinstateSubAccount(id: string, init?: Parameters<MarketplaceApi['reinstateSubAccount']>[1]): ReturnType<MarketplaceApi['reinstateSubAccount']> {
+    return this.api.reinstateSubAccount({ companyId: id }, init);
+  }
+
+  /** `requestSubAccountClosure` */
+  requestSubAccountClosure(id: string, body: NonNullable<Parameters<MarketplaceApi['requestSubAccountClosure']>[0]>['requestSubAccountClosureRequest'], init?: Parameters<MarketplaceApi['requestSubAccountClosure']>[1]): ReturnType<MarketplaceApi['requestSubAccountClosure']> {
+    return this.api.requestSubAccountClosure({ companyId: id, requestSubAccountClosureRequest: body }, init);
+  }
+
+  /** `revokeSubAccountKycLink` */
+  revokeSubAccountKycLink(id: string, init?: Parameters<MarketplaceApi['revokeSubAccountKycLink']>[1]): ReturnType<MarketplaceApi['revokeSubAccountKycLink']> {
+    return this.api.revokeSubAccountKycLink({ companyId: id }, init);
+  }
+
+  /** `submitKycStep1` */
+  submitKycStep1(...args: Parameters<MarketplaceApi['submitKycStep1']>): ReturnType<MarketplaceApi['submitKycStep1']> {
+    return this.api.submitKycStep1(...args);
+  }
+
+  /** `submitKycStep2` */
+  submitKycStep2(...args: Parameters<MarketplaceApi['submitKycStep2']>): ReturnType<MarketplaceApi['submitKycStep2']> {
+    return this.api.submitKycStep2(...args);
+  }
+
+  /** `submitKycStep3` */
+  submitKycStep3(...args: Parameters<MarketplaceApi['submitKycStep3']>): ReturnType<MarketplaceApi['submitKycStep3']> {
+    return this.api.submitKycStep3(...args);
+  }
+
+  /** `submitKycStep4` */
+  submitKycStep4(...args: Parameters<MarketplaceApi['submitKycStep4']>): ReturnType<MarketplaceApi['submitKycStep4']> {
+    return this.api.submitKycStep4(...args);
+  }
+
+  /** `submitKycStep5` */
+  submitKycStep5(...args: Parameters<MarketplaceApi['submitKycStep5']>): ReturnType<MarketplaceApi['submitKycStep5']> {
+    return this.api.submitKycStep5(...args);
+  }
+
+  /** `submitKycStep6` */
+  submitKycStep6(...args: Parameters<MarketplaceApi['submitKycStep6']>): ReturnType<MarketplaceApi['submitKycStep6']> {
+    return this.api.submitKycStep6(...args);
+  }
+
+  /** `suspendSubAccount` */
+  suspendSubAccount(id: string, body: NonNullable<Parameters<MarketplaceApi['suspendSubAccount']>[0]>['suspendSubAccountRequest'], init?: Parameters<MarketplaceApi['suspendSubAccount']>[1]): ReturnType<MarketplaceApi['suspendSubAccount']> {
+    return this.api.suspendSubAccount({ companyId: id, suspendSubAccountRequest: body }, init);
+  }
+
+  /** `updateMarketplacePlan` */
+  updatePlan(id: string, body: NonNullable<Parameters<MarketplaceApi['updateMarketplacePlan']>[0]>['updateMarketplacePlanRequest'], init?: Parameters<MarketplaceApi['updateMarketplacePlan']>[1]): ReturnType<MarketplaceApi['updateMarketplacePlan']> {
+    return this.api.updateMarketplacePlan({ planId: id, updateMarketplacePlanRequest: body }, init);
+  }
+
+  /** `updateSubAccount` */
+  updateSubAccount(id: string, body: NonNullable<Parameters<MarketplaceApi['updateSubAccount']>[0]>['updateSubAccountRequest'], init?: Parameters<MarketplaceApi['updateSubAccount']>[1]): ReturnType<MarketplaceApi['updateSubAccount']> {
+    return this.api.updateSubAccount({ companyId: id, updateSubAccountRequest: body }, init);
+  }
+
+  /** `validateKycInviteCode` */
+  validateKycInviteCode(...args: Parameters<MarketplaceApi['validateKycInviteCode']>): ReturnType<MarketplaceApi['validateKycInviteCode']> {
+    return this.api.validateKycInviteCode(...args);
+  }
+
+  /** `viewKycOnboarding` */
+  viewKycOnboarding(...args: Parameters<MarketplaceApi['viewKycOnboarding']>): ReturnType<MarketplaceApi['viewKycOnboarding']> {
+    return this.api.viewKycOnboarding(...args);
+  }
+
+  /** Escape hatch: the underlying generated API (all `operationId` methods). */
+  get raw(): MarketplaceApi {
+    return this.api;
+  }
+}
+
+export class PricingNamespace {
+  constructor(private readonly api: PricingApi) {}
+
+  /** `getPublicPricing` */
+  retrievePublic(...args: Parameters<PricingApi['getPublicPricing']>): ReturnType<PricingApi['getPublicPricing']> {
+    return this.api.getPublicPricing(...args);
+  }
+
+  /** Escape hatch: the underlying generated API (all `operationId` methods). */
+  get raw(): PricingApi {
     return this.api;
   }
 }
@@ -266,18 +487,18 @@ export class ProductsNamespace {
   constructor(private readonly api: ProductsApi) {}
 
   /** `createProduct` */
-  create(body: NonNullable<Parameters<ProductsApi['createProduct']>[0]>['createProductRequest'], init?: Parameters<ProductsApi['createProduct']>[1]): ReturnType<ProductsApi['createProduct']> {
-    return this.api.createProduct({ createProductRequest: body }, init);
+  create(...args: Parameters<ProductsApi['createProduct']>): ReturnType<ProductsApi['createProduct']> {
+    return this.api.createProduct(...args);
   }
 
   /** `deleteProduct` */
-  delete(id: string, init?: Parameters<ProductsApi['deleteProduct']>[1]): ReturnType<ProductsApi['deleteProduct']> {
-    return this.api.deleteProduct({ productId: id }, init);
+  delete(...args: Parameters<ProductsApi['deleteProduct']>): ReturnType<ProductsApi['deleteProduct']> {
+    return this.api.deleteProduct(...args);
   }
 
   /** `getProduct` */
-  retrieve(id: string, init?: Parameters<ProductsApi['getProduct']>[1]): ReturnType<ProductsApi['getProduct']> {
-    return this.api.getProduct({ productId: id }, init);
+  retrieve(...args: Parameters<ProductsApi['getProduct']>): ReturnType<ProductsApi['getProduct']> {
+    return this.api.getProduct(...args);
   }
 
   /** `listProducts` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
@@ -286,13 +507,13 @@ export class ProductsNamespace {
   }
 
   /** `updateProduct` */
-  update(id: string, body: NonNullable<Parameters<ProductsApi['updateProduct']>[0]>['updateProductPutRequest'], init?: Parameters<ProductsApi['updateProduct']>[1]): ReturnType<ProductsApi['updateProduct']> {
-    return this.api.updateProduct({ productId: id, updateProductPutRequest: body }, init);
+  update(...args: Parameters<ProductsApi['updateProduct']>): ReturnType<ProductsApi['updateProduct']> {
+    return this.api.updateProduct(...args);
   }
 
   /** `updateProductPut` */
-  updatePut(id: string, body: NonNullable<Parameters<ProductsApi['updateProductPut']>[0]>['updateProductPutRequest'], init?: Parameters<ProductsApi['updateProductPut']>[1]): ReturnType<ProductsApi['updateProductPut']> {
-    return this.api.updateProductPut({ productId: id, updateProductPutRequest: body }, init);
+  updatePut(...args: Parameters<ProductsApi['updateProductPut']>): ReturnType<ProductsApi['updateProductPut']> {
+    return this.api.updateProductPut(...args);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -305,8 +526,8 @@ export class ProductsVariantsNamespace {
   constructor(private readonly api: ProductsVariantsApi) {}
 
   /** `createProductVariant` */
-  create(id: string, body: NonNullable<Parameters<ProductsVariantsApi['createProductVariant']>[0]>['createProductRequestVariantsInner'], init?: Parameters<ProductsVariantsApi['createProductVariant']>[1]): ReturnType<ProductsVariantsApi['createProductVariant']> {
-    return this.api.createProductVariant({ productId: id, createProductRequestVariantsInner: body }, init);
+  create(...args: Parameters<ProductsVariantsApi['createProductVariant']>): ReturnType<ProductsVariantsApi['createProductVariant']> {
+    return this.api.createProductVariant(...args);
   }
 
   /** `deleteProductVariant` */
@@ -315,8 +536,8 @@ export class ProductsVariantsNamespace {
   }
 
   /** `deleteVariant` */
-  deleteVariant(id: string, init?: Parameters<ProductsVariantsApi['deleteVariant']>[1]): ReturnType<ProductsVariantsApi['deleteVariant']> {
-    return this.api.deleteVariant({ variantId: id }, init);
+  deleteVariant(...args: Parameters<ProductsVariantsApi['deleteVariant']>): ReturnType<ProductsVariantsApi['deleteVariant']> {
+    return this.api.deleteVariant(...args);
   }
 
   /** `getProductVariant` */
@@ -325,8 +546,8 @@ export class ProductsVariantsNamespace {
   }
 
   /** `getVariant` */
-  getVariant(id: string, init?: Parameters<ProductsVariantsApi['getVariant']>[1]): ReturnType<ProductsVariantsApi['getVariant']> {
-    return this.api.getVariant({ variantId: id }, init);
+  getVariant(...args: Parameters<ProductsVariantsApi['getVariant']>): ReturnType<ProductsVariantsApi['getVariant']> {
+    return this.api.getVariant(...args);
   }
 
   /** `listAllVariants` */
@@ -359,13 +580,18 @@ export class ReceivablesNamespace {
   constructor(private readonly api: ReceivablesApi) {}
 
   /** `getReceivable` */
-  retrieve(id: string, init?: Parameters<ReceivablesApi['getReceivable']>[1]): ReturnType<ReceivablesApi['getReceivable']> {
-    return this.api.getReceivable({ receivableId: id }, init);
+  retrieve(...args: Parameters<ReceivablesApi['getReceivable']>): ReturnType<ReceivablesApi['getReceivable']> {
+    return this.api.getReceivable(...args);
   }
 
   /** `listReceivables` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
   list(params?: Parameters<ReceivablesApi['listReceivables']>[0], init?: Parameters<ReceivablesApi['listReceivables']>[1]): AutoPager<NonNullable<Awaited<ReturnType<ReceivablesApi['listReceivables']>>['data']>[number], Awaited<ReturnType<ReceivablesApi['listReceivables']>>> {
     return new AutoPager((p) => this.api.listReceivables(p as Parameters<ReceivablesApi['listReceivables']>[0], init), (params ?? {}) as PaginateParams);
+  }
+
+  /** `receivablesSchedule` */
+  receivablesSchedule(...args: Parameters<ReceivablesApi['receivablesSchedule']>): ReturnType<ReceivablesApi['receivablesSchedule']> {
+    return this.api.receivablesSchedule(...args);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -402,33 +628,33 @@ export class SubscriptionsNamespace {
   constructor(private readonly api: SubscriptionsApi) {}
 
   /** `addSubscriptionItem` */
-  addItem(id: string, body: NonNullable<Parameters<SubscriptionsApi['addSubscriptionItem']>[0]>['addSubscriptionItemRequest'], init?: Parameters<SubscriptionsApi['addSubscriptionItem']>[1]): ReturnType<SubscriptionsApi['addSubscriptionItem']> {
-    return this.api.addSubscriptionItem({ subscriptionId: id, addSubscriptionItemRequest: body }, init);
+  addItem(...args: Parameters<SubscriptionsApi['addSubscriptionItem']>): ReturnType<SubscriptionsApi['addSubscriptionItem']> {
+    return this.api.addSubscriptionItem(...args);
   }
 
   /** `addSubscriptionSplit` */
-  addSplit(id: string, body: NonNullable<Parameters<SubscriptionsApi['addSubscriptionSplit']>[0]>['createSubscriptionRequestSplitsInner'], init?: Parameters<SubscriptionsApi['addSubscriptionSplit']>[1]): ReturnType<SubscriptionsApi['addSubscriptionSplit']> {
-    return this.api.addSubscriptionSplit({ subscriptionId: id, createSubscriptionRequestSplitsInner: body }, init);
+  addSplit(...args: Parameters<SubscriptionsApi['addSubscriptionSplit']>): ReturnType<SubscriptionsApi['addSubscriptionSplit']> {
+    return this.api.addSubscriptionSplit(...args);
   }
 
   /** `addSubscriptionThreshold` */
-  addThreshold(id: string, body: NonNullable<Parameters<SubscriptionsApi['addSubscriptionThreshold']>[0]>['addSubscriptionThresholdRequest'], init?: Parameters<SubscriptionsApi['addSubscriptionThreshold']>[1]): ReturnType<SubscriptionsApi['addSubscriptionThreshold']> {
-    return this.api.addSubscriptionThreshold({ subscriptionId: id, addSubscriptionThresholdRequest: body }, init);
+  addThreshold(...args: Parameters<SubscriptionsApi['addSubscriptionThreshold']>): ReturnType<SubscriptionsApi['addSubscriptionThreshold']> {
+    return this.api.addSubscriptionThreshold(...args);
   }
 
   /** `cancelSubscription` */
-  cancel(id: string, body: NonNullable<Parameters<SubscriptionsApi['cancelSubscription']>[0]>['cancelSubscriptionRequest'], init?: Parameters<SubscriptionsApi['cancelSubscription']>[1]): ReturnType<SubscriptionsApi['cancelSubscription']> {
-    return this.api.cancelSubscription({ subscriptionId: id, cancelSubscriptionRequest: body }, init);
+  cancel(...args: Parameters<SubscriptionsApi['cancelSubscription']>): ReturnType<SubscriptionsApi['cancelSubscription']> {
+    return this.api.cancelSubscription(...args);
   }
 
   /** `createSubscription` */
-  create(body: NonNullable<Parameters<SubscriptionsApi['createSubscription']>[0]>['createSubscriptionRequest'], init?: Parameters<SubscriptionsApi['createSubscription']>[1]): ReturnType<SubscriptionsApi['createSubscription']> {
-    return this.api.createSubscription({ createSubscriptionRequest: body }, init);
+  create(...args: Parameters<SubscriptionsApi['createSubscription']>): ReturnType<SubscriptionsApi['createSubscription']> {
+    return this.api.createSubscription(...args);
   }
 
   /** `getSubscription` */
-  retrieve(id: string, init?: Parameters<SubscriptionsApi['getSubscription']>[1]): ReturnType<SubscriptionsApi['getSubscription']> {
-    return this.api.getSubscription({ subscriptionId: id }, init);
+  retrieve(...args: Parameters<SubscriptionsApi['getSubscription']>): ReturnType<SubscriptionsApi['getSubscription']> {
+    return this.api.getSubscription(...args);
   }
 
   /** `getSubscriptionCycle` */
@@ -482,8 +708,8 @@ export class SubscriptionsNamespace {
   }
 
   /** `pauseSubscription` */
-  pause(id: string, init?: Parameters<SubscriptionsApi['pauseSubscription']>[1]): ReturnType<SubscriptionsApi['pauseSubscription']> {
-    return this.api.pauseSubscription({ subscriptionId: id }, init);
+  pause(...args: Parameters<SubscriptionsApi['pauseSubscription']>): ReturnType<SubscriptionsApi['pauseSubscription']> {
+    return this.api.pauseSubscription(...args);
   }
 
   /** `recordSubscriptionUsage` */
@@ -507,13 +733,18 @@ export class SubscriptionsNamespace {
   }
 
   /** `renewSubscriptionCycle` */
-  renewCycle(id: string, init?: Parameters<SubscriptionsApi['renewSubscriptionCycle']>[1]): ReturnType<SubscriptionsApi['renewSubscriptionCycle']> {
-    return this.api.renewSubscriptionCycle({ subscriptionId: id }, init);
+  renewCycle(...args: Parameters<SubscriptionsApi['renewSubscriptionCycle']>): ReturnType<SubscriptionsApi['renewSubscriptionCycle']> {
+    return this.api.renewSubscriptionCycle(...args);
+  }
+
+  /** `requestSubscriptionCardUpdate` */
+  requestCardUpdate(...args: Parameters<SubscriptionsApi['requestSubscriptionCardUpdate']>): ReturnType<SubscriptionsApi['requestSubscriptionCardUpdate']> {
+    return this.api.requestSubscriptionCardUpdate(...args);
   }
 
   /** `resumeSubscription` */
-  resume(id: string, init?: Parameters<SubscriptionsApi['resumeSubscription']>[1]): ReturnType<SubscriptionsApi['resumeSubscription']> {
-    return this.api.resumeSubscription({ subscriptionId: id }, init);
+  resume(...args: Parameters<SubscriptionsApi['resumeSubscription']>): ReturnType<SubscriptionsApi['resumeSubscription']> {
+    return this.api.resumeSubscription(...args);
   }
 
   /** `updateSubscriptionItem` */
@@ -542,22 +773,66 @@ export class SubscriptionsNamespace {
   }
 }
 
+export class TokenizationNamespace {
+  constructor(private readonly api: TokenizationApi) {}
+
+  /** `getTokenizationConfig` */
+  retrieveConfig(...args: Parameters<TokenizationApi['getTokenizationConfig']>): ReturnType<TokenizationApi['getTokenizationConfig']> {
+    return this.api.getTokenizationConfig(...args);
+  }
+
+  /** `tokenizeBrowserCard` */
+  tokenizeBrowserCard(...args: Parameters<TokenizationApi['tokenizeBrowserCard']>): ReturnType<TokenizationApi['tokenizeBrowserCard']> {
+    return this.api.tokenizeBrowserCard(...args);
+  }
+
+  /** Escape hatch: the underlying generated API (all `operationId` methods). */
+  get raw(): TokenizationApi {
+    return this.api;
+  }
+}
+
 export class TransactionsNamespace {
   constructor(private readonly api: TransactionsApi) {}
 
+  /** `addDisputeEvidence` */
+  addDisputeEvidence(...args: Parameters<TransactionsApi['addDisputeEvidence']>): ReturnType<TransactionsApi['addDisputeEvidence']> {
+    return this.api.addDisputeEvidence(...args);
+  }
+
+  /** `cancelTransaction` */
+  cancel(...args: Parameters<TransactionsApi['cancelTransaction']>): ReturnType<TransactionsApi['cancelTransaction']> {
+    return this.api.cancelTransaction(...args);
+  }
+
   /** `captureTransaction` */
-  capture(id: string, body: NonNullable<Parameters<TransactionsApi['captureTransaction']>[0]>['captureTransactionRequest'], init?: Parameters<TransactionsApi['captureTransaction']>[1]): ReturnType<TransactionsApi['captureTransaction']> {
-    return this.api.captureTransaction({ transactionId: id, captureTransactionRequest: body }, init);
+  capture(...args: Parameters<TransactionsApi['captureTransaction']>): ReturnType<TransactionsApi['captureTransaction']> {
+    return this.api.captureTransaction(...args);
   }
 
   /** `createTransaction` */
-  create(body: NonNullable<Parameters<TransactionsApi['createTransaction']>[0]>['createTransactionRequest'], init?: Parameters<TransactionsApi['createTransaction']>[1]): ReturnType<TransactionsApi['createTransaction']> {
-    return this.api.createTransaction({ createTransactionRequest: body }, init);
+  create(...args: Parameters<TransactionsApi['createTransaction']>): ReturnType<TransactionsApi['createTransaction']> {
+    return this.api.createTransaction(...args);
+  }
+
+  /** `getDispute` */
+  retrieveDispute(...args: Parameters<TransactionsApi['getDispute']>): ReturnType<TransactionsApi['getDispute']> {
+    return this.api.getDispute(...args);
   }
 
   /** `getTransaction` */
-  retrieve(id: string, init?: Parameters<TransactionsApi['getTransaction']>[1]): ReturnType<TransactionsApi['getTransaction']> {
-    return this.api.getTransaction({ transactionId: id }, init);
+  retrieve(...args: Parameters<TransactionsApi['getTransaction']>): ReturnType<TransactionsApi['getTransaction']> {
+    return this.api.getTransaction(...args);
+  }
+
+  /** `listDisputes` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  listDisputes(params?: Parameters<TransactionsApi['listDisputes']>[0], init?: Parameters<TransactionsApi['listDisputes']>[1]): AutoPager<NonNullable<Awaited<ReturnType<TransactionsApi['listDisputes']>>['data']>[number], Awaited<ReturnType<TransactionsApi['listDisputes']>>> {
+    return new AutoPager((p) => this.api.listDisputes(p as Parameters<TransactionsApi['listDisputes']>[0], init), (params ?? {}) as PaginateParams);
+  }
+
+  /** `listTransactionRefunds` */
+  listRefunds(...args: Parameters<TransactionsApi['listTransactionRefunds']>): ReturnType<TransactionsApi['listTransactionRefunds']> {
+    return this.api.listTransactionRefunds(...args);
   }
 
   /** `listTransactions` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
@@ -566,13 +841,18 @@ export class TransactionsNamespace {
   }
 
   /** `refundTransaction` */
-  refund(id: string, body: NonNullable<Parameters<TransactionsApi['refundTransaction']>[0]>['refundTransactionRequest'], init?: Parameters<TransactionsApi['refundTransaction']>[1]): ReturnType<TransactionsApi['refundTransaction']> {
-    return this.api.refundTransaction({ transactionId: id, refundTransactionRequest: body }, init);
+  refund(...args: Parameters<TransactionsApi['refundTransaction']>): ReturnType<TransactionsApi['refundTransaction']> {
+    return this.api.refundTransaction(...args);
+  }
+
+  /** `searchTransactions` */
+  search(...args: Parameters<TransactionsApi['searchTransactions']>): ReturnType<TransactionsApi['searchTransactions']> {
+    return this.api.searchTransactions(...args);
   }
 
   /** `submitTransactionDispute` */
-  submitDispute(id: string, body: NonNullable<Parameters<TransactionsApi['submitTransactionDispute']>[0]>['submitTransactionDisputeRequest'], init?: Parameters<TransactionsApi['submitTransactionDispute']>[1]): ReturnType<TransactionsApi['submitTransactionDispute']> {
-    return this.api.submitTransactionDispute({ transactionId: id, submitTransactionDisputeRequest: body }, init);
+  submitDispute(...args: Parameters<TransactionsApi['submitTransactionDispute']>): ReturnType<TransactionsApi['submitTransactionDispute']> {
+    return this.api.submitTransactionDispute(...args);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -649,18 +929,18 @@ export class WalletsNamespace {
   constructor(private readonly api: WalletsApi) {}
 
   /** `createWallet` */
-  create(body: NonNullable<Parameters<WalletsApi['createWallet']>[0]>['createWalletRequest'], init?: Parameters<WalletsApi['createWallet']>[1]): ReturnType<WalletsApi['createWallet']> {
-    return this.api.createWallet({ createWalletRequest: body }, init);
+  create(...args: Parameters<WalletsApi['createWallet']>): ReturnType<WalletsApi['createWallet']> {
+    return this.api.createWallet(...args);
   }
 
   /** `deleteWallet` */
-  delete(id: string, init?: Parameters<WalletsApi['deleteWallet']>[1]): ReturnType<WalletsApi['deleteWallet']> {
-    return this.api.deleteWallet({ walletId: id }, init);
+  delete(...args: Parameters<WalletsApi['deleteWallet']>): ReturnType<WalletsApi['deleteWallet']> {
+    return this.api.deleteWallet(...args);
   }
 
   /** `getWallet` */
-  retrieve(id: string, init?: Parameters<WalletsApi['getWallet']>[1]): ReturnType<WalletsApi['getWallet']> {
-    return this.api.getWallet({ walletId: id }, init);
+  retrieve(...args: Parameters<WalletsApi['getWallet']>): ReturnType<WalletsApi['getWallet']> {
+    return this.api.getWallet(...args);
   }
 
   /** `listWallets` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
@@ -678,8 +958,8 @@ export class WebhooksNamespace {
   constructor(private readonly api: WebhooksApi) {}
 
   /** `createWebhookEndpoint` */
-  createEndpoint(body: NonNullable<Parameters<WebhooksApi['createWebhookEndpoint']>[0]>['createWebhookEndpointRequest'], init?: Parameters<WebhooksApi['createWebhookEndpoint']>[1]): ReturnType<WebhooksApi['createWebhookEndpoint']> {
-    return this.api.createWebhookEndpoint({ createWebhookEndpointRequest: body }, init);
+  createEndpoint(...args: Parameters<WebhooksApi['createWebhookEndpoint']>): ReturnType<WebhooksApi['createWebhookEndpoint']> {
+    return this.api.createWebhookEndpoint(...args);
   }
 
   /** `deleteWebhookEndpoint` */
@@ -693,8 +973,8 @@ export class WebhooksNamespace {
   }
 
   /** `getWebhookEvent` */
-  retrieveEvent(id: string, init?: Parameters<WebhooksApi['getWebhookEvent']>[1]): ReturnType<WebhooksApi['getWebhookEvent']> {
-    return this.api.getWebhookEvent({ eventId: id }, init);
+  retrieveEvent(...args: Parameters<WebhooksApi['getWebhookEvent']>): ReturnType<WebhooksApi['getWebhookEvent']> {
+    return this.api.getWebhookEvent(...args);
   }
 
   /** `listWebhookDispatches` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
@@ -718,8 +998,8 @@ export class WebhooksNamespace {
   }
 
   /** `resendWebhookEvent` */
-  resendEvent(id: string, init?: Parameters<WebhooksApi['resendWebhookEvent']>[1]): ReturnType<WebhooksApi['resendWebhookEvent']> {
-    return this.api.resendWebhookEvent({ eventId: id }, init);
+  resendEvent(...args: Parameters<WebhooksApi['resendWebhookEvent']>): ReturnType<WebhooksApi['resendWebhookEvent']> {
+    return this.api.resendWebhookEvent(...args);
   }
 
   /** `rotateWebhookSecret` */
@@ -747,13 +1027,13 @@ export class WithdrawalsNamespace {
   constructor(private readonly api: WithdrawalsApi) {}
 
   /** `createWithdrawal` */
-  create(body: NonNullable<Parameters<WithdrawalsApi['createWithdrawal']>[0]>['createWithdrawalRequest'], init?: Parameters<WithdrawalsApi['createWithdrawal']>[1]): ReturnType<WithdrawalsApi['createWithdrawal']> {
-    return this.api.createWithdrawal({ createWithdrawalRequest: body }, init);
+  create(...args: Parameters<WithdrawalsApi['createWithdrawal']>): ReturnType<WithdrawalsApi['createWithdrawal']> {
+    return this.api.createWithdrawal(...args);
   }
 
   /** `getWithdrawal` */
-  retrieve(id: string, init?: Parameters<WithdrawalsApi['getWithdrawal']>[1]): ReturnType<WithdrawalsApi['getWithdrawal']> {
-    return this.api.getWithdrawal({ withdrawalId: id }, init);
+  retrieve(...args: Parameters<WithdrawalsApi['getWithdrawal']>): ReturnType<WithdrawalsApi['getWithdrawal']> {
+    return this.api.getWithdrawal(...args);
   }
 
   /** `listWithdrawals` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */

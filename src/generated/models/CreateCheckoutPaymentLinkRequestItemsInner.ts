@@ -14,20 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Uma linha do carrinho do link.
  * @export
  * @interface CreateCheckoutPaymentLinkRequestItemsInner
  */
 export interface CreateCheckoutPaymentLinkRequestItemsInner {
-    [key: string]: any | any;
     /**
-     * Public identifier (var_/prv_…)
+     * Uma variante do seu catálogo.
      * @type {string}
      * @memberof CreateCheckoutPaymentLinkRequestItemsInner
      */
     id: string;
     /**
-     * 
+     * Quantidade.
      * @type {number}
      * @memberof CreateCheckoutPaymentLinkRequestItemsInner
      */
@@ -52,7 +51,6 @@ export function CreateCheckoutPaymentLinkRequestItemsInnerFromJSONTyped(json: an
     }
     return {
         
-            ...json,
         'id': json['id'],
         'quantity': json['quantity'] == null ? undefined : json['quantity'],
     };
@@ -69,7 +67,6 @@ export function CreateCheckoutPaymentLinkRequestItemsInnerToJSONTyped(value?: Cr
 
     return {
         
-            ...value,
         'id': value['id'],
         'quantity': value['quantity'],
     };

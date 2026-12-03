@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListSubscriptionUsage200ResponseDataInnerItemId } from './ListSubscriptionUsage200ResponseDataInnerItemId';
+import {
+    ListSubscriptionUsage200ResponseDataInnerItemIdFromJSON,
+    ListSubscriptionUsage200ResponseDataInnerItemIdFromJSONTyped,
+    ListSubscriptionUsage200ResponseDataInnerItemIdToJSON,
+    ListSubscriptionUsage200ResponseDataInnerItemIdToJSONTyped,
+} from './ListSubscriptionUsage200ResponseDataInnerItemId';
+
 /**
  * 
  * @export
@@ -21,43 +29,43 @@ import { mapValues } from '../runtime';
 export interface ListSubscriptionUsage200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Public identifier (usg_…)
+     * Identificador público (usg_…)
      * @type {string}
      * @memberof ListSubscriptionUsage200ResponseDataInner
      */
     id: string;
     /**
-     * Public identifier (sit_/item_…)
-     * @type {string}
+     * 
+     * @type {ListSubscriptionUsage200ResponseDataInnerItemId}
      * @memberof ListSubscriptionUsage200ResponseDataInner
      */
-    itemId: string;
+    itemId: ListSubscriptionUsage200ResponseDataInnerItemId;
     /**
-     * 
+     * Nome do medidor do item.
      * @type {string}
      * @memberof ListSubscriptionUsage200ResponseDataInner
      */
     meterEventName: string;
     /**
-     * 
+     * O uso registrado.
      * @type {number}
      * @memberof ListSubscriptionUsage200ResponseDataInner
      */
     quantity: number;
     /**
-     * 
+     * `increment` ou `set`.
      * @type {string}
      * @memberof ListSubscriptionUsage200ResponseDataInner
      */
     action: string;
     /**
-     * 
+     * Quando o uso aconteceu.
      * @type {string}
      * @memberof ListSubscriptionUsage200ResponseDataInner
      */
     occurredAt: string;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListSubscriptionUsage200ResponseDataInner
      */
@@ -90,7 +98,7 @@ export function ListSubscriptionUsage200ResponseDataInnerFromJSONTyped(json: any
         
             ...json,
         'id': json['id'],
-        'itemId': json['itemId'],
+        'itemId': ListSubscriptionUsage200ResponseDataInnerItemIdFromJSON(json['itemId']),
         'meterEventName': json['meterEventName'],
         'quantity': json['quantity'],
         'action': json['action'],
@@ -112,7 +120,7 @@ export function ListSubscriptionUsage200ResponseDataInnerToJSONTyped(value?: Lis
         
             ...value,
         'id': value['id'],
-        'itemId': value['itemId'],
+        'itemId': ListSubscriptionUsage200ResponseDataInnerItemIdToJSON(value['itemId']),
         'meterEventName': value['meterEventName'],
         'quantity': value['quantity'],
         'action': value['action'],

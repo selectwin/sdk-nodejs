@@ -19,15 +19,14 @@ import { mapValues } from '../runtime';
  * @interface CreateWithdrawalRequest
  */
 export interface CreateWithdrawalRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Valor a sacar, em centavos (debitado do saldo disponível no pedido).
      * @type {number}
      * @memberof CreateWithdrawalRequest
      */
     amount: number;
     /**
-     * Public identifier (wall_…)
+     * A conta bancária que o recebe.
      * @type {string}
      * @memberof CreateWithdrawalRequest
      */
@@ -53,7 +52,6 @@ export function CreateWithdrawalRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-            ...json,
         'amount': json['amount'],
         'walletId': json['walletId'],
     };
@@ -70,7 +68,6 @@ export function CreateWithdrawalRequestToJSONTyped(value?: CreateWithdrawalReque
 
     return {
         
-            ...value,
         'amount': value['amount'],
         'walletId': value['walletId'],
     };

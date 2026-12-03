@@ -36,85 +36,85 @@ import {
 export interface GetCustomer200ResponseCardsInner {
     [key: string]: any | any;
     /**
-     * Public identifier (card_…)
+     * Identificador público (card_…)
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
     id: string;
     /**
-     * 
+     * Nome impresso no cartão.
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
     holderName: string;
     /**
-     * 
+     * Bandeira do cartão (ex.: `visa`, `mastercard`).
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
     brand: string;
     /**
-     * 
+     * Seis primeiros dígitos do cartão (BIN).
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
     firstDigits: string;
     /**
-     * 
+     * Quatro últimos dígitos do cartão.
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
     lastDigits: string;
     /**
-     * 
+     * Mês de validade (`MM`).
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
     expirationMonth: string;
     /**
-     * 
+     * Ano de validade (`YYYY`).
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
     expirationYear: string;
     /**
-     * 
+     * Se é o cartão principal do cliente.
      * @type {boolean}
      * @memberof GetCustomer200ResponseCardsInner
      */
     primary: boolean;
     /**
-     * 
+     * Se o cartão pode ser cobrado.
      * @type {boolean}
      * @memberof GetCustomer200ResponseCardsInner
      */
     active: boolean;
     /**
-     * 
+     * Se o cartão passou na validação.
      * @type {boolean}
      * @memberof GetCustomer200ResponseCardsInner
      */
     valid: boolean;
     /**
-     * 
+     * Se o cartão foi verificado com o emissor.
      * @type {boolean}
      * @memberof GetCustomer200ResponseCardsInner
      */
     verified: boolean;
     /**
-     * 
+     * Se o cartão está vinculado ao cliente para cobrança. `null` = pendente: o cartão entrou por uma tela do comprador e ainda não tem cobrança aprovada.
      * @type {boolean}
      * @memberof GetCustomer200ResponseCardsInner
      */
     associated: boolean;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
     updatedAt: string;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
@@ -126,7 +126,7 @@ export interface GetCustomer200ResponseCardsInner {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof GetCustomer200ResponseCardsInner
      */

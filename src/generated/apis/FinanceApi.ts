@@ -15,23 +15,56 @@
 
 import * as runtime from '../runtime';
 import type {
+  CreateDebtSettlement200Response,
   GetBalance200Response,
   ListBalanceHistory200Response,
   ListCustomers403Response,
+  ListCustomersDaterangeParameter,
+  ListDebtSettlements200Response,
 } from '../models/index';
 import {
+    CreateDebtSettlement200ResponseFromJSON,
+    CreateDebtSettlement200ResponseToJSON,
     GetBalance200ResponseFromJSON,
     GetBalance200ResponseToJSON,
     ListBalanceHistory200ResponseFromJSON,
     ListBalanceHistory200ResponseToJSON,
     ListCustomers403ResponseFromJSON,
     ListCustomers403ResponseToJSON,
+    ListCustomersDaterangeParameterFromJSON,
+    ListCustomersDaterangeParameterToJSON,
+    ListDebtSettlements200ResponseFromJSON,
+    ListDebtSettlements200ResponseToJSON,
 } from '../models/index';
+
+export interface CreateDebtSettlementRequest {
+    xSelectwinAccount?: string;
+}
+
+export interface GetBalanceRequest {
+    xSelectwinAccount?: string;
+}
 
 export interface ListBalanceHistoryRequest {
     limit?: number;
     offset?: number;
     sort?: string;
+    daterange?: ListCustomersDaterangeParameter;
+    daterangegt?: Date;
+    daterangegte?: Date;
+    daterangelt?: Date;
+    daterangelte?: Date;
+    bucket?: ListBalanceHistoryBucketEnum;
+    direction?: ListBalanceHistoryDirectionEnum;
+    type?: string;
+    xSelectwinAccount?: string;
+}
+
+export interface ListDebtSettlementsRequest {
+    limit?: number;
+    offset?: number;
+    sort?: string;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -40,12 +73,58 @@ export interface ListBalanceHistoryRequest {
 export class FinanceApi extends runtime.BaseAPI {
 
     /**
-     * Retrieve the company balance
+     * Emite (ou devolve o já aberto) Pix para quitar um saldo negativo
      */
-    async getBalanceRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetBalance200Response>> {
+    async createDebtSettlementRaw(requestParameters: CreateDebtSettlementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateDebtSettlement200Response>> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/balance/debt-settlements`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateDebtSettlement200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Emite (ou devolve o já aberto) Pix para quitar um saldo negativo
+     */
+    async createDebtSettlement(requestParameters: CreateDebtSettlementRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateDebtSettlement200Response> {
+        const response = await this.createDebtSettlementRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Consulta o saldo da conta
+     */
+    async getBalanceRaw(requestParameters: GetBalanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetBalance200Response>> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -70,15 +149,15 @@ export class FinanceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve the company balance
+     * Consulta o saldo da conta
      */
-    async getBalance(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetBalance200Response> {
-        const response = await this.getBalanceRaw(initOverrides);
+    async getBalance(requestParameters: GetBalanceRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetBalance200Response> {
+        const response = await this.getBalanceRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * List balance movements
+     * Lista os movimentos do saldo
      */
     async listBalanceHistoryRaw(requestParameters: ListBalanceHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListBalanceHistory200Response>> {
         const queryParameters: any = {};
@@ -95,7 +174,43 @@ export class FinanceApi extends runtime.BaseAPI {
             queryParameters['sort'] = requestParameters['sort'];
         }
 
+        if (requestParameters['daterange'] != null) {
+            queryParameters['daterange'] = requestParameters['daterange'];
+        }
+
+        if (requestParameters['daterangegt'] != null) {
+            queryParameters['daterangegt'] = (requestParameters['daterangegt'] as any).toISOString();
+        }
+
+        if (requestParameters['daterangegte'] != null) {
+            queryParameters['daterangegte'] = (requestParameters['daterangegte'] as any).toISOString();
+        }
+
+        if (requestParameters['daterangelt'] != null) {
+            queryParameters['daterangelt'] = (requestParameters['daterangelt'] as any).toISOString();
+        }
+
+        if (requestParameters['daterangelte'] != null) {
+            queryParameters['daterangelte'] = (requestParameters['daterangelte'] as any).toISOString();
+        }
+
+        if (requestParameters['bucket'] != null) {
+            queryParameters['bucket'] = requestParameters['bucket'];
+        }
+
+        if (requestParameters['direction'] != null) {
+            queryParameters['direction'] = requestParameters['direction'];
+        }
+
+        if (requestParameters['type'] != null) {
+            queryParameters['type'] = requestParameters['type'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -120,11 +235,81 @@ export class FinanceApi extends runtime.BaseAPI {
     }
 
     /**
-     * List balance movements
+     * Lista os movimentos do saldo
      */
     async listBalanceHistory(requestParameters: ListBalanceHistoryRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListBalanceHistory200Response> {
         const response = await this.listBalanceHistoryRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
+    /**
+     * Lista as quitações de dívida (o registro de cada acerto de saldo negativo)
+     */
+    async listDebtSettlementsRaw(requestParameters: ListDebtSettlementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDebtSettlements200Response>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['sort'] != null) {
+            queryParameters['sort'] = requestParameters['sort'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/balance/debt-settlements`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListDebtSettlements200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Lista as quitações de dívida (o registro de cada acerto de saldo negativo)
+     */
+    async listDebtSettlements(requestParameters: ListDebtSettlementsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDebtSettlements200Response> {
+        const response = await this.listDebtSettlementsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
 }
+
+/**
+ * @export
+ */
+export const ListBalanceHistoryBucketEnum = {
+    Available: 'available'
+} as const;
+export type ListBalanceHistoryBucketEnum = typeof ListBalanceHistoryBucketEnum[keyof typeof ListBalanceHistoryBucketEnum];
+/**
+ * @export
+ */
+export const ListBalanceHistoryDirectionEnum = {
+    Credit: 'credit',
+    Debit: 'debit'
+} as const;
+export type ListBalanceHistoryDirectionEnum = typeof ListBalanceHistoryDirectionEnum[keyof typeof ListBalanceHistoryDirectionEnum];

@@ -14,14 +14,13 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Um cupom a aplicar. Os cupons são aplicados em ordem, cada um sobre o valor restante.
  * @export
  * @interface CreateTransactionRequestDiscountsInner
  */
 export interface CreateTransactionRequestDiscountsInner {
-    [key: string]: any | any;
     /**
-     * 
+     * Um código de cupom do seu catálogo.
      * @type {string}
      * @memberof CreateTransactionRequestDiscountsInner
      */
@@ -46,7 +45,6 @@ export function CreateTransactionRequestDiscountsInnerFromJSONTyped(json: any, i
     }
     return {
         
-            ...json,
         'code': json['code'],
     };
 }
@@ -62,7 +60,6 @@ export function CreateTransactionRequestDiscountsInnerToJSONTyped(value?: Create
 
     return {
         
-            ...value,
         'code': value['code'],
     };
 }

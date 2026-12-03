@@ -19,20 +19,39 @@ import { mapValues } from '../runtime';
  * @interface CancelSubscriptionRequest
  */
 export interface CancelSubscriptionRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Por quê, da lista: `price`, `not_using`, `technical_issue`, `switched_provider` ou `other`.
+     * @type {string}
+     * @memberof CancelSubscriptionRequest
+     */
+    reasonCode?: CancelSubscriptionRequestReasonCodeEnum;
+    /**
+     * Por quê, nas suas palavras (complemento opcional).
      * @type {string}
      * @memberof CancelSubscriptionRequest
      */
     reason?: string;
     /**
-     * 
+     * `true` cancela agora; `false` (padrão) no fim do período atual.
      * @type {boolean}
      * @memberof CancelSubscriptionRequest
      */
     immediately?: boolean;
 }
+
+
+/**
+ * @export
+ */
+export const CancelSubscriptionRequestReasonCodeEnum = {
+    Price: 'price',
+    NotUsing: 'not_using',
+    TechnicalIssue: 'technical_issue',
+    SwitchedProvider: 'switched_provider',
+    Other: 'other'
+} as const;
+export type CancelSubscriptionRequestReasonCodeEnum = typeof CancelSubscriptionRequestReasonCodeEnum[keyof typeof CancelSubscriptionRequestReasonCodeEnum];
+
 
 /**
  * Check if a given object implements the CancelSubscriptionRequest interface.
@@ -51,7 +70,7 @@ export function CancelSubscriptionRequestFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-            ...json,
+        'reasonCode': json['reasonCode'] == null ? undefined : json['reasonCode'],
         'reason': json['reason'] == null ? undefined : json['reason'],
         'immediately': json['immediately'] == null ? undefined : json['immediately'],
     };
@@ -68,7 +87,7 @@ export function CancelSubscriptionRequestToJSONTyped(value?: CancelSubscriptionR
 
     return {
         
-            ...value,
+        'reasonCode': value['reasonCode'],
         'reason': value['reason'],
         'immediately': value['immediately'],
     };

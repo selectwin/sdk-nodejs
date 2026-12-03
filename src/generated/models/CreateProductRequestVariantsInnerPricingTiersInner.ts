@@ -19,15 +19,14 @@ import { mapValues } from '../runtime';
  * @interface CreateProductRequestVariantsInnerPricingTiersInner
  */
 export interface CreateProductRequestVariantsInnerPricingTiersInner {
-    [key: string]: any | any;
     /**
      * 
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricingTiersInner
      */
-    upTo?: number;
+    upTo?: number | null;
     /**
-     * 
+     * Preço unitário dentro da faixa, em centavos.
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricingTiersInner
      */
@@ -37,7 +36,7 @@ export interface CreateProductRequestVariantsInnerPricingTiersInner {
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricingTiersInner
      */
-    flatPrice?: number;
+    flatPrice?: number | null;
 }
 
 /**
@@ -58,7 +57,6 @@ export function CreateProductRequestVariantsInnerPricingTiersInnerFromJSONTyped(
     }
     return {
         
-            ...json,
         'upTo': json['upTo'] == null ? undefined : json['upTo'],
         'unitPrice': json['unitPrice'],
         'flatPrice': json['flatPrice'] == null ? undefined : json['flatPrice'],
@@ -76,7 +74,6 @@ export function CreateProductRequestVariantsInnerPricingTiersInnerToJSONTyped(va
 
     return {
         
-            ...value,
         'upTo': value['upTo'],
         'unitPrice': value['unitPrice'],
         'flatPrice': value['flatPrice'],

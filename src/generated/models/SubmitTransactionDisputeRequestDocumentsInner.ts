@@ -27,39 +27,44 @@ import {
  * @interface SubmitTransactionDisputeRequestDocumentsInner
  */
 export interface SubmitTransactionDisputeRequestDocumentsInner {
-    [key: string]: any | any;
     /**
-     * 
+     * O que a prova é: `deliveryProof`, `shipmentProof`, `deliveryReceipt`, `fiscalDocument` ou `communicationProof`.
      * @type {string}
      * @memberof SubmitTransactionDisputeRequestDocumentsInner
      */
     type: SubmitTransactionDisputeRequestDocumentsInnerTypeEnum;
     /**
-     * 
+     * URL pública do documento — ou mande `assetId`.
      * @type {string}
      * @memberof SubmitTransactionDisputeRequestDocumentsInner
      */
-    assetUrl: string;
+    assetUrl?: string;
     /**
-     * 
+     * Um arquivo que você enviou (`POST /v1/assets/uploads` e depois a confirmação) — ou mande `assetUrl`.
+     * @type {string}
+     * @memberof SubmitTransactionDisputeRequestDocumentsInner
+     */
+    assetId?: string;
+    /**
+     * O que o documento mostra.
      * @type {string}
      * @memberof SubmitTransactionDisputeRequestDocumentsInner
      */
     description?: string;
     /**
-     * 
+     * Data do envio (só na prova de envio).
      * @type {string}
      * @memberof SubmitTransactionDisputeRequestDocumentsInner
      */
     shippingDate?: string;
     /**
-     * 
+     * Código de rastreio (só na prova de envio).
      * @type {string}
      * @memberof SubmitTransactionDisputeRequestDocumentsInner
      */
     trackingCode?: string;
     /**
-     * 
+     * Transportadora (só na prova de envio).
      * @type {string}
      * @memberof SubmitTransactionDisputeRequestDocumentsInner
      */
@@ -91,7 +96,6 @@ export type SubmitTransactionDisputeRequestDocumentsInnerTypeEnum = typeof Submi
  */
 export function instanceOfSubmitTransactionDisputeRequestDocumentsInner(value: object): value is SubmitTransactionDisputeRequestDocumentsInner {
     if (!('type' in value) || value['type'] === undefined) return false;
-    if (!('assetUrl' in value) || value['assetUrl'] === undefined) return false;
     return true;
 }
 
@@ -105,9 +109,9 @@ export function SubmitTransactionDisputeRequestDocumentsInnerFromJSONTyped(json:
     }
     return {
         
-            ...json,
         'type': json['type'],
-        'assetUrl': json['assetUrl'],
+        'assetUrl': json['assetUrl'] == null ? undefined : json['assetUrl'],
+        'assetId': json['assetId'] == null ? undefined : json['assetId'],
         'description': json['description'] == null ? undefined : json['description'],
         'shippingDate': json['shippingDate'] == null ? undefined : json['shippingDate'],
         'trackingCode': json['trackingCode'] == null ? undefined : json['trackingCode'],
@@ -127,9 +131,9 @@ export function SubmitTransactionDisputeRequestDocumentsInnerToJSONTyped(value?:
 
     return {
         
-            ...value,
         'type': value['type'],
         'assetUrl': value['assetUrl'],
+        'assetId': value['assetId'],
         'description': value['description'],
         'shippingDate': value['shippingDate'],
         'trackingCode': value['trackingCode'],

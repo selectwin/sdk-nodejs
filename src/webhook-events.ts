@@ -34,6 +34,7 @@ export const WEBHOOK_EVENT_TYPES = [
   'transaction.unauthorized',
   'transaction.awaiting',
   'transaction.dispute',
+  'transaction.refund-failed',
   'customer.created',
   'customer.updated',
   'customer.deleted',
@@ -75,6 +76,7 @@ export const WEBHOOK_EVENT_TYPES = [
   'seller.blocked',
   'seller.disabled',
   'seller.reinstated',
+  'seller.kycRequired',
   'withdrawal.created',
   'withdrawal.pending',
   'withdrawal.confirmed',
@@ -93,6 +95,23 @@ export const WEBHOOK_EVENT_TYPES = [
   'checkout.session.reactivated',
   'checkout.session.expired',
   'checkout.session.completed',
+  'product.created',
+  'product.updated',
+  'product.deleted',
+  'variant.created',
+  'variant.updated',
+  'variant.deleted',
+  'coupon.created',
+  'coupon.updated',
+  'coupon.disabled',
+  'anticipation.requested',
+  'anticipation.executed',
+  'anticipation.rejected',
+  'anticipation.canceled',
+  'fiscal-document.authorized',
+  'dispute.opened',
+  'dispute.won',
+  'dispute.lost',
   'webhook.ping',
 ] as const;
 
@@ -105,7 +124,7 @@ export function isWebhookEventType(value: unknown): value is WebhookEventType {
 }
 
 /** `transaction.*` event types. */
-export type TransactionEventType = 'transaction.created' | 'transaction.pending' | 'transaction.failed' | 'transaction.approved' | 'transaction.canceled' | 'transaction.chargeback' | 'transaction.refunded' | 'transaction.fraud-review' | 'transaction.pre-authorized' | 'transaction.unauthorized' | 'transaction.awaiting' | 'transaction.dispute';
+export type TransactionEventType = 'transaction.created' | 'transaction.pending' | 'transaction.failed' | 'transaction.approved' | 'transaction.canceled' | 'transaction.chargeback' | 'transaction.refunded' | 'transaction.fraud-review' | 'transaction.pre-authorized' | 'transaction.unauthorized' | 'transaction.awaiting' | 'transaction.dispute' | 'transaction.refund-failed';
 
 /** `customer.*` event types. */
 export type CustomerEventType = 'customer.created' | 'customer.updated' | 'customer.deleted' | 'customer.address.created' | 'customer.address.updated' | 'customer.address.deleted';
@@ -123,7 +142,7 @@ export type ReceivableEventType = 'receivable.created' | 'receivable.pending' | 
 export type WalletEventType = 'wallet.created' | 'wallet.deleted' | 'wallet.pending' | 'wallet.disabled' | 'wallet.enabled';
 
 /** `seller.*` event types. */
-export type SellerEventType = 'seller.created' | 'seller.updated' | 'seller.analyzing' | 'seller.approved' | 'seller.refused' | 'seller.blocked' | 'seller.disabled' | 'seller.reinstated';
+export type SellerEventType = 'seller.created' | 'seller.updated' | 'seller.analyzing' | 'seller.approved' | 'seller.refused' | 'seller.blocked' | 'seller.disabled' | 'seller.reinstated' | 'seller.kycRequired';
 
 /** `withdrawal.*` event types. */
 export type WithdrawalEventType = 'withdrawal.created' | 'withdrawal.pending' | 'withdrawal.confirmed' | 'withdrawal.canceled' | 'withdrawal.refused' | 'withdrawal.processing' | 'withdrawal.analysis';
@@ -133,6 +152,24 @@ export type WebhookEndpointEventType = 'webhook.created' | 'webhook.updated' | '
 
 /** `checkout.*` event types. */
 export type CheckoutEventType = 'checkout.session.created' | 'checkout.session.updated' | 'checkout.session.abandoned' | 'checkout.session.recovered' | 'checkout.session.reactivated' | 'checkout.session.expired' | 'checkout.session.completed';
+
+/** `product.*` event types. */
+export type ProductEventType = 'product.created' | 'product.updated' | 'product.deleted';
+
+/** `variant.*` event types. */
+export type VariantEventType = 'variant.created' | 'variant.updated' | 'variant.deleted';
+
+/** `coupon.*` event types. */
+export type CouponEventType = 'coupon.created' | 'coupon.updated' | 'coupon.disabled';
+
+/** `anticipation.*` event types. */
+export type AnticipationEventType = 'anticipation.requested' | 'anticipation.executed' | 'anticipation.rejected' | 'anticipation.canceled';
+
+/** `fiscal-document.*` event types. */
+export type Fiscal-documentEventType = 'fiscal-document.authorized';
+
+/** `dispute.*` event types. */
+export type DisputeEventType = 'dispute.opened' | 'dispute.won' | 'dispute.lost';
 
 /**
  * Maps each event `type` to the shape of `payload.object` (the resource's read
@@ -151,6 +188,7 @@ export interface WebhookEventObjectMap {
   'transaction.unauthorized': GetTransaction200Response;
   'transaction.awaiting': GetTransaction200Response;
   'transaction.dispute': GetTransaction200Response;
+  'transaction.refund-failed': GetTransaction200Response;
   'customer.created': GetCustomer200Response;
   'customer.updated': GetCustomer200Response;
   'customer.deleted': GetCustomer200Response;
@@ -192,6 +230,7 @@ export interface WebhookEventObjectMap {
   'seller.blocked': unknown;
   'seller.disabled': unknown;
   'seller.reinstated': unknown;
+  'seller.kycRequired': unknown;
   'withdrawal.created': ListWithdrawals200ResponseDataInner;
   'withdrawal.pending': ListWithdrawals200ResponseDataInner;
   'withdrawal.confirmed': ListWithdrawals200ResponseDataInner;
@@ -210,6 +249,23 @@ export interface WebhookEventObjectMap {
   'checkout.session.reactivated': CreateCheckoutSession201Response;
   'checkout.session.expired': CreateCheckoutSession201Response;
   'checkout.session.completed': CreateCheckoutSession201Response;
+  'product.created': unknown;
+  'product.updated': unknown;
+  'product.deleted': unknown;
+  'variant.created': unknown;
+  'variant.updated': unknown;
+  'variant.deleted': unknown;
+  'coupon.created': unknown;
+  'coupon.updated': unknown;
+  'coupon.disabled': unknown;
+  'anticipation.requested': unknown;
+  'anticipation.executed': unknown;
+  'anticipation.rejected': unknown;
+  'anticipation.canceled': unknown;
+  'fiscal-document.authorized': unknown;
+  'dispute.opened': unknown;
+  'dispute.won': unknown;
+  'dispute.lost': unknown;
   'webhook.ping': unknown;
 }
 

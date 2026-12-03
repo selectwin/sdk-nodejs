@@ -21,31 +21,31 @@ import { mapValues } from '../runtime';
 export interface GetSubscriptionCycleUsage200ResponseAggregatedByItemInner {
     [key: string]: any | any;
     /**
-     * Public identifier (sit_/item_…)
+     * O item.
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200ResponseAggregatedByItemInner
      */
     itemId: string;
     /**
-     * 
+     * Nome do item.
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200ResponseAggregatedByItemInner
      */
     name: string;
     /**
-     * 
+     * Nome do medidor do item.
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200ResponseAggregatedByItemInner
      */
     meterEventName: string;
     /**
-     * 
+     * Uso agregado do ciclo, na unidade do medidor.
      * @type {number}
      * @memberof GetSubscriptionCycleUsage200ResponseAggregatedByItemInner
      */
     usage: number;
     /**
-     * 
+     * Quanto esse uso custa, em centavos.
      * @type {number}
      * @memberof GetSubscriptionCycleUsage200ResponseAggregatedByItemInner
      */

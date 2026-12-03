@@ -27,7 +27,6 @@ import type {
   ListCustomers403Response,
   ListCustomersDaterangeParameter,
   ListSubscriptionCycles200Response,
-  ListSubscriptionCycles200ResponseDataInner,
   ListSubscriptionItems200Response,
   ListSubscriptionItems200ResponseDataInner,
   ListSubscriptionSplits200Response,
@@ -39,6 +38,8 @@ import type {
   RecordSubscriptionUsage200Response,
   RecordSubscriptionUsageRequest,
   RemoveSubscriptionThreshold200Response,
+  RenewSubscriptionCycle201Response,
+  RequestSubscriptionCardUpdate202Response,
   UpdateSubscriptionItemPutRequest,
   UpdateSubscriptionSplitPutRequest,
 } from '../models/index';
@@ -67,8 +68,6 @@ import {
     ListCustomersDaterangeParameterToJSON,
     ListSubscriptionCycles200ResponseFromJSON,
     ListSubscriptionCycles200ResponseToJSON,
-    ListSubscriptionCycles200ResponseDataInnerFromJSON,
-    ListSubscriptionCycles200ResponseDataInnerToJSON,
     ListSubscriptionItems200ResponseFromJSON,
     ListSubscriptionItems200ResponseToJSON,
     ListSubscriptionItems200ResponseDataInnerFromJSON,
@@ -91,6 +90,10 @@ import {
     RecordSubscriptionUsageRequestToJSON,
     RemoveSubscriptionThreshold200ResponseFromJSON,
     RemoveSubscriptionThreshold200ResponseToJSON,
+    RenewSubscriptionCycle201ResponseFromJSON,
+    RenewSubscriptionCycle201ResponseToJSON,
+    RequestSubscriptionCardUpdate202ResponseFromJSON,
+    RequestSubscriptionCardUpdate202ResponseToJSON,
     UpdateSubscriptionItemPutRequestFromJSON,
     UpdateSubscriptionItemPutRequestToJSON,
     UpdateSubscriptionSplitPutRequestFromJSON,
@@ -100,49 +103,59 @@ import {
 export interface AddSubscriptionItemOperationRequest {
     subscriptionId: string;
     addSubscriptionItemRequest: AddSubscriptionItemRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface AddSubscriptionSplitRequest {
     subscriptionId: string;
     createSubscriptionRequestSplitsInner: CreateSubscriptionRequestSplitsInner;
+    xSelectwinAccount?: string;
 }
 
 export interface AddSubscriptionThresholdOperationRequest {
     subscriptionId: string;
     addSubscriptionThresholdRequest: AddSubscriptionThresholdRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface CancelSubscriptionOperationRequest {
     subscriptionId: string;
     cancelSubscriptionRequest: CancelSubscriptionRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface CreateSubscriptionOperationRequest {
     createSubscriptionRequest: CreateSubscriptionRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface GetSubscriptionRequest {
     subscriptionId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetSubscriptionCycleRequest {
     subscriptionId: string;
     cycleId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetSubscriptionCycleUsageRequest {
     subscriptionId: string;
     cycleId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetSubscriptionItemRequest {
     subscriptionId: string;
     itemId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetSubscriptionSplitRequest {
     subscriptionId: string;
     splitId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListSubscriptionCyclesRequest {
@@ -156,6 +169,7 @@ export interface ListSubscriptionCyclesRequest {
     daterangelt?: Date;
     daterangelte?: Date;
     status?: ListSubscriptionCyclesStatusEnum;
+    xSelectwinAccount?: string;
 }
 
 export interface ListSubscriptionItemsRequest {
@@ -163,6 +177,7 @@ export interface ListSubscriptionItemsRequest {
     limit?: number;
     offset?: number;
     sort?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListSubscriptionSplitsRequest {
@@ -170,6 +185,7 @@ export interface ListSubscriptionSplitsRequest {
     limit?: number;
     offset?: number;
     sort?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListSubscriptionThresholdsRequest {
@@ -177,6 +193,7 @@ export interface ListSubscriptionThresholdsRequest {
     limit?: number;
     offset?: number;
     sort?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListSubscriptionUsageRequest {
@@ -189,6 +206,7 @@ export interface ListSubscriptionUsageRequest {
     daterangegte?: Date;
     daterangelt?: Date;
     daterangelte?: Date;
+    xSelectwinAccount?: string;
 }
 
 export interface ListSubscriptionsRequest {
@@ -201,66 +219,85 @@ export interface ListSubscriptionsRequest {
     daterangelt?: Date;
     daterangelte?: Date;
     status?: ListSubscriptionsStatusEnum;
+    method?: ListSubscriptionsMethodEnum;
     customerId?: string;
     customerid?: string;
     externalreference?: string;
+    customerdocument?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface PauseSubscriptionRequest {
     subscriptionId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface RecordSubscriptionUsageOperationRequest {
     subscriptionId: string;
     itemId: string;
     recordSubscriptionUsageRequest: RecordSubscriptionUsageRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface RemoveSubscriptionItemRequest {
     subscriptionId: string;
     itemId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface RemoveSubscriptionSplitRequest {
     subscriptionId: string;
     splitId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface RemoveSubscriptionThresholdRequest {
     subscriptionId: string;
     thresholdId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface RenewSubscriptionCycleRequest {
     subscriptionId: string;
+    xSelectwinAccount?: string;
+}
+
+export interface RequestSubscriptionCardUpdateRequest {
+    subscriptionId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ResumeSubscriptionRequest {
     subscriptionId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateSubscriptionItemRequest {
     subscriptionId: string;
     itemId: string;
     updateSubscriptionItemPutRequest: UpdateSubscriptionItemPutRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateSubscriptionItemPutOperationRequest {
     subscriptionId: string;
     itemId: string;
     updateSubscriptionItemPutRequest: UpdateSubscriptionItemPutRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateSubscriptionSplitRequest {
     subscriptionId: string;
     splitId: string;
     updateSubscriptionSplitPutRequest: UpdateSubscriptionSplitPutRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateSubscriptionSplitPutOperationRequest {
     subscriptionId: string;
     splitId: string;
     updateSubscriptionSplitPutRequest: UpdateSubscriptionSplitPutRequest;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -269,7 +306,7 @@ export interface UpdateSubscriptionSplitPutOperationRequest {
 export class SubscriptionsApi extends runtime.BaseAPI {
 
     /**
-     * Add a line item (from a recurring variant)
+     * Adiciona um item (de uma variante recorrente)
      */
     async addSubscriptionItemRaw(requestParameters: AddSubscriptionItemOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -291,6 +328,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -316,7 +357,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Add a line item (from a recurring variant)
+     * Adiciona um item (de uma variante recorrente)
      */
     async addSubscriptionItem(requestParameters: AddSubscriptionItemOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200ResponseDataInner> {
         const response = await this.addSubscriptionItemRaw(requestParameters, initOverrides);
@@ -324,7 +365,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Add a revenue split (recipient company)
+     * Adiciona um split (empresa recebedora)
      */
     async addSubscriptionSplitRaw(requestParameters: AddSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddSubscriptionSplit201Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -346,6 +387,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -371,7 +416,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Add a revenue split (recipient company)
+     * Adiciona um split (empresa recebedora)
      */
     async addSubscriptionSplit(requestParameters: AddSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddSubscriptionSplit201Response> {
         const response = await this.addSubscriptionSplitRaw(requestParameters, initOverrides);
@@ -379,7 +424,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Add a billing threshold
+     * Adiciona um limiar de cobrança
      */
     async addSubscriptionThresholdRaw(requestParameters: AddSubscriptionThresholdOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddSubscriptionThreshold201Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -401,6 +446,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -426,7 +475,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Add a billing threshold
+     * Adiciona um limiar de cobrança
      */
     async addSubscriptionThreshold(requestParameters: AddSubscriptionThresholdOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddSubscriptionThreshold201Response> {
         const response = await this.addSubscriptionThresholdRaw(requestParameters, initOverrides);
@@ -434,7 +483,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cancel a subscription
+     * Cancela uma assinatura
      */
     async cancelSubscriptionRaw(requestParameters: CancelSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -456,6 +505,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -481,7 +534,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cancel a subscription
+     * Cancela uma assinatura
      */
     async cancelSubscription(requestParameters: CancelSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.cancelSubscriptionRaw(requestParameters, initOverrides);
@@ -489,8 +542,8 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a subscription  **Catalog-only (Selectwin-strict):** the price/billing model comes from the product variant, never the request — the variant must have `pricingType=recurring` (else `422`). Metered/tiered subscriptions use the same request shape; the behavior is driven by the variant. A `freeTrial` subscription is born `trialing` and is NOT charged until the trial ends.
-     * Create a subscription
+     * Cria uma assinatura  **Só pelo catálogo (Selectwin-strict):** o modelo de preço/cobrança vem da variante do produto, nunca do pedido — a variante precisa ter `pricingType=recurring` (senão `422`). Assinaturas medidas/por faixa usam o mesmo formato de pedido; o comportamento vem da variante. Uma assinatura com `freeTrial` nasce `trialing` e NÃO é cobrada até o fim do período de teste.
+     * Cria uma assinatura
      */
     async createSubscriptionRaw(requestParameters: CreateSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['createSubscriptionRequest'] == null) {
@@ -505,6 +558,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -530,8 +587,8 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a subscription  **Catalog-only (Selectwin-strict):** the price/billing model comes from the product variant, never the request — the variant must have `pricingType=recurring` (else `422`). Metered/tiered subscriptions use the same request shape; the behavior is driven by the variant. A `freeTrial` subscription is born `trialing` and is NOT charged until the trial ends.
-     * Create a subscription
+     * Cria uma assinatura  **Só pelo catálogo (Selectwin-strict):** o modelo de preço/cobrança vem da variante do produto, nunca do pedido — a variante precisa ter `pricingType=recurring` (senão `422`). Assinaturas medidas/por faixa usam o mesmo formato de pedido; o comportamento vem da variante. Uma assinatura com `freeTrial` nasce `trialing` e NÃO é cobrada até o fim do período de teste.
+     * Cria uma assinatura
      */
     async createSubscription(requestParameters: CreateSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.createSubscriptionRaw(requestParameters, initOverrides);
@@ -539,7 +596,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a subscription
+     * Consulta uma assinatura
      */
     async getSubscriptionRaw(requestParameters: GetSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -552,6 +609,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -576,7 +637,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a subscription
+     * Consulta uma assinatura
      */
     async getSubscription(requestParameters: GetSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.getSubscriptionRaw(requestParameters, initOverrides);
@@ -584,9 +645,9 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a billing cycle
+     * Consulta um ciclo de cobrança
      */
-    async getSubscriptionCycleRaw(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionCycles200ResponseDataInner>> {
+    async getSubscriptionCycleRaw(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RenewSubscriptionCycle201Response>> {
         if (requestParameters['subscriptionId'] == null) {
             throw new runtime.RequiredError(
                 'subscriptionId',
@@ -604,6 +665,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -624,19 +689,19 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubscriptionCycles200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => RenewSubscriptionCycle201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Retrieve a billing cycle
+     * Consulta um ciclo de cobrança
      */
-    async getSubscriptionCycle(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionCycles200ResponseDataInner> {
+    async getSubscriptionCycle(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RenewSubscriptionCycle201Response> {
         const response = await this.getSubscriptionCycleRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Aggregated usage + computed line amounts for a cycle
+     * Uso agregado + valores calculados por item de um ciclo
      */
     async getSubscriptionCycleUsageRaw(requestParameters: GetSubscriptionCycleUsageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSubscriptionCycleUsage200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -656,6 +721,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -680,7 +749,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Aggregated usage + computed line amounts for a cycle
+     * Uso agregado + valores calculados por item de um ciclo
      */
     async getSubscriptionCycleUsage(requestParameters: GetSubscriptionCycleUsageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSubscriptionCycleUsage200Response> {
         const response = await this.getSubscriptionCycleUsageRaw(requestParameters, initOverrides);
@@ -688,7 +757,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a line item
+     * Consulta um item
      */
     async getSubscriptionItemRaw(requestParameters: GetSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -708,6 +777,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -732,7 +805,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a line item
+     * Consulta um item
      */
     async getSubscriptionItem(requestParameters: GetSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200ResponseDataInner> {
         const response = await this.getSubscriptionItemRaw(requestParameters, initOverrides);
@@ -740,7 +813,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a revenue split
+     * Consulta um split
      */
     async getSubscriptionSplitRaw(requestParameters: GetSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionSplits200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -760,6 +833,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -784,7 +861,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a revenue split
+     * Consulta um split
      */
     async getSubscriptionSplit(requestParameters: GetSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionSplits200ResponseDataInner> {
         const response = await this.getSubscriptionSplitRaw(requestParameters, initOverrides);
@@ -792,7 +869,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List a subscription\'s billing cycles
+     * Lista os ciclos de cobrança de uma assinatura
      */
     async listSubscriptionCyclesRaw(requestParameters: ListSubscriptionCyclesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionCycles200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -842,6 +919,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -865,7 +946,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List a subscription\'s billing cycles
+     * Lista os ciclos de cobrança de uma assinatura
      */
     async listSubscriptionCycles(requestParameters: ListSubscriptionCyclesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionCycles200Response> {
         const response = await this.listSubscriptionCyclesRaw(requestParameters, initOverrides);
@@ -873,7 +954,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List a subscription\'s line items
+     * Lista os itens de uma assinatura
      */
     async listSubscriptionItemsRaw(requestParameters: ListSubscriptionItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -899,6 +980,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -922,7 +1007,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List a subscription\'s line items
+     * Lista os itens de uma assinatura
      */
     async listSubscriptionItems(requestParameters: ListSubscriptionItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200Response> {
         const response = await this.listSubscriptionItemsRaw(requestParameters, initOverrides);
@@ -930,7 +1015,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List a subscription\'s revenue splits
+     * Lista os splits de uma assinatura
      */
     async listSubscriptionSplitsRaw(requestParameters: ListSubscriptionSplitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionSplits200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -956,6 +1041,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -979,7 +1068,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List a subscription\'s revenue splits
+     * Lista os splits de uma assinatura
      */
     async listSubscriptionSplits(requestParameters: ListSubscriptionSplitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionSplits200Response> {
         const response = await this.listSubscriptionSplitsRaw(requestParameters, initOverrides);
@@ -987,7 +1076,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List billing thresholds
+     * Lista os limiares de cobrança
      */
     async listSubscriptionThresholdsRaw(requestParameters: ListSubscriptionThresholdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionThresholds200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1013,6 +1102,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -1036,7 +1129,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List billing thresholds
+     * Lista os limiares de cobrança
      */
     async listSubscriptionThresholds(requestParameters: ListSubscriptionThresholdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionThresholds200Response> {
         const response = await this.listSubscriptionThresholdsRaw(requestParameters, initOverrides);
@@ -1044,7 +1137,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List metered usage records
+     * Lista os registros de uso medido
      */
     async listSubscriptionUsageRaw(requestParameters: ListSubscriptionUsageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionUsage200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1090,6 +1183,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -1113,7 +1210,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List metered usage records
+     * Lista os registros de uso medido
      */
     async listSubscriptionUsage(requestParameters: ListSubscriptionUsageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionUsage200Response> {
         const response = await this.listSubscriptionUsageRaw(requestParameters, initOverrides);
@@ -1121,7 +1218,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List subscriptions
+     * Lista as assinaturas
      */
     async listSubscriptionsRaw(requestParameters: ListSubscriptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200Response>> {
         const queryParameters: any = {};
@@ -1162,6 +1259,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             queryParameters['status'] = requestParameters['status'];
         }
 
+        if (requestParameters['method'] != null) {
+            queryParameters['method'] = requestParameters['method'];
+        }
+
         if (requestParameters['customerId'] != null) {
             queryParameters['customerId'] = requestParameters['customerId'];
         }
@@ -1174,7 +1275,15 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             queryParameters['externalreference'] = requestParameters['externalreference'];
         }
 
+        if (requestParameters['customerdocument'] != null) {
+            queryParameters['customerdocument'] = requestParameters['customerdocument'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -1199,7 +1308,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List subscriptions
+     * Lista as assinaturas
      */
     async listSubscriptions(requestParameters: ListSubscriptionsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200Response> {
         const response = await this.listSubscriptionsRaw(requestParameters, initOverrides);
@@ -1207,7 +1316,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pause a subscription
+     * Pausa uma assinatura
      */
     async pauseSubscriptionRaw(requestParameters: PauseSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1220,6 +1329,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -1244,7 +1357,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pause a subscription
+     * Pausa uma assinatura
      */
     async pauseSubscription(requestParameters: PauseSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.pauseSubscriptionRaw(requestParameters, initOverrides);
@@ -1252,7 +1365,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Report metered usage for a subscription item
+     * Registra o uso medido de um item da assinatura
      */
     async recordSubscriptionUsageRaw(requestParameters: RecordSubscriptionUsageOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RecordSubscriptionUsage200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1282,6 +1395,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -1306,7 +1423,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Report metered usage for a subscription item
+     * Registra o uso medido de um item da assinatura
      */
     async recordSubscriptionUsage(requestParameters: RecordSubscriptionUsageOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RecordSubscriptionUsage200Response> {
         const response = await this.recordSubscriptionUsageRaw(requestParameters, initOverrides);
@@ -1314,7 +1431,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a line item
+     * Remove um item
      */
     async removeSubscriptionItemRaw(requestParameters: RemoveSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCustomer200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1334,6 +1451,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -1358,7 +1479,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a line item
+     * Remove um item
      */
     async removeSubscriptionItem(requestParameters: RemoveSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCustomer200Response> {
         const response = await this.removeSubscriptionItemRaw(requestParameters, initOverrides);
@@ -1366,7 +1487,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a revenue split
+     * Remove um split
      */
     async removeSubscriptionSplitRaw(requestParameters: RemoveSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddSubscriptionSplit201Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1386,6 +1507,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -1410,7 +1535,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a revenue split
+     * Remove um split
      */
     async removeSubscriptionSplit(requestParameters: RemoveSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddSubscriptionSplit201Response> {
         const response = await this.removeSubscriptionSplitRaw(requestParameters, initOverrides);
@@ -1418,7 +1543,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a billing threshold
+     * Remove um limiar de cobrança
      */
     async removeSubscriptionThresholdRaw(requestParameters: RemoveSubscriptionThresholdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RemoveSubscriptionThreshold200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1438,6 +1563,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -1462,7 +1591,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a billing threshold
+     * Remove um limiar de cobrança
      */
     async removeSubscriptionThreshold(requestParameters: RemoveSubscriptionThresholdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RemoveSubscriptionThreshold200Response> {
         const response = await this.removeSubscriptionThresholdRaw(requestParameters, initOverrides);
@@ -1470,9 +1599,9 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Renew a subscription (schedule the next cycle)
+     * Renova uma assinatura (agenda o próximo ciclo)
      */
-    async renewSubscriptionCycleRaw(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionCycles200ResponseDataInner>> {
+    async renewSubscriptionCycleRaw(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RenewSubscriptionCycle201Response>> {
         if (requestParameters['subscriptionId'] == null) {
             throw new runtime.RequiredError(
                 'subscriptionId',
@@ -1483,6 +1612,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -1503,19 +1636,68 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubscriptionCycles200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => RenewSubscriptionCycle201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Renew a subscription (schedule the next cycle)
+     * Renova uma assinatura (agenda o próximo ciclo)
      */
-    async renewSubscriptionCycle(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionCycles200ResponseDataInner> {
+    async renewSubscriptionCycle(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RenewSubscriptionCycle201Response> {
         const response = await this.renewSubscriptionCycleRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Resume a paused subscription
+     * Manda ao cliente um link para trocar o cartão de uma assinatura
+     */
+    async requestSubscriptionCardUpdateRaw(requestParameters: RequestSubscriptionCardUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RequestSubscriptionCardUpdate202Response>> {
+        if (requestParameters['subscriptionId'] == null) {
+            throw new runtime.RequiredError(
+                'subscriptionId',
+                'Required parameter "subscriptionId" was null or undefined when calling requestSubscriptionCardUpdate().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/subscriptions/{subscriptionId}/card-update-request`.replace(`{${"subscriptionId"}}`, encodeURIComponent(String(requestParameters['subscriptionId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RequestSubscriptionCardUpdate202ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Manda ao cliente um link para trocar o cartão de uma assinatura
+     */
+    async requestSubscriptionCardUpdate(requestParameters: RequestSubscriptionCardUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RequestSubscriptionCardUpdate202Response> {
+        const response = await this.requestSubscriptionCardUpdateRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Retoma uma assinatura pausada
      */
     async resumeSubscriptionRaw(requestParameters: ResumeSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1528,6 +1710,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -1552,7 +1738,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Resume a paused subscription
+     * Retoma uma assinatura pausada
      */
     async resumeSubscription(requestParameters: ResumeSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.resumeSubscriptionRaw(requestParameters, initOverrides);
@@ -1560,7 +1746,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a line item quantity
+     * Atualiza a quantidade de um item
      */
     async updateSubscriptionItemRaw(requestParameters: UpdateSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1590,6 +1776,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -1614,7 +1804,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a line item quantity
+     * Atualiza a quantidade de um item
      */
     async updateSubscriptionItem(requestParameters: UpdateSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200ResponseDataInner> {
         const response = await this.updateSubscriptionItemRaw(requestParameters, initOverrides);
@@ -1622,7 +1812,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a line item quantity
+     * Atualiza a quantidade de um item
      */
     async updateSubscriptionItemPutRaw(requestParameters: UpdateSubscriptionItemPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1652,6 +1842,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -1676,7 +1870,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a line item quantity
+     * Atualiza a quantidade de um item
      */
     async updateSubscriptionItemPut(requestParameters: UpdateSubscriptionItemPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200ResponseDataInner> {
         const response = await this.updateSubscriptionItemPutRaw(requestParameters, initOverrides);
@@ -1684,7 +1878,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a revenue split
+     * Atualiza um split
      */
     async updateSubscriptionSplitRaw(requestParameters: UpdateSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionSplits200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1714,6 +1908,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -1738,7 +1936,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a revenue split
+     * Atualiza um split
      */
     async updateSubscriptionSplit(requestParameters: UpdateSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionSplits200ResponseDataInner> {
         const response = await this.updateSubscriptionSplitRaw(requestParameters, initOverrides);
@@ -1746,7 +1944,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a revenue split
+     * Atualiza um split
      */
     async updateSubscriptionSplitPutRaw(requestParameters: UpdateSubscriptionSplitPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionSplits200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1776,6 +1974,10 @@ export class SubscriptionsApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -1800,7 +2002,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a revenue split
+     * Atualiza um split
      */
     async updateSubscriptionSplitPut(requestParameters: UpdateSubscriptionSplitPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionSplits200ResponseDataInner> {
         const response = await this.updateSubscriptionSplitPutRaw(requestParameters, initOverrides);
@@ -1833,3 +2035,12 @@ export const ListSubscriptionsStatusEnum = {
     Canceled: 'canceled'
 } as const;
 export type ListSubscriptionsStatusEnum = typeof ListSubscriptionsStatusEnum[keyof typeof ListSubscriptionsStatusEnum];
+/**
+ * @export
+ */
+export const ListSubscriptionsMethodEnum = {
+    Credit: 'credit',
+    Pix: 'pix',
+    Billet: 'billet'
+} as const;
+export type ListSubscriptionsMethodEnum = typeof ListSubscriptionsMethodEnum[keyof typeof ListSubscriptionsMethodEnum];

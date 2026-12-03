@@ -14,44 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * O cartão de uma cobrança no crédito: um cartão salvo (`id`), um token emitido no navegador do comprador (`token`), ou o cartão completo inline. O cartão inline é tokenizado antes da cobrança.
  * @export
  * @interface CreateTransactionRequestPaymentCard
  */
 export interface CreateTransactionRequestPaymentCard {
-    [key: string]: any | any;
     /**
-     * Public identifier (card_…)
+     * Um cartão salvo do cliente.
      * @type {string}
      * @memberof CreateTransactionRequestPaymentCard
      */
     id?: string;
     /**
-     * 
+     * Token de cartão de uso único emitido no navegador do comprador por `POST /v1/tokenization/tokens` (válido por uma hora).
+     * @type {string}
+     * @memberof CreateTransactionRequestPaymentCard
+     */
+    token?: string;
+    /**
+     * Nome impresso no cartão (só no cartão inline).
      * @type {string}
      * @memberof CreateTransactionRequestPaymentCard
      */
     holderName?: string;
     /**
-     * 
+     * Mês de validade, 1 a 12 (só no cartão inline).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentCard
      */
     expirationMonth?: number;
     /**
-     * 
+     * Ano de validade, 4 dígitos — 2 dígitos são aceitos (só no cartão inline).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentCard
      */
     expirationYear?: number;
     /**
-     * 
+     * Número do cartão (PAN), só dígitos — espaços e traços são removidos. Tokenizado ao chegar.
      * @type {string}
      * @memberof CreateTransactionRequestPaymentCard
      */
     numbering?: string;
     /**
-     * 
+     * Código de segurança do cartão (CVV/CVC), 3 ou 4 dígitos.
      * @type {string}
      * @memberof CreateTransactionRequestPaymentCard
      */
@@ -75,8 +80,8 @@ export function CreateTransactionRequestPaymentCardFromJSONTyped(json: any, igno
     }
     return {
         
-            ...json,
         'id': json['id'] == null ? undefined : json['id'],
+        'token': json['token'] == null ? undefined : json['token'],
         'holderName': json['holderName'] == null ? undefined : json['holderName'],
         'expirationMonth': json['expirationMonth'] == null ? undefined : json['expirationMonth'],
         'expirationYear': json['expirationYear'] == null ? undefined : json['expirationYear'],
@@ -96,8 +101,8 @@ export function CreateTransactionRequestPaymentCardToJSONTyped(value?: CreateTra
 
     return {
         
-            ...value,
         'id': value['id'],
+        'token': value['token'],
         'holderName': value['holderName'],
         'expirationMonth': value['expirationMonth'],
         'expirationYear': value['expirationYear'],

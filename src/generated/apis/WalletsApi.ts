@@ -39,14 +39,17 @@ import {
 
 export interface CreateWalletOperationRequest {
     createWalletRequest: CreateWalletRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteWalletRequest {
     walletId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetWalletRequest {
     walletId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListWalletsRequest {
@@ -59,6 +62,7 @@ export interface ListWalletsRequest {
     daterangelt?: Date;
     daterangelte?: Date;
     id?: string;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -67,7 +71,7 @@ export interface ListWalletsRequest {
 export class WalletsApi extends runtime.BaseAPI {
 
     /**
-     * Create a payout wallet
+     * Cria uma carteira de recebimento
      */
     async createWalletRaw(requestParameters: CreateWalletOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWallets200ResponseDataInner>> {
         if (requestParameters['createWalletRequest'] == null) {
@@ -82,6 +86,10 @@ export class WalletsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -107,7 +115,7 @@ export class WalletsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a payout wallet
+     * Cria uma carteira de recebimento
      */
     async createWallet(requestParameters: CreateWalletOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWallets200ResponseDataInner> {
         const response = await this.createWalletRaw(requestParameters, initOverrides);
@@ -115,7 +123,7 @@ export class WalletsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Archive a payout wallet
+     * Arquiva uma carteira de recebimento
      */
     async deleteWalletRaw(requestParameters: DeleteWalletRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCustomer200Response>> {
         if (requestParameters['walletId'] == null) {
@@ -128,6 +136,10 @@ export class WalletsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -152,7 +164,7 @@ export class WalletsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Archive a payout wallet
+     * Arquiva uma carteira de recebimento
      */
     async deleteWallet(requestParameters: DeleteWalletRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCustomer200Response> {
         const response = await this.deleteWalletRaw(requestParameters, initOverrides);
@@ -160,7 +172,7 @@ export class WalletsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a payout wallet
+     * Consulta uma carteira de recebimento
      */
     async getWalletRaw(requestParameters: GetWalletRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWallets200ResponseDataInner>> {
         if (requestParameters['walletId'] == null) {
@@ -173,6 +185,10 @@ export class WalletsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -197,7 +213,7 @@ export class WalletsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a payout wallet
+     * Consulta uma carteira de recebimento
      */
     async getWallet(requestParameters: GetWalletRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWallets200ResponseDataInner> {
         const response = await this.getWalletRaw(requestParameters, initOverrides);
@@ -205,7 +221,7 @@ export class WalletsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List payout wallets
+     * Lista as carteiras de recebimento
      */
     async listWalletsRaw(requestParameters: ListWalletsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWallets200Response>> {
         const queryParameters: any = {};
@@ -248,6 +264,10 @@ export class WalletsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -271,7 +291,7 @@ export class WalletsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List payout wallets
+     * Lista as carteiras de recebimento
      */
     async listWallets(requestParameters: ListWalletsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWallets200Response> {
         const response = await this.listWalletsRaw(requestParameters, initOverrides);

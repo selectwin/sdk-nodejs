@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListSubscriptionCycles200ResponseDataInnerExpectedAmount } from './ListSubscriptionCycles200ResponseDataInnerExpectedAmount';
+import {
+    ListSubscriptionCycles200ResponseDataInnerExpectedAmountFromJSON,
+    ListSubscriptionCycles200ResponseDataInnerExpectedAmountFromJSONTyped,
+    ListSubscriptionCycles200ResponseDataInnerExpectedAmountToJSON,
+    ListSubscriptionCycles200ResponseDataInnerExpectedAmountToJSONTyped,
+} from './ListSubscriptionCycles200ResponseDataInnerExpectedAmount';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -20,6 +27,13 @@ import {
     ListCustomers200ResponseDataInnerLinksValueToJSON,
     ListCustomers200ResponseDataInnerLinksValueToJSONTyped,
 } from './ListCustomers200ResponseDataInnerLinksValue';
+import type { ListSubscriptionCycles200ResponseDataInnerAmount } from './ListSubscriptionCycles200ResponseDataInnerAmount';
+import {
+    ListSubscriptionCycles200ResponseDataInnerAmountFromJSON,
+    ListSubscriptionCycles200ResponseDataInnerAmountFromJSONTyped,
+    ListSubscriptionCycles200ResponseDataInnerAmountToJSON,
+    ListSubscriptionCycles200ResponseDataInnerAmountToJSONTyped,
+} from './ListSubscriptionCycles200ResponseDataInnerAmount';
 import type { ListCustomers200ResponseDataInnerMerchant } from './ListCustomers200ResponseDataInnerMerchant';
 import {
     ListCustomers200ResponseDataInnerMerchantFromJSON,
@@ -27,6 +41,13 @@ import {
     ListCustomers200ResponseDataInnerMerchantToJSON,
     ListCustomers200ResponseDataInnerMerchantToJSONTyped,
 } from './ListCustomers200ResponseDataInnerMerchant';
+import type { ListSubscriptionCycles200ResponseDataInnerFailure } from './ListSubscriptionCycles200ResponseDataInnerFailure';
+import {
+    ListSubscriptionCycles200ResponseDataInnerFailureFromJSON,
+    ListSubscriptionCycles200ResponseDataInnerFailureFromJSONTyped,
+    ListSubscriptionCycles200ResponseDataInnerFailureToJSON,
+    ListSubscriptionCycles200ResponseDataInnerFailureToJSONTyped,
+} from './ListSubscriptionCycles200ResponseDataInnerFailure';
 
 /**
  * 
@@ -36,59 +57,101 @@ import {
 export interface ListSubscriptionCycles200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Public identifier (scy_/cycle_…)
+     * Identificador público (scy_/cycle_…)
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
     id: string;
     /**
-     * 
+     * Número do ciclo (1 = o primeiro).
      * @type {number}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
     cycle: number;
     /**
-     * 
+     * Status do ciclo: `scheduled`, `processing`, `paid`, `failed` ou `canceled`.
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
     status: string;
     /**
-     * 
+     * Quando o ciclo começa.
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
     startDate: string;
     /**
-     * 
+     * Quando o ciclo termina; `null` enquanto aberto.
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
     endDate: string;
     /**
-     * 
+     * Quando o ciclo é cobrado (ou vence).
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
     dueDate: string;
     /**
-     * 
+     * Quando o ciclo foi cobrado; `null` até lá.
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
     billedAt: string;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
     updatedAt: string;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
     createdAt: string;
+    /**
+     * 
+     * @type {ListSubscriptionCycles200ResponseDataInnerAmount}
+     * @memberof ListSubscriptionCycles200ResponseDataInner
+     */
+    amount: ListSubscriptionCycles200ResponseDataInnerAmount;
+    /**
+     * A última cobrança ligada ao ciclo; `null` quando não há.
+     * @type {string}
+     * @memberof ListSubscriptionCycles200ResponseDataInner
+     */
+    transactionId: string;
+    /**
+     * Meio de pagamento dessa cobrança; `null` quando não há.
+     * @type {string}
+     * @memberof ListSubscriptionCycles200ResponseDataInner
+     */
+    method: string;
+    /**
+     * 
+     * @type {ListSubscriptionCycles200ResponseDataInnerExpectedAmount}
+     * @memberof ListSubscriptionCycles200ResponseDataInner
+     */
+    expectedAmount: ListSubscriptionCycles200ResponseDataInnerExpectedAmount;
+    /**
+     * Tentativas de cobrança até agora (o limite de retentativas é 5).
+     * @type {number}
+     * @memberof ListSubscriptionCycles200ResponseDataInner
+     */
+    attempts: number;
+    /**
+     * Quando um ciclo falho é tentado de novo; `null` quando não será.
+     * @type {string}
+     * @memberof ListSubscriptionCycles200ResponseDataInner
+     */
+    nextAttemptAt: string;
+    /**
+     * 
+     * @type {ListSubscriptionCycles200ResponseDataInnerFailure}
+     * @memberof ListSubscriptionCycles200ResponseDataInner
+     */
+    failure: ListSubscriptionCycles200ResponseDataInnerFailure;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -96,7 +159,7 @@ export interface ListSubscriptionCycles200ResponseDataInner {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
@@ -116,6 +179,13 @@ export function instanceOfListSubscriptionCycles200ResponseDataInner(value: obje
     if (!('billedAt' in value) || value['billedAt'] === undefined) return false;
     if (!('updatedAt' in value) || value['updatedAt'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
+    if (!('amount' in value) || value['amount'] === undefined) return false;
+    if (!('transactionId' in value) || value['transactionId'] === undefined) return false;
+    if (!('method' in value) || value['method'] === undefined) return false;
+    if (!('expectedAmount' in value) || value['expectedAmount'] === undefined) return false;
+    if (!('attempts' in value) || value['attempts'] === undefined) return false;
+    if (!('nextAttemptAt' in value) || value['nextAttemptAt'] === undefined) return false;
+    if (!('failure' in value) || value['failure'] === undefined) return false;
     return true;
 }
 
@@ -139,6 +209,13 @@ export function ListSubscriptionCycles200ResponseDataInnerFromJSONTyped(json: an
         'billedAt': json['billedAt'],
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
+        'amount': ListSubscriptionCycles200ResponseDataInnerAmountFromJSON(json['amount']),
+        'transactionId': json['transactionId'],
+        'method': json['method'],
+        'expectedAmount': ListSubscriptionCycles200ResponseDataInnerExpectedAmountFromJSON(json['expectedAmount']),
+        'attempts': json['attempts'],
+        'nextAttemptAt': json['nextAttemptAt'],
+        'failure': ListSubscriptionCycles200ResponseDataInnerFailureFromJSON(json['failure']),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
         'links': json['_links'] == null ? undefined : (mapValues(json['_links'], ListCustomers200ResponseDataInnerLinksValueFromJSON)),
     };
@@ -165,6 +242,13 @@ export function ListSubscriptionCycles200ResponseDataInnerToJSONTyped(value?: Li
         'billedAt': value['billedAt'],
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],
+        'amount': ListSubscriptionCycles200ResponseDataInnerAmountToJSON(value['amount']),
+        'transactionId': value['transactionId'],
+        'method': value['method'],
+        'expectedAmount': ListSubscriptionCycles200ResponseDataInnerExpectedAmountToJSON(value['expectedAmount']),
+        'attempts': value['attempts'],
+        'nextAttemptAt': value['nextAttemptAt'],
+        'failure': ListSubscriptionCycles200ResponseDataInnerFailureToJSON(value['failure']),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),
         '_links': value['links'] == null ? undefined : (mapValues(value['links'], ListCustomers200ResponseDataInnerLinksValueToJSON)),
     };

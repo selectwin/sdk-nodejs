@@ -15,24 +15,28 @@
 
 import * as runtime from '../runtime';
 import type {
+  GetReceivable200Response,
   ListCustomers403Response,
   ListCustomersDaterangeParameter,
   ListReceivables200Response,
-  ListReceivables200ResponseDataInner,
+  ReceivablesSchedule200Response,
 } from '../models/index';
 import {
+    GetReceivable200ResponseFromJSON,
+    GetReceivable200ResponseToJSON,
     ListCustomers403ResponseFromJSON,
     ListCustomers403ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     ListReceivables200ResponseFromJSON,
     ListReceivables200ResponseToJSON,
-    ListReceivables200ResponseDataInnerFromJSON,
-    ListReceivables200ResponseDataInnerToJSON,
+    ReceivablesSchedule200ResponseFromJSON,
+    ReceivablesSchedule200ResponseToJSON,
 } from '../models/index';
 
 export interface GetReceivableRequest {
     receivableId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListReceivablesRequest {
@@ -48,6 +52,16 @@ export interface ListReceivablesRequest {
     transactionId?: string;
     released?: ListReceivablesReleasedEnum;
     id?: string;
+    expectedOnrangegte?: Date;
+    expectedOnrangelte?: Date;
+    orderBy?: ListReceivablesOrderByEnum;
+    xSelectwinAccount?: string;
+}
+
+export interface ReceivablesScheduleRequest {
+    from?: Date;
+    to?: Date;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -56,9 +70,9 @@ export interface ListReceivablesRequest {
 export class ReceivablesApi extends runtime.BaseAPI {
 
     /**
-     * Retrieve a receivable
+     * Consulta um recebível
      */
-    async getReceivableRaw(requestParameters: GetReceivableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListReceivables200ResponseDataInner>> {
+    async getReceivableRaw(requestParameters: GetReceivableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetReceivable200Response>> {
         if (requestParameters['receivableId'] == null) {
             throw new runtime.RequiredError(
                 'receivableId',
@@ -69,6 +83,10 @@ export class ReceivablesApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -89,19 +107,19 @@ export class ReceivablesApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListReceivables200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetReceivable200ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Retrieve a receivable
+     * Consulta um recebível
      */
-    async getReceivable(requestParameters: GetReceivableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListReceivables200ResponseDataInner> {
+    async getReceivable(requestParameters: GetReceivableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetReceivable200Response> {
         const response = await this.getReceivableRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * List receivables
+     * Lista os recebíveis
      */
     async listReceivablesRaw(requestParameters: ListReceivablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListReceivables200Response>> {
         const queryParameters: any = {};
@@ -154,7 +172,23 @@ export class ReceivablesApi extends runtime.BaseAPI {
             queryParameters['id'] = requestParameters['id'];
         }
 
+        if (requestParameters['expectedOnrangegte'] != null) {
+            queryParameters['expectedOnrangegte'] = (requestParameters['expectedOnrangegte'] as any).toISOString();
+        }
+
+        if (requestParameters['expectedOnrangelte'] != null) {
+            queryParameters['expectedOnrangelte'] = (requestParameters['expectedOnrangelte'] as any).toISOString();
+        }
+
+        if (requestParameters['orderBy'] != null) {
+            queryParameters['orderBy'] = requestParameters['orderBy'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -179,10 +213,60 @@ export class ReceivablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * List receivables
+     * Lista os recebíveis
      */
     async listReceivables(requestParameters: ListReceivablesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListReceivables200Response> {
         const response = await this.listReceivablesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Agenda de liberação por dia — recebíveis pendentes pela data prevista de liberação, garantia pela data de devolução, e os vencidos
+     */
+    async receivablesScheduleRaw(requestParameters: ReceivablesScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReceivablesSchedule200Response>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['from'] != null) {
+            queryParameters['from'] = (requestParameters['from'] as any).toISOString();
+        }
+
+        if (requestParameters['to'] != null) {
+            queryParameters['to'] = (requestParameters['to'] as any).toISOString();
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/receivables/schedule`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ReceivablesSchedule200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Agenda de liberação por dia — recebíveis pendentes pela data prevista de liberação, garantia pela data de devolução, e os vencidos
+     */
+    async receivablesSchedule(requestParameters: ReceivablesScheduleRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReceivablesSchedule200Response> {
+        const response = await this.receivablesScheduleRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -196,3 +280,11 @@ export const ListReceivablesReleasedEnum = {
     No: 'no'
 } as const;
 export type ListReceivablesReleasedEnum = typeof ListReceivablesReleasedEnum[keyof typeof ListReceivablesReleasedEnum];
+/**
+ * @export
+ */
+export const ListReceivablesOrderByEnum = {
+    CreatedAt: 'createdAt',
+    ExpectedOn: 'expectedOn'
+} as const;
+export type ListReceivablesOrderByEnum = typeof ListReceivablesOrderByEnum[keyof typeof ListReceivablesOrderByEnum];

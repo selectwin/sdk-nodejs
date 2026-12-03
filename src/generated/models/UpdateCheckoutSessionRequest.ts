@@ -13,13 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
+import type { CreateCheckoutSessionRequestRedirectUrlsValue } from './CreateCheckoutSessionRequestRedirectUrlsValue';
 import {
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
+    CreateCheckoutSessionRequestRedirectUrlsValueFromJSON,
+    CreateCheckoutSessionRequestRedirectUrlsValueFromJSONTyped,
+    CreateCheckoutSessionRequestRedirectUrlsValueToJSON,
+    CreateCheckoutSessionRequestRedirectUrlsValueToJSONTyped,
+} from './CreateCheckoutSessionRequestRedirectUrlsValue';
+import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner';
+import {
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner';
 
 /**
  * 
@@ -27,159 +34,158 @@ import {
  * @interface UpdateCheckoutSessionRequest
  */
 export interface UpdateCheckoutSessionRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * O carrinho: um objeto por linha (`id` da variante, `quantity`…). Validado contra o seu catálogo quando a sessão é enviada para pagamento.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof UpdateCheckoutSessionRequest
      */
     items?: Array<{ [key: string]: any; }>;
     /**
-     * 
+     * Apelido de `items`.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof UpdateCheckoutSessionRequest
      */
     lineItems?: Array<{ [key: string]: any; }>;
     /**
-     * 
+     * Quando a sessão expira; derivado das suas configurações quando omitido.
      * @type {Date}
      * @memberof UpdateCheckoutSessionRequest
      */
     expiresAt?: Date;
     /**
-     * 
+     * O comprador, como preenchido até agora (JSON livre).
      * @type {{ [key: string]: any; }}
      * @memberof UpdateCheckoutSessionRequest
      */
     customer?: { [key: string]: any; };
     /**
-     * 
+     * O endereço, como preenchido até agora (JSON livre).
      * @type {{ [key: string]: any; }}
      * @memberof UpdateCheckoutSessionRequest
      */
     address?: { [key: string]: any; };
     /**
-     * 
+     * Dados do cliente, incluindo a UTM da primeira visita (JSON livre; imutável depois da primeira inicialização).
      * @type {{ [key: string]: any; }}
      * @memberof UpdateCheckoutSessionRequest
      */
     client?: { [key: string]: any; };
     /**
-     * 
+     * Cookies de rastreio do comprador, pelo nome do cookie (`_fbp`, `_fbc`, `_ga`, `gclid`…), para a atribuição dos pixels.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateCheckoutSessionRequest
      */
     cookies?: { [key: string]: any; };
     /**
-     * 
-     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>}
+     * Cupons aplicados: códigos, ou objetos com `code`.
+     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>}
      * @memberof UpdateCheckoutSessionRequest
      */
-    coupons?: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>;
+    coupons?: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>;
     /**
-     * 
-     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>}
+     * Meios de pagamento oferecidos nesta sessão.
+     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>}
      * @memberof UpdateCheckoutSessionRequest
      */
-    paymentMethods?: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>;
+    paymentMethods?: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInner>;
     /**
-     * 
-     * @type {{ [key: string]: any; }}
+     * Para onde o comprador é enviado depois do pagamento, por desfecho (`paid`, `refused`, `pending`): URLs `https://`; vazio ou `null` = não definido.
+     * @type {{ [key: string]: CreateCheckoutSessionRequestRedirectUrlsValue; }}
      * @memberof UpdateCheckoutSessionRequest
      */
-    redirectUrls?: { [key: string]: any; };
+    redirectUrls?: { [key: string]: CreateCheckoutSessionRequestRedirectUrlsValue; };
     /**
-     * 
+     * A opção de frete escolhida (JSON livre).
      * @type {{ [key: string]: any; }}
      * @memberof UpdateCheckoutSessionRequest
      */
     shippingDelivery?: { [key: string]: any; };
     /**
-     * 
+     * De onde a sessão veio (texto livre, até 20 caracteres). `platform-billing`, `subscription` e `upsell` são reservados.
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */
     source?: string;
     /**
-     * 
+     * Idioma do comprador (ex.: `pt-BR`).
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */
     language?: string;
     /**
-     * 
+     * Fuso horário do comprador (ex.: `America/Sao_Paulo`).
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */
     timezone?: string;
     /**
-     * 
+     * Total do carrinho, em centavos.
      * @type {number}
      * @memberof UpdateCheckoutSessionRequest
      */
     totalAmount?: number;
     /**
-     * 
+     * Total de desconto, em centavos.
      * @type {number}
      * @memberof UpdateCheckoutSessionRequest
      */
     totalDiscount?: number;
     /**
-     * 
+     * Total do frete, em centavos.
      * @type {number}
      * @memberof UpdateCheckoutSessionRequest
      */
     totalShipping?: number;
     /**
-     * 
+     * Total de impostos, em centavos.
      * @type {number}
      * @memberof UpdateCheckoutSessionRequest
      */
     totalTax?: number;
     /**
-     * 
+     * Atribuição de marketing (`source`, `medium`, `campaign`, `content`, `term`). Capturada uma vez; imutável na atualização.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateCheckoutSessionRequest
      */
     utm?: { [key: string]: any; };
     /**
-     * 
+     * Os seus metadados chave-valor.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateCheckoutSessionRequest
      */
     metadata?: { [key: string]: any; };
     /**
-     * 
+     * Tipo da integração a que a sessão pertence (ex.: `woocommerce`).
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */
     integrationType?: string;
     /**
-     * 
+     * Id público dessa integração.
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */
     integrationId?: string;
     /**
-     * 
+     * O id do seu pedido para esta sessão.
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */
     externalTransactionId?: string;
     /**
-     * Public identifier (prefix_value)
+     * Marketplace: a cobrança que esta sessão liquida é feita NA sub-conta sua indicada (ela passa a ser a vendedora de registro); a sua taxa de plataforma é recolhida como split.
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */
     onBehalfOf?: string;
     /**
-     * 
+     * Aceito por compatibilidade; o ambiente vem sempre da sua credencial.
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */
     ambient?: UpdateCheckoutSessionRequestAmbientEnum;
     /**
-     * 
+     * Marcar a sessão como `abandoned`, ou de volta a `active`.
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */
@@ -223,7 +229,6 @@ export function UpdateCheckoutSessionRequestFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-            ...json,
         'items': json['items'] == null ? undefined : json['items'],
         'lineItems': json['lineItems'] == null ? undefined : json['lineItems'],
         'expiresAt': json['expiresAt'] == null ? undefined : (new Date(json['expiresAt'])),
@@ -231,9 +236,9 @@ export function UpdateCheckoutSessionRequestFromJSONTyped(json: any, ignoreDiscr
         'address': json['address'] == null ? undefined : json['address'],
         'client': json['client'] == null ? undefined : json['client'],
         'cookies': json['cookies'] == null ? undefined : json['cookies'],
-        'coupons': json['coupons'] == null ? undefined : ((json['coupons'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON)),
-        'paymentMethods': json['paymentMethods'] == null ? undefined : ((json['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON)),
-        'redirectUrls': json['redirectUrls'] == null ? undefined : json['redirectUrls'],
+        'coupons': json['coupons'] == null ? undefined : ((json['coupons'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSON)),
+        'paymentMethods': json['paymentMethods'] == null ? undefined : ((json['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerFromJSON)),
+        'redirectUrls': json['redirectUrls'] == null ? undefined : (mapValues(json['redirectUrls'], CreateCheckoutSessionRequestRedirectUrlsValueFromJSON)),
         'shippingDelivery': json['shippingDelivery'] == null ? undefined : json['shippingDelivery'],
         'source': json['source'] == null ? undefined : json['source'],
         'language': json['language'] == null ? undefined : json['language'],
@@ -264,7 +269,6 @@ export function UpdateCheckoutSessionRequestToJSONTyped(value?: UpdateCheckoutSe
 
     return {
         
-            ...value,
         'items': value['items'],
         'lineItems': value['lineItems'],
         'expiresAt': value['expiresAt'] == null ? undefined : ((value['expiresAt']).toISOString()),
@@ -272,9 +276,9 @@ export function UpdateCheckoutSessionRequestToJSONTyped(value?: UpdateCheckoutSe
         'address': value['address'],
         'client': value['client'],
         'cookies': value['cookies'],
-        'coupons': value['coupons'] == null ? undefined : ((value['coupons'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON)),
-        'paymentMethods': value['paymentMethods'] == null ? undefined : ((value['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON)),
-        'redirectUrls': value['redirectUrls'],
+        'coupons': value['coupons'] == null ? undefined : ((value['coupons'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSON)),
+        'paymentMethods': value['paymentMethods'] == null ? undefined : ((value['paymentMethods'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesAnyOfInnerToJSON)),
+        'redirectUrls': value['redirectUrls'] == null ? undefined : (mapValues(value['redirectUrls'], CreateCheckoutSessionRequestRedirectUrlsValueToJSON)),
         'shippingDelivery': value['shippingDelivery'],
         'source': value['source'],
         'language': value['language'],

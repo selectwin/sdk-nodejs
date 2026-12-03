@@ -14,20 +14,20 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * O que o comprador paga.
  * @export
  * @interface SimulatePaymentMethods200ResponseAmount
  */
 export interface SimulatePaymentMethods200ResponseAmount {
     [key: string]: any | any;
     /**
-     * 
+     * Em centavos.
      * @type {number}
      * @memberof SimulatePaymentMethods200ResponseAmount
      */
     cents: number;
     /**
-     * 
+     * Em reais (decimal).
      * @type {number}
      * @memberof SimulatePaymentMethods200ResponseAmount
      */

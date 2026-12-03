@@ -36,49 +36,49 @@ import {
 export interface ListSubscriptionSplits200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Public identifier (ssp_/split_…)
+     * Identificador público (ssp_/split_…)
      * @type {string}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */
     id: string;
     /**
-     * 
+     * A conta que recebe a fatia.
      * @type {string}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */
     recipient: string;
     /**
-     * 
+     * `percentage` ou `flat`.
      * @type {string}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */
     type: string;
     /**
-     * 
+     * O percentual (0–100) ou o valor fixo, conforme `type`.
      * @type {number}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */
     value: number;
     /**
-     * 
+     * Se o recebedor paga a taxa de processamento da fatia.
      * @type {boolean}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */
     chargeProcessingFee: boolean;
     /**
-     * 
+     * Se o recebedor arca com os chargebacks da fatia.
      * @type {boolean}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */
     liable: boolean;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */
     updatedAt: string;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */
@@ -90,7 +90,7 @@ export interface ListSubscriptionSplits200ResponseDataInner {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof ListSubscriptionSplits200ResponseDataInner
      */

@@ -50,19 +50,19 @@ import {
 export interface ListCustomers200Response {
     [key: string]: any | any;
     /**
-     * 
+     * Posição do primeiro item desta página, como pedido.
      * @type {number}
      * @memberof ListCustomers200Response
      */
     offset: number;
     /**
-     * 
+     * Tamanho da página, como pedido.
      * @type {number}
      * @memberof ListCustomers200Response
      */
     limit: number;
     /**
-     * 
+     * Número total de itens que atendem aos filtros.
      * @type {number}
      * @memberof ListCustomers200Response
      */
@@ -74,13 +74,13 @@ export interface ListCustomers200Response {
      */
     page: ListCustomers200ResponsePage;
     /**
-     * 
+     * `true` quando há mais itens depois desta página.
      * @type {boolean}
      * @memberof ListCustomers200Response
      */
     hasMore: boolean;
     /**
-     * 
+     * Os itens desta página.
      * @type {Array<ListCustomers200ResponseDataInner>}
      * @memberof ListCustomers200Response
      */
@@ -92,7 +92,7 @@ export interface ListCustomers200Response {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof ListCustomers200Response
      */

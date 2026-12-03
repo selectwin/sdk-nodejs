@@ -13,6 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UpdateCouponRequestRecurringCycles } from './UpdateCouponRequestRecurringCycles';
+import {
+    UpdateCouponRequestRecurringCyclesFromJSON,
+    UpdateCouponRequestRecurringCyclesFromJSONTyped,
+    UpdateCouponRequestRecurringCyclesToJSON,
+    UpdateCouponRequestRecurringCyclesToJSONTyped,
+} from './UpdateCouponRequestRecurringCycles';
+import type { UpdateCouponRequestInitDate } from './UpdateCouponRequestInitDate';
+import {
+    UpdateCouponRequestInitDateFromJSON,
+    UpdateCouponRequestInitDateFromJSONTyped,
+    UpdateCouponRequestInitDateToJSON,
+    UpdateCouponRequestInitDateToJSONTyped,
+} from './UpdateCouponRequestInitDate';
+import type { UpdateCouponRequestEndDate } from './UpdateCouponRequestEndDate';
+import {
+    UpdateCouponRequestEndDateFromJSON,
+    UpdateCouponRequestEndDateFromJSONTyped,
+    UpdateCouponRequestEndDateToJSON,
+    UpdateCouponRequestEndDateToJSONTyped,
+} from './UpdateCouponRequestEndDate';
+
 /**
  * 
  * @export
@@ -21,119 +43,119 @@ import { mapValues } from '../runtime';
 export interface UpdateCouponRequest {
     [key: string]: any | any;
     /**
-     * 
+     * Nome do cupom, para a sua referência.
      * @type {string}
      * @memberof UpdateCouponRequest
      */
     name?: string;
     /**
-     * 
+     * O código que o comprador digita.
      * @type {string}
      * @memberof UpdateCouponRequest
      */
     code?: string;
     /**
-     * 
+     * `flat` (um valor fixo) ou `percentage`.
      * @type {string}
      * @memberof UpdateCouponRequest
      */
     type?: UpdateCouponRequestTypeEnum;
     /**
-     * 
+     * Em `percentage`, o percentual (0–100); em `flat`, o valor em reais (decimal).
      * @type {number}
      * @memberof UpdateCouponRequest
      */
     value?: number;
     /**
-     * 
+     * Se o cupom pode ser usado.
      * @type {boolean}
      * @memberof UpdateCouponRequest
      */
     enabled?: boolean;
     /**
-     * 
+     * Valor mínimo do carrinho para o cupom valer (centavos).
      * @type {number}
      * @memberof UpdateCouponRequest
      */
     minCartAmount?: number;
     /**
-     * 
+     * Valor máximo do carrinho para o cupom valer (centavos).
      * @type {number}
      * @memberof UpdateCouponRequest
      */
     maxCartAmount?: number;
     /**
-     * 
+     * Número mínimo de itens no carrinho.
      * @type {number}
      * @memberof UpdateCouponRequest
      */
     minCartItems?: number;
     /**
-     * 
+     * Número máximo de itens no carrinho.
      * @type {number}
      * @memberof UpdateCouponRequest
      */
     maxCartItems?: number;
     /**
-     * 
+     * Número total de usos permitidos (0 = ilimitado).
      * @type {number}
      * @memberof UpdateCouponRequest
      */
     usageLimit?: number;
     /**
-     * 
+     * Usos permitidos por cliente (0 = ilimitado).
      * @type {number}
      * @memberof UpdateCouponRequest
      */
     usageQuantity?: number;
     /**
-     * 
+     * Cada cliente pode usar o cupom uma vez.
      * @type {boolean}
      * @memberof UpdateCouponRequest
      */
     limitOneUsePerCustomer?: boolean;
     /**
-     * 
+     * Se pode ser combinado com outros cupons.
      * @type {boolean}
      * @memberof UpdateCouponRequest
      */
     isCumulative?: boolean;
     /**
      * 
-     * @type {Date}
+     * @type {UpdateCouponRequestInitDate}
      * @memberof UpdateCouponRequest
      */
-    initDate?: Date;
+    initDate?: UpdateCouponRequestInitDate;
     /**
      * 
-     * @type {Date}
+     * @type {UpdateCouponRequestEndDate}
      * @memberof UpdateCouponRequest
      */
-    endDate?: Date;
+    endDate?: UpdateCouponRequestEndDate;
     /**
-     * 
+     * Só estas variantes ganham o desconto (ids de variante).
      * @type {Array<string>}
      * @memberof UpdateCouponRequest
      */
     allowedItemIds?: Array<string>;
     /**
-     * 
+     * Só estes clientes podem usar o cupom.
      * @type {Array<string>}
      * @memberof UpdateCouponRequest
      */
     allowedCustomerIds?: Array<string>;
     /**
-     * 
+     * Numa assinatura: `firstCharge` desconta só a primeira cobrança (padrão); `recurring` é reaplicado a cada ciclo, até `recurringCycles`.
      * @type {string}
      * @memberof UpdateCouponRequest
      */
     scope?: UpdateCouponRequestScopeEnum;
     /**
      * 
-     * @type {number}
+     * @type {UpdateCouponRequestRecurringCycles}
      * @memberof UpdateCouponRequest
      */
-    recurringCycles?: number;
+    recurringCycles?: UpdateCouponRequestRecurringCycles;
 }
 
 
@@ -187,12 +209,12 @@ export function UpdateCouponRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'usageQuantity': json['usageQuantity'] == null ? undefined : json['usageQuantity'],
         'limitOneUsePerCustomer': json['limitOneUsePerCustomer'] == null ? undefined : json['limitOneUsePerCustomer'],
         'isCumulative': json['isCumulative'] == null ? undefined : json['isCumulative'],
-        'initDate': json['initDate'] == null ? undefined : (new Date(json['initDate'])),
-        'endDate': json['endDate'] == null ? undefined : (new Date(json['endDate'])),
+        'initDate': json['initDate'] == null ? undefined : UpdateCouponRequestInitDateFromJSON(json['initDate']),
+        'endDate': json['endDate'] == null ? undefined : UpdateCouponRequestEndDateFromJSON(json['endDate']),
         'allowedItemIds': json['allowedItemIds'] == null ? undefined : json['allowedItemIds'],
         'allowedCustomerIds': json['allowedCustomerIds'] == null ? undefined : json['allowedCustomerIds'],
         'scope': json['scope'] == null ? undefined : json['scope'],
-        'recurringCycles': json['recurringCycles'] == null ? undefined : json['recurringCycles'],
+        'recurringCycles': json['recurringCycles'] == null ? undefined : UpdateCouponRequestRecurringCyclesFromJSON(json['recurringCycles']),
     };
 }
 
@@ -221,12 +243,12 @@ export function UpdateCouponRequestToJSONTyped(value?: UpdateCouponRequest | nul
         'usageQuantity': value['usageQuantity'],
         'limitOneUsePerCustomer': value['limitOneUsePerCustomer'],
         'isCumulative': value['isCumulative'],
-        'initDate': value['initDate'] == null ? undefined : ((value['initDate']).toISOString()),
-        'endDate': value['endDate'] == null ? undefined : ((value['endDate']).toISOString()),
+        'initDate': UpdateCouponRequestInitDateToJSON(value['initDate']),
+        'endDate': UpdateCouponRequestEndDateToJSON(value['endDate']),
         'allowedItemIds': value['allowedItemIds'],
         'allowedCustomerIds': value['allowedCustomerIds'],
         'scope': value['scope'],
-        'recurringCycles': value['recurringCycles'],
+        'recurringCycles': UpdateCouponRequestRecurringCyclesToJSON(value['recurringCycles']),
     };
 }
 

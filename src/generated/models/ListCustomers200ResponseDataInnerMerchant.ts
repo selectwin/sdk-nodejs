@@ -14,26 +14,26 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * A conta dona do recurso (o vendedor de registro).
  * @export
  * @interface ListCustomers200ResponseDataInnerMerchant
  */
 export interface ListCustomers200ResponseDataInnerMerchant {
     [key: string]: any | any;
     /**
-     * 
+     * Nome fantasia da conta dona do recurso.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerMerchant
      */
     name: string;
     /**
-     * 
+     * Id público da conta dona do recurso (`bus_…`).
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerMerchant
      */
     merchantId: string;
     /**
-     * 
+     * `true` quando o recurso pertence a uma sub-conta operada por uma plataforma de marketplace.
      * @type {boolean}
      * @memberof ListCustomers200ResponseDataInnerMerchant
      */

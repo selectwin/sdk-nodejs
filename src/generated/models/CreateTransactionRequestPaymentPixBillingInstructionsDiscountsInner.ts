@@ -14,32 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Desconto por antecipação.
  * @export
  * @interface CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner
  */
 export interface CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner {
-    [key: string]: any | any;
     /**
-     * 
+     * `fixed` (um valor) ou `percentage` (do boleto).
      * @type {string}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner
      */
     mode?: CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInnerModeEnum;
     /**
-     * 
+     * O desconto, em centavos (`mode=fixed`). Precisa ser menor que o valor da cobrança.
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner
      */
     amount?: number;
     /**
-     * 
+     * O desconto, como percentual do boleto (`mode=percentage`), menor que 100.
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner
      */
     percentage?: number;
     /**
-     * 
+     * Dias antes do vencimento até quando o desconto vale (0 = até o vencimento).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner
      */
@@ -74,7 +73,6 @@ export function CreateTransactionRequestPaymentPixBillingInstructionsDiscountsIn
     }
     return {
         
-            ...json,
         'mode': json['mode'] == null ? undefined : json['mode'],
         'amount': json['amount'] == null ? undefined : json['amount'],
         'percentage': json['percentage'] == null ? undefined : json['percentage'],
@@ -93,7 +91,6 @@ export function CreateTransactionRequestPaymentPixBillingInstructionsDiscountsIn
 
     return {
         
-            ...value,
         'mode': value['mode'],
         'amount': value['amount'],
         'percentage': value['percentage'],

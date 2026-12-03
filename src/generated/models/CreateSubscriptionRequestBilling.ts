@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateSubscriptionRequestBillingFreeTrial } from './CreateSubscriptionRequestBillingFreeTrial';
+import {
+    CreateSubscriptionRequestBillingFreeTrialFromJSON,
+    CreateSubscriptionRequestBillingFreeTrialFromJSONTyped,
+    CreateSubscriptionRequestBillingFreeTrialToJSON,
+    CreateSubscriptionRequestBillingFreeTrialToJSONTyped,
+} from './CreateSubscriptionRequestBillingFreeTrial';
 import type { CreateTransactionRequestBillingAddress } from './CreateTransactionRequestBillingAddress';
 import {
     CreateTransactionRequestBillingAddressFromJSON,
@@ -22,25 +29,72 @@ import {
 } from './CreateTransactionRequestBillingAddress';
 
 /**
- * 
+ * Periodicidade da cobrança e endereço do pagador. O valor recorrente nunca fica aqui: vem das variantes do catálogo.
  * @export
  * @interface CreateSubscriptionRequestBilling
  */
 export interface CreateSubscriptionRequestBilling {
-    [key: string]: any | any;
+    /**
+     * Unidade do intervalo de cobrança.
+     * @type {string}
+     * @memberof CreateSubscriptionRequestBilling
+     */
+    frequency?: CreateSubscriptionRequestBillingFrequencyEnum;
+    /**
+     * Quantas unidades por ciclo (ex.: `monthly` × 3 = trimestral).
+     * @type {number}
+     * @memberof CreateSubscriptionRequestBilling
+     */
+    frequencyCount?: number;
+    /**
+     * Cobrar neste dia do mês.
+     * @type {number}
+     * @memberof CreateSubscriptionRequestBilling
+     */
+    exactDay?: number;
+    /**
+     * Quando a assinatura começa (`YYYY-MM-DD`); padrão hoje.
+     * @type {string}
+     * @memberof CreateSubscriptionRequestBilling
+     */
+    startDate?: string;
+    /**
+     * Quando a assinatura termina (`YYYY-MM-DD`); padrão nunca.
+     * @type {string}
+     * @memberof CreateSubscriptionRequestBilling
+     */
+    endDate?: string;
+    /**
+     * 
+     * @type {CreateSubscriptionRequestBillingFreeTrial}
+     * @memberof CreateSubscriptionRequestBilling
+     */
+    freeTrial?: CreateSubscriptionRequestBillingFreeTrial;
     /**
      * 
      * @type {CreateTransactionRequestBillingAddress}
      * @memberof CreateSubscriptionRequestBilling
      */
-    address: CreateTransactionRequestBillingAddress;
+    address?: CreateTransactionRequestBillingAddress;
 }
+
+
+/**
+ * @export
+ */
+export const CreateSubscriptionRequestBillingFrequencyEnum = {
+    Daily: 'daily',
+    Weekly: 'weekly',
+    Monthly: 'monthly',
+    Yearly: 'yearly'
+} as const;
+export type CreateSubscriptionRequestBillingFrequencyEnum = typeof CreateSubscriptionRequestBillingFrequencyEnum[keyof typeof CreateSubscriptionRequestBillingFrequencyEnum];
+
 
 /**
  * Check if a given object implements the CreateSubscriptionRequestBilling interface.
  */
 export function instanceOfCreateSubscriptionRequestBilling(value: object): value is CreateSubscriptionRequestBilling {
-    if (!('address' in value) || value['address'] === undefined) return false;
     return true;
 }
 
@@ -54,8 +108,13 @@ export function CreateSubscriptionRequestBillingFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
-        'address': CreateTransactionRequestBillingAddressFromJSON(json['address']),
+        'frequency': json['frequency'] == null ? undefined : json['frequency'],
+        'frequencyCount': json['frequencyCount'] == null ? undefined : json['frequencyCount'],
+        'exactDay': json['exactDay'] == null ? undefined : json['exactDay'],
+        'startDate': json['startDate'] == null ? undefined : json['startDate'],
+        'endDate': json['endDate'] == null ? undefined : json['endDate'],
+        'freeTrial': json['freeTrial'] == null ? undefined : CreateSubscriptionRequestBillingFreeTrialFromJSON(json['freeTrial']),
+        'address': json['address'] == null ? undefined : CreateTransactionRequestBillingAddressFromJSON(json['address']),
     };
 }
 
@@ -70,7 +129,12 @@ export function CreateSubscriptionRequestBillingToJSONTyped(value?: CreateSubscr
 
     return {
         
-            ...value,
+        'frequency': value['frequency'],
+        'frequencyCount': value['frequencyCount'],
+        'exactDay': value['exactDay'],
+        'startDate': value['startDate'],
+        'endDate': value['endDate'],
+        'freeTrial': CreateSubscriptionRequestBillingFreeTrialToJSON(value['freeTrial']),
         'address': CreateTransactionRequestBillingAddressToJSON(value['address']),
     };
 }

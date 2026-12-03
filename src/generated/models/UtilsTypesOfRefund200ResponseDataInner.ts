@@ -21,13 +21,13 @@ import { mapValues } from '../runtime';
 export interface UtilsTypesOfRefund200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * 
+     * Id da categoria.
      * @type {number}
      * @memberof UtilsTypesOfRefund200ResponseDataInner
      */
     categoryId: number;
     /**
-     * 
+     * Nome da categoria.
      * @type {string}
      * @memberof UtilsTypesOfRefund200ResponseDataInner
      */

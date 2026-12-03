@@ -14,20 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Documento do comprador.
  * @export
  * @interface CreateTransactionRequestCustomerDocument
  */
 export interface CreateTransactionRequestCustomerDocument {
-    [key: string]: any | any;
     /**
-     * 
+     * Tipo do documento: `cpf`, `cnpj` ou `passport`.
      * @type {string}
      * @memberof CreateTransactionRequestCustomerDocument
      */
     type: CreateTransactionRequestCustomerDocumentTypeEnum;
     /**
-     * 
+     * Número do documento: dígitos do CPF ou CNPJ, ou o número do passaporte.
      * @type {string}
      * @memberof CreateTransactionRequestCustomerDocument
      */
@@ -65,7 +64,6 @@ export function CreateTransactionRequestCustomerDocumentFromJSONTyped(json: any,
     }
     return {
         
-            ...json,
         'type': json['type'],
         'number': json['number'],
     };
@@ -82,7 +80,6 @@ export function CreateTransactionRequestCustomerDocumentToJSONTyped(value?: Crea
 
     return {
         
-            ...value,
         'type': value['type'],
         'number': value['number'],
     };

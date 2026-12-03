@@ -20,6 +20,20 @@ import {
     UtilsCorporateDocumentCheck200ResponsePartnersInnerToJSON,
     UtilsCorporateDocumentCheck200ResponsePartnersInnerToJSONTyped,
 } from './UtilsCorporateDocumentCheck200ResponsePartnersInner';
+import type { UtilsCorporateDocumentCheck200ResponseType } from './UtilsCorporateDocumentCheck200ResponseType';
+import {
+    UtilsCorporateDocumentCheck200ResponseTypeFromJSON,
+    UtilsCorporateDocumentCheck200ResponseTypeFromJSONTyped,
+    UtilsCorporateDocumentCheck200ResponseTypeToJSON,
+    UtilsCorporateDocumentCheck200ResponseTypeToJSONTyped,
+} from './UtilsCorporateDocumentCheck200ResponseType';
+import type { UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId } from './UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId';
+import {
+    UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdFromJSON,
+    UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdFromJSONTyped,
+    UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdToJSON,
+    UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdToJSONTyped,
+} from './UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId';
 import type { UtilsCorporateDocumentCheck200ResponseAddress } from './UtilsCorporateDocumentCheck200ResponseAddress';
 import {
     UtilsCorporateDocumentCheck200ResponseAddressFromJSON,
@@ -50,109 +64,109 @@ import {
 export interface UtilsCorporateDocumentCheck200Response {
     [key: string]: any | any;
     /**
-     * 
+     * Se o documento passa na validação dos dígitos verificadores.
      * @type {boolean}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     valid: boolean;
     /**
-     * 
+     * O documento, só dígitos.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     document: string;
     /**
      * 
-     * @type {string}
+     * @type {UtilsCorporateDocumentCheck200ResponseType}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
-    type: UtilsCorporateDocumentCheck200ResponseTypeEnum;
+    type: UtilsCorporateDocumentCheck200ResponseType;
     /**
-     * 
+     * Razão social da empresa (só CNPJ).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     name: string;
     /**
-     * 
+     * Nome fantasia (só CNPJ).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     fantasyName: string;
     /**
-     * 
+     * E-mail cadastrado (só CNPJ).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     email: string;
     /**
-     * 
+     * Telefone cadastrado (só CNPJ).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     telephone: string;
     /**
-     * 
+     * Código da atividade principal (CNAE).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     cnae: string;
     /**
-     * 
+     * Descrição da atividade principal.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     cnaeDescription: string;
     /**
-     * 
+     * Natureza jurídica da empresa.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     legalNature: string;
     /**
-     * 
+     * Quando a empresa foi aberta.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     openingDate: string;
     /**
-     * 
+     * Situação cadastral (ex.: `ATIVA`).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     registrationStatus: string;
     /**
-     * 
+     * Quando essa situação foi definida.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     registrationStatusDate: string;
     /**
-     * 
+     * Se a empresa está ativa na Receita.
      * @type {boolean}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     active: boolean;
     /**
-     * 
+     * Capital social, em reais.
      * @type {number}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     shareCapital: number;
     /**
-     * 
+     * Porte da empresa (ex.: `ME`, `EPP`).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     size: string;
     /**
-     * 
+     * Se é optante do Simples Nacional.
      * @type {boolean}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     simplesOptant: boolean;
     /**
-     * 
+     * Se é MEI.
      * @type {boolean}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
@@ -164,17 +178,23 @@ export interface UtilsCorporateDocumentCheck200Response {
      */
     address: UtilsCorporateDocumentCheck200ResponseAddress;
     /**
-     * 
+     * Atividades secundárias.
      * @type {Array<UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner>}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     secondaryCnaes: Array<UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner>;
     /**
-     * 
+     * Sócios da empresa.
      * @type {Array<UtilsCorporateDocumentCheck200ResponsePartnersInner>}
      * @memberof UtilsCorporateDocumentCheck200Response
      */
     partners: Array<UtilsCorporateDocumentCheck200ResponsePartnersInner>;
+    /**
+     * 
+     * @type {UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId}
+     * @memberof UtilsCorporateDocumentCheck200Response
+     */
+    suggestedCategoryId: UtilsCorporateDocumentCheck200ResponseSuggestedCategoryId;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -182,17 +202,6 @@ export interface UtilsCorporateDocumentCheck200Response {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
 }
-
-
-/**
- * @export
- */
-export const UtilsCorporateDocumentCheck200ResponseTypeEnum = {
-    Cpf: 'cpf',
-    Cnpj: 'cnpj'
-} as const;
-export type UtilsCorporateDocumentCheck200ResponseTypeEnum = typeof UtilsCorporateDocumentCheck200ResponseTypeEnum[keyof typeof UtilsCorporateDocumentCheck200ResponseTypeEnum];
-
 
 /**
  * Check if a given object implements the UtilsCorporateDocumentCheck200Response interface.
@@ -219,6 +228,7 @@ export function instanceOfUtilsCorporateDocumentCheck200Response(value: object):
     if (!('address' in value) || value['address'] === undefined) return false;
     if (!('secondaryCnaes' in value) || value['secondaryCnaes'] === undefined) return false;
     if (!('partners' in value) || value['partners'] === undefined) return false;
+    if (!('suggestedCategoryId' in value) || value['suggestedCategoryId'] === undefined) return false;
     return true;
 }
 
@@ -235,7 +245,7 @@ export function UtilsCorporateDocumentCheck200ResponseFromJSONTyped(json: any, i
             ...json,
         'valid': json['valid'],
         'document': json['document'],
-        'type': json['type'],
+        'type': UtilsCorporateDocumentCheck200ResponseTypeFromJSON(json['type']),
         'name': json['name'],
         'fantasyName': json['fantasyName'],
         'email': json['email'],
@@ -254,6 +264,7 @@ export function UtilsCorporateDocumentCheck200ResponseFromJSONTyped(json: any, i
         'address': UtilsCorporateDocumentCheck200ResponseAddressFromJSON(json['address']),
         'secondaryCnaes': ((json['secondaryCnaes'] as Array<any>).map(UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInnerFromJSON)),
         'partners': ((json['partners'] as Array<any>).map(UtilsCorporateDocumentCheck200ResponsePartnersInnerFromJSON)),
+        'suggestedCategoryId': UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdFromJSON(json['suggestedCategoryId']),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
     };
 }
@@ -272,7 +283,7 @@ export function UtilsCorporateDocumentCheck200ResponseToJSONTyped(value?: UtilsC
             ...value,
         'valid': value['valid'],
         'document': value['document'],
-        'type': value['type'],
+        'type': UtilsCorporateDocumentCheck200ResponseTypeToJSON(value['type']),
         'name': value['name'],
         'fantasyName': value['fantasyName'],
         'email': value['email'],
@@ -291,6 +302,7 @@ export function UtilsCorporateDocumentCheck200ResponseToJSONTyped(value?: UtilsC
         'address': UtilsCorporateDocumentCheck200ResponseAddressToJSON(value['address']),
         'secondaryCnaes': ((value['secondaryCnaes'] as Array<any>).map(UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInnerToJSON)),
         'partners': ((value['partners'] as Array<any>).map(UtilsCorporateDocumentCheck200ResponsePartnersInnerToJSON)),
+        'suggestedCategoryId': UtilsCorporateDocumentCheck200ResponseSuggestedCategoryIdToJSON(value['suggestedCategoryId']),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),
     };
 }

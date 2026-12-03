@@ -43,19 +43,19 @@ import {
 export interface SimulateInstallments200Response {
     [key: string]: any | any;
     /**
-     * 
+     * O plano de taxas usado; `null` quando a conta não tem.
      * @type {string}
      * @memberof SimulateInstallments200Response
      */
     planId: string;
     /**
-     * 
+     * O meio simulado.
      * @type {string}
      * @memberof SimulateInstallments200Response
      */
     resource: SimulateInstallments200ResponseResourceEnum;
     /**
-     * 
+     * As opções de parcelamento, de 1 até o máximo da sua conta.
      * @type {Array<SimulateInstallments200ResponseInstallmentsInner>}
      * @memberof SimulateInstallments200Response
      */

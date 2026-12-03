@@ -21,19 +21,19 @@ import { mapValues } from '../runtime';
 export interface SubmitCheckoutPayment202Response {
     [key: string]: any | any;
     /**
-     * Public identifier (payjob_…)
+     * Identificador público (payjob_…)
      * @type {string}
      * @memberof SubmitCheckoutPayment202Response
      */
     jobId: string;
     /**
-     * 
+     * Estado do processamento do pagamento: `pending`, `processing`, `requiresAction`, `completed` ou `failed`.
      * @type {string}
      * @memberof SubmitCheckoutPayment202Response
      */
     status: SubmitCheckoutPayment202ResponseStatusEnum;
     /**
-     * Public identifier (sess_/ckts_/ses_…)
+     * Identificador público (sess_/ckts_/ses_…)
      * @type {string}
      * @memberof SubmitCheckoutPayment202Response
      */

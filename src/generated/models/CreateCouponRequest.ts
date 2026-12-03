@@ -19,111 +19,110 @@ import { mapValues } from '../runtime';
  * @interface CreateCouponRequest
  */
 export interface CreateCouponRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome do cupom, para a sua referência.
      * @type {string}
      * @memberof CreateCouponRequest
      */
     name: string;
     /**
-     * 
+     * O código que o comprador digita.
      * @type {string}
      * @memberof CreateCouponRequest
      */
     code: string;
     /**
-     * 
+     * `flat` (um valor fixo) ou `percentage`.
      * @type {string}
      * @memberof CreateCouponRequest
      */
     type: CreateCouponRequestTypeEnum;
     /**
-     * 
+     * Em `percentage`, o percentual (0–100); em `flat`, o valor em reais (decimal, ex.: `12.30`).
      * @type {number}
      * @memberof CreateCouponRequest
      */
     value: number;
     /**
-     * 
+     * Se o cupom pode ser usado.
      * @type {boolean}
      * @memberof CreateCouponRequest
      */
     enabled: boolean;
     /**
-     * 
+     * Valor mínimo do carrinho para o cupom valer (centavos).
      * @type {number}
      * @memberof CreateCouponRequest
      */
     minCartAmount?: number;
     /**
-     * 
+     * Valor máximo do carrinho para o cupom valer (centavos).
      * @type {number}
      * @memberof CreateCouponRequest
      */
     maxCartAmount?: number;
     /**
-     * 
+     * Número mínimo de itens no carrinho.
      * @type {number}
      * @memberof CreateCouponRequest
      */
     minCartItems?: number;
     /**
-     * 
+     * Número máximo de itens no carrinho.
      * @type {number}
      * @memberof CreateCouponRequest
      */
     maxCartItems?: number;
     /**
-     * 
+     * Número total de usos permitidos (0 = ilimitado).
      * @type {number}
      * @memberof CreateCouponRequest
      */
     usageLimit?: number;
     /**
-     * 
+     * Usos permitidos por cliente (0 = ilimitado).
      * @type {number}
      * @memberof CreateCouponRequest
      */
     usageQuantity?: number;
     /**
-     * 
+     * Cada cliente pode usar o cupom uma vez.
      * @type {boolean}
      * @memberof CreateCouponRequest
      */
     limitOneUsePerCustomer?: boolean;
     /**
-     * 
+     * Se pode ser combinado com outros cupons.
      * @type {boolean}
      * @memberof CreateCouponRequest
      */
     isCumulative?: boolean;
     /**
-     * 
+     * A partir de quando o cupom vale.
      * @type {Date}
      * @memberof CreateCouponRequest
      */
     initDate?: Date;
     /**
-     * 
+     * Até quando o cupom vale.
      * @type {Date}
      * @memberof CreateCouponRequest
      */
     endDate?: Date;
     /**
-     * 
+     * Só estas variantes ganham o desconto (ids de variante).
      * @type {Array<string>}
      * @memberof CreateCouponRequest
      */
     allowedItemIds?: Array<string>;
     /**
-     * 
+     * Só estes clientes podem usar o cupom.
      * @type {Array<string>}
      * @memberof CreateCouponRequest
      */
     allowedCustomerIds?: Array<string>;
     /**
-     * 
+     * Numa assinatura: `firstCharge` desconta só a primeira cobrança (padrão); `recurring` é reaplicado a cada ciclo, até `recurringCycles`.
      * @type {string}
      * @memberof CreateCouponRequest
      */
@@ -133,7 +132,7 @@ export interface CreateCouponRequest {
      * @type {number}
      * @memberof CreateCouponRequest
      */
-    recurringCycles?: number;
+    recurringCycles?: number | null;
 }
 
 
@@ -178,7 +177,6 @@ export function CreateCouponRequestFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-            ...json,
         'name': json['name'],
         'code': json['code'],
         'type': json['type'],
@@ -212,7 +210,6 @@ export function CreateCouponRequestToJSONTyped(value?: CreateCouponRequest | nul
 
     return {
         
-            ...value,
         'name': value['name'],
         'code': value['code'],
         'type': value['type'],

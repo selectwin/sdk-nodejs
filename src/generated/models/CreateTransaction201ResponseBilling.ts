@@ -22,7 +22,7 @@ import {
 } from './CreateTransaction201ResponseBillingAddress';
 
 /**
- * 
+ * Bloco de cobrança.
  * @export
  * @interface CreateTransaction201ResponseBilling
  */

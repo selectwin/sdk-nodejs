@@ -29,7 +29,7 @@ import {
 export interface UtilsTypesOfRefund200Response {
     [key: string]: any | any;
     /**
-     * 
+     * As categorias de estorno.
      * @type {Array<UtilsTypesOfRefund200ResponseDataInner>}
      * @memberof UtilsTypesOfRefund200Response
      */

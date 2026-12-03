@@ -22,38 +22,37 @@ import {
 } from './CreateTransactionRequestItemsInnerPricing';
 
 /**
- * 
+ * Um item do carrinho. A soma de `unitPrice × quantity` dos itens precisa ser igual a `amount`.
  * @export
  * @interface CreateTransactionRequestItemsInner
  */
 export interface CreateTransactionRequestItemsInner {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome do item.
      * @type {string}
      * @memberof CreateTransactionRequestItemsInner
      */
     name: string;
     /**
-     * 
+     * Descrição do item.
      * @type {string}
      * @memberof CreateTransactionRequestItemsInner
      */
     description?: string;
     /**
-     * 
+     * Preço unitário, em centavos.
      * @type {number}
      * @memberof CreateTransactionRequestItemsInner
      */
     unitPrice: number;
     /**
-     * 
+     * Quantidade.
      * @type {number}
      * @memberof CreateTransactionRequestItemsInner
      */
     quantity: number;
     /**
-     * ISO 4217 currency code
+     * Código de moeda ISO 4217
      * @type {string}
      * @memberof CreateTransactionRequestItemsInner
      */
@@ -65,25 +64,25 @@ export interface CreateTransactionRequestItemsInner {
      */
     pricing?: CreateTransactionRequestItemsInnerPricing;
     /**
-     * Public identifier (prefix_value)
+     * A variante do catálogo a que este item se refere, quando vem do seu catálogo.
      * @type {string}
      * @memberof CreateTransactionRequestItemsInner
      */
     variantId?: string;
     /**
-     * 
+     * URLs das imagens do item (até 10).
      * @type {Array<string>}
      * @memberof CreateTransactionRequestItemsInner
      */
     images?: Array<string>;
     /**
-     * 
+     * O seu próprio identificador do item.
      * @type {string}
      * @memberof CreateTransactionRequestItemsInner
      */
     externalReference?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof CreateTransactionRequestItemsInner
      */
@@ -110,7 +109,6 @@ export function CreateTransactionRequestItemsInnerFromJSONTyped(json: any, ignor
     }
     return {
         
-            ...json,
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'unitPrice': json['unitPrice'],
@@ -135,7 +133,6 @@ export function CreateTransactionRequestItemsInnerToJSONTyped(value?: CreateTran
 
     return {
         
-            ...value,
         'name': value['name'],
         'description': value['description'],
         'unitPrice': value['unitPrice'],

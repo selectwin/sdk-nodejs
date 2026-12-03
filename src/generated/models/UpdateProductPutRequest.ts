@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateProductRequestImagesInner } from './CreateProductRequestImagesInner';
+import type { CreateProductRequestFiscal } from './CreateProductRequestFiscal';
 import {
-    CreateProductRequestImagesInnerFromJSON,
-    CreateProductRequestImagesInnerFromJSONTyped,
-    CreateProductRequestImagesInnerToJSON,
-    CreateProductRequestImagesInnerToJSONTyped,
-} from './CreateProductRequestImagesInner';
+    CreateProductRequestFiscalFromJSON,
+    CreateProductRequestFiscalFromJSONTyped,
+    CreateProductRequestFiscalToJSON,
+    CreateProductRequestFiscalToJSONTyped,
+} from './CreateProductRequestFiscal';
 
 /**
  * 
@@ -27,67 +27,72 @@ import {
  * @interface UpdateProductPutRequest
  */
 export interface UpdateProductPutRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome do produto (o `slug` é derivado dele).
      * @type {string}
      * @memberof UpdateProductPutRequest
      */
     name?: string;
     /**
-     * 
+     * URL da página de vendas.
      * @type {string}
      * @memberof UpdateProductPutRequest
      */
     salesPage?: string;
     /**
-     * 
+     * Descrição.
      * @type {string}
      * @memberof UpdateProductPutRequest
      */
     description?: string;
     /**
-     * 
+     * Se o produto está à venda.
      * @type {boolean}
      * @memberof UpdateProductPutRequest
      */
     enabled?: boolean;
     /**
-     * 
+     * `physical` (enviado), `digital` ou `other`.
      * @type {string}
      * @memberof UpdateProductPutRequest
      */
     type?: UpdateProductPutRequestTypeEnum;
     /**
-     * 
+     * Idioma do produto (ex.: `pt-BR`).
      * @type {string}
      * @memberof UpdateProductPutRequest
      */
     language?: string;
     /**
-     * 
+     * Categoria, texto livre.
      * @type {string}
      * @memberof UpdateProductPutRequest
      */
     category?: string;
     /**
-     * 
+     * O seu próprio identificador do produto.
      * @type {string}
      * @memberof UpdateProductPutRequest
      */
     externalReference?: string;
     /**
-     * 
+     * Garantia oferecida ao comprador, em dias (7 a 3650).
      * @type {number}
      * @memberof UpdateProductPutRequest
      */
     warrantyDays?: number;
     /**
-     * 
-     * @type {Array<CreateProductRequestImagesInner>}
+     * URLs de imagem. Para anexar um arquivo, envie-o antes (`POST /v1/assets/uploads` e depois a confirmação) e mande a URL do arquivo.
+     * @type {Array<string>}
      * @memberof UpdateProductPutRequest
      */
-    images?: Array<CreateProductRequestImagesInner>;
+    images?: Array<string>;
+    /**
+     * 
+     * @type {CreateProductRequestFiscal}
+     * @memberof UpdateProductPutRequest
+     */
+    fiscal?: CreateProductRequestFiscal | null;
 }
 
 
@@ -119,7 +124,6 @@ export function UpdateProductPutRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-            ...json,
         'name': json['name'] == null ? undefined : json['name'],
         'salesPage': json['salesPage'] == null ? undefined : json['salesPage'],
         'description': json['description'] == null ? undefined : json['description'],
@@ -129,7 +133,8 @@ export function UpdateProductPutRequestFromJSONTyped(json: any, ignoreDiscrimina
         'category': json['category'] == null ? undefined : json['category'],
         'externalReference': json['externalReference'] == null ? undefined : json['externalReference'],
         'warrantyDays': json['warrantyDays'] == null ? undefined : json['warrantyDays'],
-        'images': json['images'] == null ? undefined : ((json['images'] as Array<any>).map(CreateProductRequestImagesInnerFromJSON)),
+        'images': json['images'] == null ? undefined : json['images'],
+        'fiscal': json['fiscal'] == null ? undefined : CreateProductRequestFiscalFromJSON(json['fiscal']),
     };
 }
 
@@ -144,7 +149,6 @@ export function UpdateProductPutRequestToJSONTyped(value?: UpdateProductPutReque
 
     return {
         
-            ...value,
         'name': value['name'],
         'salesPage': value['salesPage'],
         'description': value['description'],
@@ -154,7 +158,8 @@ export function UpdateProductPutRequestToJSONTyped(value?: UpdateProductPutReque
         'category': value['category'],
         'externalReference': value['externalReference'],
         'warrantyDays': value['warrantyDays'],
-        'images': value['images'] == null ? undefined : ((value['images'] as Array<any>).map(CreateProductRequestImagesInnerToJSON)),
+        'images': value['images'],
+        'fiscal': CreateProductRequestFiscalToJSON(value['fiscal']),
     };
 }
 

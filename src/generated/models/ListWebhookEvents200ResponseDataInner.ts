@@ -43,61 +43,67 @@ import {
 export interface ListWebhookEvents200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Public identifier (wbh_…)
+     * Identificador público (wbh_…)
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     id: string;
     /**
-     * 
+     * Tipo do evento, no formato `recurso.acao`.
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     type: string;
     /**
-     * 
+     * O recurso de que o evento trata (ex.: `transaction`).
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     resource: string;
     /**
-     * 
+     * Id público desse recurso.
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     resourceId: string;
     /**
-     * 
+     * Origem do evento na plataforma.
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     source: string;
     /**
-     * 
+     * Se todos os endpoints assinantes receberam a entrega com sucesso.
      * @type {boolean}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     delivered: boolean;
     /**
-     * 
+     * Tentativas de entrega feitas, somando todos os endpoints.
      * @type {number}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     attempts: number;
     /**
-     * 
+     * O conteúdo do evento, como enviado à sua URL.
      * @type {any}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     data?: any | null;
     /**
-     * 
+     * Presente quando `data` vem `null` porque esta credencial não lê o recurso do evento.
+     * @type {boolean}
+     * @memberof ListWebhookEvents200ResponseDataInner
+     */
+    dataWithheld?: ListWebhookEvents200ResponseDataInnerDataWithheldEnum;
+    /**
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     createdAt: string;
     /**
-     * 
+     * As entregas deste evento, uma por endpoint (só na leitura individual).
      * @type {Array<ListWebhookEvents200ResponseDataInnerDispatchesInner>}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
@@ -109,12 +115,22 @@ export interface ListWebhookEvents200ResponseDataInner {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof ListWebhookEvents200ResponseDataInner
      */
     links?: { [key: string]: ListCustomers200ResponseDataInnerLinksValue; };
 }
+
+
+/**
+ * @export
+ */
+export const ListWebhookEvents200ResponseDataInnerDataWithheldEnum = {
+    True: true
+} as const;
+export type ListWebhookEvents200ResponseDataInnerDataWithheldEnum = typeof ListWebhookEvents200ResponseDataInnerDataWithheldEnum[keyof typeof ListWebhookEvents200ResponseDataInnerDataWithheldEnum];
+
 
 /**
  * Check if a given object implements the ListWebhookEvents200ResponseDataInner interface.
@@ -150,6 +166,7 @@ export function ListWebhookEvents200ResponseDataInnerFromJSONTyped(json: any, ig
         'delivered': json['delivered'],
         'attempts': json['attempts'],
         'data': json['data'] == null ? undefined : json['data'],
+        'dataWithheld': json['dataWithheld'] == null ? undefined : json['dataWithheld'],
         'createdAt': json['createdAt'],
         'dispatches': json['dispatches'] == null ? undefined : ((json['dispatches'] as Array<any>).map(ListWebhookEvents200ResponseDataInnerDispatchesInnerFromJSON)),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
@@ -177,6 +194,7 @@ export function ListWebhookEvents200ResponseDataInnerToJSONTyped(value?: ListWeb
         'delivered': value['delivered'],
         'attempts': value['attempts'],
         'data': value['data'],
+        'dataWithheld': value['dataWithheld'],
         'createdAt': value['createdAt'],
         'dispatches': value['dispatches'] == null ? undefined : ((value['dispatches'] as Array<any>).map(ListWebhookEvents200ResponseDataInnerDispatchesInnerToJSON)),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),

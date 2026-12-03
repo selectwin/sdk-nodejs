@@ -13,27 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateTransaction201ResponseDiscountAnyOf } from './CreateTransaction201ResponseDiscountAnyOf';
+import {
+    CreateTransaction201ResponseDiscountAnyOfFromJSON,
+    CreateTransaction201ResponseDiscountAnyOfFromJSONTyped,
+    CreateTransaction201ResponseDiscountAnyOfToJSON,
+    CreateTransaction201ResponseDiscountAnyOfToJSONTyped,
+} from './CreateTransaction201ResponseDiscountAnyOf';
+
 /**
- * 
+ * Desconto aplicado à cobrança; `null` quando não há.
  * @export
  * @interface CreateTransaction201ResponseDiscount
  */
 export interface CreateTransaction201ResponseDiscount {
-    [key: string]: any | any;
     /**
-     * 
+     * O desconto, em centavos.
      * @type {number}
      * @memberof CreateTransaction201ResponseDiscount
      */
     value: number;
     /**
-     * 
+     * `flat` ou `percentage`.
      * @type {string}
      * @memberof CreateTransaction201ResponseDiscount
      */
     type: string;
     /**
-     * 
+     * O desconto como percentual do valor.
      * @type {number}
      * @memberof CreateTransaction201ResponseDiscount
      */
@@ -60,7 +67,6 @@ export function CreateTransaction201ResponseDiscountFromJSONTyped(json: any, ign
     }
     return {
         
-            ...json,
         'value': json['value'],
         'type': json['type'],
         'percentageOfAmount': json['percentageOfAmount'],
@@ -78,7 +84,6 @@ export function CreateTransaction201ResponseDiscountToJSONTyped(value?: CreateTr
 
     return {
         
-            ...value,
         'value': value['value'],
         'type': value['type'],
         'percentageOfAmount': value['percentageOfAmount'],

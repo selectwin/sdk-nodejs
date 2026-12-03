@@ -29,7 +29,7 @@ import {
 export interface UtilsCompanyTypes200Response {
     [key: string]: any | any;
     /**
-     * 
+     * As categorias de negócio com que uma empresa pode se cadastrar.
      * @type {Array<UtilsCompanyTypes200ResponseDataInner>}
      * @memberof UtilsCompanyTypes200Response
      */

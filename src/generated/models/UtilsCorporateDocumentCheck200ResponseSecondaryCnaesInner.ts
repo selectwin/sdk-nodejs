@@ -21,13 +21,13 @@ import { mapValues } from '../runtime';
 export interface UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner {
     [key: string]: any | any;
     /**
-     * 
+     * Código da atividade.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner
      */
     code: string;
     /**
-     * 
+     * Descrição.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner
      */

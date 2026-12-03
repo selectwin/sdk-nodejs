@@ -14,32 +14,32 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * O saldo antes do movimento.
  * @export
  * @interface ListBalanceHistory200ResponseDataInnerOldBalance
  */
 export interface ListBalanceHistory200ResponseDataInnerOldBalance {
     [key: string]: any | any;
     /**
-     * 
+     * O que você pode sacar agora, em centavos.
      * @type {number}
      * @memberof ListBalanceHistory200ResponseDataInnerOldBalance
      */
     availableBalance: number;
     /**
-     * 
+     * O que aguarda a data de liberação, em centavos.
      * @type {number}
      * @memberof ListBalanceHistory200ResponseDataInnerOldBalance
      */
     pendingBalance: number;
     /**
-     * 
+     * O que está retido (disputas, análise de fraude, retenção da Selectwin), em centavos.
      * @type {number}
      * @memberof ListBalanceHistory200ResponseDataInnerOldBalance
      */
     blockedBalance: number;
     /**
-     * 
+     * O que foi estornado a compradores, em centavos.
      * @type {number}
      * @memberof ListBalanceHistory200ResponseDataInnerOldBalance
      */

@@ -36,12 +36,11 @@ import {
 } from './CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner';
 
 /**
- * 
+ * Não vale no Pix com vencimento: o desconto por antecipação é recusado (422 billingDiscountNotAvailable). Multa e juros não valem no Pix.
  * @export
  * @interface CreateTransactionRequestPaymentPixBillingInstructions
  */
 export interface CreateTransactionRequestPaymentPixBillingInstructions {
-    [key: string]: any | any;
     /**
      * 
      * @type {CreateTransactionRequestPaymentPixBillingInstructionsLateFee}
@@ -55,7 +54,7 @@ export interface CreateTransactionRequestPaymentPixBillingInstructions {
      */
     interest?: CreateTransactionRequestPaymentPixBillingInstructionsInterest;
     /**
-     * 
+     * Descontos por antecipação (1 a 3 faixas). Nem todo banco aplica mais do que a primeira.
      * @type {Array<CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInner>}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructions
      */
@@ -79,7 +78,6 @@ export function CreateTransactionRequestPaymentPixBillingInstructionsFromJSONTyp
     }
     return {
         
-            ...json,
         'lateFee': json['lateFee'] == null ? undefined : CreateTransactionRequestPaymentPixBillingInstructionsLateFeeFromJSON(json['lateFee']),
         'interest': json['interest'] == null ? undefined : CreateTransactionRequestPaymentPixBillingInstructionsInterestFromJSON(json['interest']),
         'discounts': json['discounts'] == null ? undefined : ((json['discounts'] as Array<any>).map(CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInnerFromJSON)),
@@ -97,7 +95,6 @@ export function CreateTransactionRequestPaymentPixBillingInstructionsToJSONTyped
 
     return {
         
-            ...value,
         'lateFee': CreateTransactionRequestPaymentPixBillingInstructionsLateFeeToJSON(value['lateFee']),
         'interest': CreateTransactionRequestPaymentPixBillingInstructionsInterestToJSON(value['interest']),
         'discounts': value['discounts'] == null ? undefined : ((value['discounts'] as Array<any>).map(CreateTransactionRequestPaymentPixBillingInstructionsDiscountsInnerToJSON)),

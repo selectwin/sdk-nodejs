@@ -19,45 +19,50 @@ import { mapValues } from '../runtime';
  * @interface CreateCardRequest
  */
 export interface CreateCardRequest {
-    [key: string]: any | any;
     /**
-     * Public identifier (cus_…)
+     * O cliente a quem o cartão pertence.
      * @type {string}
      * @memberof CreateCardRequest
      */
     customerId: string;
     /**
-     * 
+     * Token de cartão de uso único emitido no navegador do comprador por `POST /v1/tokenization/tokens` (válido por uma hora).
      * @type {string}
      * @memberof CreateCardRequest
      */
-    holderName: string;
+    token?: string;
     /**
-     * 
+     * Nome impresso no cartão (só no cartão inline).
+     * @type {string}
+     * @memberof CreateCardRequest
+     */
+    holderName?: string;
+    /**
+     * Mês de validade, 1 a 12 (só no cartão inline).
      * @type {number}
      * @memberof CreateCardRequest
      */
-    expirationMonth: number;
+    expirationMonth?: number;
     /**
-     * 
+     * Ano de validade, 4 dígitos — 2 dígitos são aceitos (só no cartão inline).
      * @type {number}
      * @memberof CreateCardRequest
      */
-    expirationYear: number;
+    expirationYear?: number;
     /**
-     * 
+     * Número do cartão (PAN), só dígitos — espaços e traços são removidos. Tokenizado ao chegar.
      * @type {string}
      * @memberof CreateCardRequest
      */
-    numbering: string;
+    numbering?: string;
     /**
-     * 
+     * Código de segurança do cartão (CVV/CVC), 3 ou 4 dígitos.
      * @type {string}
      * @memberof CreateCardRequest
      */
-    securityCode: string;
+    securityCode?: string;
     /**
-     * 
+     * Tornar este o cartão principal do cliente.
      * @type {boolean}
      * @memberof CreateCardRequest
      */
@@ -69,11 +74,6 @@ export interface CreateCardRequest {
  */
 export function instanceOfCreateCardRequest(value: object): value is CreateCardRequest {
     if (!('customerId' in value) || value['customerId'] === undefined) return false;
-    if (!('holderName' in value) || value['holderName'] === undefined) return false;
-    if (!('expirationMonth' in value) || value['expirationMonth'] === undefined) return false;
-    if (!('expirationYear' in value) || value['expirationYear'] === undefined) return false;
-    if (!('numbering' in value) || value['numbering'] === undefined) return false;
-    if (!('securityCode' in value) || value['securityCode'] === undefined) return false;
     return true;
 }
 
@@ -87,13 +87,13 @@ export function CreateCardRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-            ...json,
         'customerId': json['customerId'],
-        'holderName': json['holderName'],
-        'expirationMonth': json['expirationMonth'],
-        'expirationYear': json['expirationYear'],
-        'numbering': json['numbering'],
-        'securityCode': json['securityCode'],
+        'token': json['token'] == null ? undefined : json['token'],
+        'holderName': json['holderName'] == null ? undefined : json['holderName'],
+        'expirationMonth': json['expirationMonth'] == null ? undefined : json['expirationMonth'],
+        'expirationYear': json['expirationYear'] == null ? undefined : json['expirationYear'],
+        'numbering': json['numbering'] == null ? undefined : json['numbering'],
+        'securityCode': json['securityCode'] == null ? undefined : json['securityCode'],
         'primary': json['primary'] == null ? undefined : json['primary'],
     };
 }
@@ -109,8 +109,8 @@ export function CreateCardRequestToJSONTyped(value?: CreateCardRequest | null, i
 
     return {
         
-            ...value,
         'customerId': value['customerId'],
+        'token': value['token'],
         'holderName': value['holderName'],
         'expirationMonth': value['expirationMonth'],
         'expirationYear': value['expirationYear'],

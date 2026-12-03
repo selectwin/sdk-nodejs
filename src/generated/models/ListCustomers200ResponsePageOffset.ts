@@ -14,32 +14,32 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * O `offset` para pedir a primeira, a anterior, a próxima e a última página.
  * @export
  * @interface ListCustomers200ResponsePageOffset
  */
 export interface ListCustomers200ResponsePageOffset {
     [key: string]: any | any;
     /**
-     * 
+     * Posição da primeira página.
      * @type {number}
      * @memberof ListCustomers200ResponsePageOffset
      */
     first: number;
     /**
-     * 
+     * Posição da página anterior (0 na primeira).
      * @type {number}
      * @memberof ListCustomers200ResponsePageOffset
      */
     prev: number;
     /**
-     * 
+     * Posição da próxima página (fica nesta quando ela é a última).
      * @type {number}
      * @memberof ListCustomers200ResponsePageOffset
      */
     next: number;
     /**
-     * 
+     * Posição da última página.
      * @type {number}
      * @memberof ListCustomers200ResponsePageOffset
      */

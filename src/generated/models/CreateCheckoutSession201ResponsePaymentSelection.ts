@@ -13,15 +13,22 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateCheckoutSession201ResponsePaymentSelectionAnyOf } from './CreateCheckoutSession201ResponsePaymentSelectionAnyOf';
+import {
+    CreateCheckoutSession201ResponsePaymentSelectionAnyOfFromJSON,
+    CreateCheckoutSession201ResponsePaymentSelectionAnyOfFromJSONTyped,
+    CreateCheckoutSession201ResponsePaymentSelectionAnyOfToJSON,
+    CreateCheckoutSession201ResponsePaymentSelectionAnyOfToJSONTyped,
+} from './CreateCheckoutSession201ResponsePaymentSelectionAnyOf';
+
 /**
- * 
+ * O meio de pagamento que o comprador escolheu; `null` até lá.
  * @export
  * @interface CreateCheckoutSession201ResponsePaymentSelection
  */
 export interface CreateCheckoutSession201ResponsePaymentSelection {
-    [key: string]: any | any;
     /**
-     * 
+     * O meio escolhido.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponsePaymentSelection
      */
@@ -46,7 +53,6 @@ export function CreateCheckoutSession201ResponsePaymentSelectionFromJSONTyped(js
     }
     return {
         
-            ...json,
         'method': json['method'],
     };
 }
@@ -62,7 +68,6 @@ export function CreateCheckoutSession201ResponsePaymentSelectionToJSONTyped(valu
 
     return {
         
-            ...value,
         'method': value['method'],
     };
 }

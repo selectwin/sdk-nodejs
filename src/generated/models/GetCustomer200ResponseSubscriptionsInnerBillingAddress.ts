@@ -14,86 +14,86 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * O endereço do pagador (usado no boleto de cada ciclo). Todos os campos `null` quando não há.
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerBillingAddress
  */
 export interface GetCustomer200ResponseSubscriptionsInnerBillingAddress {
     [key: string]: any | any;
     /**
-     * 
+     * Logradouro.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     street: string;
     /**
-     * 
+     * Número.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     number: string;
     /**
-     * 
+     * Complemento (apartamento, sala, bloco…).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     complement: string;
     /**
-     * 
+     * Bairro.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     district: string;
     /**
-     * 
+     * Cidade.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     city: string;
     /**
-     * 
+     * Estado (sigla de duas letras).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     state: string;
     /**
-     * 
+     * Código do país (ISO 3166-1).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     country: string;
     /**
-     * 
+     * CEP, só dígitos.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     postcode: string;
     /**
-     * 
+     * O endereço inteiro numa linha.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     line: string;
     /**
-     * 
+     * Impressão digital do endereço (deduplicação).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     fingerprint: string;
     /**
-     * 
+     * Primeira linha: logradouro e número.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     line1: string;
     /**
-     * 
+     * Segunda linha: bairro.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
     line2: string;
     /**
-     * 
+     * Terceira linha: cidade, estado e CEP.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */

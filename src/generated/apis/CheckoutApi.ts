@@ -18,16 +18,25 @@ import type {
   CreateCheckoutPaymentLinkRequest,
   CreateCheckoutSession201Response,
   CreateCheckoutSessionRequest,
+  CreateCheckoutTelemetryToken200Response,
   DeleteCheckoutPaymentLink200Response,
   DeleteCheckoutSession200Response,
+  GetCheckoutSession200Response,
+  GetCheckoutSessionBehavior200Response,
   ListCheckoutPaymentLinks200Response,
   ListCheckoutPaymentLinks200ResponseDataInner,
+  ListCheckoutPaymentLinksTemplateIdParameter,
+  ListCheckoutSessionEvents200Response,
   ListCheckoutSessions200Response,
   ListCustomers403Response,
   ListCustomersDaterangeParameter,
   SubmitCheckoutPayment202Response,
   SubmitCheckoutPaymentRequest,
+  TestCheckoutPaymentLink200Response,
+  TestCheckoutPaymentLink201Response,
+  UpdateCheckoutPaymentLinkPatchRequest,
   UpdateCheckoutPaymentLinkRequest,
+  UpdateCheckoutSession200Response,
   UpdateCheckoutSessionRequest,
 } from '../models/index';
 import {
@@ -37,14 +46,24 @@ import {
     CreateCheckoutSession201ResponseToJSON,
     CreateCheckoutSessionRequestFromJSON,
     CreateCheckoutSessionRequestToJSON,
+    CreateCheckoutTelemetryToken200ResponseFromJSON,
+    CreateCheckoutTelemetryToken200ResponseToJSON,
     DeleteCheckoutPaymentLink200ResponseFromJSON,
     DeleteCheckoutPaymentLink200ResponseToJSON,
     DeleteCheckoutSession200ResponseFromJSON,
     DeleteCheckoutSession200ResponseToJSON,
+    GetCheckoutSession200ResponseFromJSON,
+    GetCheckoutSession200ResponseToJSON,
+    GetCheckoutSessionBehavior200ResponseFromJSON,
+    GetCheckoutSessionBehavior200ResponseToJSON,
     ListCheckoutPaymentLinks200ResponseFromJSON,
     ListCheckoutPaymentLinks200ResponseToJSON,
     ListCheckoutPaymentLinks200ResponseDataInnerFromJSON,
     ListCheckoutPaymentLinks200ResponseDataInnerToJSON,
+    ListCheckoutPaymentLinksTemplateIdParameterFromJSON,
+    ListCheckoutPaymentLinksTemplateIdParameterToJSON,
+    ListCheckoutSessionEvents200ResponseFromJSON,
+    ListCheckoutSessionEvents200ResponseToJSON,
     ListCheckoutSessions200ResponseFromJSON,
     ListCheckoutSessions200ResponseToJSON,
     ListCustomers403ResponseFromJSON,
@@ -55,34 +74,58 @@ import {
     SubmitCheckoutPayment202ResponseToJSON,
     SubmitCheckoutPaymentRequestFromJSON,
     SubmitCheckoutPaymentRequestToJSON,
+    TestCheckoutPaymentLink200ResponseFromJSON,
+    TestCheckoutPaymentLink200ResponseToJSON,
+    TestCheckoutPaymentLink201ResponseFromJSON,
+    TestCheckoutPaymentLink201ResponseToJSON,
+    UpdateCheckoutPaymentLinkPatchRequestFromJSON,
+    UpdateCheckoutPaymentLinkPatchRequestToJSON,
     UpdateCheckoutPaymentLinkRequestFromJSON,
     UpdateCheckoutPaymentLinkRequestToJSON,
+    UpdateCheckoutSession200ResponseFromJSON,
+    UpdateCheckoutSession200ResponseToJSON,
     UpdateCheckoutSessionRequestFromJSON,
     UpdateCheckoutSessionRequestToJSON,
 } from '../models/index';
 
 export interface CreateCheckoutPaymentLinkOperationRequest {
     createCheckoutPaymentLinkRequest: CreateCheckoutPaymentLinkRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface CreateCheckoutSessionOperationRequest {
     createCheckoutSessionRequest: CreateCheckoutSessionRequest;
+    xSelectwinAccount?: string;
+}
+
+export interface CreateCheckoutTelemetryTokenRequest {
+    sessionId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteCheckoutPaymentLinkRequest {
     paymentLinkId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteCheckoutSessionRequest {
     sessionId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetCheckoutPaymentLinkRequest {
     paymentLinkId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetCheckoutSessionRequest {
     sessionId: string;
+    xSelectwinAccount?: string;
+}
+
+export interface GetCheckoutSessionBehaviorRequest {
+    sessionId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListCheckoutPaymentLinksRequest {
@@ -95,6 +138,17 @@ export interface ListCheckoutPaymentLinksRequest {
     daterangelt?: Date;
     daterangelte?: Date;
     status?: ListCheckoutPaymentLinksStatusEnum;
+    templateId?: ListCheckoutPaymentLinksTemplateIdParameter;
+    domainId?: string;
+    q?: string;
+    xSelectwinAccount?: string;
+}
+
+export interface ListCheckoutSessionEventsRequest {
+    sessionId: string;
+    limit?: number;
+    afterSeq?: number;
+    xSelectwinAccount?: string;
 }
 
 export interface ListCheckoutSessionsRequest {
@@ -106,29 +160,41 @@ export interface ListCheckoutSessionsRequest {
     daterangegte?: Date;
     daterangelt?: Date;
     daterangelte?: Date;
+    abandonedrangegte?: Date;
+    abandonedrangelte?: Date;
     id?: string;
     status?: ListCheckoutSessionsStatusEnum;
     source?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface SubmitCheckoutPaymentOperationRequest {
     sessionId: string;
     submitCheckoutPaymentRequest: SubmitCheckoutPaymentRequest;
+    xSelectwinAccount?: string;
+}
+
+export interface TestCheckoutPaymentLinkRequest {
+    paymentLinkId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateCheckoutPaymentLinkOperationRequest {
     paymentLinkId: string;
     updateCheckoutPaymentLinkRequest: UpdateCheckoutPaymentLinkRequest;
+    xSelectwinAccount?: string;
 }
 
-export interface UpdateCheckoutPaymentLinkPatchRequest {
+export interface UpdateCheckoutPaymentLinkPatchOperationRequest {
     paymentLinkId: string;
-    updateCheckoutPaymentLinkRequest: UpdateCheckoutPaymentLinkRequest;
+    updateCheckoutPaymentLinkPatchRequest: UpdateCheckoutPaymentLinkPatchRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateCheckoutSessionOperationRequest {
     sessionId: string;
     updateCheckoutSessionRequest: UpdateCheckoutSessionRequest;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -137,7 +203,7 @@ export interface UpdateCheckoutSessionOperationRequest {
 export class CheckoutApi extends runtime.BaseAPI {
 
     /**
-     * Create a payment link
+     * Cria um link de pagamento
      */
     async createCheckoutPaymentLinkRaw(requestParameters: CreateCheckoutPaymentLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
         if (requestParameters['createCheckoutPaymentLinkRequest'] == null) {
@@ -152,6 +218,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -177,7 +247,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a payment link
+     * Cria um link de pagamento
      */
     async createCheckoutPaymentLink(requestParameters: CreateCheckoutPaymentLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
         const response = await this.createCheckoutPaymentLinkRaw(requestParameters, initOverrides);
@@ -185,7 +255,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a checkout session
+     * Cria uma sessão de checkout
      */
     async createCheckoutSessionRaw(requestParameters: CreateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCheckoutSession201Response>> {
         if (requestParameters['createCheckoutSessionRequest'] == null) {
@@ -200,6 +270,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -225,7 +299,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a checkout session
+     * Cria uma sessão de checkout
      */
     async createCheckoutSession(requestParameters: CreateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCheckoutSession201Response> {
         const response = await this.createCheckoutSessionRaw(requestParameters, initOverrides);
@@ -233,7 +307,56 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a payment link
+     * Emite a credencial de telemetria da sessão para o front-end do checkout
+     */
+    async createCheckoutTelemetryTokenRaw(requestParameters: CreateCheckoutTelemetryTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCheckoutTelemetryToken200Response>> {
+        if (requestParameters['sessionId'] == null) {
+            throw new runtime.RequiredError(
+                'sessionId',
+                'Required parameter "sessionId" was null or undefined when calling createCheckoutTelemetryToken().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/checkouts/sessions/{sessionId}/telemetry-token`.replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCheckoutTelemetryToken200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Emite a credencial de telemetria da sessão para o front-end do checkout
+     */
+    async createCheckoutTelemetryToken(requestParameters: CreateCheckoutTelemetryTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCheckoutTelemetryToken200Response> {
+        const response = await this.createCheckoutTelemetryTokenRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Exclui um link de pagamento
      */
     async deleteCheckoutPaymentLinkRaw(requestParameters: DeleteCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCheckoutPaymentLink200Response>> {
         if (requestParameters['paymentLinkId'] == null) {
@@ -246,6 +369,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -270,7 +397,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a payment link
+     * Exclui um link de pagamento
      */
     async deleteCheckoutPaymentLink(requestParameters: DeleteCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCheckoutPaymentLink200Response> {
         const response = await this.deleteCheckoutPaymentLinkRaw(requestParameters, initOverrides);
@@ -278,7 +405,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cancel a checkout session
+     * Cancela uma sessão de checkout
      */
     async deleteCheckoutSessionRaw(requestParameters: DeleteCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCheckoutSession200Response>> {
         if (requestParameters['sessionId'] == null) {
@@ -291,6 +418,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -315,7 +446,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cancel a checkout session
+     * Cancela uma sessão de checkout
      */
     async deleteCheckoutSession(requestParameters: DeleteCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCheckoutSession200Response> {
         const response = await this.deleteCheckoutSessionRaw(requestParameters, initOverrides);
@@ -323,7 +454,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a payment link
+     * Consulta um link de pagamento
      */
     async getCheckoutPaymentLinkRaw(requestParameters: GetCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
         if (requestParameters['paymentLinkId'] == null) {
@@ -336,6 +467,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -360,7 +495,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a payment link
+     * Consulta um link de pagamento
      */
     async getCheckoutPaymentLink(requestParameters: GetCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
         const response = await this.getCheckoutPaymentLinkRaw(requestParameters, initOverrides);
@@ -368,9 +503,9 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a checkout session
+     * Consulta uma sessão de checkout
      */
-    async getCheckoutSessionRaw(requestParameters: GetCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCheckoutSession201Response>> {
+    async getCheckoutSessionRaw(requestParameters: GetCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCheckoutSession200Response>> {
         if (requestParameters['sessionId'] == null) {
             throw new runtime.RequiredError(
                 'sessionId',
@@ -381,6 +516,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -401,19 +540,68 @@ export class CheckoutApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCheckoutSession201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetCheckoutSession200ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Retrieve a checkout session
+     * Consulta uma sessão de checkout
      */
-    async getCheckoutSession(requestParameters: GetCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCheckoutSession201Response> {
+    async getCheckoutSession(requestParameters: GetCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCheckoutSession200Response> {
         const response = await this.getCheckoutSessionRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * List payment links
+     * Lê o resumo comportamental + o diagnóstico de intenção/abandono de uma sessão
+     */
+    async getCheckoutSessionBehaviorRaw(requestParameters: GetCheckoutSessionBehaviorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCheckoutSessionBehavior200Response>> {
+        if (requestParameters['sessionId'] == null) {
+            throw new runtime.RequiredError(
+                'sessionId',
+                'Required parameter "sessionId" was null or undefined when calling getCheckoutSessionBehavior().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/checkouts/sessions/{sessionId}/behavior`.replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetCheckoutSessionBehavior200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Lê o resumo comportamental + o diagnóstico de intenção/abandono de uma sessão
+     */
+    async getCheckoutSessionBehavior(requestParameters: GetCheckoutSessionBehaviorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCheckoutSessionBehavior200Response> {
+        const response = await this.getCheckoutSessionBehaviorRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Lista os links de pagamento
      */
     async listCheckoutPaymentLinksRaw(requestParameters: ListCheckoutPaymentLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200Response>> {
         const queryParameters: any = {};
@@ -454,7 +642,23 @@ export class CheckoutApi extends runtime.BaseAPI {
             queryParameters['status'] = requestParameters['status'];
         }
 
+        if (requestParameters['templateId'] != null) {
+            queryParameters['templateId'] = requestParameters['templateId'];
+        }
+
+        if (requestParameters['domainId'] != null) {
+            queryParameters['domainId'] = requestParameters['domainId'];
+        }
+
+        if (requestParameters['q'] != null) {
+            queryParameters['q'] = requestParameters['q'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -479,7 +683,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * List payment links
+     * Lista os links de pagamento
      */
     async listCheckoutPaymentLinks(requestParameters: ListCheckoutPaymentLinksRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200Response> {
         const response = await this.listCheckoutPaymentLinksRaw(requestParameters, initOverrides);
@@ -487,7 +691,64 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * List checkout sessions
+     * Lê o rastro bruto de interação de uma sessão (evento a evento)
+     */
+    async listCheckoutSessionEventsRaw(requestParameters: ListCheckoutSessionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutSessionEvents200Response>> {
+        if (requestParameters['sessionId'] == null) {
+            throw new runtime.RequiredError(
+                'sessionId',
+                'Required parameter "sessionId" was null or undefined when calling listCheckoutSessionEvents().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['afterSeq'] != null) {
+            queryParameters['afterSeq'] = requestParameters['afterSeq'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/checkouts/sessions/{sessionId}/events`.replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListCheckoutSessionEvents200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Lê o rastro bruto de interação de uma sessão (evento a evento)
+     */
+    async listCheckoutSessionEvents(requestParameters: ListCheckoutSessionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutSessionEvents200Response> {
+        const response = await this.listCheckoutSessionEventsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Lista as sessões de checkout
      */
     async listCheckoutSessionsRaw(requestParameters: ListCheckoutSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutSessions200Response>> {
         const queryParameters: any = {};
@@ -524,6 +785,14 @@ export class CheckoutApi extends runtime.BaseAPI {
             queryParameters['daterangelte'] = (requestParameters['daterangelte'] as any).toISOString();
         }
 
+        if (requestParameters['abandonedrangegte'] != null) {
+            queryParameters['abandonedrangegte'] = (requestParameters['abandonedrangegte'] as any).toISOString();
+        }
+
+        if (requestParameters['abandonedrangelte'] != null) {
+            queryParameters['abandonedrangelte'] = (requestParameters['abandonedrangelte'] as any).toISOString();
+        }
+
         if (requestParameters['id'] != null) {
             queryParameters['id'] = requestParameters['id'];
         }
@@ -537,6 +806,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -561,7 +834,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * List checkout sessions
+     * Lista as sessões de checkout
      */
     async listCheckoutSessions(requestParameters: ListCheckoutSessionsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutSessions200Response> {
         const response = await this.listCheckoutSessionsRaw(requestParameters, initOverrides);
@@ -569,7 +842,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit a checkout session for payment (async)
+     * Envia uma sessão de checkout para pagamento (assíncrono)
      */
     async submitCheckoutPaymentRaw(requestParameters: SubmitCheckoutPaymentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitCheckoutPayment202Response>> {
         if (requestParameters['sessionId'] == null) {
@@ -591,6 +864,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -616,7 +893,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit a checkout session for payment (async)
+     * Envia uma sessão de checkout para pagamento (assíncrono)
      */
     async submitCheckoutPayment(requestParameters: SubmitCheckoutPaymentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitCheckoutPayment202Response> {
         const response = await this.submitCheckoutPaymentRaw(requestParameters, initOverrides);
@@ -624,7 +901,56 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a payment link
+     * Cria (ou renova) o link de teste em sandbox de um link de pagamento de produção
+     */
+    async testCheckoutPaymentLinkRaw(requestParameters: TestCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TestCheckoutPaymentLink200Response>> {
+        if (requestParameters['paymentLinkId'] == null) {
+            throw new runtime.RequiredError(
+                'paymentLinkId',
+                'Required parameter "paymentLinkId" was null or undefined when calling testCheckoutPaymentLink().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/checkouts/payment-links/{paymentLinkId}/test`.replace(`{${"paymentLinkId"}}`, encodeURIComponent(String(requestParameters['paymentLinkId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TestCheckoutPaymentLink200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Cria (ou renova) o link de teste em sandbox de um link de pagamento de produção
+     */
+    async testCheckoutPaymentLink(requestParameters: TestCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TestCheckoutPaymentLink200Response> {
+        const response = await this.testCheckoutPaymentLinkRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Atualiza um link de pagamento
      */
     async updateCheckoutPaymentLinkRaw(requestParameters: UpdateCheckoutPaymentLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
         if (requestParameters['paymentLinkId'] == null) {
@@ -647,6 +973,10 @@ export class CheckoutApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -671,7 +1001,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a payment link
+     * Atualiza um link de pagamento
      */
     async updateCheckoutPaymentLink(requestParameters: UpdateCheckoutPaymentLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
         const response = await this.updateCheckoutPaymentLinkRaw(requestParameters, initOverrides);
@@ -679,9 +1009,9 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a payment link
+     * Atualiza um link de pagamento
      */
-    async updateCheckoutPaymentLinkPatchRaw(requestParameters: UpdateCheckoutPaymentLinkPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
+    async updateCheckoutPaymentLinkPatchRaw(requestParameters: UpdateCheckoutPaymentLinkPatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
         if (requestParameters['paymentLinkId'] == null) {
             throw new runtime.RequiredError(
                 'paymentLinkId',
@@ -689,10 +1019,10 @@ export class CheckoutApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['updateCheckoutPaymentLinkRequest'] == null) {
+        if (requestParameters['updateCheckoutPaymentLinkPatchRequest'] == null) {
             throw new runtime.RequiredError(
-                'updateCheckoutPaymentLinkRequest',
-                'Required parameter "updateCheckoutPaymentLinkRequest" was null or undefined when calling updateCheckoutPaymentLinkPatch().'
+                'updateCheckoutPaymentLinkPatchRequest',
+                'Required parameter "updateCheckoutPaymentLinkPatchRequest" was null or undefined when calling updateCheckoutPaymentLinkPatch().'
             );
         }
 
@@ -701,6 +1031,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -719,24 +1053,24 @@ export class CheckoutApi extends runtime.BaseAPI {
             method: 'PATCH',
             headers: headerParameters,
             query: queryParameters,
-            body: UpdateCheckoutPaymentLinkRequestToJSON(requestParameters['updateCheckoutPaymentLinkRequest']),
+            body: UpdateCheckoutPaymentLinkPatchRequestToJSON(requestParameters['updateCheckoutPaymentLinkPatchRequest']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ListCheckoutPaymentLinks200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
-     * Update a payment link
+     * Atualiza um link de pagamento
      */
-    async updateCheckoutPaymentLinkPatch(requestParameters: UpdateCheckoutPaymentLinkPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
+    async updateCheckoutPaymentLinkPatch(requestParameters: UpdateCheckoutPaymentLinkPatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
         const response = await this.updateCheckoutPaymentLinkPatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Update a checkout session
+     * Atualiza uma sessão de checkout
      */
-    async updateCheckoutSessionRaw(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCheckoutSession201Response>> {
+    async updateCheckoutSessionRaw(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateCheckoutSession200Response>> {
         if (requestParameters['sessionId'] == null) {
             throw new runtime.RequiredError(
                 'sessionId',
@@ -756,6 +1090,10 @@ export class CheckoutApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -777,13 +1115,13 @@ export class CheckoutApi extends runtime.BaseAPI {
             body: UpdateCheckoutSessionRequestToJSON(requestParameters['updateCheckoutSessionRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCheckoutSession201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => UpdateCheckoutSession200ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Update a checkout session
+     * Atualiza uma sessão de checkout
      */
-    async updateCheckoutSession(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCheckoutSession201Response> {
+    async updateCheckoutSession(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateCheckoutSession200Response> {
         const response = await this.updateCheckoutSessionRaw(requestParameters, initOverrides);
         return await response.value();
     }

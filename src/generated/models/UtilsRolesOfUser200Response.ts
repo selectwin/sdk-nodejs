@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UtilsRolesOfUser200ResponseData } from './UtilsRolesOfUser200ResponseData';
+import {
+    UtilsRolesOfUser200ResponseDataFromJSON,
+    UtilsRolesOfUser200ResponseDataFromJSONTyped,
+    UtilsRolesOfUser200ResponseDataToJSON,
+    UtilsRolesOfUser200ResponseDataToJSONTyped,
+} from './UtilsRolesOfUser200ResponseData';
+
 /**
  * 
  * @export
@@ -22,10 +30,10 @@ export interface UtilsRolesOfUser200Response {
     [key: string]: any | any;
     /**
      * 
-     * @type {any}
+     * @type {UtilsRolesOfUser200ResponseData}
      * @memberof UtilsRolesOfUser200Response
      */
-    data?: any | null;
+    data?: UtilsRolesOfUser200ResponseData;
 }
 
 /**
@@ -46,7 +54,7 @@ export function UtilsRolesOfUser200ResponseFromJSONTyped(json: any, ignoreDiscri
     return {
         
             ...json,
-        'data': json['data'] == null ? undefined : json['data'],
+        'data': json['data'] == null ? undefined : UtilsRolesOfUser200ResponseDataFromJSON(json['data']),
     };
 }
 
@@ -62,7 +70,7 @@ export function UtilsRolesOfUser200ResponseToJSONTyped(value?: UtilsRolesOfUser2
     return {
         
             ...value,
-        'data': value['data'],
+        'data': UtilsRolesOfUser200ResponseDataToJSON(value['data']),
     };
 }
 

@@ -14,32 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Telefone do comprador, em partes. Cada parte é opcional; `line` é o número inteiro.
  * @export
  * @interface CreateCustomerRequestTelephone
  */
 export interface CreateCustomerRequestTelephone {
-    [key: string]: any | any;
     /**
-     * 
+     * Código do país (ex.: `55`).
      * @type {string}
      * @memberof CreateCustomerRequestTelephone
      */
     countryCode?: string;
     /**
-     * 
+     * DDD (ex.: `11`).
      * @type {string}
      * @memberof CreateCustomerRequestTelephone
      */
     areaCode?: string;
     /**
-     * 
+     * Número local, só dígitos.
      * @type {string}
      * @memberof CreateCustomerRequestTelephone
      */
     number?: string;
     /**
-     * 
+     * O número inteiro com código do país e DDD (ex.: `5511987654321`). O único telefone que chega ao provedor de pagamento.
      * @type {string}
      * @memberof CreateCustomerRequestTelephone
      */
@@ -63,7 +62,6 @@ export function CreateCustomerRequestTelephoneFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-            ...json,
         'countryCode': json['countryCode'] == null ? undefined : json['countryCode'],
         'areaCode': json['areaCode'] == null ? undefined : json['areaCode'],
         'number': json['number'] == null ? undefined : json['number'],
@@ -82,7 +80,6 @@ export function CreateCustomerRequestTelephoneToJSONTyped(value?: CreateCustomer
 
     return {
         
-            ...value,
         'countryCode': value['countryCode'],
         'areaCode': value['areaCode'],
         'number': value['number'],

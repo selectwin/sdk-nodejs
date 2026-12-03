@@ -13,6 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
+import type { SimulatePaymentMethods200ResponseTotalFees } from './SimulatePaymentMethods200ResponseTotalFees';
+import {
+    SimulatePaymentMethods200ResponseTotalFeesFromJSON,
+    SimulatePaymentMethods200ResponseTotalFeesFromJSONTyped,
+    SimulatePaymentMethods200ResponseTotalFeesToJSON,
+    SimulatePaymentMethods200ResponseTotalFeesToJSONTyped,
+} from './SimulatePaymentMethods200ResponseTotalFees';
+import type { SimulatePaymentMethods200ResponseOriginal } from './SimulatePaymentMethods200ResponseOriginal';
+import {
+    SimulatePaymentMethods200ResponseOriginalFromJSON,
+    SimulatePaymentMethods200ResponseOriginalFromJSONTyped,
+    SimulatePaymentMethods200ResponseOriginalToJSON,
+    SimulatePaymentMethods200ResponseOriginalToJSONTyped,
+} from './SimulatePaymentMethods200ResponseOriginal';
 import type { ListCustomers200ResponseDataInnerMerchant } from './ListCustomers200ResponseDataInnerMerchant';
 import {
     ListCustomers200ResponseDataInnerMerchantFromJSON,
@@ -43,13 +57,13 @@ import {
 export interface SimulateInstallment200Response {
     [key: string]: any | any;
     /**
-     * 
+     * O meio simulado.
      * @type {string}
      * @memberof SimulateInstallment200Response
      */
     resource: SimulateInstallment200ResponseResourceEnum;
     /**
-     * 
+     * Se um `fee` personalizado foi usado no lugar da configuração da conta.
      * @type {boolean}
      * @memberof SimulateInstallment200Response
      */
@@ -62,16 +76,16 @@ export interface SimulateInstallment200Response {
     amount: SimulatePaymentMethods200ResponseAmount;
     /**
      * 
-     * @type {SimulatePaymentMethods200ResponseAmount}
+     * @type {SimulatePaymentMethods200ResponseOriginal}
      * @memberof SimulateInstallment200Response
      */
-    original: SimulatePaymentMethods200ResponseAmount;
+    original: SimulatePaymentMethods200ResponseOriginal;
     /**
      * 
-     * @type {SimulatePaymentMethods200ResponseAmount}
+     * @type {SimulatePaymentMethods200ResponseTotalFees}
      * @memberof SimulateInstallment200Response
      */
-    totalFees: SimulatePaymentMethods200ResponseAmount;
+    totalFees: SimulatePaymentMethods200ResponseTotalFees;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -124,8 +138,8 @@ export function SimulateInstallment200ResponseFromJSONTyped(json: any, ignoreDis
         'resource': json['resource'],
         'isCustom': json['isCustom'],
         'amount': SimulatePaymentMethods200ResponseAmountFromJSON(json['amount']),
-        'original': SimulatePaymentMethods200ResponseAmountFromJSON(json['original']),
-        'totalFees': SimulatePaymentMethods200ResponseAmountFromJSON(json['totalFees']),
+        'original': SimulatePaymentMethods200ResponseOriginalFromJSON(json['original']),
+        'totalFees': SimulatePaymentMethods200ResponseTotalFeesFromJSON(json['totalFees']),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
         'links': SimulateInstallment200ResponseLinksFromJSON(json['_links']),
     };
@@ -146,8 +160,8 @@ export function SimulateInstallment200ResponseToJSONTyped(value?: SimulateInstal
         'resource': value['resource'],
         'isCustom': value['isCustom'],
         'amount': SimulatePaymentMethods200ResponseAmountToJSON(value['amount']),
-        'original': SimulatePaymentMethods200ResponseAmountToJSON(value['original']),
-        'totalFees': SimulatePaymentMethods200ResponseAmountToJSON(value['totalFees']),
+        'original': SimulatePaymentMethods200ResponseOriginalToJSON(value['original']),
+        'totalFees': SimulatePaymentMethods200ResponseTotalFeesToJSON(value['totalFees']),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),
         '_links': SimulateInstallment200ResponseLinksToJSON(value['links']),
     };

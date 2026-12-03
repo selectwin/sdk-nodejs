@@ -14,30 +14,35 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Telefone do comprador, em partes; `line` é o número inteiro.
  * @export
  * @interface CreateTransactionRequestCustomerTelephone
  */
 export interface CreateTransactionRequestCustomerTelephone {
-    [key: string]: any | any;
     /**
-     * 
+     * Código do país (ex.: `55`).
      * @type {string}
      * @memberof CreateTransactionRequestCustomerTelephone
      */
     countryCode?: string;
     /**
-     * 
+     * DDD (ex.: `11`).
      * @type {string}
      * @memberof CreateTransactionRequestCustomerTelephone
      */
     areaCode?: string;
     /**
-     * 
+     * Número local, só dígitos.
      * @type {string}
      * @memberof CreateTransactionRequestCustomerTelephone
      */
     number?: string;
+    /**
+     * O número inteiro com código do país e DDD (ex.: `5511987654321`) — o único telefone que chega ao provedor de pagamento (boleto, 3DS).
+     * @type {string}
+     * @memberof CreateTransactionRequestCustomerTelephone
+     */
+    line?: string;
 }
 
 /**
@@ -57,10 +62,10 @@ export function CreateTransactionRequestCustomerTelephoneFromJSONTyped(json: any
     }
     return {
         
-            ...json,
         'countryCode': json['countryCode'] == null ? undefined : json['countryCode'],
         'areaCode': json['areaCode'] == null ? undefined : json['areaCode'],
         'number': json['number'] == null ? undefined : json['number'],
+        'line': json['line'] == null ? undefined : json['line'],
     };
 }
 
@@ -75,10 +80,10 @@ export function CreateTransactionRequestCustomerTelephoneToJSONTyped(value?: Cre
 
     return {
         
-            ...value,
         'countryCode': value['countryCode'],
         'areaCode': value['areaCode'],
         'number': value['number'],
+        'line': value['line'],
     };
 }
 

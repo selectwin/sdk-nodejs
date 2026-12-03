@@ -14,14 +14,14 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Opções do Pix.
  * @export
  * @interface CreateSubscriptionRequestPaymentPix
  */
 export interface CreateSubscriptionRequestPaymentPix {
     [key: string]: any | any;
     /**
-     * 
+     * Por quanto tempo o QR code de cada ciclo fica pagável, em minutos.
      * @type {number}
      * @memberof CreateSubscriptionRequestPaymentPix
      */

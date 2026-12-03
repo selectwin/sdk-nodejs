@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AddSubscriptionThreshold201ResponseItemId } from './AddSubscriptionThreshold201ResponseItemId';
+import {
+    AddSubscriptionThreshold201ResponseItemIdFromJSON,
+    AddSubscriptionThreshold201ResponseItemIdFromJSONTyped,
+    AddSubscriptionThreshold201ResponseItemIdToJSON,
+    AddSubscriptionThreshold201ResponseItemIdToJSONTyped,
+} from './AddSubscriptionThreshold201ResponseItemId';
+
 /**
  * 
  * @export
@@ -21,37 +29,37 @@ import { mapValues } from '../runtime';
 export interface AddSubscriptionThreshold201Response {
     [key: string]: any | any;
     /**
-     * Public identifier (sbt_…)
+     * Identificador público (sbt_…)
      * @type {string}
      * @memberof AddSubscriptionThreshold201Response
      */
     id: string;
     /**
-     * Public identifier (subs_/sub_…)
+     * A assinatura.
      * @type {string}
      * @memberof AddSubscriptionThreshold201Response
      */
     subscriptionId: string;
     /**
-     * Public identifier (sit_/item_…)
-     * @type {string}
+     * 
+     * @type {AddSubscriptionThreshold201ResponseItemId}
      * @memberof AddSubscriptionThreshold201Response
      */
-    itemId: string;
+    itemId: AddSubscriptionThreshold201ResponseItemId;
     /**
-     * 
+     * O que é medido: `amount` (centavos) ou `quantity` (unidades).
      * @type {string}
      * @memberof AddSubscriptionThreshold201Response
      */
     kind: AddSubscriptionThreshold201ResponseKindEnum;
     /**
-     * 
+     * O limiar que dispara uma cobrança.
      * @type {number}
      * @memberof AddSubscriptionThreshold201Response
      */
     value: number;
     /**
-     * 
+     * Se o limiar está ativo.
      * @type {boolean}
      * @memberof AddSubscriptionThreshold201Response
      */
@@ -95,7 +103,7 @@ export function AddSubscriptionThreshold201ResponseFromJSONTyped(json: any, igno
             ...json,
         'id': json['id'],
         'subscriptionId': json['subscriptionId'],
-        'itemId': json['itemId'],
+        'itemId': AddSubscriptionThreshold201ResponseItemIdFromJSON(json['itemId']),
         'kind': json['kind'],
         'value': json['value'],
         'enabled': json['enabled'],
@@ -116,7 +124,7 @@ export function AddSubscriptionThreshold201ResponseToJSONTyped(value?: AddSubscr
             ...value,
         'id': value['id'],
         'subscriptionId': value['subscriptionId'],
-        'itemId': value['itemId'],
+        'itemId': AddSubscriptionThreshold201ResponseItemIdToJSON(value['itemId']),
         'kind': value['kind'],
         'value': value['value'],
         'enabled': value['enabled'],

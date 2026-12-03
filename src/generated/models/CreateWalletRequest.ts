@@ -19,33 +19,32 @@ import { mapValues } from '../runtime';
  * @interface CreateWalletRequest
  */
 export interface CreateWalletRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome da conta bancária, para a sua referência.
      * @type {string}
      * @memberof CreateWalletRequest
      */
     name: string;
     /**
-     * 
+     * Código do banco (ver `GET /v1/utils/types-of-bankaccounts`).
      * @type {string}
      * @memberof CreateWalletRequest
      */
     bankCode: string;
     /**
-     * 
+     * Agência: 4 números, seguidos ou não do dígito verificador (`1234`, `1234-5`, `1234-X`).
      * @type {string}
      * @memberof CreateWalletRequest
      */
     routingNumber: string;
     /**
-     * 
+     * Número da conta com o dígito verificador — um número ou `X` (`12345-6`, `12345-X`); sem hífen, o último caractere é o dígito.
      * @type {string}
      * @memberof CreateWalletRequest
      */
     accountNumber: string;
     /**
-     * 
+     * Tornar este o destino principal dos saques.
      * @type {boolean}
      * @memberof CreateWalletRequest
      */
@@ -73,7 +72,6 @@ export function CreateWalletRequestFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-            ...json,
         'name': json['name'],
         'bankCode': json['bankCode'],
         'routingNumber': json['routingNumber'],
@@ -93,7 +91,6 @@ export function CreateWalletRequestToJSONTyped(value?: CreateWalletRequest | nul
 
     return {
         
-            ...value,
         'name': value['name'],
         'bankCode': value['bankCode'],
         'routingNumber': value['routingNumber'],

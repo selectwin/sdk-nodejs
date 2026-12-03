@@ -21,43 +21,43 @@ import { mapValues } from '../runtime';
 export interface RecordSubscriptionUsage200Response {
     [key: string]: any | any;
     /**
-     * Public identifier (usg_…)
+     * Identificador público (usg_…)
      * @type {string}
      * @memberof RecordSubscriptionUsage200Response
      */
     id: string;
     /**
-     * Public identifier (subs_/sub_…)
+     * A assinatura.
      * @type {string}
      * @memberof RecordSubscriptionUsage200Response
      */
     subscriptionId: string;
     /**
-     * Public identifier (sit_/item_…)
+     * O item em que o uso foi registrado.
      * @type {string}
      * @memberof RecordSubscriptionUsage200Response
      */
     itemId: string;
     /**
-     * 
+     * Nome do medidor do item.
      * @type {string}
      * @memberof RecordSubscriptionUsage200Response
      */
     meterEventName: string;
     /**
-     * 
+     * O uso registrado.
      * @type {number}
      * @memberof RecordSubscriptionUsage200Response
      */
     quantity: number;
     /**
-     * 
+     * `increment` ou `set`.
      * @type {string}
      * @memberof RecordSubscriptionUsage200Response
      */
     action: string;
     /**
-     * 
+     * `true` quando este pedido repetiu um anterior (mesma `idempotencyKey`) e nada foi registrado de novo.
      * @type {boolean}
      * @memberof RecordSubscriptionUsage200Response
      */

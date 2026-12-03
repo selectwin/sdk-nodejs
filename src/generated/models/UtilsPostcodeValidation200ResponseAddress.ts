@@ -13,45 +13,52 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UtilsPostcodeValidation200ResponseAddressAnyOf } from './UtilsPostcodeValidation200ResponseAddressAnyOf';
+import {
+    UtilsPostcodeValidation200ResponseAddressAnyOfFromJSON,
+    UtilsPostcodeValidation200ResponseAddressAnyOfFromJSONTyped,
+    UtilsPostcodeValidation200ResponseAddressAnyOfToJSON,
+    UtilsPostcodeValidation200ResponseAddressAnyOfToJSONTyped,
+} from './UtilsPostcodeValidation200ResponseAddressAnyOf';
+
 /**
- * 
+ * O mesmo endereço, aninhado; `null` quando a consulta não resolveu.
  * @export
  * @interface UtilsPostcodeValidation200ResponseAddress
  */
 export interface UtilsPostcodeValidation200ResponseAddress {
-    [key: string]: any | any;
     /**
-     * 
+     * CEP, só dígitos.
      * @type {string}
      * @memberof UtilsPostcodeValidation200ResponseAddress
      */
     postcode: string;
     /**
-     * 
+     * Logradouro; `null` num CEP que cobre uma cidade inteira.
      * @type {string}
      * @memberof UtilsPostcodeValidation200ResponseAddress
      */
     street: string;
     /**
-     * 
+     * Complemento do logradouro (ex.: o lado da rua).
      * @type {string}
      * @memberof UtilsPostcodeValidation200ResponseAddress
      */
     complement: string;
     /**
-     * 
+     * Bairro.
      * @type {string}
      * @memberof UtilsPostcodeValidation200ResponseAddress
      */
     district: string;
     /**
-     * 
+     * Cidade.
      * @type {string}
      * @memberof UtilsPostcodeValidation200ResponseAddress
      */
     city: string;
     /**
-     * 
+     * Estado (sigla de duas letras).
      * @type {string}
      * @memberof UtilsPostcodeValidation200ResponseAddress
      */
@@ -81,7 +88,6 @@ export function UtilsPostcodeValidation200ResponseAddressFromJSONTyped(json: any
     }
     return {
         
-            ...json,
         'postcode': json['postcode'],
         'street': json['street'],
         'complement': json['complement'],
@@ -102,7 +108,6 @@ export function UtilsPostcodeValidation200ResponseAddressToJSONTyped(value?: Uti
 
     return {
         
-            ...value,
         'postcode': value['postcode'],
         'street': value['street'],
         'complement': value['complement'],

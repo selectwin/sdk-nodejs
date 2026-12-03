@@ -14,20 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Em `schema=package`: quantas unidades formam um bloco, e como um bloco parcial é arredondado.
  * @export
  * @interface CreateProductRequestVariantsInnerPricingTransformQuantity
  */
 export interface CreateProductRequestVariantsInnerPricingTransformQuantity {
-    [key: string]: any | any;
     /**
-     * 
+     * Unidades por bloco.
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricingTransformQuantity
      */
     divideBy: number;
     /**
-     * 
+     * Como um bloco parcial é arredondado.
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricingTransformQuantity
      */
@@ -63,7 +62,6 @@ export function CreateProductRequestVariantsInnerPricingTransformQuantityFromJSO
     }
     return {
         
-            ...json,
         'divideBy': json['divideBy'],
         'round': json['round'] == null ? undefined : json['round'],
     };
@@ -80,7 +78,6 @@ export function CreateProductRequestVariantsInnerPricingTransformQuantityToJSONT
 
     return {
         
-            ...value,
         'divideBy': value['divideBy'],
         'round': value['round'],
     };

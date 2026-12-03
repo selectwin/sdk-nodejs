@@ -14,26 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Credenciais necessárias para abrir a URL do documento, quando ela é protegida.
  * @export
  * @interface SubmitTransactionDisputeRequestDocumentsInnerAuthentication
  */
 export interface SubmitTransactionDisputeRequestDocumentsInnerAuthentication {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome de usuário.
      * @type {string}
      * @memberof SubmitTransactionDisputeRequestDocumentsInnerAuthentication
      */
     username?: string;
     /**
-     * 
+     * Senha.
      * @type {string}
      * @memberof SubmitTransactionDisputeRequestDocumentsInnerAuthentication
      */
     password?: string;
     /**
-     * 
+     * Token de acesso.
      * @type {string}
      * @memberof SubmitTransactionDisputeRequestDocumentsInnerAuthentication
      */
@@ -57,7 +56,6 @@ export function SubmitTransactionDisputeRequestDocumentsInnerAuthenticationFromJ
     }
     return {
         
-            ...json,
         'username': json['username'] == null ? undefined : json['username'],
         'password': json['password'] == null ? undefined : json['password'],
         'token': json['token'] == null ? undefined : json['token'],
@@ -75,7 +73,6 @@ export function SubmitTransactionDisputeRequestDocumentsInnerAuthenticationToJSO
 
     return {
         
-            ...value,
         'username': value['username'],
         'password': value['password'],
         'token': value['token'],

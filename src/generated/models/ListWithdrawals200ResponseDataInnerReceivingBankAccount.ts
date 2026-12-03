@@ -13,57 +13,64 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOf } from './ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOf';
+import {
+    ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOfFromJSON,
+    ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOfFromJSONTyped,
+    ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOfToJSON,
+    ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOfToJSONTyped,
+} from './ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOf';
+
 /**
- * 
+ * Retrato da conta bancária de destino, tirado quando o saque foi pedido.
  * @export
  * @interface ListWithdrawals200ResponseDataInnerReceivingBankAccount
  */
 export interface ListWithdrawals200ResponseDataInnerReceivingBankAccount {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome do titular da conta.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
     holderName: string;
     /**
-     * 
+     * CPF/CNPJ do titular.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
     document: string;
     /**
-     * 
+     * Código do banco.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
     bankCode: string;
     /**
-     * 
+     * Nome do banco.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
     bankName: string;
     /**
-     * 
+     * Agência.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
     routingNumber: string;
     /**
-     * 
+     * Número da conta.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
     accountNumber: string;
     /**
-     * 
+     * Tipo da conta.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
     type: string;
     /**
-     * 
+     * Chave Pix, quando pago a uma.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
@@ -95,7 +102,6 @@ export function ListWithdrawals200ResponseDataInnerReceivingBankAccountFromJSONT
     }
     return {
         
-            ...json,
         'holderName': json['holderName'],
         'document': json['document'],
         'bankCode': json['bankCode'],
@@ -118,7 +124,6 @@ export function ListWithdrawals200ResponseDataInnerReceivingBankAccountToJSONTyp
 
     return {
         
-            ...value,
         'holderName': value['holderName'],
         'document': value['document'],
         'bankCode': value['bankCode'],

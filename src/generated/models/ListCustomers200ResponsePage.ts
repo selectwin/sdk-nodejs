@@ -22,7 +22,7 @@ import {
 } from './ListCustomers200ResponsePageOffset';
 
 /**
- * 
+ * Cursores de paginação da lista.
  * @export
  * @interface ListCustomers200ResponsePage
  */
@@ -35,13 +35,13 @@ export interface ListCustomers200ResponsePage {
      */
     offset: ListCustomers200ResponsePageOffset;
     /**
-     * 
+     * Número da página atual (a primeira é 1).
      * @type {number}
      * @memberof ListCustomers200ResponsePage
      */
     current: number;
     /**
-     * 
+     * Número total de páginas.
      * @type {number}
      * @memberof ListCustomers200ResponsePage
      */

@@ -19,21 +19,20 @@ import { mapValues } from '../runtime';
  * @interface CreateSubscriptionRequestSplitsInner
  */
 export interface CreateSubscriptionRequestSplitsInner {
-    [key: string]: any | any;
     /**
-     * Public identifier (prefix_value)
+     * A conta que recebe a fatia (`bus_…`).
      * @type {string}
      * @memberof CreateSubscriptionRequestSplitsInner
      */
     recipient: string;
     /**
-     * 
+     * `percentage` ou `flat`.
      * @type {string}
      * @memberof CreateSubscriptionRequestSplitsInner
      */
     type: CreateSubscriptionRequestSplitsInnerTypeEnum;
     /**
-     * 
+     * O percentual (0–100) ou o valor fixo, conforme `type`.
      * @type {number}
      * @memberof CreateSubscriptionRequestSplitsInner
      */
@@ -71,7 +70,6 @@ export function CreateSubscriptionRequestSplitsInnerFromJSONTyped(json: any, ign
     }
     return {
         
-            ...json,
         'recipient': json['recipient'],
         'type': json['type'],
         'value': json['value'],
@@ -89,7 +87,6 @@ export function CreateSubscriptionRequestSplitsInnerToJSONTyped(value?: CreateSu
 
     return {
         
-            ...value,
         'recipient': value['recipient'],
         'type': value['type'],
         'value': value['value'],

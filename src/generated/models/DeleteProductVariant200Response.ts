@@ -21,19 +21,19 @@ import { mapValues } from '../runtime';
 export interface DeleteProductVariant200Response {
     [key: string]: any | any;
     /**
-     * Public identifier (var_/prv_…)
+     * Id público do recurso excluído.
      * @type {string}
      * @memberof DeleteProductVariant200Response
      */
     id: string;
     /**
-     * 
+     * Nome do recurso que foi excluído.
      * @type {string}
      * @memberof DeleteProductVariant200Response
      */
     resource: DeleteProductVariant200ResponseResourceEnum;
     /**
-     * 
+     * Sempre `true`: a exclusão foi feita.
      * @type {boolean}
      * @memberof DeleteProductVariant200Response
      */

@@ -21,19 +21,19 @@ import { mapValues } from '../runtime';
 export interface DeleteCheckoutPaymentLink200Response {
     [key: string]: any | any;
     /**
-     * Public identifier (link_…)
+     * Id público do recurso excluído.
      * @type {string}
      * @memberof DeleteCheckoutPaymentLink200Response
      */
     id: string;
     /**
-     * 
+     * Nome do recurso que foi excluído.
      * @type {string}
      * @memberof DeleteCheckoutPaymentLink200Response
      */
     resource: DeleteCheckoutPaymentLink200ResponseResourceEnum;
     /**
-     * 
+     * Sempre `true`: a exclusão foi feita.
      * @type {boolean}
      * @memberof DeleteCheckoutPaymentLink200Response
      */

@@ -14,20 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Documento do comprador (CPF, CNPJ ou passaporte). As duas partes são opcionais: pode vir depois, ou com a cobrança.
  * @export
  * @interface CreateCustomerRequestDocument
  */
 export interface CreateCustomerRequestDocument {
-    [key: string]: any | any;
     /**
-     * 
+     * Tipo do documento: `cpf`, `cnpj` ou `passport`.
      * @type {string}
      * @memberof CreateCustomerRequestDocument
      */
     type?: CreateCustomerRequestDocumentTypeEnum;
     /**
-     * 
+     * Número do documento: dígitos do CPF ou CNPJ, ou o número do passaporte.
      * @type {string}
      * @memberof CreateCustomerRequestDocument
      */
@@ -63,7 +62,6 @@ export function CreateCustomerRequestDocumentFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
-            ...json,
         'type': json['type'] == null ? undefined : json['type'],
         'number': json['number'] == null ? undefined : json['number'],
     };
@@ -80,7 +78,6 @@ export function CreateCustomerRequestDocumentToJSONTyped(value?: CreateCustomerR
 
     return {
         
-            ...value,
         'type': value['type'],
         'number': value['number'],
     };

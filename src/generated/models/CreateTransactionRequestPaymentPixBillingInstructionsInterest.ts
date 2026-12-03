@@ -14,32 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Juros depois do vencimento.
  * @export
  * @interface CreateTransactionRequestPaymentPixBillingInstructionsInterest
  */
 export interface CreateTransactionRequestPaymentPixBillingInstructionsInterest {
-    [key: string]: any | any;
     /**
-     * 
+     * `dailyAmount` (centavos por dia), `dailyPercentage` ou `monthlyPercentage`.
      * @type {string}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsInterest
      */
     mode?: CreateTransactionRequestPaymentPixBillingInstructionsInterestModeEnum;
     /**
-     * 
+     * Juros por dia, em centavos (`mode=dailyAmount`).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsInterest
      */
     amount?: number;
     /**
-     * 
+     * Taxa de juros, como percentual por dia ou por mês, conforme `mode`.
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsInterest
      */
     percentage?: number;
     /**
-     * 
+     * Dias depois do vencimento até os juros começarem (0 = desde o vencimento).
      * @type {number}
      * @memberof CreateTransactionRequestPaymentPixBillingInstructionsInterest
      */
@@ -75,7 +74,6 @@ export function CreateTransactionRequestPaymentPixBillingInstructionsInterestFro
     }
     return {
         
-            ...json,
         'mode': json['mode'] == null ? undefined : json['mode'],
         'amount': json['amount'] == null ? undefined : json['amount'],
         'percentage': json['percentage'] == null ? undefined : json['percentage'],
@@ -94,7 +92,6 @@ export function CreateTransactionRequestPaymentPixBillingInstructionsInterestToJ
 
     return {
         
-            ...value,
         'mode': value['mode'],
         'amount': value['amount'],
         'percentage': value['percentage'],

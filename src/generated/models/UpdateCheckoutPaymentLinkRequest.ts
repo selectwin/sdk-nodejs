@@ -13,13 +13,41 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateCheckoutPaymentLinkRequestItemsInner } from './CreateCheckoutPaymentLinkRequestItemsInner';
+import type { UpdateCheckoutPaymentLinkRequestTemplateId } from './UpdateCheckoutPaymentLinkRequestTemplateId';
 import {
-    CreateCheckoutPaymentLinkRequestItemsInnerFromJSON,
-    CreateCheckoutPaymentLinkRequestItemsInnerFromJSONTyped,
-    CreateCheckoutPaymentLinkRequestItemsInnerToJSON,
-    CreateCheckoutPaymentLinkRequestItemsInnerToJSONTyped,
-} from './CreateCheckoutPaymentLinkRequestItemsInner';
+    UpdateCheckoutPaymentLinkRequestTemplateIdFromJSON,
+    UpdateCheckoutPaymentLinkRequestTemplateIdFromJSONTyped,
+    UpdateCheckoutPaymentLinkRequestTemplateIdToJSON,
+    UpdateCheckoutPaymentLinkRequestTemplateIdToJSONTyped,
+} from './UpdateCheckoutPaymentLinkRequestTemplateId';
+import type { UpdateCheckoutPaymentLinkRequestItemsInner } from './UpdateCheckoutPaymentLinkRequestItemsInner';
+import {
+    UpdateCheckoutPaymentLinkRequestItemsInnerFromJSON,
+    UpdateCheckoutPaymentLinkRequestItemsInnerFromJSONTyped,
+    UpdateCheckoutPaymentLinkRequestItemsInnerToJSON,
+    UpdateCheckoutPaymentLinkRequestItemsInnerToJSONTyped,
+} from './UpdateCheckoutPaymentLinkRequestItemsInner';
+import type { UpdateCheckoutPaymentLinkRequestAvailableAt } from './UpdateCheckoutPaymentLinkRequestAvailableAt';
+import {
+    UpdateCheckoutPaymentLinkRequestAvailableAtFromJSON,
+    UpdateCheckoutPaymentLinkRequestAvailableAtFromJSONTyped,
+    UpdateCheckoutPaymentLinkRequestAvailableAtToJSON,
+    UpdateCheckoutPaymentLinkRequestAvailableAtToJSONTyped,
+} from './UpdateCheckoutPaymentLinkRequestAvailableAt';
+import type { UpdateCheckoutPaymentLinkRequestDomainId } from './UpdateCheckoutPaymentLinkRequestDomainId';
+import {
+    UpdateCheckoutPaymentLinkRequestDomainIdFromJSON,
+    UpdateCheckoutPaymentLinkRequestDomainIdFromJSONTyped,
+    UpdateCheckoutPaymentLinkRequestDomainIdToJSON,
+    UpdateCheckoutPaymentLinkRequestDomainIdToJSONTyped,
+} from './UpdateCheckoutPaymentLinkRequestDomainId';
+import type { UpdateCheckoutPaymentLinkRequestExpiresAt } from './UpdateCheckoutPaymentLinkRequestExpiresAt';
+import {
+    UpdateCheckoutPaymentLinkRequestExpiresAtFromJSON,
+    UpdateCheckoutPaymentLinkRequestExpiresAtFromJSONTyped,
+    UpdateCheckoutPaymentLinkRequestExpiresAtToJSON,
+    UpdateCheckoutPaymentLinkRequestExpiresAtToJSONTyped,
+} from './UpdateCheckoutPaymentLinkRequestExpiresAt';
 
 /**
  * 
@@ -29,55 +57,73 @@ import {
 export interface UpdateCheckoutPaymentLinkRequest {
     [key: string]: any | any;
     /**
-     * 
+     * Nome do link, para a sua referência.
      * @type {string}
      * @memberof UpdateCheckoutPaymentLinkRequest
      */
     name?: string;
     /**
-     * 
-     * @type {Array<CreateCheckoutPaymentLinkRequestItemsInner>}
+     * O carrinho fixo do link (1 a 100 linhas).
+     * @type {Array<UpdateCheckoutPaymentLinkRequestItemsInner>}
      * @memberof UpdateCheckoutPaymentLinkRequest
      */
-    items?: Array<CreateCheckoutPaymentLinkRequestItemsInner>;
+    items?: Array<UpdateCheckoutPaymentLinkRequestItemsInner>;
     /**
-     * 
+     * Códigos de cupom aplicados quando o link abre (validados na cobrança).
      * @type {Array<string>}
      * @memberof UpdateCheckoutPaymentLinkRequest
      */
     discounts?: Array<string>;
     /**
-     * 
+     * Campos extras que o checkout pede ao comprador (JSON livre, até 50).
      * @type {Array<{ [key: string]: any; }>}
      * @memberof UpdateCheckoutPaymentLinkRequest
      */
     customInputs?: Array<{ [key: string]: any; }>;
     /**
      * 
-     * @type {Date}
+     * @type {UpdateCheckoutPaymentLinkRequestExpiresAt}
      * @memberof UpdateCheckoutPaymentLinkRequest
      */
-    expiresAt?: Date;
+    expiresAt?: UpdateCheckoutPaymentLinkRequestExpiresAt;
     /**
      * 
-     * @type {Date}
+     * @type {UpdateCheckoutPaymentLinkRequestAvailableAt}
      * @memberof UpdateCheckoutPaymentLinkRequest
      */
-    availableAt?: Date;
+    availableAt?: UpdateCheckoutPaymentLinkRequestAvailableAt;
     /**
-     * 
+     * Se o comprador pode mudar as quantidades.
      * @type {boolean}
      * @memberof UpdateCheckoutPaymentLinkRequest
      */
     editable?: boolean;
     /**
-     * Public identifier (tmpl_/ckt_…)
+     * 
+     * @type {UpdateCheckoutPaymentLinkRequestTemplateId}
+     * @memberof UpdateCheckoutPaymentLinkRequest
+     */
+    templateId?: UpdateCheckoutPaymentLinkRequestTemplateId;
+    /**
+     * Liga ou desliga o link sem trocar a URL.
+     * @type {boolean}
+     * @memberof UpdateCheckoutPaymentLinkRequest
+     */
+    enabled?: boolean;
+    /**
+     * 
+     * @type {UpdateCheckoutPaymentLinkRequestDomainId}
+     * @memberof UpdateCheckoutPaymentLinkRequest
+     */
+    domainId?: UpdateCheckoutPaymentLinkRequestDomainId;
+    /**
+     * A integração a que uma venda por este link pertence (`app_…`): a sessão de checkout é marcada com ela.
      * @type {string}
      * @memberof UpdateCheckoutPaymentLinkRequest
      */
-    templateId?: string;
+    integrationId?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateCheckoutPaymentLinkRequest
      */
@@ -103,13 +149,16 @@ export function UpdateCheckoutPaymentLinkRequestFromJSONTyped(json: any, ignoreD
         
             ...json,
         'name': json['name'] == null ? undefined : json['name'],
-        'items': json['items'] == null ? undefined : ((json['items'] as Array<any>).map(CreateCheckoutPaymentLinkRequestItemsInnerFromJSON)),
+        'items': json['items'] == null ? undefined : ((json['items'] as Array<any>).map(UpdateCheckoutPaymentLinkRequestItemsInnerFromJSON)),
         'discounts': json['discounts'] == null ? undefined : json['discounts'],
         'customInputs': json['customInputs'] == null ? undefined : json['customInputs'],
-        'expiresAt': json['expiresAt'] == null ? undefined : (new Date(json['expiresAt'])),
-        'availableAt': json['availableAt'] == null ? undefined : (new Date(json['availableAt'])),
+        'expiresAt': json['expiresAt'] == null ? undefined : UpdateCheckoutPaymentLinkRequestExpiresAtFromJSON(json['expiresAt']),
+        'availableAt': json['availableAt'] == null ? undefined : UpdateCheckoutPaymentLinkRequestAvailableAtFromJSON(json['availableAt']),
         'editable': json['editable'] == null ? undefined : json['editable'],
-        'templateId': json['templateId'] == null ? undefined : json['templateId'],
+        'templateId': json['templateId'] == null ? undefined : UpdateCheckoutPaymentLinkRequestTemplateIdFromJSON(json['templateId']),
+        'enabled': json['enabled'] == null ? undefined : json['enabled'],
+        'domainId': json['domainId'] == null ? undefined : UpdateCheckoutPaymentLinkRequestDomainIdFromJSON(json['domainId']),
+        'integrationId': json['integrationId'] == null ? undefined : json['integrationId'],
         'metadata': json['metadata'] == null ? undefined : json['metadata'],
     };
 }
@@ -127,13 +176,16 @@ export function UpdateCheckoutPaymentLinkRequestToJSONTyped(value?: UpdateChecko
         
             ...value,
         'name': value['name'],
-        'items': value['items'] == null ? undefined : ((value['items'] as Array<any>).map(CreateCheckoutPaymentLinkRequestItemsInnerToJSON)),
+        'items': value['items'] == null ? undefined : ((value['items'] as Array<any>).map(UpdateCheckoutPaymentLinkRequestItemsInnerToJSON)),
         'discounts': value['discounts'],
         'customInputs': value['customInputs'],
-        'expiresAt': value['expiresAt'] == null ? undefined : ((value['expiresAt']).toISOString()),
-        'availableAt': value['availableAt'] == null ? undefined : ((value['availableAt']).toISOString()),
+        'expiresAt': UpdateCheckoutPaymentLinkRequestExpiresAtToJSON(value['expiresAt']),
+        'availableAt': UpdateCheckoutPaymentLinkRequestAvailableAtToJSON(value['availableAt']),
         'editable': value['editable'],
-        'templateId': value['templateId'],
+        'templateId': UpdateCheckoutPaymentLinkRequestTemplateIdToJSON(value['templateId']),
+        'enabled': value['enabled'],
+        'domainId': UpdateCheckoutPaymentLinkRequestDomainIdToJSON(value['domainId']),
+        'integrationId': value['integrationId'],
         'metadata': value['metadata'],
     };
 }

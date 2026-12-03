@@ -13,39 +13,46 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UtilsCardBinValidation200ResponseIntelAnyOf } from './UtilsCardBinValidation200ResponseIntelAnyOf';
+import {
+    UtilsCardBinValidation200ResponseIntelAnyOfFromJSON,
+    UtilsCardBinValidation200ResponseIntelAnyOfFromJSONTyped,
+    UtilsCardBinValidation200ResponseIntelAnyOfToJSON,
+    UtilsCardBinValidation200ResponseIntelAnyOfToJSONTyped,
+} from './UtilsCardBinValidation200ResponseIntelAnyOf';
+
 /**
- * 
+ * Dados do registro de emissores; `null` a não ser com `lookup=true` e o registro respondendo.
  * @export
  * @interface UtilsCardBinValidation200ResponseIntel
  */
 export interface UtilsCardBinValidation200ResponseIntel {
-    [key: string]: any | any;
     /**
-     * 
+     * Bandeira do cartão (ex.: `visa`).
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
     scheme: string;
     /**
-     * 
+     * `credit`, `debit` ou `prepaid`.
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
     type: string;
     /**
-     * 
+     * Categoria do cartão (ex.: `classic`, `platinum`).
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
     category: string;
     /**
-     * 
+     * Banco emissor.
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
     bank: string;
     /**
-     * 
+     * País do emissor.
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
@@ -74,7 +81,6 @@ export function UtilsCardBinValidation200ResponseIntelFromJSONTyped(json: any, i
     }
     return {
         
-            ...json,
         'scheme': json['scheme'],
         'type': json['type'],
         'category': json['category'],
@@ -94,7 +100,6 @@ export function UtilsCardBinValidation200ResponseIntelToJSONTyped(value?: UtilsC
 
     return {
         
-            ...value,
         'scheme': value['scheme'],
         'type': value['type'],
         'category': value['category'],

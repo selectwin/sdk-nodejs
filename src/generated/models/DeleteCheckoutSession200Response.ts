@@ -21,19 +21,19 @@ import { mapValues } from '../runtime';
 export interface DeleteCheckoutSession200Response {
     [key: string]: any | any;
     /**
-     * Public identifier (sess_/ckts_/ses_…)
+     * Id público do recurso excluído.
      * @type {string}
      * @memberof DeleteCheckoutSession200Response
      */
     id: string;
     /**
-     * 
+     * Nome do recurso que foi excluído.
      * @type {string}
      * @memberof DeleteCheckoutSession200Response
      */
     resource: DeleteCheckoutSession200ResponseResourceEnum;
     /**
-     * 
+     * Sempre `true`: a exclusão foi feita.
      * @type {boolean}
      * @memberof DeleteCheckoutSession200Response
      */

@@ -27,7 +27,6 @@ import {
  * @interface SubmitCheckoutPaymentRequest
  */
 export interface SubmitCheckoutPaymentRequest {
-    [key: string]: any | any;
     /**
      * 
      * @type {SubmitCheckoutPaymentRequestPayment}
@@ -54,7 +53,6 @@ export function SubmitCheckoutPaymentRequestFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-            ...json,
         'payment': SubmitCheckoutPaymentRequestPaymentFromJSON(json['payment']),
     };
 }
@@ -70,7 +68,6 @@ export function SubmitCheckoutPaymentRequestToJSONTyped(value?: SubmitCheckoutPa
 
     return {
         
-            ...value,
         'payment': SubmitCheckoutPaymentRequestPaymentToJSON(value['payment']),
     };
 }

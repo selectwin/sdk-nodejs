@@ -27,57 +27,68 @@ import {
  * @interface CreateCheckoutPaymentLinkRequest
  */
 export interface CreateCheckoutPaymentLinkRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome do link, para a sua referência.
      * @type {string}
      * @memberof CreateCheckoutPaymentLinkRequest
      */
     name: string;
     /**
-     * 
+     * O carrinho fixo do link (1 a 100 linhas).
      * @type {Array<CreateCheckoutPaymentLinkRequestItemsInner>}
      * @memberof CreateCheckoutPaymentLinkRequest
      */
     items: Array<CreateCheckoutPaymentLinkRequestItemsInner>;
     /**
-     * 
+     * Códigos de cupom aplicados quando o link abre (validados na cobrança).
      * @type {Array<string>}
      * @memberof CreateCheckoutPaymentLinkRequest
      */
     discounts?: Array<string>;
     /**
-     * 
+     * Campos extras que o checkout pede ao comprador (JSON livre, até 50).
      * @type {Array<{ [key: string]: any; }>}
      * @memberof CreateCheckoutPaymentLinkRequest
      */
     customInputs?: Array<{ [key: string]: any; }>;
     /**
-     * 
+     * Quando o link deixa de abrir.
      * @type {Date}
      * @memberof CreateCheckoutPaymentLinkRequest
      */
     expiresAt?: Date;
     /**
-     * 
+     * Quando o link passa a abrir.
      * @type {Date}
      * @memberof CreateCheckoutPaymentLinkRequest
      */
     availableAt?: Date;
     /**
-     * 
+     * Se o comprador pode mudar as quantidades.
      * @type {boolean}
      * @memberof CreateCheckoutPaymentLinkRequest
      */
     editable?: boolean;
     /**
-     * Public identifier (tmpl_/ckt_…)
+     * Um template de checkout seu (aparência); omitido = o checkout padrão.
      * @type {string}
      * @memberof CreateCheckoutPaymentLinkRequest
      */
     templateId?: string;
     /**
-     * 
+     * O host em que a URL é montada: um dos seus domínios de checkout prontos. Omitido = o seu domínio de checkout pronto mais antigo, ou o domínio da plataforma (`pay.selectwin.io`) quando você não tem nenhum.
+     * @type {string}
+     * @memberof CreateCheckoutPaymentLinkRequest
+     */
+    domainId?: string;
+    /**
+     * A integração a que uma venda por este link pertence (`app_…`): a sessão de checkout é marcada com ela.
+     * @type {string}
+     * @memberof CreateCheckoutPaymentLinkRequest
+     */
+    integrationId?: string;
+    /**
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof CreateCheckoutPaymentLinkRequest
      */
@@ -103,7 +114,6 @@ export function CreateCheckoutPaymentLinkRequestFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'name': json['name'],
         'items': ((json['items'] as Array<any>).map(CreateCheckoutPaymentLinkRequestItemsInnerFromJSON)),
         'discounts': json['discounts'] == null ? undefined : json['discounts'],
@@ -112,6 +122,8 @@ export function CreateCheckoutPaymentLinkRequestFromJSONTyped(json: any, ignoreD
         'availableAt': json['availableAt'] == null ? undefined : (new Date(json['availableAt'])),
         'editable': json['editable'] == null ? undefined : json['editable'],
         'templateId': json['templateId'] == null ? undefined : json['templateId'],
+        'domainId': json['domainId'] == null ? undefined : json['domainId'],
+        'integrationId': json['integrationId'] == null ? undefined : json['integrationId'],
         'metadata': json['metadata'] == null ? undefined : json['metadata'],
     };
 }
@@ -127,7 +139,6 @@ export function CreateCheckoutPaymentLinkRequestToJSONTyped(value?: CreateChecko
 
     return {
         
-            ...value,
         'name': value['name'],
         'items': ((value['items'] as Array<any>).map(CreateCheckoutPaymentLinkRequestItemsInnerToJSON)),
         'discounts': value['discounts'],
@@ -136,6 +147,8 @@ export function CreateCheckoutPaymentLinkRequestToJSONTyped(value?: CreateChecko
         'availableAt': value['availableAt'] == null ? undefined : ((value['availableAt']).toISOString()),
         'editable': value['editable'],
         'templateId': value['templateId'],
+        'domainId': value['domainId'],
+        'integrationId': value['integrationId'],
         'metadata': value['metadata'],
     };
 }

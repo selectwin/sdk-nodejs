@@ -19,81 +19,80 @@ import { mapValues } from '../runtime';
  * @interface CreateAddressRequest
  */
 export interface CreateAddressRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Logradouro.
      * @type {string}
      * @memberof CreateAddressRequest
      */
     street?: string;
     /**
-     * 
+     * Número.
      * @type {string}
      * @memberof CreateAddressRequest
      */
     number?: string;
     /**
-     * 
+     * Complemento (apartamento, sala, bloco…).
      * @type {string}
      * @memberof CreateAddressRequest
      */
     complement?: string;
     /**
-     * 
+     * Bairro.
      * @type {string}
      * @memberof CreateAddressRequest
      */
     district?: string;
     /**
-     * 
+     * Cidade.
      * @type {string}
      * @memberof CreateAddressRequest
      */
     city?: string;
     /**
-     * 
+     * Estado (sigla de duas letras, ex.: `SP`).
      * @type {string}
      * @memberof CreateAddressRequest
      */
     state?: string;
     /**
-     * 
+     * Código do país (ISO 3166-1, ex.: `BR`).
      * @type {string}
      * @memberof CreateAddressRequest
      */
     country: string;
     /**
-     * 
+     * CEP, 8 dígitos — o hífen é aceito.
      * @type {string}
      * @memberof CreateAddressRequest
      */
     postcode: string;
     /**
-     * 
+     * Latitude, em graus decimais como texto.
      * @type {string}
      * @memberof CreateAddressRequest
      */
     latitude?: string;
     /**
-     * 
+     * Longitude, em graus decimais como texto.
      * @type {string}
      * @memberof CreateAddressRequest
      */
     longitude?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof CreateAddressRequest
      */
     metadata?: { [key: string]: any; };
     /**
-     * 
+     * Tornar este o endereço principal do cliente.
      * @type {boolean}
      * @memberof CreateAddressRequest
      */
     primary?: boolean;
     /**
-     * Public identifier (cus_…)
+     * O cliente dono do endereço.
      * @type {string}
      * @memberof CreateAddressRequest
      */
@@ -120,7 +119,6 @@ export function CreateAddressRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-            ...json,
         'street': json['street'] == null ? undefined : json['street'],
         'number': json['number'] == null ? undefined : json['number'],
         'complement': json['complement'] == null ? undefined : json['complement'],
@@ -148,7 +146,6 @@ export function CreateAddressRequestToJSONTyped(value?: CreateAddressRequest | n
 
     return {
         
-            ...value,
         'street': value['street'],
         'number': value['number'],
         'complement': value['complement'],

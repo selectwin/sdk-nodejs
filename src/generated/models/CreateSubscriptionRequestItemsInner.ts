@@ -14,38 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Um item, de uma variante recorrente do seu catálogo.
  * @export
  * @interface CreateSubscriptionRequestItemsInner
  */
 export interface CreateSubscriptionRequestItemsInner {
-    [key: string]: any | any;
     /**
-     * Public identifier (var_/prv_…)
+     * Uma variante recorrente do seu catálogo — o preço e a periodicidade vêm dela.
      * @type {string}
      * @memberof CreateSubscriptionRequestItemsInner
      */
     variantId: string;
     /**
-     * 
+     * Quantidade.
      * @type {number}
      * @memberof CreateSubscriptionRequestItemsInner
      */
     quantity?: number;
     /**
-     * 
+     * A sua nota sobre o item (não muda o preço).
      * @type {string}
      * @memberof CreateSubscriptionRequestItemsInner
      */
     description?: string;
     /**
-     * 
+     * O seu próprio identificador do item.
      * @type {string}
      * @memberof CreateSubscriptionRequestItemsInner
      */
     externalReference?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof CreateSubscriptionRequestItemsInner
      */
@@ -70,7 +69,6 @@ export function CreateSubscriptionRequestItemsInnerFromJSONTyped(json: any, igno
     }
     return {
         
-            ...json,
         'variantId': json['variantId'],
         'quantity': json['quantity'] == null ? undefined : json['quantity'],
         'description': json['description'] == null ? undefined : json['description'],
@@ -90,7 +88,6 @@ export function CreateSubscriptionRequestItemsInnerToJSONTyped(value?: CreateSub
 
     return {
         
-            ...value,
         'variantId': value['variantId'],
         'quantity': value['quantity'],
         'description': value['description'],

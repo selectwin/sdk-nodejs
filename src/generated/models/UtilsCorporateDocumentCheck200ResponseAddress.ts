@@ -13,57 +13,64 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UtilsCorporateDocumentCheck200ResponseAddressAnyOf } from './UtilsCorporateDocumentCheck200ResponseAddressAnyOf';
+import {
+    UtilsCorporateDocumentCheck200ResponseAddressAnyOfFromJSON,
+    UtilsCorporateDocumentCheck200ResponseAddressAnyOfFromJSONTyped,
+    UtilsCorporateDocumentCheck200ResponseAddressAnyOfToJSON,
+    UtilsCorporateDocumentCheck200ResponseAddressAnyOfToJSONTyped,
+} from './UtilsCorporateDocumentCheck200ResponseAddressAnyOf';
+
 /**
- * 
+ * Endereço cadastrado; `null` quando não disponível.
  * @export
  * @interface UtilsCorporateDocumentCheck200ResponseAddress
  */
 export interface UtilsCorporateDocumentCheck200ResponseAddress {
-    [key: string]: any | any;
     /**
-     * 
+     * CEP.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
     postcode: string;
     /**
-     * 
+     * Logradouro.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
     street: string;
     /**
-     * 
+     * Número.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
     number: string;
     /**
-     * 
+     * Complemento.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
     complement: string;
     /**
-     * 
+     * Bairro.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
     district: string;
     /**
-     * 
+     * Cidade.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
     city: string;
     /**
-     * 
+     * Estado (sigla de duas letras).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
     state: string;
     /**
-     * 
+     * Código do país.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
@@ -95,7 +102,6 @@ export function UtilsCorporateDocumentCheck200ResponseAddressFromJSONTyped(json:
     }
     return {
         
-            ...json,
         'postcode': json['postcode'],
         'street': json['street'],
         'number': json['number'],
@@ -118,7 +124,6 @@ export function UtilsCorporateDocumentCheck200ResponseAddressToJSONTyped(value?:
 
     return {
         
-            ...value,
         'postcode': value['postcode'],
         'street': value['street'],
         'number': value['number'],

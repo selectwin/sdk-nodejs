@@ -21,31 +21,31 @@ import { mapValues } from '../runtime';
 export interface UtilsCompanyTypes200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * 
+     * Id da categoria.
      * @type {number}
      * @memberof UtilsCompanyTypes200ResponseDataInner
      */
     categoryId: number;
     /**
-     * 
+     * Código de categoria do estabelecimento (MCC).
      * @type {string}
      * @memberof UtilsCompanyTypes200ResponseDataInner
      */
     mcc: string;
     /**
-     * 
+     * Código da categoria.
      * @type {string}
      * @memberof UtilsCompanyTypes200ResponseDataInner
      */
     code: string;
     /**
-     * 
+     * Nome da categoria.
      * @type {string}
      * @memberof UtilsCompanyTypes200ResponseDataInner
      */
     name: string;
     /**
-     * 
+     * Descrição.
      * @type {string}
      * @memberof UtilsCompanyTypes200ResponseDataInner
      */

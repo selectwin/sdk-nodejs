@@ -29,43 +29,43 @@ import {
 export interface GetSubscriptionCycleUsage200Response {
     [key: string]: any | any;
     /**
-     * Public identifier (scy_/cycle_…)
+     * O ciclo.
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200Response
      */
     cycleId: string;
     /**
-     * 
+     * Início da janela de uso.
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200Response
      */
     windowStart: string;
     /**
-     * 
+     * Fim da janela de uso.
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200Response
      */
     windowEnd: string;
     /**
-     * 
+     * O que o ciclo cobrou, em centavos; `null` até ser cobrado.
      * @type {number}
      * @memberof GetSubscriptionCycleUsage200Response
      */
     billedAmount: number;
     /**
-     * 
+     * Moeda (ISO 4217).
      * @type {string}
      * @memberof GetSubscriptionCycleUsage200Response
      */
     currency: string;
     /**
-     * 
+     * Uso e valor por item.
      * @type {Array<GetSubscriptionCycleUsage200ResponseAggregatedByItemInner>}
      * @memberof GetSubscriptionCycleUsage200Response
      */
     aggregatedByItem: Array<GetSubscriptionCycleUsage200ResponseAggregatedByItemInner>;
     /**
-     * 
+     * Soma dos valores de uso do ciclo, em centavos.
      * @type {number}
      * @memberof GetSubscriptionCycleUsage200Response
      */

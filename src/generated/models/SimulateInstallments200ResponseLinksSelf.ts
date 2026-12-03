@@ -14,20 +14,20 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Um link para uma operação relacionada.
  * @export
  * @interface SimulateInstallments200ResponseLinksSelf
  */
 export interface SimulateInstallments200ResponseLinksSelf {
     [key: string]: any | any;
     /**
-     * 
+     * URL absoluta da operação.
      * @type {string}
      * @memberof SimulateInstallments200ResponseLinksSelf
      */
     href: string;
     /**
-     * 
+     * Método HTTP da operação.
      * @type {string}
      * @memberof SimulateInstallments200ResponseLinksSelf
      */

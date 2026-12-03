@@ -29,7 +29,7 @@ import {
 export interface UtilsTypesOfBankAccounts200Response {
     [key: string]: any | any;
     /**
-     * 
+     * Os bancos em que uma conta de recebimento pode ser cadastrada.
      * @type {Array<UtilsTypesOfBankAccounts200ResponseDataInner>}
      * @memberof UtilsTypesOfBankAccounts200Response
      */

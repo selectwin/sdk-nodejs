@@ -19,9 +19,8 @@ import { mapValues } from '../runtime';
  * @interface CaptureTransactionRequest
  */
 export interface CaptureTransactionRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Valor a capturar, em centavos. Omitido = o valor pré-autorizado.
      * @type {number}
      * @memberof CaptureTransactionRequest
      */
@@ -45,7 +44,6 @@ export function CaptureTransactionRequestFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-            ...json,
         'amount': json['amount'] == null ? undefined : json['amount'],
     };
 }
@@ -61,7 +59,6 @@ export function CaptureTransactionRequestToJSONTyped(value?: CaptureTransactionR
 
     return {
         
-            ...value,
         'amount': value['amount'],
     };
 }

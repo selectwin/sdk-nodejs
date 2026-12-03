@@ -21,19 +21,19 @@ import { mapValues } from '../runtime';
 export interface DeleteCoupon200Response {
     [key: string]: any | any;
     /**
-     * Public identifier (dis_/coup_…)
+     * Id público do recurso excluído.
      * @type {string}
      * @memberof DeleteCoupon200Response
      */
     id: string;
     /**
-     * 
+     * Nome do recurso que foi excluído.
      * @type {string}
      * @memberof DeleteCoupon200Response
      */
     resource: DeleteCoupon200ResponseResourceEnum;
     /**
-     * 
+     * Sempre `true`: a exclusão foi feita.
      * @type {boolean}
      * @memberof DeleteCoupon200Response
      */

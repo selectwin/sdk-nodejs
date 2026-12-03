@@ -36,79 +36,79 @@ import {
 export interface ListWallets200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Public identifier (wall_…)
+     * Identificador público (wall_…)
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     id: string;
     /**
-     * 
+     * Nome da conta bancária.
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     name: string;
     /**
-     * 
+     * Nome do titular da conta — sempre o dono da conta (a sua empresa).
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     holderName: string;
     /**
-     * 
+     * Nome do banco.
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     bankName: string;
     /**
-     * 
+     * Código do banco.
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     bankCode: string;
     /**
-     * 
+     * Agência.
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     routingNumber: string;
     /**
-     * 
+     * Número da conta.
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     accountNumber: string;
     /**
-     * 
+     * Tipo da conta (ex.: `checking`).
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     accountType: string;
     /**
-     * 
+     * Chave Pix do destino; `null` quando é conta bancária.
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     pixKey: string;
     /**
-     * 
+     * Se é o destino principal dos saques. Arquivá-la deixa a empresa sem conta principal até outra ser escolhida com `PATCH /v1/wallets/{walletId}/set-primary`.
      * @type {boolean}
      * @memberof ListWallets200ResponseDataInner
      */
     primary: boolean;
     /**
-     * 
+     * Se a conta bancária pode receber saques (`false` depois de arquivada).
      * @type {boolean}
      * @memberof ListWallets200ResponseDataInner
      */
     enabled: boolean;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
     createdAt: string;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
@@ -120,7 +120,7 @@ export interface ListWallets200ResponseDataInner {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof ListWallets200ResponseDataInner
      */

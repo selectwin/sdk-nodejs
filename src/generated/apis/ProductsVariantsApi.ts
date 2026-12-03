@@ -15,15 +15,17 @@
 
 import * as runtime from '../runtime';
 import type {
+  CreateProduct201ResponseVariantsInner,
   CreateProductRequestVariantsInner,
   DeleteProductVariant200Response,
   ListCustomers403Response,
   ListCustomersDaterangeParameter,
   ListProductVariants200Response,
-  ListProducts200ResponseDataInnerVariantsInner,
   UpdateProductVariantPutRequest,
 } from '../models/index';
 import {
+    CreateProduct201ResponseVariantsInnerFromJSON,
+    CreateProduct201ResponseVariantsInnerToJSON,
     CreateProductRequestVariantsInnerFromJSON,
     CreateProductRequestVariantsInnerToJSON,
     DeleteProductVariant200ResponseFromJSON,
@@ -34,8 +36,6 @@ import {
     ListCustomersDaterangeParameterToJSON,
     ListProductVariants200ResponseFromJSON,
     ListProductVariants200ResponseToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerToJSON,
     UpdateProductVariantPutRequestFromJSON,
     UpdateProductVariantPutRequestToJSON,
 } from '../models/index';
@@ -43,24 +43,29 @@ import {
 export interface CreateProductVariantRequest {
     productId: string;
     createProductRequestVariantsInner: CreateProductRequestVariantsInner;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteProductVariantRequest {
     productId: string;
     variantId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteVariantRequest {
     variantId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetProductVariantRequest {
     productId: string;
     variantId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetVariantRequest {
     variantId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListAllVariantsRequest {
@@ -77,6 +82,7 @@ export interface ListAllVariantsRequest {
     currency?: string;
     enabled?: boolean;
     productId?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListProductVariantsRequest {
@@ -93,18 +99,21 @@ export interface ListProductVariantsRequest {
     sku?: string;
     currency?: string;
     enabled?: boolean;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateProductVariantRequest {
     productId: string;
     variantId: string;
     updateProductVariantPutRequest: UpdateProductVariantPutRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateProductVariantPutOperationRequest {
     productId: string;
     variantId: string;
     updateProductVariantPutRequest: UpdateProductVariantPutRequest;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -113,9 +122,9 @@ export interface UpdateProductVariantPutOperationRequest {
 export class ProductsVariantsApi extends runtime.BaseAPI {
 
     /**
-     * Create a product variant
+     * Cria uma variante de produto
      */
-    async createProductVariantRaw(requestParameters: CreateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async createProductVariantRaw(requestParameters: CreateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -135,6 +144,10 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -156,19 +169,19 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             body: CreateProductRequestVariantsInnerToJSON(requestParameters['createProductRequestVariantsInner']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
-     * Create a product variant
+     * Cria uma variante de produto
      */
-    async createProductVariant(requestParameters: CreateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async createProductVariant(requestParameters: CreateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.createProductVariantRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Delete a product variant
+     * Exclui uma variante de produto
      */
     async deleteProductVariantRaw(requestParameters: DeleteProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteProductVariant200Response>> {
         if (requestParameters['productId'] == null) {
@@ -189,6 +202,10 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -212,7 +229,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a product variant
+     * Exclui uma variante de produto
      */
     async deleteProductVariant(requestParameters: DeleteProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteProductVariant200Response> {
         const response = await this.deleteProductVariantRaw(requestParameters, initOverrides);
@@ -220,7 +237,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a product variant
+     * Exclui uma variante de produto
      */
     async deleteVariantRaw(requestParameters: DeleteVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteProductVariant200Response>> {
         if (requestParameters['variantId'] == null) {
@@ -233,6 +250,10 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -257,7 +278,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a product variant
+     * Exclui uma variante de produto
      */
     async deleteVariant(requestParameters: DeleteVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteProductVariant200Response> {
         const response = await this.deleteVariantRaw(requestParameters, initOverrides);
@@ -265,9 +286,9 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a product variant
+     * Consulta uma variante de produto
      */
-    async getProductVariantRaw(requestParameters: GetProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async getProductVariantRaw(requestParameters: GetProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -286,6 +307,10 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -305,21 +330,21 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
-     * Retrieve a product variant
+     * Consulta uma variante de produto
      */
-    async getProductVariant(requestParameters: GetProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async getProductVariant(requestParameters: GetProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.getProductVariantRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Retrieve a product variant
+     * Consulta uma variante de produto
      */
-    async getVariantRaw(requestParameters: GetVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async getVariantRaw(requestParameters: GetVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['variantId'] == null) {
             throw new runtime.RequiredError(
                 'variantId',
@@ -330,6 +355,10 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -350,21 +379,21 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
-     * Retrieve a product variant
+     * Consulta uma variante de produto
      */
-    async getVariant(requestParameters: GetVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async getVariant(requestParameters: GetVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.getVariantRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * List all product variants
+     * Lista todas as variantes de produto
      */
-    async listAllVariantsRaw(requestParameters: ListAllVariantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ListProducts200ResponseDataInnerVariantsInner>>> {
+    async listAllVariantsRaw(requestParameters: ListAllVariantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<CreateProduct201ResponseVariantsInner>>> {
         const queryParameters: any = {};
 
         if (requestParameters['limit'] != null) {
@@ -421,6 +450,10 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -440,19 +473,19 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ListProducts200ResponseDataInnerVariantsInnerFromJSON));
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(CreateProduct201ResponseVariantsInnerFromJSON));
     }
 
     /**
-     * List all product variants
+     * Lista todas as variantes de produto
      */
-    async listAllVariants(requestParameters: ListAllVariantsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ListProducts200ResponseDataInnerVariantsInner>> {
+    async listAllVariants(requestParameters: ListAllVariantsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CreateProduct201ResponseVariantsInner>> {
         const response = await this.listAllVariantsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * List product variants
+     * Lista as variantes de um produto
      */
     async listProductVariantsRaw(requestParameters: ListProductVariantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProductVariants200Response>> {
         if (requestParameters['productId'] == null) {
@@ -514,6 +547,10 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -537,7 +574,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List product variants
+     * Lista as variantes de um produto
      */
     async listProductVariants(requestParameters: ListProductVariantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProductVariants200Response> {
         const response = await this.listProductVariantsRaw(requestParameters, initOverrides);
@@ -545,9 +582,9 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a product variant
+     * Atualiza uma variante de produto
      */
-    async updateProductVariantRaw(requestParameters: UpdateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async updateProductVariantRaw(requestParameters: UpdateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -575,6 +612,10 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -595,21 +636,21 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             body: UpdateProductVariantPutRequestToJSON(requestParameters['updateProductVariantPutRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
-     * Update a product variant
+     * Atualiza uma variante de produto
      */
-    async updateProductVariant(requestParameters: UpdateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async updateProductVariant(requestParameters: UpdateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.updateProductVariantRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Update a product variant
+     * Atualiza uma variante de produto
      */
-    async updateProductVariantPutRaw(requestParameters: UpdateProductVariantPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async updateProductVariantPutRaw(requestParameters: UpdateProductVariantPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -637,6 +678,10 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
 
         headerParameters['Content-Type'] = 'application/json';
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -657,13 +702,13 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             body: UpdateProductVariantPutRequestToJSON(requestParameters['updateProductVariantPutRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
-     * Update a product variant
+     * Atualiza uma variante de produto
      */
-    async updateProductVariantPut(requestParameters: UpdateProductVariantPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async updateProductVariantPut(requestParameters: UpdateProductVariantPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.updateProductVariantPutRaw(requestParameters, initOverrides);
         return await response.value();
     }

@@ -27,6 +27,13 @@ import {
     ListCustomers200ResponseDataInnerMerchantToJSON,
     ListCustomers200ResponseDataInnerMerchantToJSONTyped,
 } from './ListCustomers200ResponseDataInnerMerchant';
+import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
+import {
+    ListCustomers200ResponseDataInnerMetadataFromJSON,
+    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
+    ListCustomers200ResponseDataInnerMetadataToJSON,
+    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
+} from './ListCustomers200ResponseDataInnerMetadata';
 
 /**
  * 
@@ -36,127 +43,127 @@ import {
 export interface GetCustomer200ResponseAddressesInner {
     [key: string]: any | any;
     /**
-     * Public identifier (addr_/cad_/cadm_/add_…)
+     * Identificador público (addr_/cad_/cadm_/add_…)
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     id: string;
     /**
-     * 
+     * Quem é dono do endereço: um `customer`, a própria `company`, um `user` ou um `vendor`.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     ownerType: GetCustomer200ResponseAddressesInnerOwnerTypeEnum;
     /**
-     * 
+     * Id público do dono.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     ownerId: string;
     /**
-     * 
+     * Logradouro.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     street: string;
     /**
-     * 
+     * Número.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     number: string;
     /**
-     * 
+     * Complemento (apartamento, sala, bloco…).
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     complement: string;
     /**
-     * 
+     * Bairro.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     district: string;
     /**
-     * 
+     * Cidade.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     city: string;
     /**
-     * 
+     * Estado (sigla de duas letras).
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     state: string;
     /**
-     * 
+     * Código do país (ISO 3166-1).
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     country: string;
     /**
-     * 
+     * CEP, só dígitos.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     postcode: string;
     /**
-     * 
+     * Latitude, em graus decimais como texto; `null` quando desconhecida.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     latitude: string;
     /**
-     * 
+     * Longitude, em graus decimais como texto; `null` quando desconhecida.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     longitude: string;
     /**
-     * 
+     * Se é o endereço principal do dono.
      * @type {boolean}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     primary: boolean;
     /**
-     * 
+     * O endereço inteiro numa linha.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     line: string;
     /**
-     * 
+     * Primeira linha: logradouro e número.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     line1: string;
     /**
-     * 
+     * Segunda linha: bairro.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     line2: string;
     /**
-     * 
+     * Terceira linha: cidade, estado e CEP.
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     line3: string;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {ListCustomers200ResponseDataInnerMetadata}
      * @memberof GetCustomer200ResponseAddressesInner
      */
-    metadata: { [key: string]: any; };
+    metadata: ListCustomers200ResponseDataInnerMetadata;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
     updatedAt: string;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof GetCustomer200ResponseAddressesInner
      */
@@ -168,7 +175,7 @@ export interface GetCustomer200ResponseAddressesInner {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof GetCustomer200ResponseAddressesInner
      */
@@ -245,7 +252,7 @@ export function GetCustomer200ResponseAddressesInnerFromJSONTyped(json: any, ign
         'line1': json['line1'],
         'line2': json['line2'],
         'line3': json['line3'],
-        'metadata': json['metadata'],
+        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
@@ -283,7 +290,7 @@ export function GetCustomer200ResponseAddressesInnerToJSONTyped(value?: GetCusto
         'line1': value['line1'],
         'line2': value['line2'],
         'line3': value['line3'],
-        'metadata': value['metadata'],
+        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),

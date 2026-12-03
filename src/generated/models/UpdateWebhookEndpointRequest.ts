@@ -19,51 +19,50 @@ import { mapValues } from '../runtime';
  * @interface UpdateWebhookEndpointRequest
  */
 export interface UpdateWebhookEndpointRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome do endpoint, para a sua referência.
      * @type {string}
      * @memberof UpdateWebhookEndpointRequest
      */
     name?: string;
     /**
-     * 
+     * A URL `https://` que recebe os eventos.
      * @type {string}
      * @memberof UpdateWebhookEndpointRequest
      */
     endpoint?: string;
     /**
-     * 
+     * Os tipos de evento a entregar (ver `GET /v1/utils/types-of-webhooks`). Obrigatório sem `forceActive`.
      * @type {Array<string>}
      * @memberof UpdateWebhookEndpointRequest
      */
     events?: Array<UpdateWebhookEndpointRequestEventsEnum>;
     /**
-     * 
+     * Entregar TODOS os tipos de evento, os de agora e os futuros, no lugar da lista `events`.
      * @type {boolean}
      * @memberof UpdateWebhookEndpointRequest
      */
     forceActive?: boolean;
     /**
-     * 
+     * Se o endpoint recebe entregas.
      * @type {boolean}
      * @memberof UpdateWebhookEndpointRequest
      */
     enabled?: boolean;
     /**
-     * 
+     * Valor enviado no cabeçalho `Authorization` de cada entrega.
      * @type {string}
      * @memberof UpdateWebhookEndpointRequest
      */
     headerAuthorization?: string;
     /**
-     * 
+     * Esquema do cabeçalho `Authorization` (ex.: `Bearer`).
      * @type {string}
      * @memberof UpdateWebhookEndpointRequest
      */
     headerAuthorizationType?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateWebhookEndpointRequest
      */
@@ -87,6 +86,7 @@ export const UpdateWebhookEndpointRequestEventsEnum = {
     TransactionUnauthorized: 'transaction.unauthorized',
     TransactionAwaiting: 'transaction.awaiting',
     TransactionDispute: 'transaction.dispute',
+    TransactionRefundFailed: 'transaction.refund-failed',
     CustomerCreated: 'customer.created',
     CustomerUpdated: 'customer.updated',
     CustomerDeleted: 'customer.deleted',
@@ -128,6 +128,7 @@ export const UpdateWebhookEndpointRequestEventsEnum = {
     SellerBlocked: 'seller.blocked',
     SellerDisabled: 'seller.disabled',
     SellerReinstated: 'seller.reinstated',
+    SellerKycRequired: 'seller.kycRequired',
     WithdrawalCreated: 'withdrawal.created',
     WithdrawalPending: 'withdrawal.pending',
     WithdrawalConfirmed: 'withdrawal.confirmed',
@@ -146,6 +147,23 @@ export const UpdateWebhookEndpointRequestEventsEnum = {
     CheckoutSessionReactivated: 'checkout.session.reactivated',
     CheckoutSessionExpired: 'checkout.session.expired',
     CheckoutSessionCompleted: 'checkout.session.completed',
+    ProductCreated: 'product.created',
+    ProductUpdated: 'product.updated',
+    ProductDeleted: 'product.deleted',
+    VariantCreated: 'variant.created',
+    VariantUpdated: 'variant.updated',
+    VariantDeleted: 'variant.deleted',
+    CouponCreated: 'coupon.created',
+    CouponUpdated: 'coupon.updated',
+    CouponDisabled: 'coupon.disabled',
+    AnticipationRequested: 'anticipation.requested',
+    AnticipationExecuted: 'anticipation.executed',
+    AnticipationRejected: 'anticipation.rejected',
+    AnticipationCanceled: 'anticipation.canceled',
+    FiscalDocumentAuthorized: 'fiscal-document.authorized',
+    DisputeOpened: 'dispute.opened',
+    DisputeWon: 'dispute.won',
+    DisputeLost: 'dispute.lost',
     WebhookPing: 'webhook.ping'
 } as const;
 export type UpdateWebhookEndpointRequestEventsEnum = typeof UpdateWebhookEndpointRequestEventsEnum[keyof typeof UpdateWebhookEndpointRequestEventsEnum];
@@ -168,7 +186,6 @@ export function UpdateWebhookEndpointRequestFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-            ...json,
         'name': json['name'] == null ? undefined : json['name'],
         'endpoint': json['endpoint'] == null ? undefined : json['endpoint'],
         'events': json['events'] == null ? undefined : json['events'],
@@ -191,7 +208,6 @@ export function UpdateWebhookEndpointRequestToJSONTyped(value?: UpdateWebhookEnd
 
     return {
         
-            ...value,
         'name': value['name'],
         'endpoint': value['endpoint'],
         'events': value['events'],

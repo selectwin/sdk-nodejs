@@ -19,15 +19,14 @@ import { mapValues } from '../runtime';
  * @interface RefundTransactionRequest
  */
 export interface RefundTransactionRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Valor a estornar, em centavos. Omitido = a cobrança inteira.
      * @type {number}
      * @memberof RefundTransactionRequest
      */
     amount?: number;
     /**
-     * 
+     * Por quê (texto livre, guardado no estorno).
      * @type {string}
      * @memberof RefundTransactionRequest
      */
@@ -51,7 +50,6 @@ export function RefundTransactionRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-            ...json,
         'amount': json['amount'] == null ? undefined : json['amount'],
         'reason': json['reason'] == null ? undefined : json['reason'],
     };
@@ -68,7 +66,6 @@ export function RefundTransactionRequestToJSONTyped(value?: RefundTransactionReq
 
     return {
         
-            ...value,
         'amount': value['amount'],
         'reason': value['reason'],
     };

@@ -14,62 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Endereço do pagador: um endereço salvo (`id`) ou os campos inline (`postcode`, `street` e `number` pelo menos). Obrigatório no boleto; guardado como retrato nos outros meios.
  * @export
  * @interface CreateTransactionRequestBillingAddress
  */
 export interface CreateTransactionRequestBillingAddress {
-    [key: string]: any | any;
     /**
-     * Public identifier (prefix_value)
+     * Um endereço salvo do comprador.
      * @type {string}
      * @memberof CreateTransactionRequestBillingAddress
      */
     id?: string;
     /**
-     * 
+     * CEP, 8 dígitos — o hífen é aceito.
      * @type {string}
      * @memberof CreateTransactionRequestBillingAddress
      */
     postcode?: string;
     /**
-     * 
+     * Logradouro.
      * @type {string}
      * @memberof CreateTransactionRequestBillingAddress
      */
     street?: string;
     /**
-     * 
+     * Número.
      * @type {string}
      * @memberof CreateTransactionRequestBillingAddress
      */
     number?: string;
     /**
-     * 
+     * Complemento (apartamento, sala, bloco…).
      * @type {string}
      * @memberof CreateTransactionRequestBillingAddress
      */
     complement?: string;
     /**
-     * 
+     * Bairro.
      * @type {string}
      * @memberof CreateTransactionRequestBillingAddress
      */
     district?: string;
     /**
-     * 
+     * Cidade.
      * @type {string}
      * @memberof CreateTransactionRequestBillingAddress
      */
     city?: string;
     /**
-     * 
+     * Estado (sigla de duas letras, ex.: `SP`).
      * @type {string}
      * @memberof CreateTransactionRequestBillingAddress
      */
     state?: string;
     /**
-     * 
+     * Código do país (ISO 3166-1, ex.: `BR`).
      * @type {string}
      * @memberof CreateTransactionRequestBillingAddress
      */
@@ -93,7 +92,6 @@ export function CreateTransactionRequestBillingAddressFromJSONTyped(json: any, i
     }
     return {
         
-            ...json,
         'id': json['id'] == null ? undefined : json['id'],
         'postcode': json['postcode'] == null ? undefined : json['postcode'],
         'street': json['street'] == null ? undefined : json['street'],
@@ -117,7 +115,6 @@ export function CreateTransactionRequestBillingAddressToJSONTyped(value?: Create
 
     return {
         
-            ...value,
         'id': value['id'],
         'postcode': value['postcode'],
         'street': value['street'],

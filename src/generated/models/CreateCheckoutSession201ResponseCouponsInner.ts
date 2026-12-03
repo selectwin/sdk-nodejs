@@ -21,19 +21,19 @@ import { mapValues } from '../runtime';
 export interface CreateCheckoutSession201ResponseCouponsInner {
     [key: string]: any | any;
     /**
-     * 
+     * Código do cupom.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseCouponsInner
      */
     code: string;
     /**
-     * 
+     * `flat` ou `percentage`.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseCouponsInner
      */
     type: string;
     /**
-     * 
+     * O valor do desconto.
      * @type {number}
      * @memberof CreateCheckoutSession201ResponseCouponsInner
      */

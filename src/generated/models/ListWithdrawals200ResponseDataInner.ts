@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListWithdrawals200ResponseDataInnerWalletId } from './ListWithdrawals200ResponseDataInnerWalletId';
+import {
+    ListWithdrawals200ResponseDataInnerWalletIdFromJSON,
+    ListWithdrawals200ResponseDataInnerWalletIdFromJSONTyped,
+    ListWithdrawals200ResponseDataInnerWalletIdToJSON,
+    ListWithdrawals200ResponseDataInnerWalletIdToJSONTyped,
+} from './ListWithdrawals200ResponseDataInnerWalletId';
 import type { ListWithdrawals200ResponseDataInnerReceivingBankAccount } from './ListWithdrawals200ResponseDataInnerReceivingBankAccount';
 import {
     ListWithdrawals200ResponseDataInnerReceivingBankAccountFromJSON,
@@ -43,73 +50,73 @@ import {
 export interface ListWithdrawals200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * Public identifier (cash_…)
+     * Identificador público (cash_…)
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     id: string;
     /**
-     * Public identifier (wall_…)
-     * @type {string}
+     * 
+     * @type {ListWithdrawals200ResponseDataInnerWalletId}
      * @memberof ListWithdrawals200ResponseDataInner
      */
-    walletId: string;
+    walletId: ListWithdrawals200ResponseDataInnerWalletId;
     /**
-     * 
+     * Valor sacado, em centavos.
      * @type {number}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     amount: number;
     /**
-     * 
+     * Taxa do saque, em centavos.
      * @type {number}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     fee: number;
     /**
-     * 
+     * Status: `pending`, `processing`, `paid`, `canceled`, `failed`…
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     status: string;
     /**
-     * 
+     * Como é pago (ex.: `pix`, `ted`).
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     method: string;
     /**
-     * 
+     * Moeda (ISO 4217).
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     currency: string;
     /**
-     * 
+     * Identificador da transferência no banco; `null` até ser pago.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     transferCode: string;
     /**
-     * 
+     * Quando foi pago; `null` até lá.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     paidAt: string;
     /**
-     * 
+     * Quando foi aprovado para pagamento; `null` até lá.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     approvedAt: string;
     /**
-     * 
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     createdAt: string;
     /**
-     * 
+     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInner
      */
@@ -121,13 +128,19 @@ export interface ListWithdrawals200ResponseDataInner {
      */
     receivingBankAccount?: ListWithdrawals200ResponseDataInnerReceivingBankAccount;
     /**
+     * Quando o saque está agendado para sair, no caso de um TED pedido fora da janela bancária (fim de semana, feriado bancário ou depois do corte do dia) — o TED anda pela compensação dos bancos, que não funciona nessas horas. `null` quando não está esperando a janela.
+     * @type {string}
+     * @memberof ListWithdrawals200ResponseDataInner
+     */
+    scheduledFor?: string;
+    /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
      * @memberof ListWithdrawals200ResponseDataInner
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof ListWithdrawals200ResponseDataInner
      */
@@ -165,7 +178,7 @@ export function ListWithdrawals200ResponseDataInnerFromJSONTyped(json: any, igno
         
             ...json,
         'id': json['id'],
-        'walletId': json['walletId'],
+        'walletId': ListWithdrawals200ResponseDataInnerWalletIdFromJSON(json['walletId']),
         'amount': json['amount'],
         'fee': json['fee'],
         'status': json['status'],
@@ -177,6 +190,7 @@ export function ListWithdrawals200ResponseDataInnerFromJSONTyped(json: any, igno
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
         'receivingBankAccount': json['receivingBankAccount'] == null ? undefined : ListWithdrawals200ResponseDataInnerReceivingBankAccountFromJSON(json['receivingBankAccount']),
+        'scheduledFor': json['scheduledFor'] == null ? undefined : json['scheduledFor'],
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
         'links': json['_links'] == null ? undefined : (mapValues(json['_links'], ListCustomers200ResponseDataInnerLinksValueFromJSON)),
     };
@@ -195,7 +209,7 @@ export function ListWithdrawals200ResponseDataInnerToJSONTyped(value?: ListWithd
         
             ...value,
         'id': value['id'],
-        'walletId': value['walletId'],
+        'walletId': ListWithdrawals200ResponseDataInnerWalletIdToJSON(value['walletId']),
         'amount': value['amount'],
         'fee': value['fee'],
         'status': value['status'],
@@ -207,6 +221,7 @@ export function ListWithdrawals200ResponseDataInnerToJSONTyped(value?: ListWithd
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
         'receivingBankAccount': ListWithdrawals200ResponseDataInnerReceivingBankAccountToJSON(value['receivingBankAccount']),
+        'scheduledFor': value['scheduledFor'],
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),
         '_links': value['links'] == null ? undefined : (mapValues(value['links'], ListCustomers200ResponseDataInnerLinksValueToJSON)),
     };

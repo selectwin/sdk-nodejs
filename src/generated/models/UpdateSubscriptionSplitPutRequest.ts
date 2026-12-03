@@ -19,15 +19,14 @@ import { mapValues } from '../runtime';
  * @interface UpdateSubscriptionSplitPutRequest
  */
 export interface UpdateSubscriptionSplitPutRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * `percentage` ou `flat`.
      * @type {string}
      * @memberof UpdateSubscriptionSplitPutRequest
      */
     type: UpdateSubscriptionSplitPutRequestTypeEnum;
     /**
-     * 
+     * O percentual (0–100) ou o valor fixo, conforme `type`.
      * @type {number}
      * @memberof UpdateSubscriptionSplitPutRequest
      */
@@ -64,7 +63,6 @@ export function UpdateSubscriptionSplitPutRequestFromJSONTyped(json: any, ignore
     }
     return {
         
-            ...json,
         'type': json['type'],
         'value': json['value'],
     };
@@ -81,7 +79,6 @@ export function UpdateSubscriptionSplitPutRequestToJSONTyped(value?: UpdateSubsc
 
     return {
         
-            ...value,
         'type': value['type'],
         'value': value['value'],
     };

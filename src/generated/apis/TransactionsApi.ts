@@ -15,51 +15,112 @@
 
 import * as runtime from '../runtime';
 import type {
+  AddDisputeEvidenceRequest,
+  CancelTransactionRequest,
   CaptureTransactionRequest,
   CreateTransaction201Response,
   CreateTransactionRequest,
+  GetDispute200Response,
   GetTransaction200Response,
   ListCustomers403Response,
   ListCustomersDaterangeParameter,
+  ListDisputes200Response,
+  ListTransactionRefunds200Response,
   ListTransactions200Response,
   RefundTransaction202Response,
   RefundTransactionRequest,
+  SearchTransactions200Response,
+  SearchTransactionsRequest,
   SubmitTransactionDisputeRequest,
 } from '../models/index';
 import {
+    AddDisputeEvidenceRequestFromJSON,
+    AddDisputeEvidenceRequestToJSON,
+    CancelTransactionRequestFromJSON,
+    CancelTransactionRequestToJSON,
     CaptureTransactionRequestFromJSON,
     CaptureTransactionRequestToJSON,
     CreateTransaction201ResponseFromJSON,
     CreateTransaction201ResponseToJSON,
     CreateTransactionRequestFromJSON,
     CreateTransactionRequestToJSON,
+    GetDispute200ResponseFromJSON,
+    GetDispute200ResponseToJSON,
     GetTransaction200ResponseFromJSON,
     GetTransaction200ResponseToJSON,
     ListCustomers403ResponseFromJSON,
     ListCustomers403ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
+    ListDisputes200ResponseFromJSON,
+    ListDisputes200ResponseToJSON,
+    ListTransactionRefunds200ResponseFromJSON,
+    ListTransactionRefunds200ResponseToJSON,
     ListTransactions200ResponseFromJSON,
     ListTransactions200ResponseToJSON,
     RefundTransaction202ResponseFromJSON,
     RefundTransaction202ResponseToJSON,
     RefundTransactionRequestFromJSON,
     RefundTransactionRequestToJSON,
+    SearchTransactions200ResponseFromJSON,
+    SearchTransactions200ResponseToJSON,
+    SearchTransactionsRequestFromJSON,
+    SearchTransactionsRequestToJSON,
     SubmitTransactionDisputeRequestFromJSON,
     SubmitTransactionDisputeRequestToJSON,
 } from '../models/index';
 
+export interface AddDisputeEvidenceOperationRequest {
+    disputeId: string;
+    addDisputeEvidenceRequest: AddDisputeEvidenceRequest;
+    xSelectwinAccount?: string;
+}
+
+export interface CancelTransactionOperationRequest {
+    transactionId: string;
+    cancelTransactionRequest: CancelTransactionRequest;
+    xSelectwinAccount?: string;
+}
+
 export interface CaptureTransactionOperationRequest {
     transactionId: string;
     captureTransactionRequest: CaptureTransactionRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface CreateTransactionOperationRequest {
     createTransactionRequest: CreateTransactionRequest;
+    xSelectwinAccount?: string;
+}
+
+export interface GetDisputeRequest {
+    disputeId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetTransactionRequest {
     transactionId: string;
+    xSelectwinAccount?: string;
+}
+
+export interface ListDisputesRequest {
+    limit?: number;
+    offset?: number;
+    sort?: string;
+    status?: ListDisputesStatusEnum;
+    outcome?: ListDisputesOutcomeEnum;
+    transactionId?: string;
+    customerId?: string;
+    openedrangegte?: Date;
+    openedrangelte?: Date;
+    updatedrangegte?: Date;
+    updatedrangelte?: Date;
+    xSelectwinAccount?: string;
+}
+
+export interface ListTransactionRefundsRequest {
+    transactionId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListTransactionsRequest {
@@ -79,18 +140,28 @@ export interface ListTransactionsRequest {
     customid?: string;
     referenceid?: string;
     customeremail?: string;
+    customerdocument?: string;
+    customerphone?: string;
     source?: string;
-    ipaddress?:  | null;
+    ipaddress?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface RefundTransactionOperationRequest {
     transactionId: string;
     refundTransactionRequest: RefundTransactionRequest;
+    xSelectwinAccount?: string;
+}
+
+export interface SearchTransactionsOperationRequest {
+    searchTransactionsRequest: SearchTransactionsRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface SubmitTransactionDisputeOperationRequest {
     transactionId: string;
     submitTransactionDisputeRequest: SubmitTransactionDisputeRequest;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -99,7 +170,125 @@ export interface SubmitTransactionDisputeOperationRequest {
 export class TransactionsApi extends runtime.BaseAPI {
 
     /**
-     * Capture a pre-authorized transaction
+     * Acrescenta documentos à prova de uma disputa
+     */
+    async addDisputeEvidenceRaw(requestParameters: AddDisputeEvidenceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDispute200Response>> {
+        if (requestParameters['disputeId'] == null) {
+            throw new runtime.RequiredError(
+                'disputeId',
+                'Required parameter "disputeId" was null or undefined when calling addDisputeEvidence().'
+            );
+        }
+
+        if (requestParameters['addDisputeEvidenceRequest'] == null) {
+            throw new runtime.RequiredError(
+                'addDisputeEvidenceRequest',
+                'Required parameter "addDisputeEvidenceRequest" was null or undefined when calling addDisputeEvidence().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/disputes/{disputeId}/evidence`.replace(`{${"disputeId"}}`, encodeURIComponent(String(requestParameters['disputeId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: AddDisputeEvidenceRequestToJSON(requestParameters['addDisputeEvidenceRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetDispute200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Acrescenta documentos à prova de uma disputa
+     */
+    async addDisputeEvidence(requestParameters: AddDisputeEvidenceOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDispute200Response> {
+        const response = await this.addDisputeEvidenceRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Cancela um Pix ou boleto em aberto
+     */
+    async cancelTransactionRaw(requestParameters: CancelTransactionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RefundTransaction202Response>> {
+        if (requestParameters['transactionId'] == null) {
+            throw new runtime.RequiredError(
+                'transactionId',
+                'Required parameter "transactionId" was null or undefined when calling cancelTransaction().'
+            );
+        }
+
+        if (requestParameters['cancelTransactionRequest'] == null) {
+            throw new runtime.RequiredError(
+                'cancelTransactionRequest',
+                'Required parameter "cancelTransactionRequest" was null or undefined when calling cancelTransaction().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/transactions/{transactionId}/cancel`.replace(`{${"transactionId"}}`, encodeURIComponent(String(requestParameters['transactionId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CancelTransactionRequestToJSON(requestParameters['cancelTransactionRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RefundTransaction202ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Cancela um Pix ou boleto em aberto
+     */
+    async cancelTransaction(requestParameters: CancelTransactionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RefundTransaction202Response> {
+        const response = await this.cancelTransactionRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Captura uma transação pré-autorizada
      */
     async captureTransactionRaw(requestParameters: CaptureTransactionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RefundTransaction202Response>> {
         if (requestParameters['transactionId'] == null) {
@@ -121,6 +310,10 @@ export class TransactionsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -146,7 +339,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Capture a pre-authorized transaction
+     * Captura uma transação pré-autorizada
      */
     async captureTransaction(requestParameters: CaptureTransactionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RefundTransaction202Response> {
         const response = await this.captureTransactionRaw(requestParameters, initOverrides);
@@ -154,8 +347,8 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a transaction (charge)  **Conditional rules (enforced by the API; not in the JSON Schema):** - `payment.method=credit` requires `payment.card.id`. - `payment.method=billet` requires `billing.address.id`. - If `items[]` is sent, `sum(unitPrice*quantity)` must equal `amount`. - A percentage `discount.value` cannot exceed 100; `discount` and `coupon` are mutually exclusive. See the per-method examples (credit / pix / billet / creditWithCart).
-     * Create a transaction (charge)
+     * Cria uma transação (cobrança) no cartão de crédito, no Pix ou no boleto (e no NuPay, nas contas habilitadas).  **A criação é assíncrona.** A resposta `201` vem `pending` (ou `fraud-review`) e o desfecho chega por webhook (`transaction.approved`, `transaction.failed`…). O copia e cola e o link do QR do Pix (`payment.pixQrCodeEmv`, `payment.pixQrCodeUrl`) e a linha digitável e o link do boleto (`payment.billetBarcode`, `payment.billetUrl`) não vêm na `201`: chegam no webhook `transaction.pending` e ficam na leitura da transação.  **Regras condicionais (a API confere; não estão no JSON Schema):** - `customer` leva o `id` de um cliente salvo **ou** os dados inline (`firstName`, `lastName` e `email`). - `payment.method=credit` exige `payment.card.id` (cartão salvo), `payment.card.token` (cartão tokenizado no navegador) ou o cartão completo (`holderName`, `expirationMonth`, `expirationYear`, `numbering`, `securityCode`). - `payment.method=billet` exige `billing.address.id` (endereço salvo) ou o endereço inline (`postcode`, `street`, `number`). - `payment.method=nupay` exige `payment.nupay.returnUrl` e `payment.nupay.cancelUrl`, à vista e sem cartão; na conta não habilitada, `422 paymentMethodNotAvailable`. - Se `items[]` for enviado, a soma de `unitPrice × quantity` deve ser igual a `amount`. - Desconto só por código de cupom do catálogo: `discounts: [{ \"code\": \"BEMVINDO10\" }]`.  Veja os exemplos por método (credit / pix / billet / creditWithCart).
+     * Cria uma transação (cobrança)
      */
     async createTransactionRaw(requestParameters: CreateTransactionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTransaction201Response>> {
         if (requestParameters['createTransactionRequest'] == null) {
@@ -170,6 +363,10 @@ export class TransactionsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -195,8 +392,8 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a transaction (charge)  **Conditional rules (enforced by the API; not in the JSON Schema):** - `payment.method=credit` requires `payment.card.id`. - `payment.method=billet` requires `billing.address.id`. - If `items[]` is sent, `sum(unitPrice*quantity)` must equal `amount`. - A percentage `discount.value` cannot exceed 100; `discount` and `coupon` are mutually exclusive. See the per-method examples (credit / pix / billet / creditWithCart).
-     * Create a transaction (charge)
+     * Cria uma transação (cobrança) no cartão de crédito, no Pix ou no boleto (e no NuPay, nas contas habilitadas).  **A criação é assíncrona.** A resposta `201` vem `pending` (ou `fraud-review`) e o desfecho chega por webhook (`transaction.approved`, `transaction.failed`…). O copia e cola e o link do QR do Pix (`payment.pixQrCodeEmv`, `payment.pixQrCodeUrl`) e a linha digitável e o link do boleto (`payment.billetBarcode`, `payment.billetUrl`) não vêm na `201`: chegam no webhook `transaction.pending` e ficam na leitura da transação.  **Regras condicionais (a API confere; não estão no JSON Schema):** - `customer` leva o `id` de um cliente salvo **ou** os dados inline (`firstName`, `lastName` e `email`). - `payment.method=credit` exige `payment.card.id` (cartão salvo), `payment.card.token` (cartão tokenizado no navegador) ou o cartão completo (`holderName`, `expirationMonth`, `expirationYear`, `numbering`, `securityCode`). - `payment.method=billet` exige `billing.address.id` (endereço salvo) ou o endereço inline (`postcode`, `street`, `number`). - `payment.method=nupay` exige `payment.nupay.returnUrl` e `payment.nupay.cancelUrl`, à vista e sem cartão; na conta não habilitada, `422 paymentMethodNotAvailable`. - Se `items[]` for enviado, a soma de `unitPrice × quantity` deve ser igual a `amount`. - Desconto só por código de cupom do catálogo: `discounts: [{ \"code\": \"BEMVINDO10\" }]`.  Veja os exemplos por método (credit / pix / billet / creditWithCart).
+     * Cria uma transação (cobrança)
      */
     async createTransaction(requestParameters: CreateTransactionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTransaction201Response> {
         const response = await this.createTransactionRaw(requestParameters, initOverrides);
@@ -204,7 +401,56 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a transaction
+     * Consulta uma disputa
+     */
+    async getDisputeRaw(requestParameters: GetDisputeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDispute200Response>> {
+        if (requestParameters['disputeId'] == null) {
+            throw new runtime.RequiredError(
+                'disputeId',
+                'Required parameter "disputeId" was null or undefined when calling getDispute().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/disputes/{disputeId}`.replace(`{${"disputeId"}}`, encodeURIComponent(String(requestParameters['disputeId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetDispute200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Consulta uma disputa
+     */
+    async getDispute(requestParameters: GetDisputeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDispute200Response> {
+        const response = await this.getDisputeRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Consulta uma transação
      */
     async getTransactionRaw(requestParameters: GetTransactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTransaction200Response>> {
         if (requestParameters['transactionId'] == null) {
@@ -217,6 +463,10 @@ export class TransactionsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -241,7 +491,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a transaction
+     * Consulta uma transação
      */
     async getTransaction(requestParameters: GetTransactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTransaction200Response> {
         const response = await this.getTransactionRaw(requestParameters, initOverrides);
@@ -249,7 +499,142 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List transactions
+     * Lista as disputas
+     */
+    async listDisputesRaw(requestParameters: ListDisputesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDisputes200Response>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['sort'] != null) {
+            queryParameters['sort'] = requestParameters['sort'];
+        }
+
+        if (requestParameters['status'] != null) {
+            queryParameters['status'] = requestParameters['status'];
+        }
+
+        if (requestParameters['outcome'] != null) {
+            queryParameters['outcome'] = requestParameters['outcome'];
+        }
+
+        if (requestParameters['transactionId'] != null) {
+            queryParameters['transactionId'] = requestParameters['transactionId'];
+        }
+
+        if (requestParameters['customerId'] != null) {
+            queryParameters['customerId'] = requestParameters['customerId'];
+        }
+
+        if (requestParameters['openedrangegte'] != null) {
+            queryParameters['openedrangegte'] = (requestParameters['openedrangegte'] as any).toISOString();
+        }
+
+        if (requestParameters['openedrangelte'] != null) {
+            queryParameters['openedrangelte'] = (requestParameters['openedrangelte'] as any).toISOString();
+        }
+
+        if (requestParameters['updatedrangegte'] != null) {
+            queryParameters['updatedrangegte'] = (requestParameters['updatedrangegte'] as any).toISOString();
+        }
+
+        if (requestParameters['updatedrangelte'] != null) {
+            queryParameters['updatedrangelte'] = (requestParameters['updatedrangelte'] as any).toISOString();
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/disputes`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListDisputes200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Lista as disputas
+     */
+    async listDisputes(requestParameters: ListDisputesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDisputes200Response> {
+        const response = await this.listDisputesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Lista os estornos de uma transação
+     */
+    async listTransactionRefundsRaw(requestParameters: ListTransactionRefundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListTransactionRefunds200Response>> {
+        if (requestParameters['transactionId'] == null) {
+            throw new runtime.RequiredError(
+                'transactionId',
+                'Required parameter "transactionId" was null or undefined when calling listTransactionRefunds().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/transactions/{transactionId}/refunds`.replace(`{${"transactionId"}}`, encodeURIComponent(String(requestParameters['transactionId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListTransactionRefunds200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Lista os estornos de uma transação
+     */
+    async listTransactionRefunds(requestParameters: ListTransactionRefundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListTransactionRefunds200Response> {
+        const response = await this.listTransactionRefundsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Lista as transações
      */
     async listTransactionsRaw(requestParameters: ListTransactionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListTransactions200Response>> {
         const queryParameters: any = {};
@@ -318,6 +703,14 @@ export class TransactionsApi extends runtime.BaseAPI {
             queryParameters['customeremail'] = requestParameters['customeremail'];
         }
 
+        if (requestParameters['customerdocument'] != null) {
+            queryParameters['customerdocument'] = requestParameters['customerdocument'];
+        }
+
+        if (requestParameters['customerphone'] != null) {
+            queryParameters['customerphone'] = requestParameters['customerphone'];
+        }
+
         if (requestParameters['source'] != null) {
             queryParameters['source'] = requestParameters['source'];
         }
@@ -327,6 +720,10 @@ export class TransactionsApi extends runtime.BaseAPI {
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -351,7 +748,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List transactions
+     * Lista as transações
      */
     async listTransactions(requestParameters: ListTransactionsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListTransactions200Response> {
         const response = await this.listTransactionsRaw(requestParameters, initOverrides);
@@ -359,7 +756,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Refund a transaction
+     * Estorna uma transação
      */
     async refundTransactionRaw(requestParameters: RefundTransactionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RefundTransaction202Response>> {
         if (requestParameters['transactionId'] == null) {
@@ -381,6 +778,10 @@ export class TransactionsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -406,7 +807,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Refund a transaction
+     * Estorna uma transação
      */
     async refundTransaction(requestParameters: RefundTransactionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RefundTransaction202Response> {
         const response = await this.refundTransactionRaw(requestParameters, initOverrides);
@@ -414,7 +815,59 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit dispute defense evidence
+     * Busca as transações de um comprador
+     */
+    async searchTransactionsRaw(requestParameters: SearchTransactionsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchTransactions200Response>> {
+        if (requestParameters['searchTransactionsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'searchTransactionsRequest',
+                'Required parameter "searchTransactionsRequest" was null or undefined when calling searchTransactions().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/transactions/search`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SearchTransactionsRequestToJSON(requestParameters['searchTransactionsRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SearchTransactions200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Busca as transações de um comprador
+     */
+    async searchTransactions(requestParameters: SearchTransactionsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchTransactions200Response> {
+        const response = await this.searchTransactionsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Envia as provas de defesa de uma disputa
      */
     async submitTransactionDisputeRaw(requestParameters: SubmitTransactionDisputeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetTransaction200Response>> {
         if (requestParameters['transactionId'] == null) {
@@ -436,6 +889,10 @@ export class TransactionsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -461,7 +918,7 @@ export class TransactionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Submit dispute defense evidence
+     * Envia as provas de defesa de uma disputa
      */
     async submitTransactionDispute(requestParameters: SubmitTransactionDisputeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetTransaction200Response> {
         const response = await this.submitTransactionDisputeRaw(requestParameters, initOverrides);
@@ -470,6 +927,22 @@ export class TransactionsApi extends runtime.BaseAPI {
 
 }
 
+/**
+ * @export
+ */
+export const ListDisputesStatusEnum = {
+    Open: 'open',
+    Closed: 'closed'
+} as const;
+export type ListDisputesStatusEnum = typeof ListDisputesStatusEnum[keyof typeof ListDisputesStatusEnum];
+/**
+ * @export
+ */
+export const ListDisputesOutcomeEnum = {
+    Won: 'won',
+    Lost: 'lost'
+} as const;
+export type ListDisputesOutcomeEnum = typeof ListDisputesOutcomeEnum[keyof typeof ListDisputesOutcomeEnum];
 /**
  * @export
  */

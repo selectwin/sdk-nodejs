@@ -13,142 +13,142 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateTransaction201ResponseBillingAddressLatitude } from './CreateTransaction201ResponseBillingAddressLatitude';
+import type { GetSubAccountClosureRequest200ResponseCreatedAt } from './GetSubAccountClosureRequest200ResponseCreatedAt';
 import {
-    CreateTransaction201ResponseBillingAddressLatitudeFromJSON,
-    CreateTransaction201ResponseBillingAddressLatitudeFromJSONTyped,
-    CreateTransaction201ResponseBillingAddressLatitudeToJSON,
-    CreateTransaction201ResponseBillingAddressLatitudeToJSONTyped,
-} from './CreateTransaction201ResponseBillingAddressLatitude';
-import type { CreateTransaction201ResponseBillingAddressLongitude } from './CreateTransaction201ResponseBillingAddressLongitude';
+    GetSubAccountClosureRequest200ResponseCreatedAtFromJSON,
+    GetSubAccountClosureRequest200ResponseCreatedAtFromJSONTyped,
+    GetSubAccountClosureRequest200ResponseCreatedAtToJSON,
+    GetSubAccountClosureRequest200ResponseCreatedAtToJSONTyped,
+} from './GetSubAccountClosureRequest200ResponseCreatedAt';
+import type { CreateTransaction201ResponseCustomerAnyOfUpdatedAt } from './CreateTransaction201ResponseCustomerAnyOfUpdatedAt';
 import {
-    CreateTransaction201ResponseBillingAddressLongitudeFromJSON,
-    CreateTransaction201ResponseBillingAddressLongitudeFromJSONTyped,
-    CreateTransaction201ResponseBillingAddressLongitudeToJSON,
-    CreateTransaction201ResponseBillingAddressLongitudeToJSONTyped,
-} from './CreateTransaction201ResponseBillingAddressLongitude';
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtFromJSON,
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtFromJSONTyped,
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtToJSON,
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtToJSONTyped,
+} from './CreateTransaction201ResponseCustomerAnyOfUpdatedAt';
 
 /**
- * 
+ * O endereço do pagador.
  * @export
  * @interface CreateTransaction201ResponseBillingAddress
  */
 export interface CreateTransaction201ResponseBillingAddress {
     [key: string]: any | any;
     /**
-     * 
+     * Id do endereço; `null` quando o endereço não foi salvo.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     id: string;
     /**
-     * 
+     * Id público do dono do endereço.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     ownerId: string;
     /**
-     * 
+     * Quem é dono do endereço (`customer`, `company`…).
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     ownerType: string;
     /**
-     * 
+     * Logradouro.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     street: string;
     /**
-     * 
+     * Número.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     number: string;
     /**
-     * 
+     * Complemento (apartamento, sala, bloco…).
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     complement: string;
     /**
-     * 
+     * Bairro.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     district: string;
     /**
-     * 
+     * Cidade.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     city: string;
     /**
-     * 
+     * Estado (sigla de duas letras).
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     state: string;
     /**
-     * 
+     * CEP, só dígitos.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     postcode: string;
     /**
-     * 
+     * Código do país (ISO 3166-1).
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     country: string;
     /**
-     * 
-     * @type {CreateTransaction201ResponseBillingAddressLatitude}
+     * Latitude; `null` quando desconhecida.
+     * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
-    latitude: CreateTransaction201ResponseBillingAddressLatitude;
+    latitude: string;
     /**
-     * 
-     * @type {CreateTransaction201ResponseBillingAddressLongitude}
+     * Longitude; `null` quando desconhecida.
+     * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
-    longitude: CreateTransaction201ResponseBillingAddressLongitude;
+    longitude: string;
     /**
-     * 
+     * O endereço inteiro numa linha.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     line: string;
     /**
-     * 
+     * Primeira linha: logradouro e número.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     line1: string;
     /**
-     * 
+     * Segunda linha: bairro.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     line2: string;
     /**
-     * 
+     * Terceira linha: cidade, estado e CEP.
      * @type {string}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
     line3: string;
     /**
      * 
-     * @type {string}
+     * @type {CreateTransaction201ResponseCustomerAnyOfUpdatedAt}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
-    updatedAt: string;
+    updatedAt: CreateTransaction201ResponseCustomerAnyOfUpdatedAt;
     /**
      * 
-     * @type {string}
+     * @type {GetSubAccountClosureRequest200ResponseCreatedAt}
      * @memberof CreateTransaction201ResponseBillingAddress
      */
-    createdAt: string;
+    createdAt: GetSubAccountClosureRequest200ResponseCreatedAt;
 }
 
 /**
@@ -199,14 +199,14 @@ export function CreateTransaction201ResponseBillingAddressFromJSONTyped(json: an
         'state': json['state'],
         'postcode': json['postcode'],
         'country': json['country'],
-        'latitude': CreateTransaction201ResponseBillingAddressLatitudeFromJSON(json['latitude']),
-        'longitude': CreateTransaction201ResponseBillingAddressLongitudeFromJSON(json['longitude']),
+        'latitude': json['latitude'],
+        'longitude': json['longitude'],
         'line': json['line'],
         'line1': json['line1'],
         'line2': json['line2'],
         'line3': json['line3'],
-        'updatedAt': json['updatedAt'],
-        'createdAt': json['createdAt'],
+        'updatedAt': CreateTransaction201ResponseCustomerAnyOfUpdatedAtFromJSON(json['updatedAt']),
+        'createdAt': GetSubAccountClosureRequest200ResponseCreatedAtFromJSON(json['createdAt']),
     };
 }
 
@@ -233,14 +233,14 @@ export function CreateTransaction201ResponseBillingAddressToJSONTyped(value?: Cr
         'state': value['state'],
         'postcode': value['postcode'],
         'country': value['country'],
-        'latitude': CreateTransaction201ResponseBillingAddressLatitudeToJSON(value['latitude']),
-        'longitude': CreateTransaction201ResponseBillingAddressLongitudeToJSON(value['longitude']),
+        'latitude': value['latitude'],
+        'longitude': value['longitude'],
         'line': value['line'],
         'line1': value['line1'],
         'line2': value['line2'],
         'line3': value['line3'],
-        'updatedAt': value['updatedAt'],
-        'createdAt': value['createdAt'],
+        'updatedAt': CreateTransaction201ResponseCustomerAnyOfUpdatedAtToJSON(value['updatedAt']),
+        'createdAt': GetSubAccountClosureRequest200ResponseCreatedAtToJSON(value['createdAt']),
     };
 }
 

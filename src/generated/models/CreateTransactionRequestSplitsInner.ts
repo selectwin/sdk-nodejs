@@ -14,38 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Uma fatia desta cobrança destinada a outra conta: `recipientId` + `amountCents`, ou `recipient` + `type` + `value`.
  * @export
  * @interface CreateTransactionRequestSplitsInner
  */
 export interface CreateTransactionRequestSplitsInner {
-    [key: string]: any | any;
     /**
-     * Public identifier (prefix_value)
+     * A conta que recebe esta fatia (`bus_…`).
      * @type {string}
      * @memberof CreateTransactionRequestSplitsInner
      */
     recipientId?: string;
     /**
-     * Public identifier (prefix_value)
+     * Apelido de `recipientId`.
      * @type {string}
      * @memberof CreateTransactionRequestSplitsInner
      */
     recipient?: string;
     /**
-     * 
+     * Uma fatia fixa, em centavos.
      * @type {number}
      * @memberof CreateTransactionRequestSplitsInner
      */
     amountCents?: number;
     /**
-     * 
+     * `percentage` ou `flat` (com `value`).
      * @type {string}
      * @memberof CreateTransactionRequestSplitsInner
      */
     type?: CreateTransactionRequestSplitsInnerTypeEnum;
     /**
-     * 
+     * O percentual (0–100) ou o valor fixo em reais, conforme `type`.
      * @type {number}
      * @memberof CreateTransactionRequestSplitsInner
      */
@@ -80,7 +79,6 @@ export function CreateTransactionRequestSplitsInnerFromJSONTyped(json: any, igno
     }
     return {
         
-            ...json,
         'recipientId': json['recipientId'] == null ? undefined : json['recipientId'],
         'recipient': json['recipient'] == null ? undefined : json['recipient'],
         'amountCents': json['amountCents'] == null ? undefined : json['amountCents'],
@@ -100,7 +98,6 @@ export function CreateTransactionRequestSplitsInnerToJSONTyped(value?: CreateTra
 
     return {
         
-            ...value,
         'recipientId': value['recipientId'],
         'recipient': value['recipient'],
         'amountCents': value['amountCents'],

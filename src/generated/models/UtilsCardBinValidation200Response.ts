@@ -43,31 +43,31 @@ import {
 export interface UtilsCardBinValidation200Response {
     [key: string]: any | any;
     /**
-     * 
+     * Se o BIN pertence a uma bandeira conhecida.
      * @type {boolean}
      * @memberof UtilsCardBinValidation200Response
      */
     valid: boolean;
     /**
-     * 
+     * O BIN (primeiros dígitos) que foi conferido.
      * @type {string}
      * @memberof UtilsCardBinValidation200Response
      */
     bin: string;
     /**
-     * 
+     * Bandeira detectada (ex.: `visa`, `mastercard`).
      * @type {string}
      * @memberof UtilsCardBinValidation200Response
      */
     brand: string;
     /**
-     * 
+     * Quantidade de dígitos recebidos.
      * @type {number}
      * @memberof UtilsCardBinValidation200Response
      */
     length: number;
     /**
-     * 
+     * Se o número inteiro passa na verificação de Luhn; `null` quando só um BIN foi enviado.
      * @type {boolean}
      * @memberof UtilsCardBinValidation200Response
      */
@@ -85,7 +85,7 @@ export interface UtilsCardBinValidation200Response {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof UtilsCardBinValidation200Response
      */

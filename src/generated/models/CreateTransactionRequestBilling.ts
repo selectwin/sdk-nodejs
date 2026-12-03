@@ -22,12 +22,13 @@ import {
 } from './CreateTransactionRequestBillingAddress';
 
 /**
+ * Bloco de cobrança: o endereço do pagador.
+ * 
  * **Regra:** Obrigatório quando `payment.method=billet` (endereço do pagador): `billing.address.id` (salvo) ou endereço inline com postcode + street + number.
  * @export
  * @interface CreateTransactionRequestBilling
  */
 export interface CreateTransactionRequestBilling {
-    [key: string]: any | any;
     /**
      * 
      * @type {CreateTransactionRequestBillingAddress}
@@ -54,7 +55,6 @@ export function CreateTransactionRequestBillingFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-            ...json,
         'address': CreateTransactionRequestBillingAddressFromJSON(json['address']),
     };
 }
@@ -70,7 +70,6 @@ export function CreateTransactionRequestBillingToJSONTyped(value?: CreateTransac
 
     return {
         
-            ...value,
         'address': CreateTransactionRequestBillingAddressToJSON(value['address']),
     };
 }

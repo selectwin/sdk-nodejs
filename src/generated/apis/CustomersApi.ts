@@ -48,14 +48,17 @@ import {
 
 export interface CreateCustomerOperationRequest {
     createCustomerRequest: CreateCustomerRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteCustomerRequest {
     customerId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetCustomerRequest {
     customerId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListCustomersRequest {
@@ -73,16 +76,19 @@ export interface ListCustomersRequest {
     telephoneline?: string;
     document?: string;
     externalreference?: string;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateCustomerRequest {
     customerId: string;
     updateCustomerPutRequest: UpdateCustomerPutRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateCustomerPutOperationRequest {
     customerId: string;
     updateCustomerPutRequest: UpdateCustomerPutRequest;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -91,7 +97,7 @@ export interface UpdateCustomerPutOperationRequest {
 export class CustomersApi extends runtime.BaseAPI {
 
     /**
-     * Create a customer
+     * Cria um cliente
      */
     async createCustomerRaw(requestParameters: CreateCustomerOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCustomer201Response>> {
         if (requestParameters['createCustomerRequest'] == null) {
@@ -106,6 +112,10 @@ export class CustomersApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -131,7 +141,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a customer
+     * Cria um cliente
      */
     async createCustomer(requestParameters: CreateCustomerOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCustomer201Response> {
         const response = await this.createCustomerRaw(requestParameters, initOverrides);
@@ -139,7 +149,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a customer
+     * Exclui um cliente
      */
     async deleteCustomerRaw(requestParameters: DeleteCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCustomer200Response>> {
         if (requestParameters['customerId'] == null) {
@@ -152,6 +162,10 @@ export class CustomersApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -176,7 +190,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a customer
+     * Exclui um cliente
      */
     async deleteCustomer(requestParameters: DeleteCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCustomer200Response> {
         const response = await this.deleteCustomerRaw(requestParameters, initOverrides);
@@ -184,7 +198,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a customer
+     * Consulta um cliente
      */
     async getCustomerRaw(requestParameters: GetCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200Response>> {
         if (requestParameters['customerId'] == null) {
@@ -197,6 +211,10 @@ export class CustomersApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -221,7 +239,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a customer
+     * Consulta um cliente
      */
     async getCustomer(requestParameters: GetCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200Response> {
         const response = await this.getCustomerRaw(requestParameters, initOverrides);
@@ -229,7 +247,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * List customers
+     * Lista os clientes
      */
     async listCustomersRaw(requestParameters: ListCustomersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCustomers200Response>> {
         const queryParameters: any = {};
@@ -292,6 +310,10 @@ export class CustomersApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -315,7 +337,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * List customers
+     * Lista os clientes
      */
     async listCustomers(requestParameters: ListCustomersRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCustomers200Response> {
         const response = await this.listCustomersRaw(requestParameters, initOverrides);
@@ -323,7 +345,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a customer
+     * Atualiza um cliente
      */
     async updateCustomerRaw(requestParameters: UpdateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCustomer201Response>> {
         if (requestParameters['customerId'] == null) {
@@ -345,6 +367,10 @@ export class CustomersApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -370,7 +396,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a customer
+     * Atualiza um cliente
      */
     async updateCustomer(requestParameters: UpdateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCustomer201Response> {
         const response = await this.updateCustomerRaw(requestParameters, initOverrides);
@@ -378,7 +404,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a customer
+     * Atualiza um cliente
      */
     async updateCustomerPutRaw(requestParameters: UpdateCustomerPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCustomer201Response>> {
         if (requestParameters['customerId'] == null) {
@@ -400,6 +426,10 @@ export class CustomersApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -425,7 +455,7 @@ export class CustomersApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a customer
+     * Atualiza um cliente
      */
     async updateCustomerPut(requestParameters: UpdateCustomerPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCustomer201Response> {
         const response = await this.updateCustomerPutRaw(requestParameters, initOverrides);

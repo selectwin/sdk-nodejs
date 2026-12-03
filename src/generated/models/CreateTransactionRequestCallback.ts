@@ -14,20 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Webhook só DESTA cobrança: os eventos dela vão para esta URL no lugar dos endpoints configurados na conta.
  * @export
  * @interface CreateTransactionRequestCallback
  */
 export interface CreateTransactionRequestCallback {
-    [key: string]: any | any;
     /**
-     * 
+     * URL que recebe os webhooks desta cobrança.
      * @type {string}
      * @memberof CreateTransactionRequestCallback
      */
     webhookUrl: string;
     /**
-     * 
+     * Se o webhook próprio está ativo.
      * @type {boolean}
      * @memberof CreateTransactionRequestCallback
      */
@@ -52,7 +51,6 @@ export function CreateTransactionRequestCallbackFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'webhookUrl': json['webhookUrl'],
         'active': json['active'] == null ? undefined : json['active'],
     };
@@ -69,7 +67,6 @@ export function CreateTransactionRequestCallbackToJSONTyped(value?: CreateTransa
 
     return {
         
-            ...value,
         'webhookUrl': value['webhookUrl'],
         'active': value['active'],
     };

@@ -19,9 +19,8 @@ import { mapValues } from '../runtime';
  * @interface UpdateSubscriptionItemPutRequest
  */
 export interface UpdateSubscriptionItemPutRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * A nova quantidade — vale a partir do próximo ciclo.
      * @type {number}
      * @memberof UpdateSubscriptionItemPutRequest
      */
@@ -46,7 +45,6 @@ export function UpdateSubscriptionItemPutRequestFromJSONTyped(json: any, ignoreD
     }
     return {
         
-            ...json,
         'quantity': json['quantity'],
     };
 }
@@ -62,7 +60,6 @@ export function UpdateSubscriptionItemPutRequestToJSONTyped(value?: UpdateSubscr
 
     return {
         
-            ...value,
         'quantity': value['quantity'],
     };
 }

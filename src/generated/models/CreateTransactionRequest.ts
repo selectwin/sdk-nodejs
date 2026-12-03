@@ -76,9 +76,8 @@ import {
  * @interface CreateTransactionRequest
  */
 export interface CreateTransactionRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Valor em centavos, antes dos descontos (mínimo 500 = R$ 5,00). Com `items[]`, precisa ser igual à soma de `unitPrice × quantity`.
      * @type {number}
      * @memberof CreateTransactionRequest
      */
@@ -102,25 +101,25 @@ export interface CreateTransactionRequest {
      */
     billing?: CreateTransactionRequestBilling;
     /**
-     * 
+     * Itens do carrinho (até 100).
      * @type {Array<CreateTransactionRequestItemsInner>}
      * @memberof CreateTransactionRequest
      */
     items?: Array<CreateTransactionRequestItemsInner>;
     /**
-     * 
+     * Códigos de cupom do seu catálogo (até 20), aplicados em ordem.
      * @type {Array<CreateTransactionRequestDiscountsInner>}
      * @memberof CreateTransactionRequest
      */
     discounts?: Array<CreateTransactionRequestDiscountsInner>;
     /**
-     * 
+     * Fatias desta cobrança destinadas a outras contas (até 10).
      * @type {Array<CreateTransactionRequestSplitsInner>}
      * @memberof CreateTransactionRequest
      */
     splits?: Array<CreateTransactionRequestSplitsInner>;
     /**
-     * Public identifier (prefix_value)
+     * Marketplace: cobrar NA sub-conta sua indicada — ela passa a ser a vendedora de registro e a sua taxa de plataforma é recolhida como split. Ausente = você é o vendedor.
      * @type {string}
      * @memberof CreateTransactionRequest
      */
@@ -132,7 +131,7 @@ export interface CreateTransactionRequest {
      */
     geolocation?: CreateTransactionRequestGeolocation;
     /**
-     * 
+     * Retrato do frete (JSON livre): guardado como enviado e devolvido na leitura.
      * @type {{ [key: string]: any; }}
      * @memberof CreateTransactionRequest
      */
@@ -144,25 +143,31 @@ export interface CreateTransactionRequest {
      */
     callback?: CreateTransactionRequestCallback;
     /**
-     * 
+     * Nota em texto livre, guardada em `metadata.description`.
      * @type {string}
      * @memberof CreateTransactionRequest
      */
     description?: string;
     /**
-     * 
+     * O seu próprio identificador da cobrança (ex.: o número do seu pedido), devolvido como veio.
      * @type {string}
      * @memberof CreateTransactionRequest
      */
     externalReference?: string;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof CreateTransactionRequest
      */
     metadata?: { [key: string]: any; };
     /**
-     * 
+     * Atribuição de marketing da venda: `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (ou `source`, `medium`…).
+     * @type {{ [key: string]: any; }}
+     * @memberof CreateTransactionRequest
+     */
+    utm?: { [key: string]: any; };
+    /**
+     * De onde a venda veio (texto livre, até 20 caracteres). `platform-billing`, `subscription` e `upsell` são reservados.
      * @type {string}
      * @memberof CreateTransactionRequest
      */
@@ -189,7 +194,6 @@ export function CreateTransactionRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-            ...json,
         'amount': json['amount'],
         'payment': CreateTransactionRequestPaymentFromJSON(json['payment']),
         'customer': CreateTransactionRequestCustomerFromJSON(json['customer']),
@@ -204,6 +208,7 @@ export function CreateTransactionRequestFromJSONTyped(json: any, ignoreDiscrimin
         'description': json['description'] == null ? undefined : json['description'],
         'externalReference': json['externalReference'] == null ? undefined : json['externalReference'],
         'metadata': json['metadata'] == null ? undefined : json['metadata'],
+        'utm': json['utm'] == null ? undefined : json['utm'],
         'source': json['source'] == null ? undefined : json['source'],
     };
 }
@@ -219,7 +224,6 @@ export function CreateTransactionRequestToJSONTyped(value?: CreateTransactionReq
 
     return {
         
-            ...value,
         'amount': value['amount'],
         'payment': CreateTransactionRequestPaymentToJSON(value['payment']),
         'customer': CreateTransactionRequestCustomerToJSON(value['customer']),
@@ -234,6 +238,7 @@ export function CreateTransactionRequestToJSONTyped(value?: CreateTransactionReq
         'description': value['description'],
         'externalReference': value['externalReference'],
         'metadata': value['metadata'],
+        'utm': value['utm'],
         'source': value['source'],
     };
 }

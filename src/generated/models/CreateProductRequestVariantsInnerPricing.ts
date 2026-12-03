@@ -29,74 +29,73 @@ import {
 } from './CreateProductRequestVariantsInnerPricingTiersInner';
 
 /**
- * 
+ * Preço e modelo de cobrança da variante.
  * @export
  * @interface CreateProductRequestVariantsInnerPricing
  */
 export interface CreateProductRequestVariantsInnerPricing {
-    [key: string]: any | any;
     /**
-     * 
+     * Preço unitário, em centavos (mínimo 500 em `unit`; não usado em `tiered`).
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     unitPrice?: number;
     /**
-     * 
+     * O preço antes de um desconto, em centavos — mostrado riscado.
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     oldPrice?: number;
     /**
-     * 
+     * O seu custo por unidade, em centavos (para os seus relatórios de margem).
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     costPerItem?: number;
     /**
-     * ISO 4217 currency code
+     * Código de moeda ISO 4217
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     currency?: string;
     /**
-     * 
+     * Como o preço é calculado: `unit` (preço × quantidade), `tiered` (por faixas de quantidade) ou `package` (por bloco de unidades).
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     schema?: CreateProductRequestVariantsInnerPricingSchemaEnum;
     /**
-     * 
+     * `oneTime` (uma venda) ou `recurring` (um plano de assinatura).
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     type?: CreateProductRequestVariantsInnerPricingTypeEnum;
     /**
-     * 
+     * Duração do período de teste de um plano recorrente, em dias.
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     daysTrial?: number;
     /**
-     * 
+     * Quando um ciclo é cobrado: `prepaid` (no início), `postpaid` (no fim) ou `exactday` (em `billingExactDay`).
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     billingType?: CreateProductRequestVariantsInnerPricingBillingTypeEnum;
     /**
-     * 
+     * Unidade do intervalo de cobrança.
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     billingFrequency?: CreateProductRequestVariantsInnerPricingBillingFrequencyEnum;
     /**
-     * 
+     * Quantas unidades de `billingFrequency` por ciclo.
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     billingFrequencyCount?: number;
     /**
-     * 
+     * Dia do mês em que o ciclo é cobrado (`billingType=exactday`).
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
@@ -106,27 +105,27 @@ export interface CreateProductRequestVariantsInnerPricing {
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
-    cycles?: number;
+    cycles?: number | null;
     /**
-     * 
+     * Unidade da duração do teste.
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     trialInterval?: CreateProductRequestVariantsInnerPricingTrialIntervalEnum;
     /**
-     * 
+     * Duração do teste, em unidades de `trialInterval`.
      * @type {number}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     trialIntervalCount?: number;
     /**
-     * 
+     * `graduated`: cada faixa precifica as próprias unidades; `volume`: a faixa atingida precifica todas as unidades.
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     tiersMode?: CreateProductRequestVariantsInnerPricingTiersModeEnum;
     /**
-     * 
+     * As faixas de preço (`schema=tiered`), em ordem crescente de `upTo`.
      * @type {Array<CreateProductRequestVariantsInnerPricingTiersInner>}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
@@ -138,23 +137,35 @@ export interface CreateProductRequestVariantsInnerPricing {
      */
     transformQuantity?: CreateProductRequestVariantsInnerPricingTransformQuantity;
     /**
-     * 
+     * `licensed` (quantidade fixa) ou `metered` (cobrado pelo uso que você reporta).
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     usageType?: CreateProductRequestVariantsInnerPricingUsageTypeEnum;
     /**
-     * 
+     * Como os registros de uso de um ciclo são agregados: `sum`, `max`, `lastDuringPeriod` ou `lastEver`.
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     usageAggregation?: CreateProductRequestVariantsInnerPricingUsageAggregationEnum;
     /**
-     * 
+     * Nome do medidor de uso que você reporta (só `metered`).
      * @type {string}
      * @memberof CreateProductRequestVariantsInnerPricing
      */
     meterEventName?: string;
+    /**
+     * Planos recorrentes: cobrar o frete cotado no checkout em CADA renovação (padrão `true`).
+     * @type {boolean}
+     * @memberof CreateProductRequestVariantsInnerPricing
+     */
+    renewalShipping?: boolean;
+    /**
+     * Planos recorrentes: estender o desconto do meio de pagamento do checkout às renovações cobradas pelo mesmo meio (padrão `false`).
+     * @type {boolean}
+     * @memberof CreateProductRequestVariantsInnerPricing
+     */
+    renewalMethodDiscount?: boolean;
 }
 
 
@@ -256,7 +267,6 @@ export function CreateProductRequestVariantsInnerPricingFromJSONTyped(json: any,
     }
     return {
         
-            ...json,
         'unitPrice': json['unitPrice'] == null ? undefined : json['unitPrice'],
         'oldPrice': json['oldPrice'] == null ? undefined : json['oldPrice'],
         'costPerItem': json['costPerItem'] == null ? undefined : json['costPerItem'],
@@ -277,6 +287,8 @@ export function CreateProductRequestVariantsInnerPricingFromJSONTyped(json: any,
         'usageType': json['usageType'] == null ? undefined : json['usageType'],
         'usageAggregation': json['usageAggregation'] == null ? undefined : json['usageAggregation'],
         'meterEventName': json['meterEventName'] == null ? undefined : json['meterEventName'],
+        'renewalShipping': json['renewalShipping'] == null ? undefined : json['renewalShipping'],
+        'renewalMethodDiscount': json['renewalMethodDiscount'] == null ? undefined : json['renewalMethodDiscount'],
     };
 }
 
@@ -291,7 +303,6 @@ export function CreateProductRequestVariantsInnerPricingToJSONTyped(value?: Crea
 
     return {
         
-            ...value,
         'unitPrice': value['unitPrice'],
         'oldPrice': value['oldPrice'],
         'costPerItem': value['costPerItem'],
@@ -312,6 +323,8 @@ export function CreateProductRequestVariantsInnerPricingToJSONTyped(value?: Crea
         'usageType': value['usageType'],
         'usageAggregation': value['usageAggregation'],
         'meterEventName': value['meterEventName'],
+        'renewalShipping': value['renewalShipping'],
+        'renewalMethodDiscount': value['renewalMethodDiscount'],
     };
 }
 

@@ -15,29 +15,32 @@
 
 import * as runtime from '../runtime';
 import type {
+  CreateCoupon201Response,
   CreateCouponRequest,
   DeleteCoupon200Response,
   ListCoupons200Response,
-  ListCoupons200ResponseDataInner,
   ListCustomers403Response,
   ListCustomersDaterangeParameter,
+  PatchCouponRequest,
   UpdateCouponRequest,
   ValidateCoupon200Response,
   ValidateCouponRequest,
 } from '../models/index';
 import {
+    CreateCoupon201ResponseFromJSON,
+    CreateCoupon201ResponseToJSON,
     CreateCouponRequestFromJSON,
     CreateCouponRequestToJSON,
     DeleteCoupon200ResponseFromJSON,
     DeleteCoupon200ResponseToJSON,
     ListCoupons200ResponseFromJSON,
     ListCoupons200ResponseToJSON,
-    ListCoupons200ResponseDataInnerFromJSON,
-    ListCoupons200ResponseDataInnerToJSON,
     ListCustomers403ResponseFromJSON,
     ListCustomers403ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
+    PatchCouponRequestFromJSON,
+    PatchCouponRequestToJSON,
     UpdateCouponRequestFromJSON,
     UpdateCouponRequestToJSON,
     ValidateCoupon200ResponseFromJSON,
@@ -48,14 +51,17 @@ import {
 
 export interface CreateCouponOperationRequest {
     createCouponRequest: CreateCouponRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface DeleteCouponRequest {
     couponId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface GetCouponRequest {
     couponId: string;
+    xSelectwinAccount?: string;
 }
 
 export interface ListCouponsRequest {
@@ -73,20 +79,24 @@ export interface ListCouponsRequest {
     type?: ListCouponsTypeEnum;
     status?: ListCouponsStatusEnum;
     dir?: ListCouponsDirEnum;
+    xSelectwinAccount?: string;
 }
 
-export interface PatchCouponRequest {
+export interface PatchCouponOperationRequest {
     couponId: string;
-    updateCouponRequest: UpdateCouponRequest;
+    patchCouponRequest: PatchCouponRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface UpdateCouponOperationRequest {
     couponId: string;
     updateCouponRequest: UpdateCouponRequest;
+    xSelectwinAccount?: string;
 }
 
 export interface ValidateCouponOperationRequest {
     validateCouponRequest: ValidateCouponRequest;
+    xSelectwinAccount?: string;
 }
 
 /**
@@ -95,9 +105,9 @@ export interface ValidateCouponOperationRequest {
 export class CouponsApi extends runtime.BaseAPI {
 
     /**
-     * Create a coupon
+     * Cria um cupom
      */
-    async createCouponRaw(requestParameters: CreateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCoupons200ResponseDataInner>> {
+    async createCouponRaw(requestParameters: CreateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCoupon201Response>> {
         if (requestParameters['createCouponRequest'] == null) {
             throw new runtime.RequiredError(
                 'createCouponRequest',
@@ -110,6 +120,10 @@ export class CouponsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -131,19 +145,19 @@ export class CouponsApi extends runtime.BaseAPI {
             body: CreateCouponRequestToJSON(requestParameters['createCouponRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCoupons200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCoupon201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Create a coupon
+     * Cria um cupom
      */
-    async createCoupon(requestParameters: CreateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCoupons200ResponseDataInner> {
+    async createCoupon(requestParameters: CreateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCoupon201Response> {
         const response = await this.createCouponRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Delete a coupon
+     * Exclui um cupom
      */
     async deleteCouponRaw(requestParameters: DeleteCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCoupon200Response>> {
         if (requestParameters['couponId'] == null) {
@@ -156,6 +170,10 @@ export class CouponsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -180,7 +198,7 @@ export class CouponsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a coupon
+     * Exclui um cupom
      */
     async deleteCoupon(requestParameters: DeleteCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCoupon200Response> {
         const response = await this.deleteCouponRaw(requestParameters, initOverrides);
@@ -188,9 +206,9 @@ export class CouponsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve a coupon
+     * Consulta um cupom
      */
-    async getCouponRaw(requestParameters: GetCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCoupons200ResponseDataInner>> {
+    async getCouponRaw(requestParameters: GetCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCoupon201Response>> {
         if (requestParameters['couponId'] == null) {
             throw new runtime.RequiredError(
                 'couponId',
@@ -201,6 +219,10 @@ export class CouponsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -221,19 +243,19 @@ export class CouponsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCoupons200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCoupon201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Retrieve a coupon
+     * Consulta um cupom
      */
-    async getCoupon(requestParameters: GetCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCoupons200ResponseDataInner> {
+    async getCoupon(requestParameters: GetCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCoupon201Response> {
         const response = await this.getCouponRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * List coupons
+     * Lista os cupons
      */
     async listCouponsRaw(requestParameters: ListCouponsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCoupons200Response>> {
         const queryParameters: any = {};
@@ -296,6 +318,10 @@ export class CouponsApi extends runtime.BaseAPI {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
         }
@@ -319,7 +345,7 @@ export class CouponsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List coupons
+     * Lista os cupons
      */
     async listCoupons(requestParameters: ListCouponsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCoupons200Response> {
         const response = await this.listCouponsRaw(requestParameters, initOverrides);
@@ -327,9 +353,9 @@ export class CouponsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update a coupon
+     * Atualiza um cupom
      */
-    async patchCouponRaw(requestParameters: PatchCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCoupons200ResponseDataInner>> {
+    async patchCouponRaw(requestParameters: PatchCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCoupon201Response>> {
         if (requestParameters['couponId'] == null) {
             throw new runtime.RequiredError(
                 'couponId',
@@ -337,10 +363,10 @@ export class CouponsApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['updateCouponRequest'] == null) {
+        if (requestParameters['patchCouponRequest'] == null) {
             throw new runtime.RequiredError(
-                'updateCouponRequest',
-                'Required parameter "updateCouponRequest" was null or undefined when calling patchCoupon().'
+                'patchCouponRequest',
+                'Required parameter "patchCouponRequest" was null or undefined when calling patchCoupon().'
             );
         }
 
@@ -349,6 +375,10 @@ export class CouponsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -367,24 +397,24 @@ export class CouponsApi extends runtime.BaseAPI {
             method: 'PATCH',
             headers: headerParameters,
             query: queryParameters,
-            body: UpdateCouponRequestToJSON(requestParameters['updateCouponRequest']),
+            body: PatchCouponRequestToJSON(requestParameters['patchCouponRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCoupons200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCoupon201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Update a coupon
+     * Atualiza um cupom
      */
-    async patchCoupon(requestParameters: PatchCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCoupons200ResponseDataInner> {
+    async patchCoupon(requestParameters: PatchCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCoupon201Response> {
         const response = await this.patchCouponRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Update a coupon
+     * Atualiza um cupom
      */
-    async updateCouponRaw(requestParameters: UpdateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCoupons200ResponseDataInner>> {
+    async updateCouponRaw(requestParameters: UpdateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCoupon201Response>> {
         if (requestParameters['couponId'] == null) {
             throw new runtime.RequiredError(
                 'couponId',
@@ -404,6 +434,10 @@ export class CouponsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -425,19 +459,19 @@ export class CouponsApi extends runtime.BaseAPI {
             body: UpdateCouponRequestToJSON(requestParameters['updateCouponRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCoupons200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCoupon201ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Update a coupon
+     * Atualiza um cupom
      */
-    async updateCoupon(requestParameters: UpdateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCoupons200ResponseDataInner> {
+    async updateCoupon(requestParameters: UpdateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCoupon201Response> {
         const response = await this.updateCouponRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * Validate a coupon against a cart (preview the discount)
+     * Valida um cupom contra um carrinho (prévia do desconto)
      */
     async validateCouponRaw(requestParameters: ValidateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateCoupon200Response>> {
         if (requestParameters['validateCouponRequest'] == null) {
@@ -452,6 +486,10 @@ export class CouponsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
 
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
@@ -477,7 +515,7 @@ export class CouponsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Validate a coupon against a cart (preview the discount)
+     * Valida um cupom contra um carrinho (prévia do desconto)
      */
     async validateCoupon(requestParameters: ValidateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateCoupon200Response> {
         const response = await this.validateCouponRaw(requestParameters, initOverrides);

@@ -14,36 +14,48 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Os conjuntos de valores que a API aceita.
  * @export
  * @interface UtilsMetadata200ResponseData
  */
 export interface UtilsMetadata200ResponseData {
     [key: string]: any | any;
     /**
-     * 
+     * Versão da API.
      * @type {string}
      * @memberof UtilsMetadata200ResponseData
      */
     apiVersion: string;
     /**
-     * 
+     * Moedas aceitas.
      * @type {Array<string>}
      * @memberof UtilsMetadata200ResponseData
      */
     currencies: Array<string>;
     /**
-     * 
+     * Meios de pagamento aceitos.
      * @type {Array<string>}
      * @memberof UtilsMetadata200ResponseData
      */
     paymentMethods: Array<string>;
     /**
-     * 
+     * Tipos de documento aceitos para compradores (`cpf`, `cnpj`, `passport`).
      * @type {Array<string>}
      * @memberof UtilsMetadata200ResponseData
      */
     documentTypes: Array<string>;
+    /**
+     * Tipos de documento com que uma empresa pode se cadastrar no fluxo aberto.
+     * @type {Array<string>}
+     * @memberof UtilsMetadata200ResponseData
+     */
+    companyDocumentTypes: Array<string>;
+    /**
+     * Tipos de documento que exigem código de convite para o cadastro.
+     * @type {Array<string>}
+     * @memberof UtilsMetadata200ResponseData
+     */
+    companyDocumentTypesByInvite: Array<string>;
 }
 
 /**
@@ -54,6 +66,8 @@ export function instanceOfUtilsMetadata200ResponseData(value: object): value is 
     if (!('currencies' in value) || value['currencies'] === undefined) return false;
     if (!('paymentMethods' in value) || value['paymentMethods'] === undefined) return false;
     if (!('documentTypes' in value) || value['documentTypes'] === undefined) return false;
+    if (!('companyDocumentTypes' in value) || value['companyDocumentTypes'] === undefined) return false;
+    if (!('companyDocumentTypesByInvite' in value) || value['companyDocumentTypesByInvite'] === undefined) return false;
     return true;
 }
 
@@ -72,6 +86,8 @@ export function UtilsMetadata200ResponseDataFromJSONTyped(json: any, ignoreDiscr
         'currencies': json['currencies'],
         'paymentMethods': json['paymentMethods'],
         'documentTypes': json['documentTypes'],
+        'companyDocumentTypes': json['companyDocumentTypes'],
+        'companyDocumentTypesByInvite': json['companyDocumentTypesByInvite'],
     };
 }
 
@@ -91,6 +107,8 @@ export function UtilsMetadata200ResponseDataToJSONTyped(value?: UtilsMetadata200
         'currencies': value['currencies'],
         'paymentMethods': value['paymentMethods'],
         'documentTypes': value['documentTypes'],
+        'companyDocumentTypes': value['companyDocumentTypes'],
+        'companyDocumentTypesByInvite': value['companyDocumentTypesByInvite'],
     };
 }
 

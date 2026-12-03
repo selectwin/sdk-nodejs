@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CreateProductRequestImagesInner } from './CreateProductRequestImagesInner';
+import type { CreateProductRequestFiscal } from './CreateProductRequestFiscal';
 import {
-    CreateProductRequestImagesInnerFromJSON,
-    CreateProductRequestImagesInnerFromJSONTyped,
-    CreateProductRequestImagesInnerToJSON,
-    CreateProductRequestImagesInnerToJSONTyped,
-} from './CreateProductRequestImagesInner';
+    CreateProductRequestFiscalFromJSON,
+    CreateProductRequestFiscalFromJSONTyped,
+    CreateProductRequestFiscalToJSON,
+    CreateProductRequestFiscalToJSONTyped,
+} from './CreateProductRequestFiscal';
 import type { CreateProductRequestVariantsInnerPricing } from './CreateProductRequestVariantsInnerPricing';
 import {
     CreateProductRequestVariantsInnerPricingFromJSON,
@@ -34,21 +34,20 @@ import {
  * @interface CreateProductRequestVariantsInner
  */
 export interface CreateProductRequestVariantsInner {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome da variante.
      * @type {string}
      * @memberof CreateProductRequestVariantsInner
      */
     name: string;
     /**
-     * 
+     * Descrição.
      * @type {string}
      * @memberof CreateProductRequestVariantsInner
      */
     description?: string;
     /**
-     * 
+     * O seu SKU.
      * @type {string}
      * @memberof CreateProductRequestVariantsInner
      */
@@ -60,35 +59,41 @@ export interface CreateProductRequestVariantsInner {
      */
     pricing: CreateProductRequestVariantsInnerPricing;
     /**
-     * 
-     * @type {Array<CreateProductRequestImagesInner>}
+     * URLs de imagem. Para anexar um arquivo, envie-o antes (`POST /v1/assets/uploads` e depois a confirmação) e mande a URL do arquivo.
+     * @type {Array<string>}
      * @memberof CreateProductRequestVariantsInner
      */
-    images?: Array<CreateProductRequestImagesInner>;
+    images?: Array<string>;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof CreateProductRequestVariantsInner
      */
     metadata?: { [key: string]: any; };
     /**
-     * 
+     * Atributos livres da variante (tamanho, cor…).
      * @type {{ [key: string]: any; }}
      * @memberof CreateProductRequestVariantsInner
      */
     attributes?: { [key: string]: any; };
     /**
-     * 
+     * O seu próprio identificador da variante.
      * @type {string}
      * @memberof CreateProductRequestVariantsInner
      */
     externalReference?: string;
     /**
-     * 
+     * Se a variante está à venda.
      * @type {boolean}
      * @memberof CreateProductRequestVariantsInner
      */
     enabled?: boolean;
+    /**
+     * 
+     * @type {CreateProductRequestFiscal}
+     * @memberof CreateProductRequestVariantsInner
+     */
+    fiscal?: CreateProductRequestFiscal | null;
 }
 
 /**
@@ -110,16 +115,16 @@ export function CreateProductRequestVariantsInnerFromJSONTyped(json: any, ignore
     }
     return {
         
-            ...json,
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'sku': json['sku'] == null ? undefined : json['sku'],
         'pricing': CreateProductRequestVariantsInnerPricingFromJSON(json['pricing']),
-        'images': json['images'] == null ? undefined : ((json['images'] as Array<any>).map(CreateProductRequestImagesInnerFromJSON)),
+        'images': json['images'] == null ? undefined : json['images'],
         'metadata': json['metadata'] == null ? undefined : json['metadata'],
         'attributes': json['attributes'] == null ? undefined : json['attributes'],
         'externalReference': json['externalReference'] == null ? undefined : json['externalReference'],
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
+        'fiscal': json['fiscal'] == null ? undefined : CreateProductRequestFiscalFromJSON(json['fiscal']),
     };
 }
 
@@ -134,16 +139,16 @@ export function CreateProductRequestVariantsInnerToJSONTyped(value?: CreateProdu
 
     return {
         
-            ...value,
         'name': value['name'],
         'description': value['description'],
         'sku': value['sku'],
         'pricing': CreateProductRequestVariantsInnerPricingToJSON(value['pricing']),
-        'images': value['images'] == null ? undefined : ((value['images'] as Array<any>).map(CreateProductRequestImagesInnerToJSON)),
+        'images': value['images'],
         'metadata': value['metadata'],
         'attributes': value['attributes'],
         'externalReference': value['externalReference'],
         'enabled': value['enabled'],
+        'fiscal': CreateProductRequestFiscalToJSON(value['fiscal']),
     };
 }
 

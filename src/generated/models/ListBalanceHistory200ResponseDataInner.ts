@@ -13,6 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListBalanceHistory200ResponseDataInnerAmount } from './ListBalanceHistory200ResponseDataInnerAmount';
+import {
+    ListBalanceHistory200ResponseDataInnerAmountFromJSON,
+    ListBalanceHistory200ResponseDataInnerAmountFromJSONTyped,
+    ListBalanceHistory200ResponseDataInnerAmountToJSON,
+    ListBalanceHistory200ResponseDataInnerAmountToJSONTyped,
+} from './ListBalanceHistory200ResponseDataInnerAmount';
+import type { ListBalanceHistory200ResponseDataInnerSource } from './ListBalanceHistory200ResponseDataInnerSource';
+import {
+    ListBalanceHistory200ResponseDataInnerSourceFromJSON,
+    ListBalanceHistory200ResponseDataInnerSourceFromJSONTyped,
+    ListBalanceHistory200ResponseDataInnerSourceToJSON,
+    ListBalanceHistory200ResponseDataInnerSourceToJSONTyped,
+} from './ListBalanceHistory200ResponseDataInnerSource';
+import type { ListBalanceHistory200ResponseDataInnerAvailableAfter } from './ListBalanceHistory200ResponseDataInnerAvailableAfter';
+import {
+    ListBalanceHistory200ResponseDataInnerAvailableAfterFromJSON,
+    ListBalanceHistory200ResponseDataInnerAvailableAfterFromJSONTyped,
+    ListBalanceHistory200ResponseDataInnerAvailableAfterToJSON,
+    ListBalanceHistory200ResponseDataInnerAvailableAfterToJSONTyped,
+} from './ListBalanceHistory200ResponseDataInnerAvailableAfter';
+import type { ListBalanceHistory200ResponseDataInnerDirection } from './ListBalanceHistory200ResponseDataInnerDirection';
+import {
+    ListBalanceHistory200ResponseDataInnerDirectionFromJSON,
+    ListBalanceHistory200ResponseDataInnerDirectionFromJSONTyped,
+    ListBalanceHistory200ResponseDataInnerDirectionToJSON,
+    ListBalanceHistory200ResponseDataInnerDirectionToJSONTyped,
+} from './ListBalanceHistory200ResponseDataInnerDirection';
 import type { ListBalanceHistory200ResponseDataInnerOldBalance } from './ListBalanceHistory200ResponseDataInnerOldBalance';
 import {
     ListBalanceHistory200ResponseDataInnerOldBalanceFromJSON,
@@ -20,6 +48,13 @@ import {
     ListBalanceHistory200ResponseDataInnerOldBalanceToJSON,
     ListBalanceHistory200ResponseDataInnerOldBalanceToJSONTyped,
 } from './ListBalanceHistory200ResponseDataInnerOldBalance';
+import type { ListBalanceHistory200ResponseDataInnerNewBalance } from './ListBalanceHistory200ResponseDataInnerNewBalance';
+import {
+    ListBalanceHistory200ResponseDataInnerNewBalanceFromJSON,
+    ListBalanceHistory200ResponseDataInnerNewBalanceFromJSONTyped,
+    ListBalanceHistory200ResponseDataInnerNewBalanceToJSON,
+    ListBalanceHistory200ResponseDataInnerNewBalanceToJSONTyped,
+} from './ListBalanceHistory200ResponseDataInnerNewBalance';
 
 /**
  * 
@@ -29,25 +64,25 @@ import {
 export interface ListBalanceHistory200ResponseDataInner {
     [key: string]: any | any;
     /**
-     * 
+     * Id sequencial do movimento.
      * @type {number}
      * @memberof ListBalanceHistory200ResponseDataInner
      */
     id: number;
     /**
-     * 
+     * O balde de onde o dinheiro saiu (`available`, `pending`, `blocked`…); `null` quando veio de fora.
      * @type {string}
      * @memberof ListBalanceHistory200ResponseDataInner
      */
     fromType: string;
     /**
-     * 
+     * O balde em que o dinheiro entrou; `null` quando saiu do saldo.
      * @type {string}
      * @memberof ListBalanceHistory200ResponseDataInner
      */
     toType: string;
     /**
-     * 
+     * Valor movimentado, em centavos.
      * @type {number}
      * @memberof ListBalanceHistory200ResponseDataInner
      */
@@ -60,18 +95,66 @@ export interface ListBalanceHistory200ResponseDataInner {
     oldBalance: ListBalanceHistory200ResponseDataInnerOldBalance;
     /**
      * 
-     * @type {ListBalanceHistory200ResponseDataInnerOldBalance}
+     * @type {ListBalanceHistory200ResponseDataInnerNewBalance}
      * @memberof ListBalanceHistory200ResponseDataInner
      */
-    newBalance: ListBalanceHistory200ResponseDataInnerOldBalance;
+    newBalance: ListBalanceHistory200ResponseDataInnerNewBalance;
     /**
-     * 
+     * Nome interno do que movimentou o dinheiro — prefira `type`.
      * @type {string}
      * @memberof ListBalanceHistory200ResponseDataInner
      */
     handledBy: string;
     /**
+     * O que o movimento foi, como slug estável (`receivableReleased`, `withdrawal`, `chargebackFee`…) — o campo para tratar no seu sistema.
+     * @type {string}
+     * @memberof ListBalanceHistory200ResponseDataInner
+     */
+    type: string;
+    /**
+     * O mesmo, em português, pronto para a linha do extrato.
+     * @type {string}
+     * @memberof ListBalanceHistory200ResponseDataInner
+     */
+    description: string;
+    /**
      * 
+     * @type {ListBalanceHistory200ResponseDataInnerAmount}
+     * @memberof ListBalanceHistory200ResponseDataInner
+     */
+    amount: ListBalanceHistory200ResponseDataInnerAmount;
+    /**
+     * 
+     * @type {ListBalanceHistory200ResponseDataInnerDirection}
+     * @memberof ListBalanceHistory200ResponseDataInner
+     */
+    direction: ListBalanceHistory200ResponseDataInnerDirection;
+    /**
+     * 
+     * @type {ListBalanceHistory200ResponseDataInnerAvailableAfter}
+     * @memberof ListBalanceHistory200ResponseDataInner
+     */
+    availableAfter: ListBalanceHistory200ResponseDataInnerAvailableAfter;
+    /**
+     * Categoria de um ajuste manual feito pela Selectwin; `null` nos movimentos automáticos.
+     * @type {string}
+     * @memberof ListBalanceHistory200ResponseDataInner
+     */
+    category: string;
+    /**
+     * Texto escrito para você num ajuste manual, ou a descrição da fatura paga com o saldo; `null` nos demais.
+     * @type {string}
+     * @memberof ListBalanceHistory200ResponseDataInner
+     */
+    note: string;
+    /**
+     * 
+     * @type {ListBalanceHistory200ResponseDataInnerSource}
+     * @memberof ListBalanceHistory200ResponseDataInner
+     */
+    source: ListBalanceHistory200ResponseDataInnerSource;
+    /**
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof ListBalanceHistory200ResponseDataInner
      */
@@ -89,6 +172,14 @@ export function instanceOfListBalanceHistory200ResponseDataInner(value: object):
     if (!('oldBalance' in value) || value['oldBalance'] === undefined) return false;
     if (!('newBalance' in value) || value['newBalance'] === undefined) return false;
     if (!('handledBy' in value) || value['handledBy'] === undefined) return false;
+    if (!('type' in value) || value['type'] === undefined) return false;
+    if (!('description' in value) || value['description'] === undefined) return false;
+    if (!('amount' in value) || value['amount'] === undefined) return false;
+    if (!('direction' in value) || value['direction'] === undefined) return false;
+    if (!('availableAfter' in value) || value['availableAfter'] === undefined) return false;
+    if (!('category' in value) || value['category'] === undefined) return false;
+    if (!('note' in value) || value['note'] === undefined) return false;
+    if (!('source' in value) || value['source'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     return true;
 }
@@ -109,8 +200,16 @@ export function ListBalanceHistory200ResponseDataInnerFromJSONTyped(json: any, i
         'toType': json['toType'],
         'processedAmount': json['processedAmount'],
         'oldBalance': ListBalanceHistory200ResponseDataInnerOldBalanceFromJSON(json['oldBalance']),
-        'newBalance': ListBalanceHistory200ResponseDataInnerOldBalanceFromJSON(json['newBalance']),
+        'newBalance': ListBalanceHistory200ResponseDataInnerNewBalanceFromJSON(json['newBalance']),
         'handledBy': json['handledBy'],
+        'type': json['type'],
+        'description': json['description'],
+        'amount': ListBalanceHistory200ResponseDataInnerAmountFromJSON(json['amount']),
+        'direction': ListBalanceHistory200ResponseDataInnerDirectionFromJSON(json['direction']),
+        'availableAfter': ListBalanceHistory200ResponseDataInnerAvailableAfterFromJSON(json['availableAfter']),
+        'category': json['category'],
+        'note': json['note'],
+        'source': ListBalanceHistory200ResponseDataInnerSourceFromJSON(json['source']),
         'createdAt': json['createdAt'],
     };
 }
@@ -132,8 +231,16 @@ export function ListBalanceHistory200ResponseDataInnerToJSONTyped(value?: ListBa
         'toType': value['toType'],
         'processedAmount': value['processedAmount'],
         'oldBalance': ListBalanceHistory200ResponseDataInnerOldBalanceToJSON(value['oldBalance']),
-        'newBalance': ListBalanceHistory200ResponseDataInnerOldBalanceToJSON(value['newBalance']),
+        'newBalance': ListBalanceHistory200ResponseDataInnerNewBalanceToJSON(value['newBalance']),
         'handledBy': value['handledBy'],
+        'type': value['type'],
+        'description': value['description'],
+        'amount': ListBalanceHistory200ResponseDataInnerAmountToJSON(value['amount']),
+        'direction': ListBalanceHistory200ResponseDataInnerDirectionToJSON(value['direction']),
+        'availableAfter': ListBalanceHistory200ResponseDataInnerAvailableAfterToJSON(value['availableAfter']),
+        'category': value['category'],
+        'note': value['note'],
+        'source': ListBalanceHistory200ResponseDataInnerSourceToJSON(value['source']),
         'createdAt': value['createdAt'],
     };
 }

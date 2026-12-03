@@ -60,7 +60,7 @@ export interface SimulatePaymentMethodsRequest {
 export class SimulatorsApi extends runtime.BaseAPI {
 
     /**
-     * Simulate fees and totals for a single installment count (credit/nupay)
+     * Simula as taxas e os totais de um número de parcelas (cartão/NuPay)
      */
     async simulateInstallmentRaw(requestParameters: SimulateInstallmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SimulateInstallment200Response>> {
         if (requestParameters['amount'] == null) {
@@ -124,7 +124,7 @@ export class SimulatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Simulate fees and totals for a single installment count (credit/nupay)
+     * Simula as taxas e os totais de um número de parcelas (cartão/NuPay)
      */
     async simulateInstallment(requestParameters: SimulateInstallmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SimulateInstallment200Response> {
         const response = await this.simulateInstallmentRaw(requestParameters, initOverrides);
@@ -132,7 +132,7 @@ export class SimulatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Simulate the installment table for an amount
+     * Simula a tabela de parcelamento de um valor
      */
     async simulateInstallmentsRaw(requestParameters: SimulateInstallmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SimulateInstallments200Response>> {
         if (requestParameters['amount'] == null) {
@@ -185,7 +185,7 @@ export class SimulatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Simulate the installment table for an amount
+     * Simula a tabela de parcelamento de um valor
      */
     async simulateInstallments(requestParameters: SimulateInstallmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SimulateInstallments200Response> {
         const response = await this.simulateInstallmentsRaw(requestParameters, initOverrides);
@@ -193,7 +193,7 @@ export class SimulatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Simulate the fees and totals for a single payment method
+     * Simula as taxas e os totais de um meio de pagamento
      */
     async simulatePaymentMethodsRaw(requestParameters: SimulatePaymentMethodsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SimulatePaymentMethods200Response>> {
         if (requestParameters['amount'] == null) {
@@ -257,7 +257,7 @@ export class SimulatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Simulate the fees and totals for a single payment method
+     * Simula as taxas e os totais de um meio de pagamento
      */
     async simulatePaymentMethods(requestParameters: SimulatePaymentMethodsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SimulatePaymentMethods200Response> {
         const response = await this.simulatePaymentMethodsRaw(requestParameters, initOverrides);

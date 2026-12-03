@@ -43,61 +43,67 @@ import {
 export interface GetWebhookEvent200Response {
     [key: string]: any | any;
     /**
-     * Public identifier (wbh_…)
+     * Identificador público (wbh_…)
      * @type {string}
      * @memberof GetWebhookEvent200Response
      */
     id: string;
     /**
-     * 
+     * Tipo do evento, no formato `recurso.acao`.
      * @type {string}
      * @memberof GetWebhookEvent200Response
      */
     type: string;
     /**
-     * 
+     * O recurso de que o evento trata (ex.: `transaction`).
      * @type {string}
      * @memberof GetWebhookEvent200Response
      */
     resource: string;
     /**
-     * 
+     * Id público desse recurso.
      * @type {string}
      * @memberof GetWebhookEvent200Response
      */
     resourceId: string;
     /**
-     * 
+     * Origem do evento na plataforma.
      * @type {string}
      * @memberof GetWebhookEvent200Response
      */
     source: string;
     /**
-     * 
+     * Se todos os endpoints assinantes receberam a entrega com sucesso.
      * @type {boolean}
      * @memberof GetWebhookEvent200Response
      */
     delivered: boolean;
     /**
-     * 
+     * Tentativas de entrega feitas, somando todos os endpoints.
      * @type {number}
      * @memberof GetWebhookEvent200Response
      */
     attempts: number;
     /**
-     * 
+     * O conteúdo do evento, como enviado à sua URL.
      * @type {any}
      * @memberof GetWebhookEvent200Response
      */
     data?: any | null;
     /**
-     * 
+     * Presente quando `data` vem `null` porque esta credencial não lê o recurso do evento.
+     * @type {boolean}
+     * @memberof GetWebhookEvent200Response
+     */
+    dataWithheld?: GetWebhookEvent200ResponseDataWithheldEnum;
+    /**
+     * Quando o recurso foi criado (ISO 8601, UTC).
      * @type {string}
      * @memberof GetWebhookEvent200Response
      */
     createdAt: string;
     /**
-     * 
+     * As entregas deste evento, uma por endpoint (só na leitura individual).
      * @type {Array<GetWebhookEvent200ResponseDispatchesInner>}
      * @memberof GetWebhookEvent200Response
      */
@@ -109,12 +115,22 @@ export interface GetWebhookEvent200Response {
      */
     merchant?: ListCustomers200ResponseDataInnerMerchant;
     /**
-     * 
+     * Links para operações relacionadas, por ação (`self`, `create`, `update`, `delete`, `list`…).
      * @type {{ [key: string]: ListCustomers200ResponseDataInnerLinksValue; }}
      * @memberof GetWebhookEvent200Response
      */
     links?: { [key: string]: ListCustomers200ResponseDataInnerLinksValue; };
 }
+
+
+/**
+ * @export
+ */
+export const GetWebhookEvent200ResponseDataWithheldEnum = {
+    True: true
+} as const;
+export type GetWebhookEvent200ResponseDataWithheldEnum = typeof GetWebhookEvent200ResponseDataWithheldEnum[keyof typeof GetWebhookEvent200ResponseDataWithheldEnum];
+
 
 /**
  * Check if a given object implements the GetWebhookEvent200Response interface.
@@ -150,6 +166,7 @@ export function GetWebhookEvent200ResponseFromJSONTyped(json: any, ignoreDiscrim
         'delivered': json['delivered'],
         'attempts': json['attempts'],
         'data': json['data'] == null ? undefined : json['data'],
+        'dataWithheld': json['dataWithheld'] == null ? undefined : json['dataWithheld'],
         'createdAt': json['createdAt'],
         'dispatches': json['dispatches'] == null ? undefined : ((json['dispatches'] as Array<any>).map(GetWebhookEvent200ResponseDispatchesInnerFromJSON)),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
@@ -177,6 +194,7 @@ export function GetWebhookEvent200ResponseToJSONTyped(value?: GetWebhookEvent200
         'delivered': value['delivered'],
         'attempts': value['attempts'],
         'data': value['data'],
+        'dataWithheld': value['dataWithheld'],
         'createdAt': value['createdAt'],
         'dispatches': value['dispatches'] == null ? undefined : ((value['dispatches'] as Array<any>).map(GetWebhookEvent200ResponseDispatchesInnerToJSON)),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),

@@ -14,20 +14,20 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * Faixa permitida de unidades por ciclo.
  * @export
  * @interface UtilsRulesOfRecurrencies200ResponseDataFrequencyCount
  */
 export interface UtilsRulesOfRecurrencies200ResponseDataFrequencyCount {
     [key: string]: any | any;
     /**
-     * 
+     * Mínimo.
      * @type {number}
      * @memberof UtilsRulesOfRecurrencies200ResponseDataFrequencyCount
      */
     min: number;
     /**
-     * 
+     * Máximo.
      * @type {number}
      * @memberof UtilsRulesOfRecurrencies200ResponseDataFrequencyCount
      */

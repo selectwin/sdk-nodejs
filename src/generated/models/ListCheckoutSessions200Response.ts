@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListAddresses200ResponsePage } from './ListAddresses200ResponsePage';
+import type { ListSubAccounts200ResponsePage } from './ListSubAccounts200ResponsePage';
 import {
-    ListAddresses200ResponsePageFromJSON,
-    ListAddresses200ResponsePageFromJSONTyped,
-    ListAddresses200ResponsePageToJSON,
-    ListAddresses200ResponsePageToJSONTyped,
-} from './ListAddresses200ResponsePage';
+    ListSubAccounts200ResponsePageFromJSON,
+    ListSubAccounts200ResponsePageFromJSONTyped,
+    ListSubAccounts200ResponsePageToJSON,
+    ListSubAccounts200ResponsePageToJSONTyped,
+} from './ListSubAccounts200ResponsePage';
 import type { ListCheckoutSessions200ResponseDataInner } from './ListCheckoutSessions200ResponseDataInner';
 import {
     ListCheckoutSessions200ResponseDataInnerFromJSON,
@@ -36,41 +36,41 @@ import {
 export interface ListCheckoutSessions200Response {
     [key: string]: any | any;
     /**
-     * 
+     * Posição do primeiro item desta página, como pedido.
      * @type {number}
      * @memberof ListCheckoutSessions200Response
      */
     offset: number;
     /**
-     * 
+     * Tamanho da página, como pedido.
      * @type {number}
      * @memberof ListCheckoutSessions200Response
      */
     limit: number;
     /**
-     * 
+     * Número total de itens que atendem aos filtros.
      * @type {number}
      * @memberof ListCheckoutSessions200Response
      */
     total: number;
     /**
      * 
-     * @type {ListAddresses200ResponsePage}
+     * @type {ListSubAccounts200ResponsePage}
      * @memberof ListCheckoutSessions200Response
      */
-    page: ListAddresses200ResponsePage;
+    page: ListSubAccounts200ResponsePage;
     /**
-     * 
-     * @type {Array<ListCheckoutSessions200ResponseDataInner>}
-     * @memberof ListCheckoutSessions200Response
-     */
-    data: Array<ListCheckoutSessions200ResponseDataInner>;
-    /**
-     * 
+     * `true` quando há mais itens depois desta página.
      * @type {boolean}
      * @memberof ListCheckoutSessions200Response
      */
     hasMore: boolean;
+    /**
+     * Os itens desta página.
+     * @type {Array<ListCheckoutSessions200ResponseDataInner>}
+     * @memberof ListCheckoutSessions200Response
+     */
+    data: Array<ListCheckoutSessions200ResponseDataInner>;
 }
 
 /**
@@ -81,8 +81,8 @@ export function instanceOfListCheckoutSessions200Response(value: object): value 
     if (!('limit' in value) || value['limit'] === undefined) return false;
     if (!('total' in value) || value['total'] === undefined) return false;
     if (!('page' in value) || value['page'] === undefined) return false;
-    if (!('data' in value) || value['data'] === undefined) return false;
     if (!('hasMore' in value) || value['hasMore'] === undefined) return false;
+    if (!('data' in value) || value['data'] === undefined) return false;
     return true;
 }
 
@@ -100,9 +100,9 @@ export function ListCheckoutSessions200ResponseFromJSONTyped(json: any, ignoreDi
         'offset': json['offset'],
         'limit': json['limit'],
         'total': json['total'],
-        'page': ListAddresses200ResponsePageFromJSON(json['page']),
-        'data': ((json['data'] as Array<any>).map(ListCheckoutSessions200ResponseDataInnerFromJSON)),
+        'page': ListSubAccounts200ResponsePageFromJSON(json['page']),
         'hasMore': json['hasMore'],
+        'data': ((json['data'] as Array<any>).map(ListCheckoutSessions200ResponseDataInnerFromJSON)),
     };
 }
 
@@ -121,9 +121,9 @@ export function ListCheckoutSessions200ResponseToJSONTyped(value?: ListCheckoutS
         'offset': value['offset'],
         'limit': value['limit'],
         'total': value['total'],
-        'page': ListAddresses200ResponsePageToJSON(value['page']),
-        'data': ((value['data'] as Array<any>).map(ListCheckoutSessions200ResponseDataInnerToJSON)),
+        'page': ListSubAccounts200ResponsePageToJSON(value['page']),
         'hasMore': value['hasMore'],
+        'data': ((value['data'] as Array<any>).map(ListCheckoutSessions200ResponseDataInnerToJSON)),
     };
 }
 

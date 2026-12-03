@@ -34,21 +34,20 @@ import {
  * @interface CreateCustomerRequest
  */
 export interface CreateCustomerRequest {
-    [key: string]: any | any;
     /**
-     * 
+     * Nome.
      * @type {string}
      * @memberof CreateCustomerRequest
      */
     firstName: string;
     /**
-     * 
+     * Sobrenome.
      * @type {string}
      * @memberof CreateCustomerRequest
      */
     lastName: string;
     /**
-     * 
+     * Endereço de e-mail do comprador.
      * @type {string}
      * @memberof CreateCustomerRequest
      */
@@ -66,31 +65,31 @@ export interface CreateCustomerRequest {
      */
     telephone?: CreateCustomerRequestTelephone;
     /**
-     * 
+     * O seu próprio identificador deste cliente (texto livre, devolvido como veio).
      * @type {string}
      * @memberof CreateCustomerRequest
      */
     externalReference?: string;
     /**
-     * 
+     * Gênero: `male`, `female` ou `other`.
      * @type {string}
      * @memberof CreateCustomerRequest
      */
     gender?: CreateCustomerRequestGenderEnum;
     /**
-     * 
+     * Data de nascimento, `YYYY-MM-DD`.
      * @type {string}
      * @memberof CreateCustomerRequest
      */
     birthdate?: string;
     /**
-     * 
+     * Outros e-mails do comprador (até 20).
      * @type {Array<string>}
      * @memberof CreateCustomerRequest
      */
     additionalEmails?: Array<string>;
     /**
-     * 
+     * Objeto JSON livre — no máximo 50 chaves, chaves de até 40 caracteres, cada valor com até 500 caracteres (o JSON dele, quando não é texto), o objeto inteiro com até 8192 bytes em JSON.
      * @type {{ [key: string]: any; }}
      * @memberof CreateCustomerRequest
      */
@@ -129,7 +128,6 @@ export function CreateCustomerRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-            ...json,
         'firstName': json['firstName'],
         'lastName': json['lastName'],
         'email': json['email'],
@@ -154,7 +152,6 @@ export function CreateCustomerRequestToJSONTyped(value?: CreateCustomerRequest |
 
     return {
         
-            ...value,
         'firstName': value['firstName'],
         'lastName': value['lastName'],
         'email': value['email'],

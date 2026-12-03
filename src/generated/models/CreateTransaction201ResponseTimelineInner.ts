@@ -13,6 +13,21 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetSubAccountClosureRequest200ResponseCreatedAt } from './GetSubAccountClosureRequest200ResponseCreatedAt';
+import {
+    GetSubAccountClosureRequest200ResponseCreatedAtFromJSON,
+    GetSubAccountClosureRequest200ResponseCreatedAtFromJSONTyped,
+    GetSubAccountClosureRequest200ResponseCreatedAtToJSON,
+    GetSubAccountClosureRequest200ResponseCreatedAtToJSONTyped,
+} from './GetSubAccountClosureRequest200ResponseCreatedAt';
+import type { CreateTransaction201ResponseCustomerAnyOfUpdatedAt } from './CreateTransaction201ResponseCustomerAnyOfUpdatedAt';
+import {
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtFromJSON,
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtFromJSONTyped,
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtToJSON,
+    CreateTransaction201ResponseCustomerAnyOfUpdatedAtToJSONTyped,
+} from './CreateTransaction201ResponseCustomerAnyOfUpdatedAt';
+
 /**
  * 
  * @export
@@ -21,41 +36,41 @@ import { mapValues } from '../runtime';
 export interface CreateTransaction201ResponseTimelineInner {
     [key: string]: any | any;
     /**
-     * 
+     * Id da entrada.
      * @type {string}
      * @memberof CreateTransaction201ResponseTimelineInner
      */
     id: string;
     /**
-     * 
+     * O que aconteceu.
      * @type {string}
      * @memberof CreateTransaction201ResponseTimelineInner
      */
     message: string;
     /**
-     * 
+     * Detalhes da entrada.
      * @type {string}
      * @memberof CreateTransaction201ResponseTimelineInner
      */
     details: string;
     /**
-     * 
+     * Tipo da entrada.
      * @type {string}
      * @memberof CreateTransaction201ResponseTimelineInner
      */
     type: string;
     /**
      * 
-     * @type {string}
+     * @type {CreateTransaction201ResponseCustomerAnyOfUpdatedAt}
      * @memberof CreateTransaction201ResponseTimelineInner
      */
-    updatedAt: string;
+    updatedAt: CreateTransaction201ResponseCustomerAnyOfUpdatedAt;
     /**
      * 
-     * @type {string}
+     * @type {GetSubAccountClosureRequest200ResponseCreatedAt}
      * @memberof CreateTransaction201ResponseTimelineInner
      */
-    createdAt: string;
+    createdAt: GetSubAccountClosureRequest200ResponseCreatedAt;
 }
 
 /**
@@ -86,8 +101,8 @@ export function CreateTransaction201ResponseTimelineInnerFromJSONTyped(json: any
         'message': json['message'],
         'details': json['details'],
         'type': json['type'],
-        'updatedAt': json['updatedAt'],
-        'createdAt': json['createdAt'],
+        'updatedAt': CreateTransaction201ResponseCustomerAnyOfUpdatedAtFromJSON(json['updatedAt']),
+        'createdAt': GetSubAccountClosureRequest200ResponseCreatedAtFromJSON(json['createdAt']),
     };
 }
 
@@ -107,8 +122,8 @@ export function CreateTransaction201ResponseTimelineInnerToJSONTyped(value?: Cre
         'message': value['message'],
         'details': value['details'],
         'type': value['type'],
-        'updatedAt': value['updatedAt'],
-        'createdAt': value['createdAt'],
+        'updatedAt': CreateTransaction201ResponseCustomerAnyOfUpdatedAtToJSON(value['updatedAt']),
+        'createdAt': GetSubAccountClosureRequest200ResponseCreatedAtToJSON(value['createdAt']),
     };
 }
 
