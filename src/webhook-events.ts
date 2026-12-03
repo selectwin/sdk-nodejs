@@ -166,7 +166,7 @@ export type CouponEventType = 'coupon.created' | 'coupon.updated' | 'coupon.disa
 export type AnticipationEventType = 'anticipation.requested' | 'anticipation.executed' | 'anticipation.rejected' | 'anticipation.canceled';
 
 /** `fiscal-document.*` event types. */
-export type Fiscal-documentEventType = 'fiscal-document.authorized';
+export type FiscalDocumentEventType = 'fiscal-document.authorized';
 
 /** `dispute.*` event types. */
 export type DisputeEventType = 'dispute.opened' | 'dispute.won' | 'dispute.lost';

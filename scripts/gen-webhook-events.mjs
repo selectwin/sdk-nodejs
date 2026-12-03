@@ -60,7 +60,9 @@ const quote = (s) => `'${s}'`;
 // Per-group type-name overrides where the derived `<Cap>EventType` would clash
 // with a reserved name (the master `WebhookEventType` union).
 const GROUP_TYPE_NAME = { webhook: 'WebhookEndpointEventType' };
-const groupTypeName = (group) => GROUP_TYPE_NAME[group] ?? `${cap(group)}EventType`;
+// `fiscal-document` → `FiscalDocument`: cada parte separada por hífen vira maiúscula (o hífen não vale num identificador).
+const pascal = (group) => group.split('-').map(cap).join('');
+const groupTypeName = (group) => GROUP_TYPE_NAME[group] ?? `${pascal(group)}EventType`;
 
 // --- Parse the authoritative event enum out of the generated model. ---------
 const src = readFileSync(enumFile, 'utf8');
