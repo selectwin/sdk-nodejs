@@ -74,6 +74,7 @@ export * from './CreateProduct201ResponseVariantsInnerPricingBillingExactDay';
 export * from './CreateProduct201ResponseVariantsInnerPricingBillingFrequencyCount';
 export * from './CreateProduct201ResponseVariantsInnerPricingCostPerItem';
 export * from './CreateProduct201ResponseVariantsInnerPricingCycles';
+export * from './CreateProduct201ResponseVariantsInnerPricingDaysTrial';
 export * from './CreateProduct201ResponseVariantsInnerPricingOldPrice';
 export * from './CreateProduct201ResponseVariantsInnerPricingTrialIntervalCount';
 export * from './CreateProduct201ResponseVariantsInnerPricingUnitPrice';
@@ -415,6 +416,7 @@ export * from './ListProducts200ResponseDataInnerVariantsInnerPricingBillingExac
 export * from './ListProducts200ResponseDataInnerVariantsInnerPricingBillingFrequencyCount';
 export * from './ListProducts200ResponseDataInnerVariantsInnerPricingCostPerItem';
 export * from './ListProducts200ResponseDataInnerVariantsInnerPricingCycles';
+export * from './ListProducts200ResponseDataInnerVariantsInnerPricingDaysTrial';
 export * from './ListProducts200ResponseDataInnerVariantsInnerPricingOldPrice';
 export * from './ListProducts200ResponseDataInnerVariantsInnerPricingTiers';
 export * from './ListProducts200ResponseDataInnerVariantsInnerPricingTransformQuantity';

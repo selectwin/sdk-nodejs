@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Selectwin Public API
- * ## Introdução  A **Selectwin Public API** segue boas práticas REST: você chama os endpoints com os verbos HTTP corretos, envia e recebe **JSON** e interpreta o resultado pelos códigos de status. Funciona em qualquer linguagem ou stack.  Oferecemos chaves de **sandbox** e **produção**. No ambiente de testes você valida fluxos sem impacto financeiro real (sem cobrança real em cartão) antes de ir para produção.  ---  ## Autenticação  A maioria das requisições é autenticada por **API key** no cabeçalho **`selectkey`** (o nome HTTP é case-insensitive). Fluxos de painel/usuário usam um **Bearer JWT** no cabeçalho `Authorization`.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Endpoints de login (`POST /v1/authentication/token`), cadastro e o JWKS público **não** exigem credencial.  ---  ## Códigos de status  **2xx** sucesso · **4xx** erro do cliente (validação, permissão, recurso inexistente) · **5xx** erro no servidor.  | Código | Significado | Quando ocorre | | --- | --- | --- | | 200 | OK | Sucesso com corpo de resposta. | | 201 | Created | Recurso criado. | | 400 | Bad Request | Validação da requisição falhou (detalhes por campo em `error.params`). | | 401 | Unauthorized | Chave/Token inválido ou ausente. | | 402 | Payment Required | Cobrança recusada pelo emissor (transações/assinaturas). Veja `error.code` / `error.displayMessage`. | | 403 | Forbidden | Autenticado, mas sem permissão (escopo, restrição de IP). | | 404 | Not Found | Recurso não encontrado. | | 409 | Conflict | Conflito de idempotência (replay em andamento ou corpo divergente). | | 422 | Unprocessable Entity | Payload válido, mas regra de negócio impede o processamento. | | 429 | Too Many Requests | Limite de taxa excedido. | | 500 | Internal Server Error | Erro inesperado no servidor. |  ### Envelope de erro  Todo erro retorna `{ \"error\": { ... } }`. Use **`error.code`** (estável, legível por máquina) para tratar o erro; `message`/`details` são texto humano e podem ser localizados.  ---  ## Idempotência  Operações de criação aceitam o cabeçalho **`X-Idempotency-Key`**. Reenviar a mesma chave com o mesmo corpo retorna a resposta original (sem duplicar a cobrança); com corpo diferente retorna **409**.  ---  ## Paginação  Listagens aceitam **`sort`**, **`offset`** e **`limit`**. O envelope traz `offset`, `limit`, `total`, `hasMore` e `data[]` (o formato de cada item depende do recurso).  ---  ## Webhooks  Em vez de **polling**, assine **webhooks** para mudanças de status. Configure em `/v1/webhooks` e acompanhe as entregas em `/v1/webhooks/dispatches`. O modelo do payload enviado **à sua URL** está na seção **Webhooks** (`eventDelivery`). Consideramos entrega bem-sucedida apenas respostas HTTP **200** ou **201**.  ---  ## Segurança (TLS)  Integre pelo **FQDN** `api.selectwin.io` sobre **TLS 1.2+** (recomendado 1.3). Não recomendamos certificate pinning pela chave pública.
+ * ## Introduction  The **Selectwin Public API** follows REST best practices: you call the endpoints with the proper HTTP verbs, send and receive **JSON** and read the outcome from the status codes. It works from any language or stack.  We offer **sandbox** and **production** keys. In the test environment you validate flows with no real financial impact (no real card charge) before going to production.  ---  ## Authentication  Most requests are authenticated with an **API key** in the **`selectkey`** header (the HTTP name is case-insensitive). Dashboard/user flows use a **Bearer JWT** in the `Authorization` header.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Sign-in endpoints (`POST /v1/authentication/token`), sign-up and the public JWKS do **not** require a credential.  ---  ## Status codes  **2xx** success · **4xx** client error (validation, permission, missing resource) · **5xx** server error.  | Code | Meaning | When it happens | | --- | --- | --- | | 200 | OK | Success with a response body. | | 201 | Created | Resource created. | | 400 | Bad Request | Request validation failed (per-field details in `error.params`). | | 401 | Unauthorized | Invalid or missing key/token. | | 402 | Payment Required | Charge refused by the issuer (transactions/subscriptions). See `error.code` / `error.displayMessage`. | | 403 | Forbidden | Authenticated, but not allowed (scope, IP restriction). | | 404 | Not Found | Resource not found. | | 409 | Conflict | Idempotency conflict (replay in progress or different body). | | 422 | Unprocessable Entity | Valid payload, but a business rule blocks processing. | | 429 | Too Many Requests | Rate limit exceeded. | | 500 | Internal Server Error | Unexpected server error. |  ### Error envelope  Every error returns `{ \"error\": { ... } }`. Use **`error.code`** (stable, machine-readable) to handle the error; `message`/`details` are human text and may be localized.  ---  ## Idempotency  Create operations accept the **`X-Idempotency-Key`** header. Re-sending the same key with the same body returns the original response (no duplicate charge); with a different body it returns **409**.  ---  ## Pagination  Listings accept **`sort`**, **`offset`** and **`limit`**. The envelope carries `offset`, `limit`, `total`, `hasMore` and `data[]` (the shape of each item depends on the resource).  ---  ## Webhooks  Instead of **polling**, subscribe to **webhooks** for status changes. Configure them at `/v1/webhooks` and follow the deliveries at `/v1/webhooks/dispatches`. The model of the payload sent **to your URL** is in the **Webhooks** section (`eventDelivery`). Only HTTP **200** or **201** responses count as a successful delivery.  ---  ## Security (TLS)  Integrate through the **FQDN** `api.selectwin.io` over **TLS 1.2+** (1.3 recommended). We do not recommend certificate pinning by public key.
  *
  * The version of the OpenAPI document: 2.0.0
  * Contact: help@selectwin.io
@@ -288,7 +288,7 @@ export interface ViewKycOnboardingRequest {
 export class MarketplaceApi extends runtime.BaseAPI {
 
     /**
-     * Atribui um plano de taxas a uma sub-conta
+     * Assign a fee plan to a sub-account
      */
     async assignSubAccountPlanRaw(requestParameters: AssignSubAccountPlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AssignSubAccountPlan200Response>> {
         if (requestParameters['companyId'] == null) {
@@ -335,7 +335,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atribui um plano de taxas a uma sub-conta
+     * Assign a fee plan to a sub-account
      */
     async assignSubAccountPlan(requestParameters: AssignSubAccountPlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AssignSubAccountPlan200Response> {
         const response = await this.assignSubAccountPlanRaw(requestParameters, initOverrides);
@@ -343,7 +343,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Desiste da exclusão da sub-conta — só enquanto nada foi executado
+     * Give up on closing the sub-account — only while nothing has been executed yet
      */
     async cancelSubAccountClosureRequestRaw(requestParameters: CancelSubAccountClosureRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSubAccountClosureRequest200Response>> {
         if (requestParameters['companyId'] == null) {
@@ -380,7 +380,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Desiste da exclusão da sub-conta — só enquanto nada foi executado
+     * Give up on closing the sub-account — only while nothing has been executed yet
      */
     async cancelSubAccountClosureRequest(requestParameters: CancelSubAccountClosureRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSubAccountClosureRequest200Response> {
         const response = await this.cancelSubAccountClosureRequestRaw(requestParameters, initOverrides);
@@ -388,7 +388,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Confirma o upload de um documento pelo link de credenciamento
+     * Confirm a KYC document upload via a KYC link
      */
     async confirmKycDocumentUploadRaw(requestParameters: ConfirmKycDocumentUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmKycDocumentUpload200Response>> {
         if (requestParameters['token'] == null) {
@@ -420,7 +420,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Confirma o upload de um documento pelo link de credenciamento
+     * Confirm a KYC document upload via a KYC link
      */
     async confirmKycDocumentUpload(requestParameters: ConfirmKycDocumentUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmKycDocumentUpload200Response> {
         const response = await this.confirmKycDocumentUploadRaw(requestParameters, initOverrides);
@@ -428,7 +428,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pede um upload pré-assinado de documento pelo link de credenciamento
+     * Request a presigned KYC document upload via a KYC link
      */
     async createKycDocumentUploadRaw(requestParameters: CreateKycDocumentUploadOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateKycDocumentUpload201Response>> {
         if (requestParameters['token'] == null) {
@@ -463,7 +463,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pede um upload pré-assinado de documento pelo link de credenciamento
+     * Request a presigned KYC document upload via a KYC link
      */
     async createKycDocumentUpload(requestParameters: CreateKycDocumentUploadOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateKycDocumentUpload201Response> {
         const response = await this.createKycDocumentUploadRaw(requestParameters, initOverrides);
@@ -471,7 +471,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria um plano de taxas
+     * Create a fee plan
      */
     async createMarketplacePlanRaw(requestParameters: CreateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListMarketplacePlans200ResponseDataInner>> {
         if (requestParameters['createMarketplacePlanRequest'] == null) {
@@ -511,7 +511,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria um plano de taxas
+     * Create a fee plan
      */
     async createMarketplacePlan(requestParameters: CreateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListMarketplacePlans200ResponseDataInner> {
         const response = await this.createMarketplacePlanRaw(requestParameters, initOverrides);
@@ -519,7 +519,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria uma sub-conta sob a sua conta
+     * Create a sub-account beneath this seller
      */
     async createSubAccountRaw(requestParameters: CreateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateSubAccount201Response>> {
         if (requestParameters['createSubAccountRequest'] == null) {
@@ -559,7 +559,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria uma sub-conta sob a sua conta
+     * Create a sub-account beneath this seller
      */
     async createSubAccount(requestParameters: CreateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSubAccount201Response> {
         const response = await this.createSubAccountRaw(requestParameters, initOverrides);
@@ -567,7 +567,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Gera (ou regenera) o link de credenciamento (KYC) de uma sub-conta
+     * Generate (or regenerate) a sub-account KYC link
      */
     async createSubAccountKycLinkRaw(requestParameters: CreateSubAccountKycLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateSubAccountKycLink201Response>> {
         if (requestParameters['companyId'] == null) {
@@ -604,7 +604,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Gera (ou regenera) o link de credenciamento (KYC) de uma sub-conta
+     * Generate (or regenerate) a sub-account KYC link
      */
     async createSubAccountKycLink(requestParameters: CreateSubAccountKycLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSubAccountKycLink201Response> {
         const response = await this.createSubAccountKycLinkRaw(requestParameters, initOverrides);
@@ -612,7 +612,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Exclui um plano de taxas
+     * Delete a fee plan
      */
     async deleteMarketplacePlanRaw(requestParameters: DeleteMarketplacePlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteMarketplacePlan200Response>> {
         if (requestParameters['planId'] == null) {
@@ -649,7 +649,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Exclui um plano de taxas
+     * Delete a fee plan
      */
     async deleteMarketplacePlan(requestParameters: DeleteMarketplacePlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteMarketplacePlan200Response> {
         const response = await this.deleteMarketplacePlanRaw(requestParameters, initOverrides);
@@ -657,7 +657,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * O que o passo 3 precisa pedir, pelo link de credenciamento
+     * What step 3 must ask for, via a KYC link
      */
     async getKycDocumentRequirementsRaw(requestParameters: GetKycDocumentRequirementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetKycDocumentRequirements200Response>> {
         if (requestParameters['token'] == null) {
@@ -682,7 +682,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * O que o passo 3 precisa pedir, pelo link de credenciamento
+     * What step 3 must ask for, via a KYC link
      */
     async getKycDocumentRequirements(requestParameters: GetKycDocumentRequirementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetKycDocumentRequirements200Response> {
         const response = await this.getKycDocumentRequirementsRaw(requestParameters, initOverrides);
@@ -690,7 +690,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Os tipos de documento que o passo 1 pode escolher, pelo link de credenciamento
+     * Document types step 1 may choose, via a KYC link
      */
     async getKycDocumentTypesRaw(requestParameters: GetKycDocumentTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetKycDocumentTypes200Response>> {
         if (requestParameters['token'] == null) {
@@ -715,7 +715,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Os tipos de documento que o passo 1 pode escolher, pelo link de credenciamento
+     * Document types step 1 may choose, via a KYC link
      */
     async getKycDocumentTypes(requestParameters: GetKycDocumentTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetKycDocumentTypes200Response> {
         const response = await this.getKycDocumentTypesRaw(requestParameters, initOverrides);
@@ -723,7 +723,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um plano de taxas
+     * Retrieve a fee plan
      */
     async getMarketplacePlanRaw(requestParameters: GetMarketplacePlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListMarketplacePlans200ResponseDataInner>> {
         if (requestParameters['planId'] == null) {
@@ -760,7 +760,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um plano de taxas
+     * Retrieve a fee plan
      */
     async getMarketplacePlan(requestParameters: GetMarketplacePlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListMarketplacePlans200ResponseDataInner> {
         const response = await this.getMarketplacePlanRaw(requestParameters, initOverrides);
@@ -768,7 +768,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta o status de marketplace da sua conta
+     * Retrieve the caller’s marketplace status
      */
     async getMarketplaceStatusRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMarketplaceStatus200Response>> {
         const queryParameters: any = {};
@@ -798,7 +798,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta o status de marketplace da sua conta
+     * Retrieve the caller’s marketplace status
      */
     async getMarketplaceStatus(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMarketplaceStatus200Response> {
         const response = await this.getMarketplaceStatusRaw(initOverrides);
@@ -806,7 +806,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta uma sub-conta
+     * Retrieve a sub-account
      */
     async getSubAccountRaw(requestParameters: GetSubAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateSubAccount201Response>> {
         if (requestParameters['companyId'] == null) {
@@ -843,7 +843,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta uma sub-conta
+     * Retrieve a sub-account
      */
     async getSubAccount(requestParameters: GetSubAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSubAccount201Response> {
         const response = await this.getSubAccountRaw(requestParameters, initOverrides);
@@ -851,7 +851,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * O pedido de exclusão atual de uma sub-conta, com o que ainda o bloqueia
+     * The current closure request of a sub-account, with what still blocks it
      */
     async getSubAccountClosureRequestRaw(requestParameters: GetSubAccountClosureRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSubAccountClosureRequest200Response>> {
         if (requestParameters['companyId'] == null) {
@@ -888,7 +888,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * O pedido de exclusão atual de uma sub-conta, com o que ainda o bloqueia
+     * The current closure request of a sub-account, with what still blocks it
      */
     async getSubAccountClosureRequest(requestParameters: GetSubAccountClosureRequestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSubAccountClosureRequest200Response> {
         const response = await this.getSubAccountClosureRequestRaw(requestParameters, initOverrides);
@@ -896,7 +896,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta o status do link de credenciamento (KYC) de uma sub-conta
+     * Retrieve a sub-account KYC link status
      */
     async getSubAccountKycLinkRaw(requestParameters: GetSubAccountKycLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSubAccountKycLink200Response>> {
         if (requestParameters['companyId'] == null) {
@@ -933,7 +933,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta o status do link de credenciamento (KYC) de uma sub-conta
+     * Retrieve a sub-account KYC link status
      */
     async getSubAccountKycLink(requestParameters: GetSubAccountKycLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSubAccountKycLink200Response> {
         const response = await this.getSubAccountKycLinkRaw(requestParameters, initOverrides);
@@ -941,7 +941,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta o andamento do cadastro de uma sub-conta (passos, documentos, última mudança de status)
+     * Retrieve a sub-account’s registration progress (steps, documents, last status change)
      */
     async getSubAccountOnboardingRaw(requestParameters: GetSubAccountOnboardingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSubAccountOnboarding200Response>> {
         if (requestParameters['companyId'] == null) {
@@ -978,7 +978,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta o andamento do cadastro de uma sub-conta (passos, documentos, última mudança de status)
+     * Retrieve a sub-account’s registration progress (steps, documents, last status change)
      */
     async getSubAccountOnboarding(requestParameters: GetSubAccountOnboardingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSubAccountOnboarding200Response> {
         const response = await this.getSubAccountOnboardingRaw(requestParameters, initOverrides);
@@ -986,7 +986,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os planos de taxas
+     * List fee plans
      */
     async listMarketplacePlansRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListMarketplacePlans200Response>> {
         const queryParameters: any = {};
@@ -1016,7 +1016,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os planos de taxas
+     * List fee plans
      */
     async listMarketplacePlans(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListMarketplacePlans200Response> {
         const response = await this.listMarketplacePlansRaw(initOverrides);
@@ -1024,7 +1024,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista as suas sub-contas
+     * List this seller’s sub-accounts
      */
     async listSubAccountsRaw(requestParameters: ListSubAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubAccounts200Response>> {
         const queryParameters: any = {};
@@ -1078,7 +1078,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista as suas sub-contas
+     * List this seller’s sub-accounts
      */
     async listSubAccounts(requestParameters: ListSubAccountsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubAccounts200Response> {
         const response = await this.listSubAccountsRaw(requestParameters, initOverrides);
@@ -1086,7 +1086,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pré-visualiza um link de credenciamento (validade + nome da sub-conta)
+     * Preview a KYC link (validity + sub-account name)
      */
     async previewKycLinkRaw(requestParameters: PreviewKycLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreviewKycLink200Response>> {
         if (requestParameters['token'] == null) {
@@ -1111,7 +1111,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pré-visualiza um link de credenciamento (validade + nome da sub-conta)
+     * Preview a KYC link (validity + sub-account name)
      */
     async previewKycLink(requestParameters: PreviewKycLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreviewKycLink200Response> {
         const response = await this.previewKycLinkRaw(requestParameters, initOverrides);
@@ -1119,7 +1119,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Reativa uma sub-conta que a sua plataforma suspendeu
+     * Reinstate a sub-account your platform suspended
      */
     async reinstateSubAccountRaw(requestParameters: ReinstateSubAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReinstateSubAccount200Response>> {
         if (requestParameters['companyId'] == null) {
@@ -1156,7 +1156,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Reativa uma sub-conta que a sua plataforma suspendeu
+     * Reinstate a sub-account your platform suspended
      */
     async reinstateSubAccount(requestParameters: ReinstateSubAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReinstateSubAccount200Response> {
         const response = await this.reinstateSubAccountRaw(requestParameters, initOverrides);
@@ -1164,7 +1164,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pede a exclusão de uma sub-conta (a Selectwin analisa e executa)
+     * Request the closure of a sub-account (Selectwin reviews and executes)
      */
     async requestSubAccountClosureRaw(requestParameters: RequestSubAccountClosureOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSubAccountClosureRequest200Response>> {
         if (requestParameters['companyId'] == null) {
@@ -1211,7 +1211,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pede a exclusão de uma sub-conta (a Selectwin analisa e executa)
+     * Request the closure of a sub-account (Selectwin reviews and executes)
      */
     async requestSubAccountClosure(requestParameters: RequestSubAccountClosureOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSubAccountClosureRequest200Response> {
         const response = await this.requestSubAccountClosureRaw(requestParameters, initOverrides);
@@ -1219,7 +1219,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Revoga o link de credenciamento (KYC) de uma sub-conta
+     * Revoke a sub-account KYC link
      */
     async revokeSubAccountKycLinkRaw(requestParameters: RevokeSubAccountKycLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RevokeSubAccountKycLink200Response>> {
         if (requestParameters['companyId'] == null) {
@@ -1256,7 +1256,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Revoga o link de credenciamento (KYC) de uma sub-conta
+     * Revoke a sub-account KYC link
      */
     async revokeSubAccountKycLink(requestParameters: RevokeSubAccountKycLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RevokeSubAccountKycLink200Response> {
         const response = await this.revokeSubAccountKycLinkRaw(requestParameters, initOverrides);
@@ -1264,7 +1264,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 1 do cadastro pelo link de credenciamento
+     * Submit onboarding step 1 via a KYC link
      */
     async submitKycStep1Raw(requestParameters: SubmitKycStep1OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
@@ -1299,7 +1299,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 1 do cadastro pelo link de credenciamento
+     * Submit onboarding step 1 via a KYC link
      */
     async submitKycStep1(requestParameters: SubmitKycStep1OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep1Raw(requestParameters, initOverrides);
@@ -1307,7 +1307,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 2 do cadastro pelo link de credenciamento
+     * Submit onboarding step 2 via a KYC link
      */
     async submitKycStep2Raw(requestParameters: SubmitKycStep2OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
@@ -1342,7 +1342,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 2 do cadastro pelo link de credenciamento
+     * Submit onboarding step 2 via a KYC link
      */
     async submitKycStep2(requestParameters: SubmitKycStep2OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep2Raw(requestParameters, initOverrides);
@@ -1350,7 +1350,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 3 do cadastro (documentos) pelo link de credenciamento
+     * Submit onboarding step 3 (documents) via a KYC link
      */
     async submitKycStep3Raw(requestParameters: SubmitKycStep3OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
@@ -1385,7 +1385,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 3 do cadastro (documentos) pelo link de credenciamento
+     * Submit onboarding step 3 (documents) via a KYC link
      */
     async submitKycStep3(requestParameters: SubmitKycStep3OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep3Raw(requestParameters, initOverrides);
@@ -1393,7 +1393,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 4 do cadastro pelo link de credenciamento
+     * Submit onboarding step 4 via a KYC link
      */
     async submitKycStep4Raw(requestParameters: SubmitKycStep4OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
@@ -1428,7 +1428,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 4 do cadastro pelo link de credenciamento
+     * Submit onboarding step 4 via a KYC link
      */
     async submitKycStep4(requestParameters: SubmitKycStep4OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep4Raw(requestParameters, initOverrides);
@@ -1436,7 +1436,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 5 do cadastro (conta de recebimento) pelo link de credenciamento
+     * Submit onboarding step 5 (payout account) via a KYC link
      */
     async submitKycStep5Raw(requestParameters: SubmitKycStep5OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep5200Response>> {
         if (requestParameters['token'] == null) {
@@ -1471,7 +1471,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 5 do cadastro (conta de recebimento) pelo link de credenciamento
+     * Submit onboarding step 5 (payout account) via a KYC link
      */
     async submitKycStep5(requestParameters: SubmitKycStep5OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep5200Response> {
         const response = await this.submitKycStep5Raw(requestParameters, initOverrides);
@@ -1479,7 +1479,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 6 do cadastro (conclusão) pelo link de credenciamento
+     * Submit onboarding step 6 (finalize) via a KYC link
      */
     async submitKycStep6Raw(requestParameters: SubmitKycStep6OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
@@ -1514,7 +1514,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia o passo 6 do cadastro (conclusão) pelo link de credenciamento
+     * Submit onboarding step 6 (finalize) via a KYC link
      */
     async submitKycStep6(requestParameters: SubmitKycStep6OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep6Raw(requestParameters, initOverrides);
@@ -1522,7 +1522,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Suspende uma sub-conta ativa (ela para de cobrar e de sacar)
+     * Suspend an active sub-account (it stops charging and withdrawing)
      */
     async suspendSubAccountRaw(requestParameters: SuspendSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuspendSubAccount200Response>> {
         if (requestParameters['companyId'] == null) {
@@ -1569,7 +1569,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Suspende uma sub-conta ativa (ela para de cobrar e de sacar)
+     * Suspend an active sub-account (it stops charging and withdrawing)
      */
     async suspendSubAccount(requestParameters: SuspendSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuspendSubAccount200Response> {
         const response = await this.suspendSubAccountRaw(requestParameters, initOverrides);
@@ -1577,7 +1577,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um plano de taxas
+     * Update a fee plan
      */
     async updateMarketplacePlanRaw(requestParameters: UpdateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListMarketplacePlans200ResponseDataInner>> {
         if (requestParameters['planId'] == null) {
@@ -1624,7 +1624,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um plano de taxas
+     * Update a fee plan
      */
     async updateMarketplacePlan(requestParameters: UpdateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListMarketplacePlans200ResponseDataInner> {
         const response = await this.updateMarketplacePlanRaw(requestParameters, initOverrides);
@@ -1632,7 +1632,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza uma sub-conta (taxa da plataforma)
+     * Update a sub-account (platform fee)
      */
     async updateSubAccountRaw(requestParameters: UpdateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateSubAccount201Response>> {
         if (requestParameters['companyId'] == null) {
@@ -1679,7 +1679,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza uma sub-conta (taxa da plataforma)
+     * Update a sub-account (platform fee)
      */
     async updateSubAccount(requestParameters: UpdateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSubAccount201Response> {
         const response = await this.updateSubAccountRaw(requestParameters, initOverrides);
@@ -1687,7 +1687,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Confere um código de convite pelo link de credenciamento — não consome
+     * Check an invite code via a KYC link — does not consume
      */
     async validateKycInviteCodeRaw(requestParameters: ValidateKycInviteCodeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateKycInviteCode200Response>> {
         if (requestParameters['token'] == null) {
@@ -1722,7 +1722,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Confere um código de convite pelo link de credenciamento — não consome
+     * Check an invite code via a KYC link — does not consume
      */
     async validateKycInviteCode(requestParameters: ValidateKycInviteCodeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateKycInviteCode200Response> {
         const response = await this.validateKycInviteCodeRaw(requestParameters, initOverrides);
@@ -1730,7 +1730,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta o estado do cadastro da sub-conta pelo link de credenciamento
+     * Retrieve the sub-account onboarding state via a KYC link
      */
     async viewKycOnboardingRaw(requestParameters: ViewKycOnboardingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ViewKycOnboarding200Response>> {
         if (requestParameters['token'] == null) {
@@ -1755,7 +1755,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta o estado do cadastro da sub-conta pelo link de credenciamento
+     * Retrieve the sub-account onboarding state via a KYC link
      */
     async viewKycOnboarding(requestParameters: ViewKycOnboardingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ViewKycOnboarding200Response> {
         const response = await this.viewKycOnboardingRaw(requestParameters, initOverrides);

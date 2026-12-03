@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Selectwin Public API
- * ## Introdução  A **Selectwin Public API** segue boas práticas REST: você chama os endpoints com os verbos HTTP corretos, envia e recebe **JSON** e interpreta o resultado pelos códigos de status. Funciona em qualquer linguagem ou stack.  Oferecemos chaves de **sandbox** e **produção**. No ambiente de testes você valida fluxos sem impacto financeiro real (sem cobrança real em cartão) antes de ir para produção.  ---  ## Autenticação  A maioria das requisições é autenticada por **API key** no cabeçalho **`selectkey`** (o nome HTTP é case-insensitive). Fluxos de painel/usuário usam um **Bearer JWT** no cabeçalho `Authorization`.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Endpoints de login (`POST /v1/authentication/token`), cadastro e o JWKS público **não** exigem credencial.  ---  ## Códigos de status  **2xx** sucesso · **4xx** erro do cliente (validação, permissão, recurso inexistente) · **5xx** erro no servidor.  | Código | Significado | Quando ocorre | | --- | --- | --- | | 200 | OK | Sucesso com corpo de resposta. | | 201 | Created | Recurso criado. | | 400 | Bad Request | Validação da requisição falhou (detalhes por campo em `error.params`). | | 401 | Unauthorized | Chave/Token inválido ou ausente. | | 402 | Payment Required | Cobrança recusada pelo emissor (transações/assinaturas). Veja `error.code` / `error.displayMessage`. | | 403 | Forbidden | Autenticado, mas sem permissão (escopo, restrição de IP). | | 404 | Not Found | Recurso não encontrado. | | 409 | Conflict | Conflito de idempotência (replay em andamento ou corpo divergente). | | 422 | Unprocessable Entity | Payload válido, mas regra de negócio impede o processamento. | | 429 | Too Many Requests | Limite de taxa excedido. | | 500 | Internal Server Error | Erro inesperado no servidor. |  ### Envelope de erro  Todo erro retorna `{ \"error\": { ... } }`. Use **`error.code`** (estável, legível por máquina) para tratar o erro; `message`/`details` são texto humano e podem ser localizados.  ---  ## Idempotência  Operações de criação aceitam o cabeçalho **`X-Idempotency-Key`**. Reenviar a mesma chave com o mesmo corpo retorna a resposta original (sem duplicar a cobrança); com corpo diferente retorna **409**.  ---  ## Paginação  Listagens aceitam **`sort`**, **`offset`** e **`limit`**. O envelope traz `offset`, `limit`, `total`, `hasMore` e `data[]` (o formato de cada item depende do recurso).  ---  ## Webhooks  Em vez de **polling**, assine **webhooks** para mudanças de status. Configure em `/v1/webhooks` e acompanhe as entregas em `/v1/webhooks/dispatches`. O modelo do payload enviado **à sua URL** está na seção **Webhooks** (`eventDelivery`). Consideramos entrega bem-sucedida apenas respostas HTTP **200** ou **201**.  ---  ## Segurança (TLS)  Integre pelo **FQDN** `api.selectwin.io` sobre **TLS 1.2+** (recomendado 1.3). Não recomendamos certificate pinning pela chave pública.
+ * ## Introduction  The **Selectwin Public API** follows REST best practices: you call the endpoints with the proper HTTP verbs, send and receive **JSON** and read the outcome from the status codes. It works from any language or stack.  We offer **sandbox** and **production** keys. In the test environment you validate flows with no real financial impact (no real card charge) before going to production.  ---  ## Authentication  Most requests are authenticated with an **API key** in the **`selectkey`** header (the HTTP name is case-insensitive). Dashboard/user flows use a **Bearer JWT** in the `Authorization` header.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Sign-in endpoints (`POST /v1/authentication/token`), sign-up and the public JWKS do **not** require a credential.  ---  ## Status codes  **2xx** success · **4xx** client error (validation, permission, missing resource) · **5xx** server error.  | Code | Meaning | When it happens | | --- | --- | --- | | 200 | OK | Success with a response body. | | 201 | Created | Resource created. | | 400 | Bad Request | Request validation failed (per-field details in `error.params`). | | 401 | Unauthorized | Invalid or missing key/token. | | 402 | Payment Required | Charge refused by the issuer (transactions/subscriptions). See `error.code` / `error.displayMessage`. | | 403 | Forbidden | Authenticated, but not allowed (scope, IP restriction). | | 404 | Not Found | Resource not found. | | 409 | Conflict | Idempotency conflict (replay in progress or different body). | | 422 | Unprocessable Entity | Valid payload, but a business rule blocks processing. | | 429 | Too Many Requests | Rate limit exceeded. | | 500 | Internal Server Error | Unexpected server error. |  ### Error envelope  Every error returns `{ \"error\": { ... } }`. Use **`error.code`** (stable, machine-readable) to handle the error; `message`/`details` are human text and may be localized.  ---  ## Idempotency  Create operations accept the **`X-Idempotency-Key`** header. Re-sending the same key with the same body returns the original response (no duplicate charge); with a different body it returns **409**.  ---  ## Pagination  Listings accept **`sort`**, **`offset`** and **`limit`**. The envelope carries `offset`, `limit`, `total`, `hasMore` and `data[]` (the shape of each item depends on the resource).  ---  ## Webhooks  Instead of **polling**, subscribe to **webhooks** for status changes. Configure them at `/v1/webhooks` and follow the deliveries at `/v1/webhooks/dispatches`. The model of the payload sent **to your URL** is in the **Webhooks** section (`eventDelivery`). Only HTTP **200** or **201** responses count as a successful delivery.  ---  ## Security (TLS)  Integrate through the **FQDN** `api.selectwin.io` over **TLS 1.2+** (1.3 recommended). We do not recommend certificate pinning by public key.
  *
  * The version of the OpenAPI document: 2.0.0
  * Contact: help@selectwin.io
@@ -203,7 +203,7 @@ export interface UpdateCheckoutSessionOperationRequest {
 export class CheckoutApi extends runtime.BaseAPI {
 
     /**
-     * Cria um link de pagamento
+     * Create a payment link
      */
     async createCheckoutPaymentLinkRaw(requestParameters: CreateCheckoutPaymentLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
         if (requestParameters['createCheckoutPaymentLinkRequest'] == null) {
@@ -247,7 +247,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria um link de pagamento
+     * Create a payment link
      */
     async createCheckoutPaymentLink(requestParameters: CreateCheckoutPaymentLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
         const response = await this.createCheckoutPaymentLinkRaw(requestParameters, initOverrides);
@@ -255,7 +255,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria uma sessão de checkout
+     * Create a checkout session
      */
     async createCheckoutSessionRaw(requestParameters: CreateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCheckoutSession201Response>> {
         if (requestParameters['createCheckoutSessionRequest'] == null) {
@@ -299,7 +299,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria uma sessão de checkout
+     * Create a checkout session
      */
     async createCheckoutSession(requestParameters: CreateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCheckoutSession201Response> {
         const response = await this.createCheckoutSessionRaw(requestParameters, initOverrides);
@@ -307,7 +307,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Emite a credencial de telemetria da sessão para o front-end do checkout
+     * Mint the per-session telemetry capability for the checkout front-end
      */
     async createCheckoutTelemetryTokenRaw(requestParameters: CreateCheckoutTelemetryTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCheckoutTelemetryToken200Response>> {
         if (requestParameters['sessionId'] == null) {
@@ -348,7 +348,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Emite a credencial de telemetria da sessão para o front-end do checkout
+     * Mint the per-session telemetry capability for the checkout front-end
      */
     async createCheckoutTelemetryToken(requestParameters: CreateCheckoutTelemetryTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCheckoutTelemetryToken200Response> {
         const response = await this.createCheckoutTelemetryTokenRaw(requestParameters, initOverrides);
@@ -356,7 +356,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Exclui um link de pagamento
+     * Delete a payment link
      */
     async deleteCheckoutPaymentLinkRaw(requestParameters: DeleteCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCheckoutPaymentLink200Response>> {
         if (requestParameters['paymentLinkId'] == null) {
@@ -397,7 +397,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Exclui um link de pagamento
+     * Delete a payment link
      */
     async deleteCheckoutPaymentLink(requestParameters: DeleteCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCheckoutPaymentLink200Response> {
         const response = await this.deleteCheckoutPaymentLinkRaw(requestParameters, initOverrides);
@@ -405,7 +405,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cancela uma sessão de checkout
+     * Cancel a checkout session
      */
     async deleteCheckoutSessionRaw(requestParameters: DeleteCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCheckoutSession200Response>> {
         if (requestParameters['sessionId'] == null) {
@@ -446,7 +446,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cancela uma sessão de checkout
+     * Cancel a checkout session
      */
     async deleteCheckoutSession(requestParameters: DeleteCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCheckoutSession200Response> {
         const response = await this.deleteCheckoutSessionRaw(requestParameters, initOverrides);
@@ -454,7 +454,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um link de pagamento
+     * Retrieve a payment link
      */
     async getCheckoutPaymentLinkRaw(requestParameters: GetCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
         if (requestParameters['paymentLinkId'] == null) {
@@ -495,7 +495,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um link de pagamento
+     * Retrieve a payment link
      */
     async getCheckoutPaymentLink(requestParameters: GetCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
         const response = await this.getCheckoutPaymentLinkRaw(requestParameters, initOverrides);
@@ -503,7 +503,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta uma sessão de checkout
+     * Retrieve a checkout session
      */
     async getCheckoutSessionRaw(requestParameters: GetCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCheckoutSession200Response>> {
         if (requestParameters['sessionId'] == null) {
@@ -544,7 +544,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta uma sessão de checkout
+     * Retrieve a checkout session
      */
     async getCheckoutSession(requestParameters: GetCheckoutSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCheckoutSession200Response> {
         const response = await this.getCheckoutSessionRaw(requestParameters, initOverrides);
@@ -552,7 +552,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lê o resumo comportamental + o diagnóstico de intenção/abandono de uma sessão
+     * Read the behavioural roll-up + the intent/abandonment diagnosis of a session
      */
     async getCheckoutSessionBehaviorRaw(requestParameters: GetCheckoutSessionBehaviorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCheckoutSessionBehavior200Response>> {
         if (requestParameters['sessionId'] == null) {
@@ -593,7 +593,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lê o resumo comportamental + o diagnóstico de intenção/abandono de uma sessão
+     * Read the behavioural roll-up + the intent/abandonment diagnosis of a session
      */
     async getCheckoutSessionBehavior(requestParameters: GetCheckoutSessionBehaviorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCheckoutSessionBehavior200Response> {
         const response = await this.getCheckoutSessionBehaviorRaw(requestParameters, initOverrides);
@@ -601,7 +601,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os links de pagamento
+     * List payment links
      */
     async listCheckoutPaymentLinksRaw(requestParameters: ListCheckoutPaymentLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200Response>> {
         const queryParameters: any = {};
@@ -683,7 +683,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os links de pagamento
+     * List payment links
      */
     async listCheckoutPaymentLinks(requestParameters: ListCheckoutPaymentLinksRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200Response> {
         const response = await this.listCheckoutPaymentLinksRaw(requestParameters, initOverrides);
@@ -691,7 +691,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lê o rastro bruto de interação de uma sessão (evento a evento)
+     * Read the raw interactivity trace of a session (event by event)
      */
     async listCheckoutSessionEventsRaw(requestParameters: ListCheckoutSessionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutSessionEvents200Response>> {
         if (requestParameters['sessionId'] == null) {
@@ -740,7 +740,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lê o rastro bruto de interação de uma sessão (evento a evento)
+     * Read the raw interactivity trace of a session (event by event)
      */
     async listCheckoutSessionEvents(requestParameters: ListCheckoutSessionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutSessionEvents200Response> {
         const response = await this.listCheckoutSessionEventsRaw(requestParameters, initOverrides);
@@ -748,7 +748,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista as sessões de checkout
+     * List checkout sessions
      */
     async listCheckoutSessionsRaw(requestParameters: ListCheckoutSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutSessions200Response>> {
         const queryParameters: any = {};
@@ -834,7 +834,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista as sessões de checkout
+     * List checkout sessions
      */
     async listCheckoutSessions(requestParameters: ListCheckoutSessionsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutSessions200Response> {
         const response = await this.listCheckoutSessionsRaw(requestParameters, initOverrides);
@@ -842,7 +842,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia uma sessão de checkout para pagamento (assíncrono)
+     * Submit a checkout session for payment (async)
      */
     async submitCheckoutPaymentRaw(requestParameters: SubmitCheckoutPaymentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitCheckoutPayment202Response>> {
         if (requestParameters['sessionId'] == null) {
@@ -893,7 +893,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Envia uma sessão de checkout para pagamento (assíncrono)
+     * Submit a checkout session for payment (async)
      */
     async submitCheckoutPayment(requestParameters: SubmitCheckoutPaymentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitCheckoutPayment202Response> {
         const response = await this.submitCheckoutPaymentRaw(requestParameters, initOverrides);
@@ -901,7 +901,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria (ou renova) o link de teste em sandbox de um link de pagamento de produção
+     * Create (or refresh) the sandbox test link of a live payment link
      */
     async testCheckoutPaymentLinkRaw(requestParameters: TestCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TestCheckoutPaymentLink200Response>> {
         if (requestParameters['paymentLinkId'] == null) {
@@ -942,7 +942,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria (ou renova) o link de teste em sandbox de um link de pagamento de produção
+     * Create (or refresh) the sandbox test link of a live payment link
      */
     async testCheckoutPaymentLink(requestParameters: TestCheckoutPaymentLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TestCheckoutPaymentLink200Response> {
         const response = await this.testCheckoutPaymentLinkRaw(requestParameters, initOverrides);
@@ -950,7 +950,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um link de pagamento
+     * Update a payment link
      */
     async updateCheckoutPaymentLinkRaw(requestParameters: UpdateCheckoutPaymentLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
         if (requestParameters['paymentLinkId'] == null) {
@@ -1001,7 +1001,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um link de pagamento
+     * Update a payment link
      */
     async updateCheckoutPaymentLink(requestParameters: UpdateCheckoutPaymentLinkOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
         const response = await this.updateCheckoutPaymentLinkRaw(requestParameters, initOverrides);
@@ -1009,7 +1009,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um link de pagamento
+     * Update a payment link
      */
     async updateCheckoutPaymentLinkPatchRaw(requestParameters: UpdateCheckoutPaymentLinkPatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCheckoutPaymentLinks200ResponseDataInner>> {
         if (requestParameters['paymentLinkId'] == null) {
@@ -1060,7 +1060,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um link de pagamento
+     * Update a payment link
      */
     async updateCheckoutPaymentLinkPatch(requestParameters: UpdateCheckoutPaymentLinkPatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCheckoutPaymentLinks200ResponseDataInner> {
         const response = await this.updateCheckoutPaymentLinkPatchRaw(requestParameters, initOverrides);
@@ -1068,7 +1068,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza uma sessão de checkout
+     * Update a checkout session
      */
     async updateCheckoutSessionRaw(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateCheckoutSession200Response>> {
         if (requestParameters['sessionId'] == null) {
@@ -1119,7 +1119,7 @@ export class CheckoutApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza uma sessão de checkout
+     * Update a checkout session
      */
     async updateCheckoutSession(requestParameters: UpdateCheckoutSessionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateCheckoutSession200Response> {
         const response = await this.updateCheckoutSessionRaw(requestParameters, initOverrides);

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Selectwin Public API
- * ## Introdução  A **Selectwin Public API** segue boas práticas REST: você chama os endpoints com os verbos HTTP corretos, envia e recebe **JSON** e interpreta o resultado pelos códigos de status. Funciona em qualquer linguagem ou stack.  Oferecemos chaves de **sandbox** e **produção**. No ambiente de testes você valida fluxos sem impacto financeiro real (sem cobrança real em cartão) antes de ir para produção.  ---  ## Autenticação  A maioria das requisições é autenticada por **API key** no cabeçalho **`selectkey`** (o nome HTTP é case-insensitive). Fluxos de painel/usuário usam um **Bearer JWT** no cabeçalho `Authorization`.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Endpoints de login (`POST /v1/authentication/token`), cadastro e o JWKS público **não** exigem credencial.  ---  ## Códigos de status  **2xx** sucesso · **4xx** erro do cliente (validação, permissão, recurso inexistente) · **5xx** erro no servidor.  | Código | Significado | Quando ocorre | | --- | --- | --- | | 200 | OK | Sucesso com corpo de resposta. | | 201 | Created | Recurso criado. | | 400 | Bad Request | Validação da requisição falhou (detalhes por campo em `error.params`). | | 401 | Unauthorized | Chave/Token inválido ou ausente. | | 402 | Payment Required | Cobrança recusada pelo emissor (transações/assinaturas). Veja `error.code` / `error.displayMessage`. | | 403 | Forbidden | Autenticado, mas sem permissão (escopo, restrição de IP). | | 404 | Not Found | Recurso não encontrado. | | 409 | Conflict | Conflito de idempotência (replay em andamento ou corpo divergente). | | 422 | Unprocessable Entity | Payload válido, mas regra de negócio impede o processamento. | | 429 | Too Many Requests | Limite de taxa excedido. | | 500 | Internal Server Error | Erro inesperado no servidor. |  ### Envelope de erro  Todo erro retorna `{ \"error\": { ... } }`. Use **`error.code`** (estável, legível por máquina) para tratar o erro; `message`/`details` são texto humano e podem ser localizados.  ---  ## Idempotência  Operações de criação aceitam o cabeçalho **`X-Idempotency-Key`**. Reenviar a mesma chave com o mesmo corpo retorna a resposta original (sem duplicar a cobrança); com corpo diferente retorna **409**.  ---  ## Paginação  Listagens aceitam **`sort`**, **`offset`** e **`limit`**. O envelope traz `offset`, `limit`, `total`, `hasMore` e `data[]` (o formato de cada item depende do recurso).  ---  ## Webhooks  Em vez de **polling**, assine **webhooks** para mudanças de status. Configure em `/v1/webhooks` e acompanhe as entregas em `/v1/webhooks/dispatches`. O modelo do payload enviado **à sua URL** está na seção **Webhooks** (`eventDelivery`). Consideramos entrega bem-sucedida apenas respostas HTTP **200** ou **201**.  ---  ## Segurança (TLS)  Integre pelo **FQDN** `api.selectwin.io` sobre **TLS 1.2+** (recomendado 1.3). Não recomendamos certificate pinning pela chave pública.
+ * ## Introduction  The **Selectwin Public API** follows REST best practices: you call the endpoints with the proper HTTP verbs, send and receive **JSON** and read the outcome from the status codes. It works from any language or stack.  We offer **sandbox** and **production** keys. In the test environment you validate flows with no real financial impact (no real card charge) before going to production.  ---  ## Authentication  Most requests are authenticated with an **API key** in the **`selectkey`** header (the HTTP name is case-insensitive). Dashboard/user flows use a **Bearer JWT** in the `Authorization` header.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Sign-in endpoints (`POST /v1/authentication/token`), sign-up and the public JWKS do **not** require a credential.  ---  ## Status codes  **2xx** success · **4xx** client error (validation, permission, missing resource) · **5xx** server error.  | Code | Meaning | When it happens | | --- | --- | --- | | 200 | OK | Success with a response body. | | 201 | Created | Resource created. | | 400 | Bad Request | Request validation failed (per-field details in `error.params`). | | 401 | Unauthorized | Invalid or missing key/token. | | 402 | Payment Required | Charge refused by the issuer (transactions/subscriptions). See `error.code` / `error.displayMessage`. | | 403 | Forbidden | Authenticated, but not allowed (scope, IP restriction). | | 404 | Not Found | Resource not found. | | 409 | Conflict | Idempotency conflict (replay in progress or different body). | | 422 | Unprocessable Entity | Valid payload, but a business rule blocks processing. | | 429 | Too Many Requests | Rate limit exceeded. | | 500 | Internal Server Error | Unexpected server error. |  ### Error envelope  Every error returns `{ \"error\": { ... } }`. Use **`error.code`** (stable, machine-readable) to handle the error; `message`/`details` are human text and may be localized.  ---  ## Idempotency  Create operations accept the **`X-Idempotency-Key`** header. Re-sending the same key with the same body returns the original response (no duplicate charge); with a different body it returns **409**.  ---  ## Pagination  Listings accept **`sort`**, **`offset`** and **`limit`**. The envelope carries `offset`, `limit`, `total`, `hasMore` and `data[]` (the shape of each item depends on the resource).  ---  ## Webhooks  Instead of **polling**, subscribe to **webhooks** for status changes. Configure them at `/v1/webhooks` and follow the deliveries at `/v1/webhooks/dispatches`. The model of the payload sent **to your URL** is in the **Webhooks** section (`eventDelivery`). Only HTTP **200** or **201** responses count as a successful delivery.  ---  ## Security (TLS)  Integrate through the **FQDN** `api.selectwin.io` over **TLS 1.2+** (1.3 recommended). We do not recommend certificate pinning by public key.
  *
  * The version of the OpenAPI document: 2.0.0
  * Contact: help@selectwin.io
@@ -50,26 +50,26 @@ import {
 } from './ViewKycOnboarding200ResponseLinks';
 
 /**
- * A empresa depois do passo.
+ * The company after the step.
  * @export
  * @interface SubmitKycStep5200ResponseCompany
  */
 export interface SubmitKycStep5200ResponseCompany {
     [key: string]: any | any;
     /**
-     * Identificador público (bus_…)
+     * Public identifier (bus_…)
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     id: string;
     /**
-     * Nome fantasia da empresa (o que os compradores veem).
+     * Trade name of the company (what buyers see).
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     name: string;
     /**
-     * Até quando a análise de KYC responde (ISO 8601); `null` quando a conta não está em análise ou não tem prazo. Só nas leituras.
+     * When the KYC review is due to answer (ISO 8601); `null` when the account is not under review or has no deadline. Only on reads.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
@@ -81,103 +81,103 @@ export interface SubmitKycStep5200ResponseCompany {
      */
     statusReason?: ViewKycOnboarding200ResponseStatusReason;
     /**
-     * URL do logotipo; `null` quando nenhum foi enviado.
+     * URL of the logo; `null` when none was uploaded.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     logo: string;
     /**
-     * Razão social; `null` para pessoa física (CPF).
+     * Registered legal name (razão social); `null` for an individual (CPF).
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     legalBusinessName: string;
     /**
-     * E-mail de contato da empresa; `null` até o passo 4.
+     * Contact e-mail of the company; `null` until step 4.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     email: string;
     /**
-     * Telefone de contato que o comprador vê, só dígitos: o telefone de suporte do passo 4 (até ele, o telefone da empresa do passo 2); `null` antes dos dois.
+     * Contact phone the buyer sees, digits only: the support phone of step 4 (the company phone of step 2 until then); `null` before both.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     cellphone: string;
     /**
-     * CPF ou CNPJ, só dígitos; `null` até o passo 2.
+     * CPF or CNPJ, digits only; `null` until step 2.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     document: string;
     /**
-     * `cpf` ou `cnpj`; `null` até o passo 1.
+     * `cpf` or `cnpj`; `null` until step 1.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     documentType: string;
     /**
-     * Código do país (ISO 3166-1); `null` até o passo 1.
+     * Country code (ISO 3166-1); `null` until step 1.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     country: string;
     /**
-     * URL do site; `null` quando não há.
+     * Website URL; `null` when none.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     website: string;
     /**
-     * O que a empresa vende, nas palavras dela; `null` até o passo 6.
+     * What the company sells, in its own words; `null` until step 6.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     description: string;
     /**
-     * Como a empresa conheceu a plataforma; `null` quando não informado.
+     * How the company heard of the platform; `null` when not informed.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     referrer: string;
     /**
-     * Faturamento mensal declarado, em centavos; `null` até o passo 1.
+     * Declared monthly revenue, in cents; `null` until step 1.
      * @type {number}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     revenue: number;
     /**
-     * Volume mensal de vendas esperado, em centavos (como texto); `null` até o passo 6.
+     * Expected monthly sales volume, in cents (as a string); `null` until step 6.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     monthlyBillingEstimate: string;
     /**
-     * O que aparece na fatura do cartão do comprador; `null` até o passo 4.
+     * What appears on the buyer card statement; `null` until step 4.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     softdescriptor: string;
     /**
-     * Se os pagamentos combinados (dois cartões, cartão + Pix) estão bloqueados para esta empresa; omitido nas leituras do lojista.
+     * Whether combined payments (two cards, card + Pix) are blocked for this company; omitted on seller reads.
      * @type {boolean}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     paymentGroupsBlocked?: boolean;
     /**
-     * Código de categoria do estabelecimento (MCC); `null` até ser definido.
+     * Merchant category code (MCC); `null` until set.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     mcc: string;
     /**
-     * CNAE principal da empresa; `null` quando desconhecido; omitido nas leituras do lojista.
+     * Main economic activity code (CNAE) of the company; `null` when unknown; omitted on seller reads.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     corporateCnae?: string;
     /**
-     * Data de abertura da empresa (`YYYY-MM-DD`); `null` quando desconhecida; omitida nas leituras do lojista.
+     * Date the company was opened (`YYYY-MM-DD`); `null` when unknown; omitted on seller reads.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
@@ -189,25 +189,25 @@ export interface SubmitKycStep5200ResponseCompany {
      */
     legalRepresentative?: SubmitKycStep1200ResponseLegalRepresentative;
     /**
-     * Quem libera o acesso na equipe: o proprietário e os administradores ativos, o proprietário primeiro, até 3 — só o nome de exibição. Só em `GET /v1/companies/status` e só para uma pessoa da empresa (uma sessão do painel ou do app); ausente para chaves de API e apps externos.
+     * Who can grant access in the team: the owner and the active admins, owner first, up to 3 — display name only. Only on `GET /v1/companies/status` and only for a person of the company (a dashboard or app session); omitted for API keys and external apps.
      * @type {Array<ViewKycOnboarding200ResponseTeamManagersInner>}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     teamManagers?: Array<ViewKycOnboarding200ResponseTeamManagersInner>;
     /**
-     * Status da conta (`pending`, `analyzing`, `active`, `suspended`…); `null` quando não definido.
+     * Status of the account (`pending`, `analyzing`, `active`, `suspended`…); `null` when not set.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     status: string;
     /**
-     * Quando o recurso foi criado (ISO 8601, UTC).
+     * When the resource was created (ISO 8601, UTC).
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */
     createdAt: string;
     /**
-     * Quando o recurso foi atualizado pela última vez (ISO 8601, UTC).
+     * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
      * @memberof SubmitKycStep5200ResponseCompany
      */

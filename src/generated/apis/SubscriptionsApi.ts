@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Selectwin Public API
- * ## Introdução  A **Selectwin Public API** segue boas práticas REST: você chama os endpoints com os verbos HTTP corretos, envia e recebe **JSON** e interpreta o resultado pelos códigos de status. Funciona em qualquer linguagem ou stack.  Oferecemos chaves de **sandbox** e **produção**. No ambiente de testes você valida fluxos sem impacto financeiro real (sem cobrança real em cartão) antes de ir para produção.  ---  ## Autenticação  A maioria das requisições é autenticada por **API key** no cabeçalho **`selectkey`** (o nome HTTP é case-insensitive). Fluxos de painel/usuário usam um **Bearer JWT** no cabeçalho `Authorization`.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Endpoints de login (`POST /v1/authentication/token`), cadastro e o JWKS público **não** exigem credencial.  ---  ## Códigos de status  **2xx** sucesso · **4xx** erro do cliente (validação, permissão, recurso inexistente) · **5xx** erro no servidor.  | Código | Significado | Quando ocorre | | --- | --- | --- | | 200 | OK | Sucesso com corpo de resposta. | | 201 | Created | Recurso criado. | | 400 | Bad Request | Validação da requisição falhou (detalhes por campo em `error.params`). | | 401 | Unauthorized | Chave/Token inválido ou ausente. | | 402 | Payment Required | Cobrança recusada pelo emissor (transações/assinaturas). Veja `error.code` / `error.displayMessage`. | | 403 | Forbidden | Autenticado, mas sem permissão (escopo, restrição de IP). | | 404 | Not Found | Recurso não encontrado. | | 409 | Conflict | Conflito de idempotência (replay em andamento ou corpo divergente). | | 422 | Unprocessable Entity | Payload válido, mas regra de negócio impede o processamento. | | 429 | Too Many Requests | Limite de taxa excedido. | | 500 | Internal Server Error | Erro inesperado no servidor. |  ### Envelope de erro  Todo erro retorna `{ \"error\": { ... } }`. Use **`error.code`** (estável, legível por máquina) para tratar o erro; `message`/`details` são texto humano e podem ser localizados.  ---  ## Idempotência  Operações de criação aceitam o cabeçalho **`X-Idempotency-Key`**. Reenviar a mesma chave com o mesmo corpo retorna a resposta original (sem duplicar a cobrança); com corpo diferente retorna **409**.  ---  ## Paginação  Listagens aceitam **`sort`**, **`offset`** e **`limit`**. O envelope traz `offset`, `limit`, `total`, `hasMore` e `data[]` (o formato de cada item depende do recurso).  ---  ## Webhooks  Em vez de **polling**, assine **webhooks** para mudanças de status. Configure em `/v1/webhooks` e acompanhe as entregas em `/v1/webhooks/dispatches`. O modelo do payload enviado **à sua URL** está na seção **Webhooks** (`eventDelivery`). Consideramos entrega bem-sucedida apenas respostas HTTP **200** ou **201**.  ---  ## Segurança (TLS)  Integre pelo **FQDN** `api.selectwin.io` sobre **TLS 1.2+** (recomendado 1.3). Não recomendamos certificate pinning pela chave pública.
+ * ## Introduction  The **Selectwin Public API** follows REST best practices: you call the endpoints with the proper HTTP verbs, send and receive **JSON** and read the outcome from the status codes. It works from any language or stack.  We offer **sandbox** and **production** keys. In the test environment you validate flows with no real financial impact (no real card charge) before going to production.  ---  ## Authentication  Most requests are authenticated with an **API key** in the **`selectkey`** header (the HTTP name is case-insensitive). Dashboard/user flows use a **Bearer JWT** in the `Authorization` header.  ```bash curl -sS \"https://api.selectwin.io/v1/transactions\" \\   -H \"selectkey: sk_live_...\" \\   -H \"Content-Type: application/json\" ```  Sign-in endpoints (`POST /v1/authentication/token`), sign-up and the public JWKS do **not** require a credential.  ---  ## Status codes  **2xx** success · **4xx** client error (validation, permission, missing resource) · **5xx** server error.  | Code | Meaning | When it happens | | --- | --- | --- | | 200 | OK | Success with a response body. | | 201 | Created | Resource created. | | 400 | Bad Request | Request validation failed (per-field details in `error.params`). | | 401 | Unauthorized | Invalid or missing key/token. | | 402 | Payment Required | Charge refused by the issuer (transactions/subscriptions). See `error.code` / `error.displayMessage`. | | 403 | Forbidden | Authenticated, but not allowed (scope, IP restriction). | | 404 | Not Found | Resource not found. | | 409 | Conflict | Idempotency conflict (replay in progress or different body). | | 422 | Unprocessable Entity | Valid payload, but a business rule blocks processing. | | 429 | Too Many Requests | Rate limit exceeded. | | 500 | Internal Server Error | Unexpected server error. |  ### Error envelope  Every error returns `{ \"error\": { ... } }`. Use **`error.code`** (stable, machine-readable) to handle the error; `message`/`details` are human text and may be localized.  ---  ## Idempotency  Create operations accept the **`X-Idempotency-Key`** header. Re-sending the same key with the same body returns the original response (no duplicate charge); with a different body it returns **409**.  ---  ## Pagination  Listings accept **`sort`**, **`offset`** and **`limit`**. The envelope carries `offset`, `limit`, `total`, `hasMore` and `data[]` (the shape of each item depends on the resource).  ---  ## Webhooks  Instead of **polling**, subscribe to **webhooks** for status changes. Configure them at `/v1/webhooks` and follow the deliveries at `/v1/webhooks/dispatches`. The model of the payload sent **to your URL** is in the **Webhooks** section (`eventDelivery`). Only HTTP **200** or **201** responses count as a successful delivery.  ---  ## Security (TLS)  Integrate through the **FQDN** `api.selectwin.io` over **TLS 1.2+** (1.3 recommended). We do not recommend certificate pinning by public key.
  *
  * The version of the OpenAPI document: 2.0.0
  * Contact: help@selectwin.io
@@ -306,7 +306,7 @@ export interface UpdateSubscriptionSplitPutOperationRequest {
 export class SubscriptionsApi extends runtime.BaseAPI {
 
     /**
-     * Adiciona um item (de uma variante recorrente)
+     * Add a line item (from a recurring variant)
      */
     async addSubscriptionItemRaw(requestParameters: AddSubscriptionItemOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -357,7 +357,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Adiciona um item (de uma variante recorrente)
+     * Add a line item (from a recurring variant)
      */
     async addSubscriptionItem(requestParameters: AddSubscriptionItemOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200ResponseDataInner> {
         const response = await this.addSubscriptionItemRaw(requestParameters, initOverrides);
@@ -365,7 +365,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Adiciona um split (empresa recebedora)
+     * Add a revenue split (recipient company)
      */
     async addSubscriptionSplitRaw(requestParameters: AddSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddSubscriptionSplit201Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -416,7 +416,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Adiciona um split (empresa recebedora)
+     * Add a revenue split (recipient company)
      */
     async addSubscriptionSplit(requestParameters: AddSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddSubscriptionSplit201Response> {
         const response = await this.addSubscriptionSplitRaw(requestParameters, initOverrides);
@@ -424,7 +424,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Adiciona um limiar de cobrança
+     * Add a billing threshold
      */
     async addSubscriptionThresholdRaw(requestParameters: AddSubscriptionThresholdOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddSubscriptionThreshold201Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -475,7 +475,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Adiciona um limiar de cobrança
+     * Add a billing threshold
      */
     async addSubscriptionThreshold(requestParameters: AddSubscriptionThresholdOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddSubscriptionThreshold201Response> {
         const response = await this.addSubscriptionThresholdRaw(requestParameters, initOverrides);
@@ -483,7 +483,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cancela uma assinatura
+     * Cancel a subscription
      */
     async cancelSubscriptionRaw(requestParameters: CancelSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -534,7 +534,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cancela uma assinatura
+     * Cancel a subscription
      */
     async cancelSubscription(requestParameters: CancelSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.cancelSubscriptionRaw(requestParameters, initOverrides);
@@ -542,8 +542,8 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria uma assinatura  **Só pelo catálogo (Selectwin-strict):** o modelo de preço/cobrança vem da variante do produto, nunca do pedido — a variante precisa ter `pricingType=recurring` (senão `422`). Assinaturas medidas/por faixa usam o mesmo formato de pedido; o comportamento vem da variante. Uma assinatura com `freeTrial` nasce `trialing` e NÃO é cobrada até o fim do período de teste.
-     * Cria uma assinatura
+     * Create a subscription  **Catalog-only (Selectwin-strict):** the price/billing model comes from the product variant, never the request — the variant must have `pricingType=recurring` (else `422`). Metered/tiered subscriptions use the same request shape; the behavior is driven by the variant. A `freeTrial` subscription is born `trialing` and is NOT charged until the trial ends.
+     * Create a subscription
      */
     async createSubscriptionRaw(requestParameters: CreateSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['createSubscriptionRequest'] == null) {
@@ -587,8 +587,8 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Cria uma assinatura  **Só pelo catálogo (Selectwin-strict):** o modelo de preço/cobrança vem da variante do produto, nunca do pedido — a variante precisa ter `pricingType=recurring` (senão `422`). Assinaturas medidas/por faixa usam o mesmo formato de pedido; o comportamento vem da variante. Uma assinatura com `freeTrial` nasce `trialing` e NÃO é cobrada até o fim do período de teste.
-     * Cria uma assinatura
+     * Create a subscription  **Catalog-only (Selectwin-strict):** the price/billing model comes from the product variant, never the request — the variant must have `pricingType=recurring` (else `422`). Metered/tiered subscriptions use the same request shape; the behavior is driven by the variant. A `freeTrial` subscription is born `trialing` and is NOT charged until the trial ends.
+     * Create a subscription
      */
     async createSubscription(requestParameters: CreateSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.createSubscriptionRaw(requestParameters, initOverrides);
@@ -596,7 +596,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta uma assinatura
+     * Retrieve a subscription
      */
     async getSubscriptionRaw(requestParameters: GetSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -637,7 +637,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta uma assinatura
+     * Retrieve a subscription
      */
     async getSubscription(requestParameters: GetSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.getSubscriptionRaw(requestParameters, initOverrides);
@@ -645,7 +645,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um ciclo de cobrança
+     * Retrieve a billing cycle
      */
     async getSubscriptionCycleRaw(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RenewSubscriptionCycle201Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -693,7 +693,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um ciclo de cobrança
+     * Retrieve a billing cycle
      */
     async getSubscriptionCycle(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RenewSubscriptionCycle201Response> {
         const response = await this.getSubscriptionCycleRaw(requestParameters, initOverrides);
@@ -701,7 +701,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Uso agregado + valores calculados por item de um ciclo
+     * Aggregated usage + computed line amounts for a cycle
      */
     async getSubscriptionCycleUsageRaw(requestParameters: GetSubscriptionCycleUsageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSubscriptionCycleUsage200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -749,7 +749,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Uso agregado + valores calculados por item de um ciclo
+     * Aggregated usage + computed line amounts for a cycle
      */
     async getSubscriptionCycleUsage(requestParameters: GetSubscriptionCycleUsageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSubscriptionCycleUsage200Response> {
         const response = await this.getSubscriptionCycleUsageRaw(requestParameters, initOverrides);
@@ -757,7 +757,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um item
+     * Retrieve a line item
      */
     async getSubscriptionItemRaw(requestParameters: GetSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -805,7 +805,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um item
+     * Retrieve a line item
      */
     async getSubscriptionItem(requestParameters: GetSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200ResponseDataInner> {
         const response = await this.getSubscriptionItemRaw(requestParameters, initOverrides);
@@ -813,7 +813,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um split
+     * Retrieve a revenue split
      */
     async getSubscriptionSplitRaw(requestParameters: GetSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionSplits200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -861,7 +861,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Consulta um split
+     * Retrieve a revenue split
      */
     async getSubscriptionSplit(requestParameters: GetSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionSplits200ResponseDataInner> {
         const response = await this.getSubscriptionSplitRaw(requestParameters, initOverrides);
@@ -869,7 +869,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os ciclos de cobrança de uma assinatura
+     * List a subscription\'s billing cycles
      */
     async listSubscriptionCyclesRaw(requestParameters: ListSubscriptionCyclesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionCycles200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -946,7 +946,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os ciclos de cobrança de uma assinatura
+     * List a subscription\'s billing cycles
      */
     async listSubscriptionCycles(requestParameters: ListSubscriptionCyclesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionCycles200Response> {
         const response = await this.listSubscriptionCyclesRaw(requestParameters, initOverrides);
@@ -954,7 +954,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os itens de uma assinatura
+     * List a subscription\'s line items
      */
     async listSubscriptionItemsRaw(requestParameters: ListSubscriptionItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1007,7 +1007,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os itens de uma assinatura
+     * List a subscription\'s line items
      */
     async listSubscriptionItems(requestParameters: ListSubscriptionItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200Response> {
         const response = await this.listSubscriptionItemsRaw(requestParameters, initOverrides);
@@ -1015,7 +1015,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os splits de uma assinatura
+     * List a subscription\'s revenue splits
      */
     async listSubscriptionSplitsRaw(requestParameters: ListSubscriptionSplitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionSplits200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1068,7 +1068,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os splits de uma assinatura
+     * List a subscription\'s revenue splits
      */
     async listSubscriptionSplits(requestParameters: ListSubscriptionSplitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionSplits200Response> {
         const response = await this.listSubscriptionSplitsRaw(requestParameters, initOverrides);
@@ -1076,7 +1076,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os limiares de cobrança
+     * List billing thresholds
      */
     async listSubscriptionThresholdsRaw(requestParameters: ListSubscriptionThresholdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionThresholds200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1129,7 +1129,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os limiares de cobrança
+     * List billing thresholds
      */
     async listSubscriptionThresholds(requestParameters: ListSubscriptionThresholdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionThresholds200Response> {
         const response = await this.listSubscriptionThresholdsRaw(requestParameters, initOverrides);
@@ -1137,7 +1137,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os registros de uso medido
+     * List metered usage records
      */
     async listSubscriptionUsageRaw(requestParameters: ListSubscriptionUsageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionUsage200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1210,7 +1210,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista os registros de uso medido
+     * List metered usage records
      */
     async listSubscriptionUsage(requestParameters: ListSubscriptionUsageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionUsage200Response> {
         const response = await this.listSubscriptionUsageRaw(requestParameters, initOverrides);
@@ -1218,7 +1218,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista as assinaturas
+     * List subscriptions
      */
     async listSubscriptionsRaw(requestParameters: ListSubscriptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200Response>> {
         const queryParameters: any = {};
@@ -1308,7 +1308,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Lista as assinaturas
+     * List subscriptions
      */
     async listSubscriptions(requestParameters: ListSubscriptionsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200Response> {
         const response = await this.listSubscriptionsRaw(requestParameters, initOverrides);
@@ -1316,7 +1316,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pausa uma assinatura
+     * Pause a subscription
      */
     async pauseSubscriptionRaw(requestParameters: PauseSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1357,7 +1357,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pausa uma assinatura
+     * Pause a subscription
      */
     async pauseSubscription(requestParameters: PauseSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.pauseSubscriptionRaw(requestParameters, initOverrides);
@@ -1365,7 +1365,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Registra o uso medido de um item da assinatura
+     * Report metered usage for a subscription item
      */
     async recordSubscriptionUsageRaw(requestParameters: RecordSubscriptionUsageOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RecordSubscriptionUsage200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1423,7 +1423,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Registra o uso medido de um item da assinatura
+     * Report metered usage for a subscription item
      */
     async recordSubscriptionUsage(requestParameters: RecordSubscriptionUsageOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RecordSubscriptionUsage200Response> {
         const response = await this.recordSubscriptionUsageRaw(requestParameters, initOverrides);
@@ -1431,7 +1431,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove um item
+     * Remove a line item
      */
     async removeSubscriptionItemRaw(requestParameters: RemoveSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteCustomer200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1479,7 +1479,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove um item
+     * Remove a line item
      */
     async removeSubscriptionItem(requestParameters: RemoveSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteCustomer200Response> {
         const response = await this.removeSubscriptionItemRaw(requestParameters, initOverrides);
@@ -1487,7 +1487,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove um split
+     * Remove a revenue split
      */
     async removeSubscriptionSplitRaw(requestParameters: RemoveSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddSubscriptionSplit201Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1535,7 +1535,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove um split
+     * Remove a revenue split
      */
     async removeSubscriptionSplit(requestParameters: RemoveSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddSubscriptionSplit201Response> {
         const response = await this.removeSubscriptionSplitRaw(requestParameters, initOverrides);
@@ -1543,7 +1543,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove um limiar de cobrança
+     * Remove a billing threshold
      */
     async removeSubscriptionThresholdRaw(requestParameters: RemoveSubscriptionThresholdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RemoveSubscriptionThreshold200Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1591,7 +1591,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove um limiar de cobrança
+     * Remove a billing threshold
      */
     async removeSubscriptionThreshold(requestParameters: RemoveSubscriptionThresholdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RemoveSubscriptionThreshold200Response> {
         const response = await this.removeSubscriptionThresholdRaw(requestParameters, initOverrides);
@@ -1599,7 +1599,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Renova uma assinatura (agenda o próximo ciclo)
+     * Renew a subscription (schedule the next cycle)
      */
     async renewSubscriptionCycleRaw(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RenewSubscriptionCycle201Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1640,7 +1640,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Renova uma assinatura (agenda o próximo ciclo)
+     * Renew a subscription (schedule the next cycle)
      */
     async renewSubscriptionCycle(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RenewSubscriptionCycle201Response> {
         const response = await this.renewSubscriptionCycleRaw(requestParameters, initOverrides);
@@ -1648,7 +1648,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Manda ao cliente um link para trocar o cartão de uma assinatura
+     * Send the customer a link to replace a subscription\'s card
      */
     async requestSubscriptionCardUpdateRaw(requestParameters: RequestSubscriptionCardUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RequestSubscriptionCardUpdate202Response>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1689,7 +1689,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Manda ao cliente um link para trocar o cartão de uma assinatura
+     * Send the customer a link to replace a subscription\'s card
      */
     async requestSubscriptionCardUpdate(requestParameters: RequestSubscriptionCardUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RequestSubscriptionCardUpdate202Response> {
         const response = await this.requestSubscriptionCardUpdateRaw(requestParameters, initOverrides);
@@ -1697,7 +1697,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retoma uma assinatura pausada
+     * Resume a paused subscription
      */
     async resumeSubscriptionRaw(requestParameters: ResumeSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1738,7 +1738,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retoma uma assinatura pausada
+     * Resume a paused subscription
      */
     async resumeSubscription(requestParameters: ResumeSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.resumeSubscriptionRaw(requestParameters, initOverrides);
@@ -1746,7 +1746,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza a quantidade de um item
+     * Update a line item quantity
      */
     async updateSubscriptionItemRaw(requestParameters: UpdateSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1804,7 +1804,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza a quantidade de um item
+     * Update a line item quantity
      */
     async updateSubscriptionItem(requestParameters: UpdateSubscriptionItemRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200ResponseDataInner> {
         const response = await this.updateSubscriptionItemRaw(requestParameters, initOverrides);
@@ -1812,7 +1812,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza a quantidade de um item
+     * Update a line item quantity
      */
     async updateSubscriptionItemPutRaw(requestParameters: UpdateSubscriptionItemPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionItems200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1870,7 +1870,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza a quantidade de um item
+     * Update a line item quantity
      */
     async updateSubscriptionItemPut(requestParameters: UpdateSubscriptionItemPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionItems200ResponseDataInner> {
         const response = await this.updateSubscriptionItemPutRaw(requestParameters, initOverrides);
@@ -1878,7 +1878,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um split
+     * Update a revenue split
      */
     async updateSubscriptionSplitRaw(requestParameters: UpdateSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionSplits200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -1936,7 +1936,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um split
+     * Update a revenue split
      */
     async updateSubscriptionSplit(requestParameters: UpdateSubscriptionSplitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionSplits200ResponseDataInner> {
         const response = await this.updateSubscriptionSplitRaw(requestParameters, initOverrides);
@@ -1944,7 +1944,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um split
+     * Update a revenue split
      */
     async updateSubscriptionSplitPutRaw(requestParameters: UpdateSubscriptionSplitPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionSplits200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
@@ -2002,7 +2002,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Atualiza um split
+     * Update a revenue split
      */
     async updateSubscriptionSplitPut(requestParameters: UpdateSubscriptionSplitPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionSplits200ResponseDataInner> {
         const response = await this.updateSubscriptionSplitPutRaw(requestParameters, initOverrides);
