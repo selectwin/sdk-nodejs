@@ -27,6 +27,7 @@ import {
  * @interface ListMarketplacePlans200Response
  */
 export interface ListMarketplacePlans200Response {
+    [key: string]: any | any;
     /**
      * Your fee plans.
      * @type {Array<ListMarketplacePlans200ResponseDataInner>}
@@ -60,6 +61,7 @@ export function ListMarketplacePlans200ResponseFromJSONTyped(json: any, ignoreDi
     }
     return {
         
+            ...json,
         'data': ((json['data'] as Array<any>).map(ListMarketplacePlans200ResponseDataInnerFromJSON)),
         'count': json['count'],
     };
@@ -76,6 +78,7 @@ export function ListMarketplacePlans200ResponseToJSONTyped(value?: ListMarketpla
 
     return {
         
+            ...value,
         'data': ((value['data'] as Array<any>).map(ListMarketplacePlans200ResponseDataInnerToJSON)),
         'count': value['count'],
     };

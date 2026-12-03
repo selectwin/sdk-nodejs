@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface ViewKycOnboarding200ResponseTeamManagersInner
  */
 export interface ViewKycOnboarding200ResponseTeamManagersInner {
+    [key: string]: any | any;
     /**
      * Display name of the person.
      * @type {string}
@@ -63,6 +64,7 @@ export function ViewKycOnboarding200ResponseTeamManagersInnerFromJSONTyped(json:
     }
     return {
         
+            ...json,
         'name': json['name'],
         'role': json['role'],
     };
@@ -79,6 +81,7 @@ export function ViewKycOnboarding200ResponseTeamManagersInnerToJSONTyped(value?:
 
     return {
         
+            ...value,
         'name': value['name'],
         'role': value['role'],
     };

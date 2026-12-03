@@ -13,12 +13,21 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListSubscriptionThresholds200ResponseDataInnerItemId } from './ListSubscriptionThresholds200ResponseDataInnerItemId';
+import {
+    ListSubscriptionThresholds200ResponseDataInnerItemIdFromJSON,
+    ListSubscriptionThresholds200ResponseDataInnerItemIdFromJSONTyped,
+    ListSubscriptionThresholds200ResponseDataInnerItemIdToJSON,
+    ListSubscriptionThresholds200ResponseDataInnerItemIdToJSONTyped,
+} from './ListSubscriptionThresholds200ResponseDataInnerItemId';
+
 /**
  * 
  * @export
  * @interface ListSubscriptionThresholds200ResponseDataInner
  */
 export interface ListSubscriptionThresholds200ResponseDataInner {
+    [key: string]: any | any;
     /**
      * Public identifier (sbt_…)
      * @type {string}
@@ -44,11 +53,11 @@ export interface ListSubscriptionThresholds200ResponseDataInner {
      */
     enabled: boolean;
     /**
-     * Public identifier (sit_/item_…)
-     * @type {string}
+     * 
+     * @type {ListSubscriptionThresholds200ResponseDataInnerItemId}
      * @memberof ListSubscriptionThresholds200ResponseDataInner
      */
-    itemId: string | null;
+    itemId: ListSubscriptionThresholds200ResponseDataInnerItemId;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -98,11 +107,12 @@ export function ListSubscriptionThresholds200ResponseDataInnerFromJSONTyped(json
     }
     return {
         
+            ...json,
         'id': json['id'],
         'kind': json['kind'],
         'value': json['value'],
         'enabled': json['enabled'],
-        'itemId': json['itemId'],
+        'itemId': ListSubscriptionThresholds200ResponseDataInnerItemIdFromJSON(json['itemId']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
     };
@@ -119,11 +129,12 @@ export function ListSubscriptionThresholds200ResponseDataInnerToJSONTyped(value?
 
     return {
         
+            ...value,
         'id': value['id'],
         'kind': value['kind'],
         'value': value['value'],
         'enabled': value['enabled'],
-        'itemId': value['itemId'],
+        'itemId': ListSubscriptionThresholds200ResponseDataInnerItemIdToJSON(value['itemId']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
     };

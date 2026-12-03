@@ -15,26 +15,26 @@
 
 import * as runtime from '../runtime';
 import type {
+  CreateDebtSettlement200Response,
   GetBalance200Response,
   ListBalanceHistory200Response,
-  ListCustomers401Response,
+  ListCustomers403Response,
   ListCustomersDaterangeParameter,
   ListDebtSettlements200Response,
-  ListDebtSettlements200ResponseDataInner,
 } from '../models/index';
 import {
+    CreateDebtSettlement200ResponseFromJSON,
+    CreateDebtSettlement200ResponseToJSON,
     GetBalance200ResponseFromJSON,
     GetBalance200ResponseToJSON,
     ListBalanceHistory200ResponseFromJSON,
     ListBalanceHistory200ResponseToJSON,
-    ListCustomers401ResponseFromJSON,
-    ListCustomers401ResponseToJSON,
+    ListCustomers403ResponseFromJSON,
+    ListCustomers403ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     ListDebtSettlements200ResponseFromJSON,
     ListDebtSettlements200ResponseToJSON,
-    ListDebtSettlements200ResponseDataInnerFromJSON,
-    ListDebtSettlements200ResponseDataInnerToJSON,
 } from '../models/index';
 
 export interface CreateDebtSettlementRequest {
@@ -75,7 +75,7 @@ export class FinanceApi extends runtime.BaseAPI {
     /**
      * Issue (or return the open) Pix to settle a negative balance
      */
-    async createDebtSettlementRaw(requestParameters: CreateDebtSettlementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDebtSettlements200ResponseDataInner>> {
+    async createDebtSettlementRaw(requestParameters: CreateDebtSettlementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateDebtSettlement200Response>> {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -103,13 +103,13 @@ export class FinanceApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListDebtSettlements200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateDebtSettlement200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Issue (or return the open) Pix to settle a negative balance
      */
-    async createDebtSettlement(requestParameters: CreateDebtSettlementRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDebtSettlements200ResponseDataInner> {
+    async createDebtSettlement(requestParameters: CreateDebtSettlementRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateDebtSettlement200Response> {
         const response = await this.createDebtSettlementRaw(requestParameters, initOverrides);
         return await response.value();
     }

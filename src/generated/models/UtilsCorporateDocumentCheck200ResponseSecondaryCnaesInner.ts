@@ -19,18 +19,19 @@ import { mapValues } from '../runtime';
  * @interface UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner
  */
 export interface UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner {
+    [key: string]: any | any;
     /**
      * Activity code.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner
      */
-    code: string | null;
+    code: string;
     /**
      * Description.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInner
      */
-    description: string | null;
+    description: string;
 }
 
 /**
@@ -52,6 +53,7 @@ export function UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInnerFromJSO
     }
     return {
         
+            ...json,
         'code': json['code'],
         'description': json['description'],
     };
@@ -68,6 +70,7 @@ export function UtilsCorporateDocumentCheck200ResponseSecondaryCnaesInnerToJSONT
 
     return {
         
+            ...value,
         'code': value['code'],
         'description': value['description'],
     };

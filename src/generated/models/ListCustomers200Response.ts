@@ -48,6 +48,7 @@ import {
  * @interface ListCustomers200Response
  */
 export interface ListCustomers200Response {
+    [key: string]: any | any;
     /**
      * Offset of the first item of this page, as requested.
      * @type {number}
@@ -121,6 +122,7 @@ export function ListCustomers200ResponseFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
+            ...json,
         'offset': json['offset'],
         'limit': json['limit'],
         'total': json['total'],
@@ -143,6 +145,7 @@ export function ListCustomers200ResponseToJSONTyped(value?: ListCustomers200Resp
 
     return {
         
+            ...value,
         'offset': value['offset'],
         'limit': value['limit'],
         'total': value['total'],

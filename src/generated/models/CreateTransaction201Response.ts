@@ -20,13 +20,6 @@ import {
     CreateTransaction201ResponseCustomerToJSON,
     CreateTransaction201ResponseCustomerToJSONTyped,
 } from './CreateTransaction201ResponseCustomer';
-import type { CreateTransaction201ResponseSplitsInner } from './CreateTransaction201ResponseSplitsInner';
-import {
-    CreateTransaction201ResponseSplitsInnerFromJSON,
-    CreateTransaction201ResponseSplitsInnerFromJSONTyped,
-    CreateTransaction201ResponseSplitsInnerToJSON,
-    CreateTransaction201ResponseSplitsInnerToJSONTyped,
-} from './CreateTransaction201ResponseSplitsInner';
 import type { CreateTransaction201ResponsePayment } from './CreateTransaction201ResponsePayment';
 import {
     CreateTransaction201ResponsePaymentFromJSON,
@@ -41,13 +34,13 @@ import {
     CreateTransaction201ResponseDeliveryToJSON,
     CreateTransaction201ResponseDeliveryToJSONTyped,
 } from './CreateTransaction201ResponseDelivery';
-import type { CreateTransaction201ResponseRefundsInner } from './CreateTransaction201ResponseRefundsInner';
+import type { CreateTransaction201ResponseProcessingTimeMs } from './CreateTransaction201ResponseProcessingTimeMs';
 import {
-    CreateTransaction201ResponseRefundsInnerFromJSON,
-    CreateTransaction201ResponseRefundsInnerFromJSONTyped,
-    CreateTransaction201ResponseRefundsInnerToJSON,
-    CreateTransaction201ResponseRefundsInnerToJSONTyped,
-} from './CreateTransaction201ResponseRefundsInner';
+    CreateTransaction201ResponseProcessingTimeMsFromJSON,
+    CreateTransaction201ResponseProcessingTimeMsFromJSONTyped,
+    CreateTransaction201ResponseProcessingTimeMsToJSON,
+    CreateTransaction201ResponseProcessingTimeMsToJSONTyped,
+} from './CreateTransaction201ResponseProcessingTimeMs';
 import type { CreateTransaction201ResponseBilling } from './CreateTransaction201ResponseBilling';
 import {
     CreateTransaction201ResponseBillingFromJSON,
@@ -62,13 +55,20 @@ import {
     CreateTransaction201ResponseDiscountToJSON,
     CreateTransaction201ResponseDiscountToJSONTyped,
 } from './CreateTransaction201ResponseDiscount';
-import type { CreateTransaction201ResponseDisputesInner } from './CreateTransaction201ResponseDisputesInner';
+import type { CreateTransaction201ResponseRefunds } from './CreateTransaction201ResponseRefunds';
 import {
-    CreateTransaction201ResponseDisputesInnerFromJSON,
-    CreateTransaction201ResponseDisputesInnerFromJSONTyped,
-    CreateTransaction201ResponseDisputesInnerToJSON,
-    CreateTransaction201ResponseDisputesInnerToJSONTyped,
-} from './CreateTransaction201ResponseDisputesInner';
+    CreateTransaction201ResponseRefundsFromJSON,
+    CreateTransaction201ResponseRefundsFromJSONTyped,
+    CreateTransaction201ResponseRefundsToJSON,
+    CreateTransaction201ResponseRefundsToJSONTyped,
+} from './CreateTransaction201ResponseRefunds';
+import type { CreateTransaction201ResponseShipping } from './CreateTransaction201ResponseShipping';
+import {
+    CreateTransaction201ResponseShippingFromJSON,
+    CreateTransaction201ResponseShippingFromJSONTyped,
+    CreateTransaction201ResponseShippingToJSON,
+    CreateTransaction201ResponseShippingToJSONTyped,
+} from './CreateTransaction201ResponseShipping';
 import type { CreateTransaction201ResponseUtm } from './CreateTransaction201ResponseUtm';
 import {
     CreateTransaction201ResponseUtmFromJSON,
@@ -76,13 +76,13 @@ import {
     CreateTransaction201ResponseUtmToJSON,
     CreateTransaction201ResponseUtmToJSONTyped,
 } from './CreateTransaction201ResponseUtm';
-import type { CreateTransaction201ResponseReceivablesInner } from './CreateTransaction201ResponseReceivablesInner';
+import type { GetCustomer200ResponseSubscriptionsInnerDiscounts } from './GetCustomer200ResponseSubscriptionsInnerDiscounts';
 import {
-    CreateTransaction201ResponseReceivablesInnerFromJSON,
-    CreateTransaction201ResponseReceivablesInnerFromJSONTyped,
-    CreateTransaction201ResponseReceivablesInnerToJSON,
-    CreateTransaction201ResponseReceivablesInnerToJSONTyped,
-} from './CreateTransaction201ResponseReceivablesInner';
+    GetCustomer200ResponseSubscriptionsInnerDiscountsFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountsFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerDiscountsToJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountsToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerDiscounts';
 import type { ListCustomers200ResponseDataInnerMerchant } from './ListCustomers200ResponseDataInnerMerchant';
 import {
     ListCustomers200ResponseDataInnerMerchantFromJSON,
@@ -90,6 +90,34 @@ import {
     ListCustomers200ResponseDataInnerMerchantToJSON,
     ListCustomers200ResponseDataInnerMerchantToJSONTyped,
 } from './ListCustomers200ResponseDataInnerMerchant';
+import type { CreateTransaction201ResponseCustomerAnyOfMetadata } from './CreateTransaction201ResponseCustomerAnyOfMetadata';
+import {
+    CreateTransaction201ResponseCustomerAnyOfMetadataFromJSON,
+    CreateTransaction201ResponseCustomerAnyOfMetadataFromJSONTyped,
+    CreateTransaction201ResponseCustomerAnyOfMetadataToJSON,
+    CreateTransaction201ResponseCustomerAnyOfMetadataToJSONTyped,
+} from './CreateTransaction201ResponseCustomerAnyOfMetadata';
+import type { CreateTransaction201ResponseDisputes } from './CreateTransaction201ResponseDisputes';
+import {
+    CreateTransaction201ResponseDisputesFromJSON,
+    CreateTransaction201ResponseDisputesFromJSONTyped,
+    CreateTransaction201ResponseDisputesToJSON,
+    CreateTransaction201ResponseDisputesToJSONTyped,
+} from './CreateTransaction201ResponseDisputes';
+import type { CreateTransaction201ResponseSplits } from './CreateTransaction201ResponseSplits';
+import {
+    CreateTransaction201ResponseSplitsFromJSON,
+    CreateTransaction201ResponseSplitsFromJSONTyped,
+    CreateTransaction201ResponseSplitsToJSON,
+    CreateTransaction201ResponseSplitsToJSONTyped,
+} from './CreateTransaction201ResponseSplits';
+import type { CreateTransaction201ResponseItems } from './CreateTransaction201ResponseItems';
+import {
+    CreateTransaction201ResponseItemsFromJSON,
+    CreateTransaction201ResponseItemsFromJSONTyped,
+    CreateTransaction201ResponseItemsToJSON,
+    CreateTransaction201ResponseItemsToJSONTyped,
+} from './CreateTransaction201ResponseItems';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -104,13 +132,6 @@ import {
     CreateTransaction201ResponseCallbackToJSON,
     CreateTransaction201ResponseCallbackToJSONTyped,
 } from './CreateTransaction201ResponseCallback';
-import type { CreateTransaction201ResponseItemsInner } from './CreateTransaction201ResponseItemsInner';
-import {
-    CreateTransaction201ResponseItemsInnerFromJSON,
-    CreateTransaction201ResponseItemsInnerFromJSONTyped,
-    CreateTransaction201ResponseItemsInnerToJSON,
-    CreateTransaction201ResponseItemsInnerToJSONTyped,
-} from './CreateTransaction201ResponseItemsInner';
 import type { CreateTransaction201ResponsePaymentGroup } from './CreateTransaction201ResponsePaymentGroup';
 import {
     CreateTransaction201ResponsePaymentGroupFromJSON,
@@ -118,6 +139,13 @@ import {
     CreateTransaction201ResponsePaymentGroupToJSON,
     CreateTransaction201ResponsePaymentGroupToJSONTyped,
 } from './CreateTransaction201ResponsePaymentGroup';
+import type { CreateTransaction201ResponseReceivables } from './CreateTransaction201ResponseReceivables';
+import {
+    CreateTransaction201ResponseReceivablesFromJSON,
+    CreateTransaction201ResponseReceivablesFromJSONTyped,
+    CreateTransaction201ResponseReceivablesToJSON,
+    CreateTransaction201ResponseReceivablesToJSONTyped,
+} from './CreateTransaction201ResponseReceivables';
 import type { CreateTransaction201ResponseTimelineInner } from './CreateTransaction201ResponseTimelineInner';
 import {
     CreateTransaction201ResponseTimelineInnerFromJSON,
@@ -132,6 +160,7 @@ import {
  * @interface CreateTransaction201Response
  */
 export interface CreateTransaction201Response {
+    [key: string]: any | any;
     /**
      * Public identifier (tra_/trx_…)
      * @type {string}
@@ -143,7 +172,7 @@ export interface CreateTransaction201Response {
      * @type {string}
      * @memberof CreateTransaction201Response
      */
-    customId: string | null;
+    customId: string;
     /**
      * Amount charged, in cents (after discounts).
      * @type {number}
@@ -203,25 +232,25 @@ export interface CreateTransaction201Response {
      * @type {string}
      * @memberof CreateTransaction201Response
      */
-    source: string | null;
+    source: string;
     /**
      * The checkout session the sale came from; `null` when it did not come from one.
      * @type {string}
      * @memberof CreateTransaction201Response
      */
-    checkoutSessionId: string | null;
+    checkoutSessionId: string;
     /**
      * The payment link the sale came from; `null` when it did not come from one.
      * @type {string}
      * @memberof CreateTransaction201Response
      */
-    paymentLinkId: string | null;
+    paymentLinkId: string;
     /**
      * 
      * @type {CreateTransaction201ResponsePaymentGroup}
      * @memberof CreateTransaction201Response
      */
-    paymentGroup?: CreateTransaction201ResponsePaymentGroup | null;
+    paymentGroup?: CreateTransaction201ResponsePaymentGroup;
     /**
      * 
      * @type {CreateTransaction201ResponsePayment}
@@ -233,19 +262,19 @@ export interface CreateTransaction201Response {
      * @type {CreateTransaction201ResponseDiscount}
      * @memberof CreateTransaction201Response
      */
-    discount: CreateTransaction201ResponseDiscount | null;
+    discount: CreateTransaction201ResponseDiscount;
     /**
      * 
-     * @type {Array<any>}
+     * @type {GetCustomer200ResponseSubscriptionsInnerDiscounts}
      * @memberof CreateTransaction201Response
      */
-    discounts: Array<any> | null;
+    discounts: GetCustomer200ResponseSubscriptionsInnerDiscounts;
     /**
      * 
      * @type {CreateTransaction201ResponseCustomer}
      * @memberof CreateTransaction201Response
      */
-    customer: CreateTransaction201ResponseCustomer | null;
+    customer: CreateTransaction201ResponseCustomer;
     /**
      * 
      * @type {CreateTransaction201ResponseBilling}
@@ -253,17 +282,17 @@ export interface CreateTransaction201Response {
      */
     billing: CreateTransaction201ResponseBilling;
     /**
-     * Shipping snapshot, as sent; `null` when none.
-     * @type {}
+     * 
+     * @type {CreateTransaction201ResponseShipping}
      * @memberof CreateTransaction201Response
      */
-    shipping?:  | null;
+    shipping?: CreateTransaction201ResponseShipping;
     /**
      * Your own identifier for the charge; `null` when none.
      * @type {string}
      * @memberof CreateTransaction201Response
      */
-    externalReference: string | null;
+    externalReference: string;
     /**
      * Whether the sale has physical items to ship.
      * @type {boolean}
@@ -284,34 +313,34 @@ export interface CreateTransaction201Response {
     spplited: boolean;
     /**
      * 
-     * @type {Array<CreateTransaction201ResponseItemsInner>}
+     * @type {CreateTransaction201ResponseItems}
      * @memberof CreateTransaction201Response
      */
-    items: Array<CreateTransaction201ResponseItemsInner> | null;
+    items: CreateTransaction201ResponseItems;
     /**
      * 
-     * @type {Array<CreateTransaction201ResponseReceivablesInner>}
+     * @type {CreateTransaction201ResponseReceivables}
      * @memberof CreateTransaction201Response
      */
-    receivables: Array<CreateTransaction201ResponseReceivablesInner> | null;
+    receivables: CreateTransaction201ResponseReceivables;
     /**
      * 
-     * @type {Array<CreateTransaction201ResponseSplitsInner>}
+     * @type {CreateTransaction201ResponseSplits}
      * @memberof CreateTransaction201Response
      */
-    splits: Array<CreateTransaction201ResponseSplitsInner> | null;
+    splits: CreateTransaction201ResponseSplits;
     /**
      * 
-     * @type {Array<CreateTransaction201ResponseRefundsInner>}
+     * @type {CreateTransaction201ResponseRefunds}
      * @memberof CreateTransaction201Response
      */
-    refunds: Array<CreateTransaction201ResponseRefundsInner> | null;
+    refunds: CreateTransaction201ResponseRefunds;
     /**
      * 
-     * @type {Array<CreateTransaction201ResponseDisputesInner>}
+     * @type {CreateTransaction201ResponseDisputes}
      * @memberof CreateTransaction201Response
      */
-    disputes: Array<CreateTransaction201ResponseDisputesInner> | null;
+    disputes: CreateTransaction201ResponseDisputes;
     /**
      * History of the charge (status changes and notes), oldest first.
      * @type {Array<CreateTransaction201ResponseTimelineInner>}
@@ -323,25 +352,25 @@ export interface CreateTransaction201Response {
      * @type {CreateTransaction201ResponseCallback}
      * @memberof CreateTransaction201Response
      */
-    callback: CreateTransaction201ResponseCallback | null;
+    callback: CreateTransaction201ResponseCallback;
     /**
-     * Your key-value metadata; `null` when none.
-     * @type {}
+     * 
+     * @type {CreateTransaction201ResponseCustomerAnyOfMetadata}
      * @memberof CreateTransaction201Response
      */
-    metadata?:  | null;
+    metadata?: CreateTransaction201ResponseCustomerAnyOfMetadata;
     /**
      * 
      * @type {CreateTransaction201ResponseUtm}
      * @memberof CreateTransaction201Response
      */
-    utm: CreateTransaction201ResponseUtm | null;
+    utm: CreateTransaction201ResponseUtm;
     /**
      * 
-     * @type {number}
+     * @type {CreateTransaction201ResponseProcessingTimeMs}
      * @memberof CreateTransaction201Response
      */
-    processingTimeMs: number | null;
+    processingTimeMs: CreateTransaction201ResponseProcessingTimeMs;
     /**
      * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
@@ -451,6 +480,7 @@ export function CreateTransaction201ResponseFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
+            ...json,
         'id': json['id'],
         'customId': json['customId'],
         'amount': json['amount'],
@@ -468,24 +498,24 @@ export function CreateTransaction201ResponseFromJSONTyped(json: any, ignoreDiscr
         'paymentGroup': json['paymentGroup'] == null ? undefined : CreateTransaction201ResponsePaymentGroupFromJSON(json['paymentGroup']),
         'payment': CreateTransaction201ResponsePaymentFromJSON(json['payment']),
         'discount': CreateTransaction201ResponseDiscountFromJSON(json['discount']),
-        'discounts': json['discounts'] == null ? null : json['discounts'],
+        'discounts': GetCustomer200ResponseSubscriptionsInnerDiscountsFromJSON(json['discounts']),
         'customer': CreateTransaction201ResponseCustomerFromJSON(json['customer']),
         'billing': CreateTransaction201ResponseBillingFromJSON(json['billing']),
-        'shipping': json['shipping'] == null ? undefined : FromJSON(json['shipping']),
+        'shipping': json['shipping'] == null ? undefined : CreateTransaction201ResponseShippingFromJSON(json['shipping']),
         'externalReference': json['externalReference'],
         'shippable': json['shippable'],
         'delivery': CreateTransaction201ResponseDeliveryFromJSON(json['delivery']),
         'spplited': json['spplited'],
-        'items': (json['items'] == null ? null : (json['items'] as Array<any>).map(CreateTransaction201ResponseItemsInnerFromJSON)),
-        'receivables': (json['receivables'] == null ? null : (json['receivables'] as Array<any>).map(CreateTransaction201ResponseReceivablesInnerFromJSON)),
-        'splits': (json['splits'] == null ? null : (json['splits'] as Array<any>).map(CreateTransaction201ResponseSplitsInnerFromJSON)),
-        'refunds': (json['refunds'] == null ? null : (json['refunds'] as Array<any>).map(CreateTransaction201ResponseRefundsInnerFromJSON)),
-        'disputes': (json['disputes'] == null ? null : (json['disputes'] as Array<any>).map(CreateTransaction201ResponseDisputesInnerFromJSON)),
+        'items': CreateTransaction201ResponseItemsFromJSON(json['items']),
+        'receivables': CreateTransaction201ResponseReceivablesFromJSON(json['receivables']),
+        'splits': CreateTransaction201ResponseSplitsFromJSON(json['splits']),
+        'refunds': CreateTransaction201ResponseRefundsFromJSON(json['refunds']),
+        'disputes': CreateTransaction201ResponseDisputesFromJSON(json['disputes']),
         'timeline': ((json['timeline'] as Array<any>).map(CreateTransaction201ResponseTimelineInnerFromJSON)),
         'callback': CreateTransaction201ResponseCallbackFromJSON(json['callback']),
-        'metadata': json['metadata'] == null ? undefined : FromJSON(json['metadata']),
+        'metadata': json['metadata'] == null ? undefined : CreateTransaction201ResponseCustomerAnyOfMetadataFromJSON(json['metadata']),
         'utm': CreateTransaction201ResponseUtmFromJSON(json['utm']),
-        'processingTimeMs': json['processingTimeMs'],
+        'processingTimeMs': CreateTransaction201ResponseProcessingTimeMsFromJSON(json['processingTimeMs']),
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
@@ -504,6 +534,7 @@ export function CreateTransaction201ResponseToJSONTyped(value?: CreateTransactio
 
     return {
         
+            ...value,
         'id': value['id'],
         'customId': value['customId'],
         'amount': value['amount'],
@@ -521,24 +552,24 @@ export function CreateTransaction201ResponseToJSONTyped(value?: CreateTransactio
         'paymentGroup': CreateTransaction201ResponsePaymentGroupToJSON(value['paymentGroup']),
         'payment': CreateTransaction201ResponsePaymentToJSON(value['payment']),
         'discount': CreateTransaction201ResponseDiscountToJSON(value['discount']),
-        'discounts': value['discounts'],
+        'discounts': GetCustomer200ResponseSubscriptionsInnerDiscountsToJSON(value['discounts']),
         'customer': CreateTransaction201ResponseCustomerToJSON(value['customer']),
         'billing': CreateTransaction201ResponseBillingToJSON(value['billing']),
-        'shipping': ToJSON(value['shipping']),
+        'shipping': CreateTransaction201ResponseShippingToJSON(value['shipping']),
         'externalReference': value['externalReference'],
         'shippable': value['shippable'],
         'delivery': CreateTransaction201ResponseDeliveryToJSON(value['delivery']),
         'spplited': value['spplited'],
-        'items': (value['items'] == null ? null : (value['items'] as Array<any>).map(CreateTransaction201ResponseItemsInnerToJSON)),
-        'receivables': (value['receivables'] == null ? null : (value['receivables'] as Array<any>).map(CreateTransaction201ResponseReceivablesInnerToJSON)),
-        'splits': (value['splits'] == null ? null : (value['splits'] as Array<any>).map(CreateTransaction201ResponseSplitsInnerToJSON)),
-        'refunds': (value['refunds'] == null ? null : (value['refunds'] as Array<any>).map(CreateTransaction201ResponseRefundsInnerToJSON)),
-        'disputes': (value['disputes'] == null ? null : (value['disputes'] as Array<any>).map(CreateTransaction201ResponseDisputesInnerToJSON)),
+        'items': CreateTransaction201ResponseItemsToJSON(value['items']),
+        'receivables': CreateTransaction201ResponseReceivablesToJSON(value['receivables']),
+        'splits': CreateTransaction201ResponseSplitsToJSON(value['splits']),
+        'refunds': CreateTransaction201ResponseRefundsToJSON(value['refunds']),
+        'disputes': CreateTransaction201ResponseDisputesToJSON(value['disputes']),
         'timeline': ((value['timeline'] as Array<any>).map(CreateTransaction201ResponseTimelineInnerToJSON)),
         'callback': CreateTransaction201ResponseCallbackToJSON(value['callback']),
-        'metadata': ToJSON(value['metadata']),
+        'metadata': CreateTransaction201ResponseCustomerAnyOfMetadataToJSON(value['metadata']),
         'utm': CreateTransaction201ResponseUtmToJSON(value['utm']),
-        'processingTimeMs': value['processingTimeMs'],
+        'processingTimeMs': CreateTransaction201ResponseProcessingTimeMsToJSON(value['processingTimeMs']),
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),

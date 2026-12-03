@@ -27,6 +27,7 @@ import {
  * @interface ListTransactionRefunds200Response
  */
 export interface ListTransactionRefunds200Response {
+    [key: string]: any | any;
     /**
      * Public identifier (tra_/trx_…)
      * @type {string}
@@ -74,6 +75,7 @@ export function ListTransactionRefunds200ResponseFromJSONTyped(json: any, ignore
     }
     return {
         
+            ...json,
         'transactionId': json['transactionId'],
         'refundedAmount': json['refundedAmount'],
         'refundableAmount': json['refundableAmount'],
@@ -92,6 +94,7 @@ export function ListTransactionRefunds200ResponseToJSONTyped(value?: ListTransac
 
     return {
         
+            ...value,
         'transactionId': value['transactionId'],
         'refundedAmount': value['refundedAmount'],
         'refundableAmount': value['refundableAmount'],

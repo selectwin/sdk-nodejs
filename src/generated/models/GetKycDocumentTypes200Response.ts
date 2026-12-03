@@ -27,6 +27,7 @@ import {
  * @interface GetKycDocumentTypes200Response
  */
 export interface GetKycDocumentTypes200Response {
+    [key: string]: any | any;
     /**
      * What the company can choose NOW in step 1: the open types plus what it has unlocked.
      * @type {Array<string>}
@@ -50,7 +51,7 @@ export interface GetKycDocumentTypes200Response {
      * @type {GetKycDocumentTypes200ResponseRedeemedInvite}
      * @memberof GetKycDocumentTypes200Response
      */
-    redeemedInvite: GetKycDocumentTypes200ResponseRedeemedInvite | null;
+    redeemedInvite: GetKycDocumentTypes200ResponseRedeemedInvite;
 }
 
 
@@ -103,6 +104,7 @@ export function GetKycDocumentTypes200ResponseFromJSONTyped(json: any, ignoreDis
     }
     return {
         
+            ...json,
         'allowed': json['allowed'],
         'accepted': json['accepted'],
         'inviteUnlockable': json['inviteUnlockable'],
@@ -121,6 +123,7 @@ export function GetKycDocumentTypes200ResponseToJSONTyped(value?: GetKycDocument
 
     return {
         
+            ...value,
         'allowed': value['allowed'],
         'accepted': value['accepted'],
         'inviteUnlockable': value['inviteUnlockable'],

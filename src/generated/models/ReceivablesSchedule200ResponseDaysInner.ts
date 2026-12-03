@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface ReceivablesSchedule200ResponseDaysInner
  */
 export interface ReceivablesSchedule200ResponseDaysInner {
+    [key: string]: any | any;
     /**
      * The day (`YYYY-MM-DD`).
      * @type {string}
@@ -66,6 +67,7 @@ export function ReceivablesSchedule200ResponseDaysInnerFromJSONTyped(json: any, 
     }
     return {
         
+            ...json,
         'date': json['date'],
         'pendingCents': json['pendingCents'],
         'count': json['count'],
@@ -84,6 +86,7 @@ export function ReceivablesSchedule200ResponseDaysInnerToJSONTyped(value?: Recei
 
     return {
         
+            ...value,
         'date': value['date'],
         'pendingCents': value['pendingCents'],
         'count': value['count'],

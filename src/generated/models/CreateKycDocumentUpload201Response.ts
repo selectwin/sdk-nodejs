@@ -27,6 +27,7 @@ import {
  * @interface CreateKycDocumentUpload201Response
  */
 export interface CreateKycDocumentUpload201Response {
+    [key: string]: any | any;
     /**
      * Public identifier (asset_/ass_…)
      * @type {string}
@@ -84,6 +85,7 @@ export function CreateKycDocumentUpload201ResponseFromJSONTyped(json: any, ignor
     }
     return {
         
+            ...json,
         'id': json['id'],
         'status': json['status'],
         'key': json['key'],
@@ -102,6 +104,7 @@ export function CreateKycDocumentUpload201ResponseToJSONTyped(value?: CreateKycD
 
     return {
         
+            ...value,
         'id': value['id'],
         'status': value['status'],
         'key': value['key'],

@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateTransaction201ResponseCallbackAnyOf } from './CreateTransaction201ResponseCallbackAnyOf';
+import {
+    CreateTransaction201ResponseCallbackAnyOfFromJSON,
+    CreateTransaction201ResponseCallbackAnyOfFromJSONTyped,
+    CreateTransaction201ResponseCallbackAnyOfToJSON,
+    CreateTransaction201ResponseCallbackAnyOfToJSONTyped,
+} from './CreateTransaction201ResponseCallbackAnyOf';
+
 /**
- * 
+ * Webhook override of this charge; `null` when none.
  * @export
  * @interface CreateTransaction201ResponseCallback
  */
@@ -24,13 +32,13 @@ export interface CreateTransaction201ResponseCallback {
      * @type {string}
      * @memberof CreateTransaction201ResponseCallback
      */
-    webhookUrl: string | null;
+    webhookUrl: string;
     /**
      * Whether the override is active.
      * @type {boolean}
      * @memberof CreateTransaction201ResponseCallback
      */
-    active: boolean | null;
+    active: boolean;
 }
 
 /**

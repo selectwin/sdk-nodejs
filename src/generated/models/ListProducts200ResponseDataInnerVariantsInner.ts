@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
+import type { ListProducts200ResponseDataInnerVariantsInnerAttributes } from './ListProducts200ResponseDataInnerVariantsInnerAttributes';
 import {
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
-import type { ListProducts200ResponseDataInnerFiscal } from './ListProducts200ResponseDataInnerFiscal';
+    ListProducts200ResponseDataInnerVariantsInnerAttributesFromJSON,
+    ListProducts200ResponseDataInnerVariantsInnerAttributesFromJSONTyped,
+    ListProducts200ResponseDataInnerVariantsInnerAttributesToJSON,
+    ListProducts200ResponseDataInnerVariantsInnerAttributesToJSONTyped,
+} from './ListProducts200ResponseDataInnerVariantsInnerAttributes';
+import type { ListProducts200ResponseDataInnerVariantsInnerFiscal } from './ListProducts200ResponseDataInnerVariantsInnerFiscal';
 import {
-    ListProducts200ResponseDataInnerFiscalFromJSON,
-    ListProducts200ResponseDataInnerFiscalFromJSONTyped,
-    ListProducts200ResponseDataInnerFiscalToJSON,
-    ListProducts200ResponseDataInnerFiscalToJSONTyped,
-} from './ListProducts200ResponseDataInnerFiscal';
+    ListProducts200ResponseDataInnerVariantsInnerFiscalFromJSON,
+    ListProducts200ResponseDataInnerVariantsInnerFiscalFromJSONTyped,
+    ListProducts200ResponseDataInnerVariantsInnerFiscalToJSON,
+    ListProducts200ResponseDataInnerVariantsInnerFiscalToJSONTyped,
+} from './ListProducts200ResponseDataInnerVariantsInnerFiscal';
 import type { ListProducts200ResponseDataInnerVariantsInnerPricing } from './ListProducts200ResponseDataInnerVariantsInnerPricing';
 import {
     ListProducts200ResponseDataInnerVariantsInnerPricingFromJSON,
@@ -34,6 +34,20 @@ import {
     ListProducts200ResponseDataInnerVariantsInnerPricingToJSON,
     ListProducts200ResponseDataInnerVariantsInnerPricingToJSONTyped,
 } from './ListProducts200ResponseDataInnerVariantsInnerPricing';
+import type { ListProducts200ResponseDataInnerImages } from './ListProducts200ResponseDataInnerImages';
+import {
+    ListProducts200ResponseDataInnerImagesFromJSON,
+    ListProducts200ResponseDataInnerImagesFromJSONTyped,
+    ListProducts200ResponseDataInnerImagesToJSON,
+    ListProducts200ResponseDataInnerImagesToJSONTyped,
+} from './ListProducts200ResponseDataInnerImages';
+import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
+import {
+    ListCustomers200ResponseDataInnerMetadataFromJSON,
+    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
+    ListCustomers200ResponseDataInnerMetadataToJSON,
+    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
+} from './ListCustomers200ResponseDataInnerMetadata';
 
 /**
  * 
@@ -41,6 +55,7 @@ import {
  * @interface ListProducts200ResponseDataInnerVariantsInner
  */
 export interface ListProducts200ResponseDataInnerVariantsInner {
+    [key: string]: any | any;
     /**
      * Public identifier (var_/prv_…)
      * @type {string}
@@ -58,25 +73,25 @@ export interface ListProducts200ResponseDataInnerVariantsInner {
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    name: string | null;
+    name: string;
     /**
      * Slug of the variant.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    slug: string | null;
+    slug: string;
     /**
      * Description; `null` when none.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    description: string | null;
+    description: string;
     /**
      * Your SKU; `null` when none.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    sku: string | null;
+    sku: string;
     /**
      * Whether this is the primary variant of the product.
      * @type {boolean}
@@ -97,40 +112,40 @@ export interface ListProducts200ResponseDataInnerVariantsInner {
     pricing: ListProducts200ResponseDataInnerVariantsInnerPricing;
     /**
      * 
-     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>}
+     * @type {ListProducts200ResponseDataInnerImages}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    images: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner> | null;
+    images: ListProducts200ResponseDataInnerImages;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {ListCustomers200ResponseDataInnerMetadata}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    metadata: { [key: string]: any; } | null;
+    metadata: ListCustomers200ResponseDataInnerMetadata;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {ListProducts200ResponseDataInnerVariantsInnerAttributes}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    attributes: { [key: string]: any; } | null;
+    attributes: ListProducts200ResponseDataInnerVariantsInnerAttributes;
     /**
      * Your own identifier for the variant; `null` when none.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    externalReference: string | null;
+    externalReference: string;
     /**
      * URL of the hosted checkout of this variant; `null` when none.
      * @type {string}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    checkoutUrl: string | null;
+    checkoutUrl: string;
     /**
      * 
-     * @type {ListProducts200ResponseDataInnerFiscal}
+     * @type {ListProducts200ResponseDataInnerVariantsInnerFiscal}
      * @memberof ListProducts200ResponseDataInnerVariantsInner
      */
-    fiscal: ListProducts200ResponseDataInnerFiscal | null;
+    fiscal: ListProducts200ResponseDataInnerVariantsInnerFiscal;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -179,6 +194,7 @@ export function ListProducts200ResponseDataInnerVariantsInnerFromJSONTyped(json:
     }
     return {
         
+            ...json,
         'id': json['id'],
         'productId': json['productId'],
         'name': json['name'],
@@ -188,12 +204,12 @@ export function ListProducts200ResponseDataInnerVariantsInnerFromJSONTyped(json:
         'primary': json['primary'],
         'enabled': json['enabled'],
         'pricing': ListProducts200ResponseDataInnerVariantsInnerPricingFromJSON(json['pricing']),
-        'images': (json['images'] == null ? null : (json['images'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON)),
-        'metadata': json['metadata'],
-        'attributes': json['attributes'],
+        'images': ListProducts200ResponseDataInnerImagesFromJSON(json['images']),
+        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
+        'attributes': ListProducts200ResponseDataInnerVariantsInnerAttributesFromJSON(json['attributes']),
         'externalReference': json['externalReference'],
         'checkoutUrl': json['checkoutUrl'],
-        'fiscal': ListProducts200ResponseDataInnerFiscalFromJSON(json['fiscal']),
+        'fiscal': ListProducts200ResponseDataInnerVariantsInnerFiscalFromJSON(json['fiscal']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
     };
@@ -210,6 +226,7 @@ export function ListProducts200ResponseDataInnerVariantsInnerToJSONTyped(value?:
 
     return {
         
+            ...value,
         'id': value['id'],
         'productId': value['productId'],
         'name': value['name'],
@@ -219,12 +236,12 @@ export function ListProducts200ResponseDataInnerVariantsInnerToJSONTyped(value?:
         'primary': value['primary'],
         'enabled': value['enabled'],
         'pricing': ListProducts200ResponseDataInnerVariantsInnerPricingToJSON(value['pricing']),
-        'images': (value['images'] == null ? null : (value['images'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON)),
-        'metadata': value['metadata'],
-        'attributes': value['attributes'],
+        'images': ListProducts200ResponseDataInnerImagesToJSON(value['images']),
+        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
+        'attributes': ListProducts200ResponseDataInnerVariantsInnerAttributesToJSON(value['attributes']),
         'externalReference': value['externalReference'],
         'checkoutUrl': value['checkoutUrl'],
-        'fiscal': ListProducts200ResponseDataInnerFiscalToJSON(value['fiscal']),
+        'fiscal': ListProducts200ResponseDataInnerVariantsInnerFiscalToJSON(value['fiscal']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
     };

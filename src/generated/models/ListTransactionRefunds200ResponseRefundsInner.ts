@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface ListTransactionRefunds200ResponseRefundsInner
  */
 export interface ListTransactionRefunds200ResponseRefundsInner {
+    [key: string]: any | any;
     /**
      * The refund id (the `refundId` of the 202 that opened it).
      * @type {string}
@@ -42,7 +43,7 @@ export interface ListTransactionRefunds200ResponseRefundsInner {
      * @type {string}
      * @memberof ListTransactionRefunds200ResponseRefundsInner
      */
-    reason: string | null;
+    reason: string;
     /**
      * 
      * @type {string}
@@ -54,7 +55,7 @@ export interface ListTransactionRefunds200ResponseRefundsInner {
      * @type {string}
      * @memberof ListTransactionRefunds200ResponseRefundsInner
      */
-    updatedAt: string | null;
+    updatedAt: string;
 }
 
 
@@ -92,6 +93,7 @@ export function ListTransactionRefunds200ResponseRefundsInnerFromJSONTyped(json:
     }
     return {
         
+            ...json,
         'id': json['id'],
         'amount': json['amount'],
         'status': json['status'],
@@ -112,6 +114,7 @@ export function ListTransactionRefunds200ResponseRefundsInnerToJSONTyped(value?:
 
     return {
         
+            ...value,
         'id': value['id'],
         'amount': value['amount'],
         'status': value['status'],

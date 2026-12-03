@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Null } from './Null';
-import {
-    NullFromJSON,
-    NullFromJSONTyped,
-    NullToJSON,
-    NullToJSONTyped,
-} from './Null';
 import type { CreateCheckoutSession201ResponseCouponsInner } from './CreateCheckoutSession201ResponseCouponsInner';
 import {
     CreateCheckoutSession201ResponseCouponsInnerFromJSON,
@@ -241,10 +234,10 @@ export interface UpdateCheckoutSession200Response {
     metadata: ListCustomers200ResponseDataInnerMetadata;
     /**
      * Always `null`.
-     * @type {Null}
+     * @type {object}
      * @memberof UpdateCheckoutSession200Response
      */
-    customInputs: Null;
+    customInputs: object;
     /**
      * 
      * @type {CreateCheckoutSession201ResponseCustomFields}
@@ -399,7 +392,7 @@ export function UpdateCheckoutSession200ResponseFromJSONTyped(json: any, ignoreD
         'utm': CreateCheckoutSession201ResponseUtmFromJSON(json['utm']),
         'cookies': CreateCheckoutSession201ResponseCookiesFromJSON(json['cookies']),
         'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
-        'customInputs': NullFromJSON(json['customInputs']),
+        'customInputs': json['customInputs'],
         'customFields': CreateCheckoutSession201ResponseCustomFieldsFromJSON(json['customFields']),
         'integrationType': json['integrationType'],
         'integrationId': json['integrationId'],
@@ -444,7 +437,7 @@ export function UpdateCheckoutSession200ResponseToJSONTyped(value?: UpdateChecko
         'utm': CreateCheckoutSession201ResponseUtmToJSON(value['utm']),
         'cookies': CreateCheckoutSession201ResponseCookiesToJSON(value['cookies']),
         'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
-        'customInputs': NullToJSON(value['customInputs']),
+        'customInputs': value['customInputs'],
         'customFields': CreateCheckoutSession201ResponseCustomFieldsToJSON(value['customFields']),
         'integrationType': value['integrationType'],
         'integrationId': value['integrationId'],

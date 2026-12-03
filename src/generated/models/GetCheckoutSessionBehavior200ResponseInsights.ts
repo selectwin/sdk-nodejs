@@ -13,16 +13,23 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInner } from './GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInner';
+import type { GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInner } from './GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInner';
 import {
-    GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInnerFromJSON,
-    GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInnerFromJSONTyped,
-    GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInnerToJSON,
-    GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInnerToJSONTyped,
-} from './GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInner';
+    GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInnerFromJSON,
+    GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInnerFromJSONTyped,
+    GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInnerToJSON,
+    GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInnerToJSONTyped,
+} from './GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInner';
+import type { GetCheckoutSessionBehavior200ResponseInsightsAnyOf } from './GetCheckoutSessionBehavior200ResponseInsightsAnyOf';
+import {
+    GetCheckoutSessionBehavior200ResponseInsightsAnyOfFromJSON,
+    GetCheckoutSessionBehavior200ResponseInsightsAnyOfFromJSONTyped,
+    GetCheckoutSessionBehavior200ResponseInsightsAnyOfToJSON,
+    GetCheckoutSessionBehavior200ResponseInsightsAnyOfToJSONTyped,
+} from './GetCheckoutSessionBehavior200ResponseInsightsAnyOf';
 
 /**
- * 
+ * The diagnosis of the session; `null` without signals.
  * @export
  * @interface GetCheckoutSessionBehavior200ResponseInsights
  */
@@ -59,10 +66,10 @@ export interface GetCheckoutSessionBehavior200ResponseInsights {
     stage: GetCheckoutSessionBehavior200ResponseInsightsStageEnum;
     /**
      * Where it hurts, worst first.
-     * @type {Array<GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInner>}
+     * @type {Array<GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInner>}
      * @memberof GetCheckoutSessionBehavior200ResponseInsights
      */
-    frictionPoints: Array<GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInner>;
+    frictionPoints: Array<GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInner>;
     /**
      * What to do about it: `none`, `wait`, `offerHelp`, `offerDiscount`, `recoverByEmail`, `recoverByWhatsapp` or `manualReview`.
      * @type {string}
@@ -150,7 +157,7 @@ export function GetCheckoutSessionBehavior200ResponseInsightsFromJSONTyped(json:
         'automationScore': json['automationScore'],
         'confidence': json['confidence'],
         'stage': json['stage'],
-        'frictionPoints': ((json['frictionPoints'] as Array<any>).map(GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInnerFromJSON)),
+        'frictionPoints': ((json['frictionPoints'] as Array<any>).map(GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInnerFromJSON)),
         'recommendedAction': json['recommendedAction'],
         'reasons': json['reasons'],
         'summary': json['summary'],
@@ -174,7 +181,7 @@ export function GetCheckoutSessionBehavior200ResponseInsightsToJSONTyped(value?:
         'automationScore': value['automationScore'],
         'confidence': value['confidence'],
         'stage': value['stage'],
-        'frictionPoints': ((value['frictionPoints'] as Array<any>).map(GetCheckoutSessionBehavior200ResponseInsightsFrictionPointsInnerToJSON)),
+        'frictionPoints': ((value['frictionPoints'] as Array<any>).map(GetCheckoutSessionBehavior200ResponseInsightsAnyOfFrictionPointsInnerToJSON)),
         'recommendedAction': value['recommendedAction'],
         'reasons': value['reasons'],
         'summary': value['summary'],

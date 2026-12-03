@@ -41,6 +41,7 @@ import {
  * @interface AddSubscriptionSplit201Response
  */
 export interface AddSubscriptionSplit201Response {
+    [key: string]: any | any;
     /**
      * The subscription.
      * @type {string}
@@ -107,6 +108,7 @@ export function AddSubscriptionSplit201ResponseFromJSONTyped(json: any, ignoreDi
     }
     return {
         
+            ...json,
         'subscription': json['subscription'],
         'splits': ((json['splits'] as Array<any>).map(ListSubscriptionSplits200ResponseDataInnerFromJSON)),
         'totalPercentage': json['totalPercentage'],
@@ -128,6 +130,7 @@ export function AddSubscriptionSplit201ResponseToJSONTyped(value?: AddSubscripti
 
     return {
         
+            ...value,
         'subscription': value['subscription'],
         'splits': ((value['splits'] as Array<any>).map(ListSubscriptionSplits200ResponseDataInnerToJSON)),
         'totalPercentage': value['totalPercentage'],

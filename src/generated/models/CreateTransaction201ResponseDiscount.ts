@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateTransaction201ResponseDiscountAnyOf } from './CreateTransaction201ResponseDiscountAnyOf';
+import {
+    CreateTransaction201ResponseDiscountAnyOfFromJSON,
+    CreateTransaction201ResponseDiscountAnyOfFromJSONTyped,
+    CreateTransaction201ResponseDiscountAnyOfToJSON,
+    CreateTransaction201ResponseDiscountAnyOfToJSONTyped,
+} from './CreateTransaction201ResponseDiscountAnyOf';
+
 /**
- * 
+ * Discount applied to the charge; `null` when none.
  * @export
  * @interface CreateTransaction201ResponseDiscount
  */
@@ -36,7 +44,7 @@ export interface CreateTransaction201ResponseDiscount {
      * @type {number}
      * @memberof CreateTransaction201ResponseDiscount
      */
-    percentageOfAmount: number | null;
+    percentageOfAmount: number;
 }
 
 /**

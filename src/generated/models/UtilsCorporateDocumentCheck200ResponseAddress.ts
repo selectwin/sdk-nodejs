@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UtilsCorporateDocumentCheck200ResponseAddressAnyOf } from './UtilsCorporateDocumentCheck200ResponseAddressAnyOf';
+import {
+    UtilsCorporateDocumentCheck200ResponseAddressAnyOfFromJSON,
+    UtilsCorporateDocumentCheck200ResponseAddressAnyOfFromJSONTyped,
+    UtilsCorporateDocumentCheck200ResponseAddressAnyOfToJSON,
+    UtilsCorporateDocumentCheck200ResponseAddressAnyOfToJSONTyped,
+} from './UtilsCorporateDocumentCheck200ResponseAddressAnyOf';
+
 /**
- * The registered address of the company.
+ * Registered address; `null` when not available.
  * @export
  * @interface UtilsCorporateDocumentCheck200ResponseAddress
  */
@@ -24,43 +32,43 @@ export interface UtilsCorporateDocumentCheck200ResponseAddress {
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
-    postcode: string | null;
+    postcode: string;
     /**
      * Street name.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
-    street: string | null;
+    street: string;
     /**
      * Street number.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
-    number: string | null;
+    number: string;
     /**
      * Address line 2.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
-    complement: string | null;
+    complement: string;
     /**
      * District / neighbourhood.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
-    district: string | null;
+    district: string;
     /**
      * City.
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
-    city: string | null;
+    city: string;
     /**
      * State (two-letter code).
      * @type {string}
      * @memberof UtilsCorporateDocumentCheck200ResponseAddress
      */
-    state: string | null;
+    state: string;
     /**
      * Country code.
      * @type {string}

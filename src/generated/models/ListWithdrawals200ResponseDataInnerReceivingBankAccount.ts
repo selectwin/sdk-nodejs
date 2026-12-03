@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOf } from './ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOf';
+import {
+    ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOfFromJSON,
+    ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOfFromJSONTyped,
+    ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOfToJSON,
+    ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOfToJSONTyped,
+} from './ListWithdrawals200ResponseDataInnerReceivingBankAccountAnyOf';
+
 /**
- * 
+ * Snapshot of the destination bank account, taken when the withdrawal was requested.
  * @export
  * @interface ListWithdrawals200ResponseDataInnerReceivingBankAccount
  */
@@ -24,49 +32,49 @@ export interface ListWithdrawals200ResponseDataInnerReceivingBankAccount {
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
-    holderName: string | null;
+    holderName: string;
     /**
      * CPF/CNPJ of the holder.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
-    document: string | null;
+    document: string;
     /**
      * Bank code.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
-    bankCode: string | null;
+    bankCode: string;
     /**
      * Bank name.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
-    bankName: string | null;
+    bankName: string;
     /**
      * Branch number (agência).
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
-    routingNumber: string | null;
+    routingNumber: string;
     /**
      * Account number.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
-    accountNumber: string | null;
+    accountNumber: string;
     /**
      * Account type.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
-    type: string | null;
+    type: string;
     /**
      * Pix key, when paid to one.
      * @type {string}
      * @memberof ListWithdrawals200ResponseDataInnerReceivingBankAccount
      */
-    pixKey: string | null;
+    pixKey: string;
 }
 
 /**

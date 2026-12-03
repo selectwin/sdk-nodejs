@@ -13,20 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListCustomers401ResponseErrorParamsInnerValue } from './ListCustomers401ResponseErrorParamsInnerValue';
-import {
-    ListCustomers401ResponseErrorParamsInnerValueFromJSON,
-    ListCustomers401ResponseErrorParamsInnerValueFromJSONTyped,
-    ListCustomers401ResponseErrorParamsInnerValueToJSON,
-    ListCustomers401ResponseErrorParamsInnerValueToJSONTyped,
-} from './ListCustomers401ResponseErrorParamsInnerValue';
-
 /**
  * 
  * @export
  * @interface ListCustomers401ResponseError
  */
 export interface ListCustomers401ResponseError {
+    [key: string]: any | any;
     /**
      * 
      * @type {string}
@@ -71,10 +64,10 @@ export interface ListCustomers401ResponseError {
     resource: string;
     /**
      * 
-     * @type {Array<{ [key: string]: ListCustomers401ResponseErrorParamsInnerValue; }>}
+     * @type {Array<{ [key: string]: string; }>}
      * @memberof ListCustomers401ResponseError
      */
-    params?: Array<{ [key: string]: ListCustomers401ResponseErrorParamsInnerValue; }>;
+    params?: Array<{ [key: string]: string; }>;
 }
 
 
@@ -117,6 +110,7 @@ export function ListCustomers401ResponseErrorFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
+            ...json,
         'status': json['status'],
         'statusCode': json['statusCode'],
         'category': json['category'],
@@ -139,6 +133,7 @@ export function ListCustomers401ResponseErrorToJSONTyped(value?: ListCustomers40
 
     return {
         
+            ...value,
         'status': value['status'],
         'statusCode': value['statusCode'],
         'category': value['category'],

@@ -27,6 +27,7 @@ import {
  * @interface UtilsRulesOfRecurrencies200Response
  */
 export interface UtilsRulesOfRecurrencies200Response {
+    [key: string]: any | any;
     /**
      * 
      * @type {UtilsRulesOfRecurrencies200ResponseData}
@@ -53,6 +54,7 @@ export function UtilsRulesOfRecurrencies200ResponseFromJSONTyped(json: any, igno
     }
     return {
         
+            ...json,
         'data': UtilsRulesOfRecurrencies200ResponseDataFromJSON(json['data']),
     };
 }
@@ -68,6 +70,7 @@ export function UtilsRulesOfRecurrencies200ResponseToJSONTyped(value?: UtilsRule
 
     return {
         
+            ...value,
         'data': UtilsRulesOfRecurrencies200ResponseDataToJSON(value['data']),
     };
 }

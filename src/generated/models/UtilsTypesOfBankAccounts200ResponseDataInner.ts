@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface UtilsTypesOfBankAccounts200ResponseDataInner
  */
 export interface UtilsTypesOfBankAccounts200ResponseDataInner {
+    [key: string]: any | any;
     /**
      * Internal id of the bank.
      * @type {number}
@@ -30,13 +31,13 @@ export interface UtilsTypesOfBankAccounts200ResponseDataInner {
      * @type {string}
      * @memberof UtilsTypesOfBankAccounts200ResponseDataInner
      */
-    bankCode: string | null;
+    bankCode: string;
     /**
      * Bank name.
      * @type {string}
      * @memberof UtilsTypesOfBankAccounts200ResponseDataInner
      */
-    name: string | null;
+    name: string;
 }
 
 /**
@@ -59,6 +60,7 @@ export function UtilsTypesOfBankAccounts200ResponseDataInnerFromJSONTyped(json: 
     }
     return {
         
+            ...json,
         'bankId': json['bankId'],
         'bankCode': json['bankCode'],
         'name': json['name'],
@@ -76,6 +78,7 @@ export function UtilsTypesOfBankAccounts200ResponseDataInnerToJSONTyped(value?: 
 
     return {
         
+            ...value,
         'bankId': value['bankId'],
         'bankCode': value['bankCode'],
         'name': value['name'],

@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListCustomers200ResponseDataInnerTelephoneAnyOf } from './ListCustomers200ResponseDataInnerTelephoneAnyOf';
+import {
+    ListCustomers200ResponseDataInnerTelephoneAnyOfFromJSON,
+    ListCustomers200ResponseDataInnerTelephoneAnyOfFromJSONTyped,
+    ListCustomers200ResponseDataInnerTelephoneAnyOfToJSON,
+    ListCustomers200ResponseDataInnerTelephoneAnyOfToJSONTyped,
+} from './ListCustomers200ResponseDataInnerTelephoneAnyOf';
+
 /**
- * 
+ * Buyer phone, in parts; `null` when none.
  * @export
  * @interface ListCustomers200ResponseDataInnerTelephone
  */
@@ -24,25 +32,25 @@ export interface ListCustomers200ResponseDataInnerTelephone {
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerTelephone
      */
-    countryCode: string | null;
+    countryCode: string;
     /**
      * Area code.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerTelephone
      */
-    areaCode: string | null;
+    areaCode: string;
     /**
      * Local number.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerTelephone
      */
-    number: string | null;
+    number: string;
     /**
      * The whole number with country and area codes.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerTelephone
      */
-    line: string | null;
+    line: string;
 }
 
 /**

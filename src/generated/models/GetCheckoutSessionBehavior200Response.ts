@@ -20,6 +20,13 @@ import {
     GetCheckoutSessionBehavior200ResponseInsightsToJSON,
     GetCheckoutSessionBehavior200ResponseInsightsToJSONTyped,
 } from './GetCheckoutSessionBehavior200ResponseInsights';
+import type { GetCheckoutSessionBehavior200ResponseBehavior } from './GetCheckoutSessionBehavior200ResponseBehavior';
+import {
+    GetCheckoutSessionBehavior200ResponseBehaviorFromJSON,
+    GetCheckoutSessionBehavior200ResponseBehaviorFromJSONTyped,
+    GetCheckoutSessionBehavior200ResponseBehaviorToJSON,
+    GetCheckoutSessionBehavior200ResponseBehaviorToJSONTyped,
+} from './GetCheckoutSessionBehavior200ResponseBehavior';
 import type { GetCheckoutSessionBehavior200ResponseEngagement } from './GetCheckoutSessionBehavior200ResponseEngagement';
 import {
     GetCheckoutSessionBehavior200ResponseEngagementFromJSON,
@@ -34,6 +41,7 @@ import {
  * @interface GetCheckoutSessionBehavior200Response
  */
 export interface GetCheckoutSessionBehavior200Response {
+    [key: string]: any | any;
     /**
      * Always `checkout.session.behavior`.
      * @type {string}
@@ -63,13 +71,13 @@ export interface GetCheckoutSessionBehavior200Response {
      * @type {GetCheckoutSessionBehavior200ResponseInsights}
      * @memberof GetCheckoutSessionBehavior200Response
      */
-    insights: GetCheckoutSessionBehavior200ResponseInsights | null;
+    insights: GetCheckoutSessionBehavior200ResponseInsights;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {GetCheckoutSessionBehavior200ResponseBehavior}
      * @memberof GetCheckoutSessionBehavior200Response
      */
-    behavior: { [key: string]: any; } | null;
+    behavior: GetCheckoutSessionBehavior200ResponseBehavior;
 }
 
 
@@ -105,12 +113,13 @@ export function GetCheckoutSessionBehavior200ResponseFromJSONTyped(json: any, ig
     }
     return {
         
+            ...json,
         'object': json['object'],
         'id': json['id'],
         'status': json['status'],
         'engagement': GetCheckoutSessionBehavior200ResponseEngagementFromJSON(json['engagement']),
         'insights': GetCheckoutSessionBehavior200ResponseInsightsFromJSON(json['insights']),
-        'behavior': json['behavior'],
+        'behavior': GetCheckoutSessionBehavior200ResponseBehaviorFromJSON(json['behavior']),
     };
 }
 
@@ -125,12 +134,13 @@ export function GetCheckoutSessionBehavior200ResponseToJSONTyped(value?: GetChec
 
     return {
         
+            ...value,
         'object': value['object'],
         'id': value['id'],
         'status': value['status'],
         'engagement': GetCheckoutSessionBehavior200ResponseEngagementToJSON(value['engagement']),
         'insights': GetCheckoutSessionBehavior200ResponseInsightsToJSON(value['insights']),
-        'behavior': value['behavior'],
+        'behavior': GetCheckoutSessionBehavior200ResponseBehaviorToJSON(value['behavior']),
     };
 }
 

@@ -23,12 +23,10 @@ import type {
   CreateSubscriptionRequest,
   CreateSubscriptionRequestSplitsInner,
   DeleteCustomer200Response,
-  GetCustomer200ResponseSubscriptionsInner,
   GetSubscriptionCycleUsage200Response,
-  ListCustomers401Response,
+  ListCustomers403Response,
   ListCustomersDaterangeParameter,
   ListSubscriptionCycles200Response,
-  ListSubscriptionCycles200ResponseDataInner,
   ListSubscriptionItems200Response,
   ListSubscriptionItems200ResponseDataInner,
   ListSubscriptionSplits200Response,
@@ -36,9 +34,11 @@ import type {
   ListSubscriptionThresholds200Response,
   ListSubscriptionUsage200Response,
   ListSubscriptions200Response,
+  ListSubscriptions200ResponseDataInner,
   RecordSubscriptionUsage200Response,
   RecordSubscriptionUsageRequest,
   RemoveSubscriptionThreshold200Response,
+  RenewSubscriptionCycle201Response,
   RequestSubscriptionCardUpdate202Response,
   UpdateSubscriptionItemPutRequest,
   UpdateSubscriptionSplitPutRequest,
@@ -60,18 +60,14 @@ import {
     CreateSubscriptionRequestSplitsInnerToJSON,
     DeleteCustomer200ResponseFromJSON,
     DeleteCustomer200ResponseToJSON,
-    GetCustomer200ResponseSubscriptionsInnerFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerToJSON,
     GetSubscriptionCycleUsage200ResponseFromJSON,
     GetSubscriptionCycleUsage200ResponseToJSON,
-    ListCustomers401ResponseFromJSON,
-    ListCustomers401ResponseToJSON,
+    ListCustomers403ResponseFromJSON,
+    ListCustomers403ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     ListSubscriptionCycles200ResponseFromJSON,
     ListSubscriptionCycles200ResponseToJSON,
-    ListSubscriptionCycles200ResponseDataInnerFromJSON,
-    ListSubscriptionCycles200ResponseDataInnerToJSON,
     ListSubscriptionItems200ResponseFromJSON,
     ListSubscriptionItems200ResponseToJSON,
     ListSubscriptionItems200ResponseDataInnerFromJSON,
@@ -86,12 +82,16 @@ import {
     ListSubscriptionUsage200ResponseToJSON,
     ListSubscriptions200ResponseFromJSON,
     ListSubscriptions200ResponseToJSON,
+    ListSubscriptions200ResponseDataInnerFromJSON,
+    ListSubscriptions200ResponseDataInnerToJSON,
     RecordSubscriptionUsage200ResponseFromJSON,
     RecordSubscriptionUsage200ResponseToJSON,
     RecordSubscriptionUsageRequestFromJSON,
     RecordSubscriptionUsageRequestToJSON,
     RemoveSubscriptionThreshold200ResponseFromJSON,
     RemoveSubscriptionThreshold200ResponseToJSON,
+    RenewSubscriptionCycle201ResponseFromJSON,
+    RenewSubscriptionCycle201ResponseToJSON,
     RequestSubscriptionCardUpdate202ResponseFromJSON,
     RequestSubscriptionCardUpdate202ResponseToJSON,
     UpdateSubscriptionItemPutRequestFromJSON,
@@ -485,7 +485,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     /**
      * Cancel a subscription
      */
-    async cancelSubscriptionRaw(requestParameters: CancelSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseSubscriptionsInner>> {
+    async cancelSubscriptionRaw(requestParameters: CancelSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
             throw new runtime.RequiredError(
                 'subscriptionId',
@@ -530,13 +530,13 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             body: CancelSubscriptionRequestToJSON(requestParameters['cancelSubscriptionRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetCustomer200ResponseSubscriptionsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubscriptions200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Cancel a subscription
      */
-    async cancelSubscription(requestParameters: CancelSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseSubscriptionsInner> {
+    async cancelSubscription(requestParameters: CancelSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.cancelSubscriptionRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -545,7 +545,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
      * Create a subscription  **Catalog-only (Selectwin-strict):** the price/billing model comes from the product variant, never the request — the variant must have `pricingType=recurring` (else `422`). Metered/tiered subscriptions use the same request shape; the behavior is driven by the variant. A `freeTrial` subscription is born `trialing` and is NOT charged until the trial ends.
      * Create a subscription
      */
-    async createSubscriptionRaw(requestParameters: CreateSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseSubscriptionsInner>> {
+    async createSubscriptionRaw(requestParameters: CreateSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['createSubscriptionRequest'] == null) {
             throw new runtime.RequiredError(
                 'createSubscriptionRequest',
@@ -583,14 +583,14 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             body: CreateSubscriptionRequestToJSON(requestParameters['createSubscriptionRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetCustomer200ResponseSubscriptionsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubscriptions200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Create a subscription  **Catalog-only (Selectwin-strict):** the price/billing model comes from the product variant, never the request — the variant must have `pricingType=recurring` (else `422`). Metered/tiered subscriptions use the same request shape; the behavior is driven by the variant. A `freeTrial` subscription is born `trialing` and is NOT charged until the trial ends.
      * Create a subscription
      */
-    async createSubscription(requestParameters: CreateSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseSubscriptionsInner> {
+    async createSubscription(requestParameters: CreateSubscriptionOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.createSubscriptionRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -598,7 +598,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     /**
      * Retrieve a subscription
      */
-    async getSubscriptionRaw(requestParameters: GetSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseSubscriptionsInner>> {
+    async getSubscriptionRaw(requestParameters: GetSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
             throw new runtime.RequiredError(
                 'subscriptionId',
@@ -633,13 +633,13 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetCustomer200ResponseSubscriptionsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubscriptions200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a subscription
      */
-    async getSubscription(requestParameters: GetSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseSubscriptionsInner> {
+    async getSubscription(requestParameters: GetSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.getSubscriptionRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -647,7 +647,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     /**
      * Retrieve a billing cycle
      */
-    async getSubscriptionCycleRaw(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionCycles200ResponseDataInner>> {
+    async getSubscriptionCycleRaw(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RenewSubscriptionCycle201Response>> {
         if (requestParameters['subscriptionId'] == null) {
             throw new runtime.RequiredError(
                 'subscriptionId',
@@ -689,13 +689,13 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubscriptionCycles200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => RenewSubscriptionCycle201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a billing cycle
      */
-    async getSubscriptionCycle(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionCycles200ResponseDataInner> {
+    async getSubscriptionCycle(requestParameters: GetSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RenewSubscriptionCycle201Response> {
         const response = await this.getSubscriptionCycleRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1318,7 +1318,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     /**
      * Pause a subscription
      */
-    async pauseSubscriptionRaw(requestParameters: PauseSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseSubscriptionsInner>> {
+    async pauseSubscriptionRaw(requestParameters: PauseSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
             throw new runtime.RequiredError(
                 'subscriptionId',
@@ -1353,13 +1353,13 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetCustomer200ResponseSubscriptionsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubscriptions200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Pause a subscription
      */
-    async pauseSubscription(requestParameters: PauseSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseSubscriptionsInner> {
+    async pauseSubscription(requestParameters: PauseSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.pauseSubscriptionRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1601,7 +1601,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     /**
      * Renew a subscription (schedule the next cycle)
      */
-    async renewSubscriptionCycleRaw(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptionCycles200ResponseDataInner>> {
+    async renewSubscriptionCycleRaw(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RenewSubscriptionCycle201Response>> {
         if (requestParameters['subscriptionId'] == null) {
             throw new runtime.RequiredError(
                 'subscriptionId',
@@ -1636,13 +1636,13 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubscriptionCycles200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => RenewSubscriptionCycle201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Renew a subscription (schedule the next cycle)
      */
-    async renewSubscriptionCycle(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptionCycles200ResponseDataInner> {
+    async renewSubscriptionCycle(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RenewSubscriptionCycle201Response> {
         const response = await this.renewSubscriptionCycleRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1699,7 +1699,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     /**
      * Resume a paused subscription
      */
-    async resumeSubscriptionRaw(requestParameters: ResumeSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomer200ResponseSubscriptionsInner>> {
+    async resumeSubscriptionRaw(requestParameters: ResumeSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubscriptions200ResponseDataInner>> {
         if (requestParameters['subscriptionId'] == null) {
             throw new runtime.RequiredError(
                 'subscriptionId',
@@ -1734,13 +1734,13 @@ export class SubscriptionsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetCustomer200ResponseSubscriptionsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubscriptions200ResponseDataInnerFromJSON(jsonValue));
     }
 
     /**
      * Resume a paused subscription
      */
-    async resumeSubscription(requestParameters: ResumeSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomer200ResponseSubscriptionsInner> {
+    async resumeSubscription(requestParameters: ResumeSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubscriptions200ResponseDataInner> {
         const response = await this.resumeSubscriptionRaw(requestParameters, initOverrides);
         return await response.value();
     }

@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface DeleteProduct200Response
  */
 export interface DeleteProduct200Response {
+    [key: string]: any | any;
     /**
      * Public id of the deleted resource.
      * @type {string}
@@ -36,7 +37,7 @@ export interface DeleteProduct200Response {
      * @type {boolean}
      * @memberof DeleteProduct200Response
      */
-    deleted: boolean;
+    deleted: DeleteProduct200ResponseDeletedEnum;
 }
 
 
@@ -47,6 +48,14 @@ export const DeleteProduct200ResponseResourceEnum = {
     Product: 'product'
 } as const;
 export type DeleteProduct200ResponseResourceEnum = typeof DeleteProduct200ResponseResourceEnum[keyof typeof DeleteProduct200ResponseResourceEnum];
+
+/**
+ * @export
+ */
+export const DeleteProduct200ResponseDeletedEnum = {
+    True: true
+} as const;
+export type DeleteProduct200ResponseDeletedEnum = typeof DeleteProduct200ResponseDeletedEnum[keyof typeof DeleteProduct200ResponseDeletedEnum];
 
 
 /**
@@ -69,6 +78,7 @@ export function DeleteProduct200ResponseFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
+            ...json,
         'id': json['id'],
         'resource': json['resource'],
         'deleted': json['deleted'],
@@ -86,6 +96,7 @@ export function DeleteProduct200ResponseToJSONTyped(value?: DeleteProduct200Resp
 
     return {
         
+            ...value,
         'id': value['id'],
         'resource': value['resource'],
         'deleted': value['deleted'],

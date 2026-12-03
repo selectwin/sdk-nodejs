@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListDebtSettlements200ResponseDataInnerPaidAmount } from './ListDebtSettlements200ResponseDataInnerPaidAmount';
+import {
+    ListDebtSettlements200ResponseDataInnerPaidAmountFromJSON,
+    ListDebtSettlements200ResponseDataInnerPaidAmountFromJSONTyped,
+    ListDebtSettlements200ResponseDataInnerPaidAmountToJSON,
+    ListDebtSettlements200ResponseDataInnerPaidAmountToJSONTyped,
+} from './ListDebtSettlements200ResponseDataInnerPaidAmount';
 import type { ListDebtSettlements200ResponseDataInnerPix } from './ListDebtSettlements200ResponseDataInnerPix';
 import {
     ListDebtSettlements200ResponseDataInnerPixFromJSON,
@@ -27,6 +34,7 @@ import {
  * @interface ListDebtSettlements200ResponseDataInner
  */
 export interface ListDebtSettlements200ResponseDataInner {
+    [key: string]: any | any;
     /**
      * Always `debt_settlement`.
      * @type {string}
@@ -59,10 +67,10 @@ export interface ListDebtSettlements200ResponseDataInner {
     amount: number;
     /**
      * 
-     * @type {number}
+     * @type {ListDebtSettlements200ResponseDataInnerPaidAmount}
      * @memberof ListDebtSettlements200ResponseDataInner
      */
-    paidAmount: number | null;
+    paidAmount: ListDebtSettlements200ResponseDataInnerPaidAmount;
     /**
      * What was refunded of it, in cents.
      * @type {number}
@@ -80,19 +88,19 @@ export interface ListDebtSettlements200ResponseDataInner {
      * @type {ListDebtSettlements200ResponseDataInnerPix}
      * @memberof ListDebtSettlements200ResponseDataInner
      */
-    pix: ListDebtSettlements200ResponseDataInnerPix | null;
+    pix: ListDebtSettlements200ResponseDataInnerPix;
     /**
      * When the Pix expires.
      * @type {string}
      * @memberof ListDebtSettlements200ResponseDataInner
      */
-    expiresAt: string | null;
+    expiresAt: string;
     /**
      * When it was paid; `null` until then.
      * @type {string}
      * @memberof ListDebtSettlements200ResponseDataInner
      */
-    paidAt: string | null;
+    paidAt: string;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -159,12 +167,13 @@ export function ListDebtSettlements200ResponseDataInnerFromJSONTyped(json: any, 
     }
     return {
         
+            ...json,
         'object': json['object'],
         'id': json['id'],
         'status': json['status'],
         'owedAtIssuance': json['owedAtIssuance'],
         'amount': json['amount'],
-        'paidAmount': json['paidAmount'],
+        'paidAmount': ListDebtSettlements200ResponseDataInnerPaidAmountFromJSON(json['paidAmount']),
         'refundedAmount': json['refundedAmount'],
         'currency': json['currency'],
         'pix': ListDebtSettlements200ResponseDataInnerPixFromJSON(json['pix']),
@@ -185,12 +194,13 @@ export function ListDebtSettlements200ResponseDataInnerToJSONTyped(value?: ListD
 
     return {
         
+            ...value,
         'object': value['object'],
         'id': value['id'],
         'status': value['status'],
         'owedAtIssuance': value['owedAtIssuance'],
         'amount': value['amount'],
-        'paidAmount': value['paidAmount'],
+        'paidAmount': ListDebtSettlements200ResponseDataInnerPaidAmountToJSON(value['paidAmount']),
         'refundedAmount': value['refundedAmount'],
         'currency': value['currency'],
         'pix': ListDebtSettlements200ResponseDataInnerPixToJSON(value['pix']),

@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface GetKycDocumentRequirements200ResponseUnclassifiedInner
  */
 export interface GetKycDocumentRequirements200ResponseUnclassifiedInner {
+    [key: string]: any | any;
     /**
      * Id of the document.
      * @type {string}
@@ -42,7 +43,7 @@ export interface GetKycDocumentRequirements200ResponseUnclassifiedInner {
      * @type {string}
      * @memberof GetKycDocumentRequirements200ResponseUnclassifiedInner
      */
-    rejectionReason: string | null;
+    rejectionReason: string;
 }
 
 
@@ -78,6 +79,7 @@ export function GetKycDocumentRequirements200ResponseUnclassifiedInnerFromJSONTy
     }
     return {
         
+            ...json,
         'documentId': json['documentId'],
         'type': json['type'],
         'status': json['status'],
@@ -96,6 +98,7 @@ export function GetKycDocumentRequirements200ResponseUnclassifiedInnerToJSONType
 
     return {
         
+            ...value,
         'documentId': value['documentId'],
         'type': value['type'],
         'status': value['status'],

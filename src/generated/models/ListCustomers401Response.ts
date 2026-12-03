@@ -27,6 +27,7 @@ import {
  * @interface ListCustomers401Response
  */
 export interface ListCustomers401Response {
+    [key: string]: any | any;
     /**
      * 
      * @type {ListCustomers401ResponseError}
@@ -53,6 +54,7 @@ export function ListCustomers401ResponseFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
+            ...json,
         'error': ListCustomers401ResponseErrorFromJSON(json['error']),
     };
 }
@@ -68,6 +70,7 @@ export function ListCustomers401ResponseToJSONTyped(value?: ListCustomers401Resp
 
     return {
         
+            ...value,
         'error': ListCustomers401ResponseErrorToJSON(value['error']),
     };
 }

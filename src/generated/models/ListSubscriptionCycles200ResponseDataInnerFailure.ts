@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListSubscriptionCycles200ResponseDataInnerFailureAnyOf } from './ListSubscriptionCycles200ResponseDataInnerFailureAnyOf';
+import {
+    ListSubscriptionCycles200ResponseDataInnerFailureAnyOfFromJSON,
+    ListSubscriptionCycles200ResponseDataInnerFailureAnyOfFromJSONTyped,
+    ListSubscriptionCycles200ResponseDataInnerFailureAnyOfToJSON,
+    ListSubscriptionCycles200ResponseDataInnerFailureAnyOfToJSONTyped,
+} from './ListSubscriptionCycles200ResponseDataInnerFailureAnyOf';
+
 /**
- * Why the cycle failed.
+ * Why the cycle failed; `null` when it did not, or when the reason was not recorded.
  * @export
  * @interface ListSubscriptionCycles200ResponseDataInnerFailure
  */
@@ -30,19 +38,19 @@ export interface ListSubscriptionCycles200ResponseDataInnerFailure {
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInnerFailure
      */
-    code: string | null;
+    code: string;
     /**
      * The refusal message, when the charge was attempted.
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInnerFailure
      */
-    message: string | null;
+    message: string;
     /**
      * When it failed.
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInnerFailure
      */
-    at: string | null;
+    at: string;
 }
 
 

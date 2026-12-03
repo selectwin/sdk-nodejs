@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListWebhookEndpoints200ResponseDataInnerCreatedByAppAnyOf } from './ListWebhookEndpoints200ResponseDataInnerCreatedByAppAnyOf';
+import {
+    ListWebhookEndpoints200ResponseDataInnerCreatedByAppAnyOfFromJSON,
+    ListWebhookEndpoints200ResponseDataInnerCreatedByAppAnyOfFromJSONTyped,
+    ListWebhookEndpoints200ResponseDataInnerCreatedByAppAnyOfToJSON,
+    ListWebhookEndpoints200ResponseDataInnerCreatedByAppAnyOfToJSONTyped,
+} from './ListWebhookEndpoints200ResponseDataInnerCreatedByAppAnyOf';
+
 /**
- * 
+ * The connected app that created this endpoint with its access; `null` when you created it.
  * @export
  * @interface ListWebhookEndpoints200ResponseDataInnerCreatedByApp
  */
@@ -30,7 +38,7 @@ export interface ListWebhookEndpoints200ResponseDataInnerCreatedByApp {
      * @type {string}
      * @memberof ListWebhookEndpoints200ResponseDataInnerCreatedByApp
      */
-    name: string | null;
+    name: string;
 }
 
 /**

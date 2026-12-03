@@ -27,6 +27,7 @@ import {
  * @interface RequestSubscriptionCardUpdate202Response
  */
 export interface RequestSubscriptionCardUpdate202Response {
+    [key: string]: any | any;
     /**
      * 
      * @type {string}
@@ -74,6 +75,7 @@ export function RequestSubscriptionCardUpdate202ResponseFromJSONTyped(json: any,
     }
     return {
         
+            ...json,
         'subscriptionId': json['subscriptionId'],
         'url': json['url'],
         'expiresAt': json['expiresAt'],
@@ -92,6 +94,7 @@ export function RequestSubscriptionCardUpdate202ResponseToJSONTyped(value?: Requ
 
     return {
         
+            ...value,
         'subscriptionId': value['subscriptionId'],
         'url': value['url'],
         'expiresAt': value['expiresAt'],

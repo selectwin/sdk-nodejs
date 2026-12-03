@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface ListCustomers200ResponsePageOffset
  */
 export interface ListCustomers200ResponsePageOffset {
+    [key: string]: any | any;
     /**
      * Offset of the first page.
      * @type {number}
@@ -66,6 +67,7 @@ export function ListCustomers200ResponsePageOffsetFromJSONTyped(json: any, ignor
     }
     return {
         
+            ...json,
         'first': json['first'],
         'prev': json['prev'],
         'next': json['next'],
@@ -84,6 +86,7 @@ export function ListCustomers200ResponsePageOffsetToJSONTyped(value?: ListCustom
 
     return {
         
+            ...value,
         'first': value['first'],
         'prev': value['prev'],
         'next': value['next'],

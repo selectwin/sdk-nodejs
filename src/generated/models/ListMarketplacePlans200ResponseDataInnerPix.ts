@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface ListMarketplacePlans200ResponseDataInnerPix
  */
 export interface ListMarketplacePlans200ResponseDataInnerPix {
+    [key: string]: any | any;
     /**
      * Fee as a percentage of the sale.
      * @type {number}
@@ -36,7 +37,7 @@ export interface ListMarketplacePlans200ResponseDataInnerPix {
      * @type {number}
      * @memberof ListMarketplacePlans200ResponseDataInnerPix
      */
-    releaseDays: number | null;
+    releaseDays: number;
 }
 
 /**
@@ -59,6 +60,7 @@ export function ListMarketplacePlans200ResponseDataInnerPixFromJSONTyped(json: a
     }
     return {
         
+            ...json,
         'percent': json['percent'],
         'fixed': json['fixed'],
         'releaseDays': json['releaseDays'],
@@ -76,6 +78,7 @@ export function ListMarketplacePlans200ResponseDataInnerPixToJSONTyped(value?: L
 
     return {
         
+            ...value,
         'percent': value['percent'],
         'fixed': value['fixed'],
         'releaseDays': value['releaseDays'],

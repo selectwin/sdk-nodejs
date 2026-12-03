@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface TokenizeBrowserCard201ResponseCard
  */
 export interface TokenizeBrowserCard201ResponseCard {
+    [key: string]: any | any;
     /**
      * Card brand.
      * @type {string}
@@ -87,6 +88,7 @@ export function TokenizeBrowserCard201ResponseCardFromJSONTyped(json: any, ignor
     }
     return {
         
+            ...json,
         'brand': json['brand'],
         'brandType': json['brandType'],
         'firstDigits': json['firstDigits'],
@@ -108,6 +110,7 @@ export function TokenizeBrowserCard201ResponseCardToJSONTyped(value?: TokenizeBr
 
     return {
         
+            ...value,
         'brand': value['brand'],
         'brandType': value['brandType'],
         'firstDigits': value['firstDigits'],

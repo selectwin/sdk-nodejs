@@ -21,6 +21,7 @@ import type {
   CreateKycDocumentUpload201Response,
   CreateKycDocumentUploadRequest,
   CreateMarketplacePlanRequest,
+  CreateSubAccount201Response,
   CreateSubAccountKycLink201Response,
   CreateSubAccountRequest,
   DeleteMarketplacePlan200Response,
@@ -30,16 +31,16 @@ import type {
   GetSubAccountClosureRequest200Response,
   GetSubAccountKycLink200Response,
   GetSubAccountOnboarding200Response,
-  ListCustomers401Response,
+  ListCustomers403Response,
   ListMarketplacePlans200Response,
   ListMarketplacePlans200ResponseDataInner,
   ListSubAccounts200Response,
-  ListSubAccounts200ResponseDataInner,
   ListSubAccountsPlanIdParameter,
   PreviewKycLink200Response,
   ReinstateSubAccount200Response,
   RequestSubAccountClosureRequest,
   RevokeSubAccountKycLink200Response,
+  SubmitKycStep1200Response,
   SubmitKycStep1Request,
   SubmitKycStep2Request,
   SubmitKycStep3Request,
@@ -68,6 +69,8 @@ import {
     CreateKycDocumentUploadRequestToJSON,
     CreateMarketplacePlanRequestFromJSON,
     CreateMarketplacePlanRequestToJSON,
+    CreateSubAccount201ResponseFromJSON,
+    CreateSubAccount201ResponseToJSON,
     CreateSubAccountKycLink201ResponseFromJSON,
     CreateSubAccountKycLink201ResponseToJSON,
     CreateSubAccountRequestFromJSON,
@@ -86,16 +89,14 @@ import {
     GetSubAccountKycLink200ResponseToJSON,
     GetSubAccountOnboarding200ResponseFromJSON,
     GetSubAccountOnboarding200ResponseToJSON,
-    ListCustomers401ResponseFromJSON,
-    ListCustomers401ResponseToJSON,
+    ListCustomers403ResponseFromJSON,
+    ListCustomers403ResponseToJSON,
     ListMarketplacePlans200ResponseFromJSON,
     ListMarketplacePlans200ResponseToJSON,
     ListMarketplacePlans200ResponseDataInnerFromJSON,
     ListMarketplacePlans200ResponseDataInnerToJSON,
     ListSubAccounts200ResponseFromJSON,
     ListSubAccounts200ResponseToJSON,
-    ListSubAccounts200ResponseDataInnerFromJSON,
-    ListSubAccounts200ResponseDataInnerToJSON,
     ListSubAccountsPlanIdParameterFromJSON,
     ListSubAccountsPlanIdParameterToJSON,
     PreviewKycLink200ResponseFromJSON,
@@ -106,6 +107,8 @@ import {
     RequestSubAccountClosureRequestToJSON,
     RevokeSubAccountKycLink200ResponseFromJSON,
     RevokeSubAccountKycLink200ResponseToJSON,
+    SubmitKycStep1200ResponseFromJSON,
+    SubmitKycStep1200ResponseToJSON,
     SubmitKycStep1RequestFromJSON,
     SubmitKycStep1RequestToJSON,
     SubmitKycStep2RequestFromJSON,
@@ -518,7 +521,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Create a sub-account beneath this seller
      */
-    async createSubAccountRaw(requestParameters: CreateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubAccounts200ResponseDataInner>> {
+    async createSubAccountRaw(requestParameters: CreateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateSubAccount201Response>> {
         if (requestParameters['createSubAccountRequest'] == null) {
             throw new runtime.RequiredError(
                 'createSubAccountRequest',
@@ -552,13 +555,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             body: CreateSubAccountRequestToJSON(requestParameters['createSubAccountRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubAccounts200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateSubAccount201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Create a sub-account beneath this seller
      */
-    async createSubAccount(requestParameters: CreateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubAccounts200ResponseDataInner> {
+    async createSubAccount(requestParameters: CreateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSubAccount201Response> {
         const response = await this.createSubAccountRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -805,7 +808,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Retrieve a sub-account
      */
-    async getSubAccountRaw(requestParameters: GetSubAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubAccounts200ResponseDataInner>> {
+    async getSubAccountRaw(requestParameters: GetSubAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateSubAccount201Response>> {
         if (requestParameters['companyId'] == null) {
             throw new runtime.RequiredError(
                 'companyId',
@@ -836,13 +839,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubAccounts200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateSubAccount201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a sub-account
      */
-    async getSubAccount(requestParameters: GetSubAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubAccounts200ResponseDataInner> {
+    async getSubAccount(requestParameters: GetSubAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSubAccount201Response> {
         const response = await this.getSubAccountRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1263,7 +1266,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Submit onboarding step 1 via a KYC link
      */
-    async submitKycStep1Raw(requestParameters: SubmitKycStep1OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ViewKycOnboarding200Response>> {
+    async submitKycStep1Raw(requestParameters: SubmitKycStep1OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
             throw new runtime.RequiredError(
                 'token',
@@ -1292,13 +1295,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             body: SubmitKycStep1RequestToJSON(requestParameters['submitKycStep1Request']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ViewKycOnboarding200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SubmitKycStep1200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Submit onboarding step 1 via a KYC link
      */
-    async submitKycStep1(requestParameters: SubmitKycStep1OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ViewKycOnboarding200Response> {
+    async submitKycStep1(requestParameters: SubmitKycStep1OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep1Raw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1306,7 +1309,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Submit onboarding step 2 via a KYC link
      */
-    async submitKycStep2Raw(requestParameters: SubmitKycStep2OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ViewKycOnboarding200Response>> {
+    async submitKycStep2Raw(requestParameters: SubmitKycStep2OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
             throw new runtime.RequiredError(
                 'token',
@@ -1335,13 +1338,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             body: SubmitKycStep2RequestToJSON(requestParameters['submitKycStep2Request']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ViewKycOnboarding200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SubmitKycStep1200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Submit onboarding step 2 via a KYC link
      */
-    async submitKycStep2(requestParameters: SubmitKycStep2OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ViewKycOnboarding200Response> {
+    async submitKycStep2(requestParameters: SubmitKycStep2OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep2Raw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1349,7 +1352,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Submit onboarding step 3 (documents) via a KYC link
      */
-    async submitKycStep3Raw(requestParameters: SubmitKycStep3OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ViewKycOnboarding200Response>> {
+    async submitKycStep3Raw(requestParameters: SubmitKycStep3OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
             throw new runtime.RequiredError(
                 'token',
@@ -1378,13 +1381,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             body: SubmitKycStep3RequestToJSON(requestParameters['submitKycStep3Request']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ViewKycOnboarding200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SubmitKycStep1200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Submit onboarding step 3 (documents) via a KYC link
      */
-    async submitKycStep3(requestParameters: SubmitKycStep3OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ViewKycOnboarding200Response> {
+    async submitKycStep3(requestParameters: SubmitKycStep3OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep3Raw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1392,7 +1395,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Submit onboarding step 4 via a KYC link
      */
-    async submitKycStep4Raw(requestParameters: SubmitKycStep4OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ViewKycOnboarding200Response>> {
+    async submitKycStep4Raw(requestParameters: SubmitKycStep4OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
             throw new runtime.RequiredError(
                 'token',
@@ -1421,13 +1424,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             body: SubmitKycStep4RequestToJSON(requestParameters['submitKycStep4Request']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ViewKycOnboarding200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SubmitKycStep1200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Submit onboarding step 4 via a KYC link
      */
-    async submitKycStep4(requestParameters: SubmitKycStep4OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ViewKycOnboarding200Response> {
+    async submitKycStep4(requestParameters: SubmitKycStep4OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep4Raw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1478,7 +1481,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Submit onboarding step 6 (finalize) via a KYC link
      */
-    async submitKycStep6Raw(requestParameters: SubmitKycStep6OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ViewKycOnboarding200Response>> {
+    async submitKycStep6Raw(requestParameters: SubmitKycStep6OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubmitKycStep1200Response>> {
         if (requestParameters['token'] == null) {
             throw new runtime.RequiredError(
                 'token',
@@ -1507,13 +1510,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             body: SubmitKycStep6RequestToJSON(requestParameters['submitKycStep6Request']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ViewKycOnboarding200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SubmitKycStep1200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Submit onboarding step 6 (finalize) via a KYC link
      */
-    async submitKycStep6(requestParameters: SubmitKycStep6OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ViewKycOnboarding200Response> {
+    async submitKycStep6(requestParameters: SubmitKycStep6OperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubmitKycStep1200Response> {
         const response = await this.submitKycStep6Raw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1631,7 +1634,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Update a sub-account (platform fee)
      */
-    async updateSubAccountRaw(requestParameters: UpdateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSubAccounts200ResponseDataInner>> {
+    async updateSubAccountRaw(requestParameters: UpdateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateSubAccount201Response>> {
         if (requestParameters['companyId'] == null) {
             throw new runtime.RequiredError(
                 'companyId',
@@ -1672,13 +1675,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             body: UpdateSubAccountRequestToJSON(requestParameters['updateSubAccountRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListSubAccounts200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateSubAccount201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Update a sub-account (platform fee)
      */
-    async updateSubAccount(requestParameters: UpdateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSubAccounts200ResponseDataInner> {
+    async updateSubAccount(requestParameters: UpdateSubAccountOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSubAccount201Response> {
         const response = await this.updateSubAccountRaw(requestParameters, initOverrides);
         return await response.value();
     }

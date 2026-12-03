@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetSubAccountClosureRequest200ResponseCreatedAt } from './GetSubAccountClosureRequest200ResponseCreatedAt';
+import {
+    GetSubAccountClosureRequest200ResponseCreatedAtFromJSON,
+    GetSubAccountClosureRequest200ResponseCreatedAtFromJSONTyped,
+    GetSubAccountClosureRequest200ResponseCreatedAtToJSON,
+    GetSubAccountClosureRequest200ResponseCreatedAtToJSONTyped,
+} from './GetSubAccountClosureRequest200ResponseCreatedAt';
 import type { GetSubAccountClosureRequest200ResponseBlockersInner } from './GetSubAccountClosureRequest200ResponseBlockersInner';
 import {
     GetSubAccountClosureRequest200ResponseBlockersInnerFromJSON,
@@ -27,6 +34,7 @@ import {
  * @interface GetSubAccountClosureRequest200Response
  */
 export interface GetSubAccountClosureRequest200Response {
+    [key: string]: any | any;
     /**
      * Public identifier (clo_…)
      * @type {string}
@@ -56,19 +64,19 @@ export interface GetSubAccountClosureRequest200Response {
      * @type {string}
      * @memberof GetSubAccountClosureRequest200Response
      */
-    decisionNote: string | null;
+    decisionNote: string;
     /**
      * When Selectwin decided; `null` until then.
      * @type {string}
      * @memberof GetSubAccountClosureRequest200Response
      */
-    decidedAt: string | null;
+    decidedAt: string;
     /**
-     * When the resource was created (ISO 8601, UTC).
-     * @type {string}
+     * 
+     * @type {GetSubAccountClosureRequest200ResponseCreatedAt}
      * @memberof GetSubAccountClosureRequest200Response
      */
-    createdAt: string | null;
+    createdAt: GetSubAccountClosureRequest200ResponseCreatedAt;
 }
 
 
@@ -111,13 +119,14 @@ export function GetSubAccountClosureRequest200ResponseFromJSONTyped(json: any, i
     }
     return {
         
+            ...json,
         'id': json['id'],
         'status': json['status'],
         'reason': json['reason'],
         'blockers': ((json['blockers'] as Array<any>).map(GetSubAccountClosureRequest200ResponseBlockersInnerFromJSON)),
         'decisionNote': json['decisionNote'],
         'decidedAt': json['decidedAt'],
-        'createdAt': json['createdAt'],
+        'createdAt': GetSubAccountClosureRequest200ResponseCreatedAtFromJSON(json['createdAt']),
     };
 }
 
@@ -132,13 +141,14 @@ export function GetSubAccountClosureRequest200ResponseToJSONTyped(value?: GetSub
 
     return {
         
+            ...value,
         'id': value['id'],
         'status': value['status'],
         'reason': value['reason'],
         'blockers': ((value['blockers'] as Array<any>).map(GetSubAccountClosureRequest200ResponseBlockersInnerToJSON)),
         'decisionNote': value['decisionNote'],
         'decidedAt': value['decidedAt'],
-        'createdAt': value['createdAt'],
+        'createdAt': GetSubAccountClosureRequest200ResponseCreatedAtToJSON(value['createdAt']),
     };
 }
 

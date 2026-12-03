@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateTransaction201ResponsePaymentRefusedAnyOf } from './CreateTransaction201ResponsePaymentRefusedAnyOf';
+import {
+    CreateTransaction201ResponsePaymentRefusedAnyOfFromJSON,
+    CreateTransaction201ResponsePaymentRefusedAnyOfFromJSONTyped,
+    CreateTransaction201ResponsePaymentRefusedAnyOfToJSON,
+    CreateTransaction201ResponsePaymentRefusedAnyOfToJSONTyped,
+} from './CreateTransaction201ResponsePaymentRefusedAnyOf';
+
 /**
- * Why the charge was refused, in the Selectwin vocabulary — never the payment provider text.
+ * Why the charge was refused; `null` when it was not.
  * @export
  * @interface CreateTransaction201ResponsePaymentRefused
  */

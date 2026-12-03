@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface SimulatePaymentMethods200ResponseOriginal
  */
 export interface SimulatePaymentMethods200ResponseOriginal {
+    [key: string]: any | any;
     /**
      * In cents.
      * @type {number}
@@ -52,6 +53,7 @@ export function SimulatePaymentMethods200ResponseOriginalFromJSONTyped(json: any
     }
     return {
         
+            ...json,
         'cents': json['cents'],
         'decimal': json['decimal'],
     };
@@ -68,6 +70,7 @@ export function SimulatePaymentMethods200ResponseOriginalToJSONTyped(value?: Sim
 
     return {
         
+            ...value,
         'cents': value['cents'],
         'decimal': value['decimal'],
     };

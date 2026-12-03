@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateTransaction201ResponseUtmAnyOf } from './CreateTransaction201ResponseUtmAnyOf';
+import {
+    CreateTransaction201ResponseUtmAnyOfFromJSON,
+    CreateTransaction201ResponseUtmAnyOfFromJSONTyped,
+    CreateTransaction201ResponseUtmAnyOfToJSON,
+    CreateTransaction201ResponseUtmAnyOfToJSONTyped,
+} from './CreateTransaction201ResponseUtmAnyOf';
+
 /**
- * 
+ * Marketing attribution of the sale; `null` when it has none.
  * @export
  * @interface CreateTransaction201ResponseUtm
  */

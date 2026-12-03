@@ -15,14 +15,14 @@
 
 import * as runtime from '../runtime';
 import type {
-  ListCustomers401Response,
+  ListCustomers403Response,
   SimulateInstallment200Response,
   SimulateInstallments200Response,
   SimulatePaymentMethods200Response,
 } from '../models/index';
 import {
-    ListCustomers401ResponseFromJSON,
-    ListCustomers401ResponseToJSON,
+    ListCustomers403ResponseFromJSON,
+    ListCustomers403ResponseToJSON,
     SimulateInstallment200ResponseFromJSON,
     SimulateInstallment200ResponseToJSON,
     SimulateInstallments200ResponseFromJSON,

@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListProducts200ResponseDataInnerFiscalAnyOf } from './ListProducts200ResponseDataInnerFiscalAnyOf';
+import {
+    ListProducts200ResponseDataInnerFiscalAnyOfFromJSON,
+    ListProducts200ResponseDataInnerFiscalAnyOfFromJSONTyped,
+    ListProducts200ResponseDataInnerFiscalAnyOfToJSON,
+    ListProducts200ResponseDataInnerFiscalAnyOfToJSONTyped,
+} from './ListProducts200ResponseDataInnerFiscalAnyOf';
+
 /**
- * Fiscal profile, as saved.
+ * Fiscal profile of the product; `null` when none.
  * @export
  * @interface ListProducts200ResponseDataInnerFiscal
  */

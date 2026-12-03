@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseTransactionsInnerItemsSummaryAnyOf } from './GetCustomer200ResponseTransactionsInnerItemsSummaryAnyOf';
+import {
+    GetCustomer200ResponseTransactionsInnerItemsSummaryAnyOfFromJSON,
+    GetCustomer200ResponseTransactionsInnerItemsSummaryAnyOfFromJSONTyped,
+    GetCustomer200ResponseTransactionsInnerItemsSummaryAnyOfToJSON,
+    GetCustomer200ResponseTransactionsInnerItemsSummaryAnyOfToJSONTyped,
+} from './GetCustomer200ResponseTransactionsInnerItemsSummaryAnyOf';
+
 /**
- * 
+ * The items, in short: the first one and how many there are; `null` when the charge has no item.
  * @export
  * @interface GetCustomer200ResponseTransactionsInnerItemsSummary
  */
@@ -24,7 +32,7 @@ export interface GetCustomer200ResponseTransactionsInnerItemsSummary {
      * @type {string}
      * @memberof GetCustomer200ResponseTransactionsInnerItemsSummary
      */
-    name: string | null;
+    name: string;
     /**
      * How many item lines the charge has.
      * @type {number}

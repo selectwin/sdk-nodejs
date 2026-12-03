@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInnerDocumentsInnerFile
  */
 export interface GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInnerDocumentsInnerFile {
+    [key: string]: any | any;
     /**
      * Maximum size, in bytes (for every format listed).
      * @type {number}
@@ -52,6 +53,7 @@ export function GetKycDocumentRequirements200ResponseRequirementsInnerAlternativ
     }
     return {
         
+            ...json,
         'maxBytes': json['maxBytes'],
         'contentTypes': json['contentTypes'],
     };
@@ -68,6 +70,7 @@ export function GetKycDocumentRequirements200ResponseRequirementsInnerAlternativ
 
     return {
         
+            ...value,
         'maxBytes': value['maxBytes'],
         'contentTypes': value['contentTypes'],
     };

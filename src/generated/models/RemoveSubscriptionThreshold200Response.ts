@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface RemoveSubscriptionThreshold200Response
  */
 export interface RemoveSubscriptionThreshold200Response {
+    [key: string]: any | any;
     /**
      * Public id of the deleted threshold.
      * @type {string}
@@ -30,8 +31,18 @@ export interface RemoveSubscriptionThreshold200Response {
      * @type {boolean}
      * @memberof RemoveSubscriptionThreshold200Response
      */
-    deleted: boolean;
+    deleted: RemoveSubscriptionThreshold200ResponseDeletedEnum;
 }
+
+
+/**
+ * @export
+ */
+export const RemoveSubscriptionThreshold200ResponseDeletedEnum = {
+    True: true
+} as const;
+export type RemoveSubscriptionThreshold200ResponseDeletedEnum = typeof RemoveSubscriptionThreshold200ResponseDeletedEnum[keyof typeof RemoveSubscriptionThreshold200ResponseDeletedEnum];
+
 
 /**
  * Check if a given object implements the RemoveSubscriptionThreshold200Response interface.
@@ -52,6 +63,7 @@ export function RemoveSubscriptionThreshold200ResponseFromJSONTyped(json: any, i
     }
     return {
         
+            ...json,
         'id': json['id'],
         'deleted': json['deleted'],
     };
@@ -68,6 +80,7 @@ export function RemoveSubscriptionThreshold200ResponseToJSONTyped(value?: Remove
 
     return {
         
+            ...value,
         'id': value['id'],
         'deleted': value['deleted'],
     };

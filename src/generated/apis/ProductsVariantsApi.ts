@@ -15,27 +15,27 @@
 
 import * as runtime from '../runtime';
 import type {
+  CreateProduct201ResponseVariantsInner,
   CreateProductRequestVariantsInner,
   DeleteProductVariant200Response,
-  ListCustomers401Response,
+  ListCustomers403Response,
   ListCustomersDaterangeParameter,
   ListProductVariants200Response,
-  ListProducts200ResponseDataInnerVariantsInner,
   UpdateProductVariantPutRequest,
 } from '../models/index';
 import {
+    CreateProduct201ResponseVariantsInnerFromJSON,
+    CreateProduct201ResponseVariantsInnerToJSON,
     CreateProductRequestVariantsInnerFromJSON,
     CreateProductRequestVariantsInnerToJSON,
     DeleteProductVariant200ResponseFromJSON,
     DeleteProductVariant200ResponseToJSON,
-    ListCustomers401ResponseFromJSON,
-    ListCustomers401ResponseToJSON,
+    ListCustomers403ResponseFromJSON,
+    ListCustomers403ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     ListProductVariants200ResponseFromJSON,
     ListProductVariants200ResponseToJSON,
-    ListProducts200ResponseDataInnerVariantsInnerFromJSON,
-    ListProducts200ResponseDataInnerVariantsInnerToJSON,
     UpdateProductVariantPutRequestFromJSON,
     UpdateProductVariantPutRequestToJSON,
 } from '../models/index';
@@ -124,7 +124,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     /**
      * Create a product variant
      */
-    async createProductVariantRaw(requestParameters: CreateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async createProductVariantRaw(requestParameters: CreateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -169,13 +169,13 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             body: CreateProductRequestVariantsInnerToJSON(requestParameters['createProductRequestVariantsInner']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
      * Create a product variant
      */
-    async createProductVariant(requestParameters: CreateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async createProductVariant(requestParameters: CreateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.createProductVariantRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -288,7 +288,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     /**
      * Retrieve a product variant
      */
-    async getProductVariantRaw(requestParameters: GetProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async getProductVariantRaw(requestParameters: GetProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -330,13 +330,13 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a product variant
      */
-    async getProductVariant(requestParameters: GetProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async getProductVariant(requestParameters: GetProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.getProductVariantRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -344,7 +344,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     /**
      * Retrieve a product variant
      */
-    async getVariantRaw(requestParameters: GetVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async getVariantRaw(requestParameters: GetVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['variantId'] == null) {
             throw new runtime.RequiredError(
                 'variantId',
@@ -379,13 +379,13 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a product variant
      */
-    async getVariant(requestParameters: GetVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async getVariant(requestParameters: GetVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.getVariantRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -393,7 +393,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     /**
      * List all product variants
      */
-    async listAllVariantsRaw(requestParameters: ListAllVariantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ListProducts200ResponseDataInnerVariantsInner>>> {
+    async listAllVariantsRaw(requestParameters: ListAllVariantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<CreateProduct201ResponseVariantsInner>>> {
         const queryParameters: any = {};
 
         if (requestParameters['limit'] != null) {
@@ -473,13 +473,13 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ListProducts200ResponseDataInnerVariantsInnerFromJSON));
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(CreateProduct201ResponseVariantsInnerFromJSON));
     }
 
     /**
      * List all product variants
      */
-    async listAllVariants(requestParameters: ListAllVariantsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ListProducts200ResponseDataInnerVariantsInner>> {
+    async listAllVariants(requestParameters: ListAllVariantsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CreateProduct201ResponseVariantsInner>> {
         const response = await this.listAllVariantsRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -584,7 +584,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     /**
      * Update a product variant
      */
-    async updateProductVariantRaw(requestParameters: UpdateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async updateProductVariantRaw(requestParameters: UpdateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -636,13 +636,13 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             body: UpdateProductVariantPutRequestToJSON(requestParameters['updateProductVariantPutRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
      * Update a product variant
      */
-    async updateProductVariant(requestParameters: UpdateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async updateProductVariant(requestParameters: UpdateProductVariantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.updateProductVariantRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -650,7 +650,7 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
     /**
      * Update a product variant
      */
-    async updateProductVariantPutRaw(requestParameters: UpdateProductVariantPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProducts200ResponseDataInnerVariantsInner>> {
+    async updateProductVariantPutRaw(requestParameters: UpdateProductVariantPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateProduct201ResponseVariantsInner>> {
         if (requestParameters['productId'] == null) {
             throw new runtime.RequiredError(
                 'productId',
@@ -702,13 +702,13 @@ export class ProductsVariantsApi extends runtime.BaseAPI {
             body: UpdateProductVariantPutRequestToJSON(requestParameters['updateProductVariantPutRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListProducts200ResponseDataInnerVariantsInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateProduct201ResponseVariantsInnerFromJSON(jsonValue));
     }
 
     /**
      * Update a product variant
      */
-    async updateProductVariantPut(requestParameters: UpdateProductVariantPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProducts200ResponseDataInnerVariantsInner> {
+    async updateProductVariantPut(requestParameters: UpdateProductVariantPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateProduct201ResponseVariantsInner> {
         const response = await this.updateProductVariantPutRaw(requestParameters, initOverrides);
         return await response.value();
     }

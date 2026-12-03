@@ -168,8 +168,8 @@ export class CheckoutNamespace {
   }
 
   /** `updateCheckoutPaymentLinkPatch` */
-  updatePaymentLinkPatch(id: string, body: NonNullable<Parameters<CheckoutApi['updateCheckoutPaymentLinkPatch']>[0]>['updateCheckoutPaymentLinkRequest'], init?: Parameters<CheckoutApi['updateCheckoutPaymentLinkPatch']>[1]): ReturnType<CheckoutApi['updateCheckoutPaymentLinkPatch']> {
-    return this.api.updateCheckoutPaymentLinkPatch({ paymentLinkId: id, updateCheckoutPaymentLinkRequest: body }, init);
+  updatePaymentLinkPatch(id: string, body: NonNullable<Parameters<CheckoutApi['updateCheckoutPaymentLinkPatch']>[0]>['updateCheckoutPaymentLinkPatchRequest'], init?: Parameters<CheckoutApi['updateCheckoutPaymentLinkPatch']>[1]): ReturnType<CheckoutApi['updateCheckoutPaymentLinkPatch']> {
+    return this.api.updateCheckoutPaymentLinkPatch({ paymentLinkId: id, updateCheckoutPaymentLinkPatchRequest: body }, init);
   }
 
   /** `updateCheckoutSession` */
@@ -207,8 +207,8 @@ export class CouponsNamespace {
   }
 
   /** `patchCoupon` */
-  patch(id: string, body: NonNullable<Parameters<CouponsApi['patchCoupon']>[0]>['updateCouponRequest'], init?: Parameters<CouponsApi['patchCoupon']>[1]): ReturnType<CouponsApi['patchCoupon']> {
-    return this.api.patchCoupon({ couponId: id, updateCouponRequest: body }, init);
+  patch(id: string, body: NonNullable<Parameters<CouponsApi['patchCoupon']>[0]>['patchCouponRequest'], init?: Parameters<CouponsApi['patchCoupon']>[1]): ReturnType<CouponsApi['patchCoupon']> {
+    return this.api.patchCoupon({ couponId: id, patchCouponRequest: body }, init);
   }
 
   /** `updateCoupon` */

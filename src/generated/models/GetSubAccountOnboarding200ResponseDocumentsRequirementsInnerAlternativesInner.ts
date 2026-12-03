@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerAlternativesInner
  */
 export interface GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerAlternativesInner {
+    [key: string]: any | any;
     /**
      * Document type that satisfies the requirement (e.g. `cnh`, `rg`).
      * @type {string}
@@ -59,6 +60,7 @@ export function GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerAlte
     }
     return {
         
+            ...json,
         'key': json['key'],
         'status': json['status'],
         'documents': json['documents'],
@@ -76,6 +78,7 @@ export function GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerAlte
 
     return {
         
+            ...value,
         'key': value['key'],
         'status': value['status'],
         'documents': value['documents'],

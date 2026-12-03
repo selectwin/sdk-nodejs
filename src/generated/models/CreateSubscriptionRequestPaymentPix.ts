@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface CreateSubscriptionRequestPaymentPix
  */
 export interface CreateSubscriptionRequestPaymentPix {
+    [key: string]: any | any;
     /**
      * How long the QR code of each cycle stays payable, in minutes.
      * @type {number}
@@ -44,6 +45,7 @@ export function CreateSubscriptionRequestPaymentPixFromJSONTyped(json: any, igno
     }
     return {
         
+            ...json,
         'expiresInMinutes': json['expiresInMinutes'] == null ? undefined : json['expiresInMinutes'],
     };
 }
@@ -59,6 +61,7 @@ export function CreateSubscriptionRequestPaymentPixToJSONTyped(value?: CreateSub
 
     return {
         
+            ...value,
         'expiresInMinutes': value['expiresInMinutes'],
     };
 }

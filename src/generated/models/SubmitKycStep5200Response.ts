@@ -34,6 +34,7 @@ import {
  * @interface SubmitKycStep5200Response
  */
 export interface SubmitKycStep5200Response {
+    [key: string]: any | any;
     /**
      * 
      * @type {SubmitKycStep5200ResponseCompany}
@@ -67,6 +68,7 @@ export function SubmitKycStep5200ResponseFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
+            ...json,
         'company': SubmitKycStep5200ResponseCompanyFromJSON(json['company']),
         'wallet': SubmitKycStep5200ResponseWalletFromJSON(json['wallet']),
     };
@@ -83,6 +85,7 @@ export function SubmitKycStep5200ResponseToJSONTyped(value?: SubmitKycStep5200Re
 
     return {
         
+            ...value,
         'company': SubmitKycStep5200ResponseCompanyToJSON(value['company']),
         'wallet': SubmitKycStep5200ResponseWalletToJSON(value['wallet']),
     };

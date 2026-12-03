@@ -27,6 +27,7 @@ import {
  * @interface GetSubAccountOnboarding200ResponseDocumentsRequirementsInner
  */
 export interface GetSubAccountOnboarding200ResponseDocumentsRequirementsInner {
+    [key: string]: any | any;
     /**
      * What is required (e.g. `identity`, `proofOfAddress`).
      * @type {string}
@@ -92,6 +93,7 @@ export function GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerFrom
     }
     return {
         
+            ...json,
         'key': json['key'],
         'subject': json['subject'],
         'required': json['required'],
@@ -111,6 +113,7 @@ export function GetSubAccountOnboarding200ResponseDocumentsRequirementsInnerToJS
 
     return {
         
+            ...value,
         'key': value['key'],
         'subject': value['subject'],
         'required': value['required'],

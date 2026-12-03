@@ -27,6 +27,7 @@ import {
  * @interface CreateTransaction201ResponseBilling
  */
 export interface CreateTransaction201ResponseBilling {
+    [key: string]: any | any;
     /**
      * 
      * @type {CreateTransaction201ResponseBillingAddress}
@@ -53,6 +54,7 @@ export function CreateTransaction201ResponseBillingFromJSONTyped(json: any, igno
     }
     return {
         
+            ...json,
         'address': CreateTransaction201ResponseBillingAddressFromJSON(json['address']),
     };
 }
@@ -68,6 +70,7 @@ export function CreateTransaction201ResponseBillingToJSONTyped(value?: CreateTra
 
     return {
         
+            ...value,
         'address': CreateTransaction201ResponseBillingAddressToJSON(value['address']),
     };
 }

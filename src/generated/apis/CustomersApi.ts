@@ -15,16 +15,19 @@
 
 import * as runtime from '../runtime';
 import type {
+  CreateCustomer201Response,
   CreateCustomerRequest,
   DeleteCustomer200Response,
   GetCustomer200Response,
   ListCustomers200Response,
-  ListCustomers200ResponseDataInner,
   ListCustomers401Response,
+  ListCustomers403Response,
   ListCustomersDaterangeParameter,
   UpdateCustomerPutRequest,
 } from '../models/index';
 import {
+    CreateCustomer201ResponseFromJSON,
+    CreateCustomer201ResponseToJSON,
     CreateCustomerRequestFromJSON,
     CreateCustomerRequestToJSON,
     DeleteCustomer200ResponseFromJSON,
@@ -33,10 +36,10 @@ import {
     GetCustomer200ResponseToJSON,
     ListCustomers200ResponseFromJSON,
     ListCustomers200ResponseToJSON,
-    ListCustomers200ResponseDataInnerFromJSON,
-    ListCustomers200ResponseDataInnerToJSON,
     ListCustomers401ResponseFromJSON,
     ListCustomers401ResponseToJSON,
+    ListCustomers403ResponseFromJSON,
+    ListCustomers403ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     UpdateCustomerPutRequestFromJSON,
@@ -96,7 +99,7 @@ export class CustomersApi extends runtime.BaseAPI {
     /**
      * Create a customer
      */
-    async createCustomerRaw(requestParameters: CreateCustomerOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCustomers200ResponseDataInner>> {
+    async createCustomerRaw(requestParameters: CreateCustomerOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCustomer201Response>> {
         if (requestParameters['createCustomerRequest'] == null) {
             throw new runtime.RequiredError(
                 'createCustomerRequest',
@@ -134,13 +137,13 @@ export class CustomersApi extends runtime.BaseAPI {
             body: CreateCustomerRequestToJSON(requestParameters['createCustomerRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCustomers200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCustomer201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Create a customer
      */
-    async createCustomer(requestParameters: CreateCustomerOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCustomers200ResponseDataInner> {
+    async createCustomer(requestParameters: CreateCustomerOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCustomer201Response> {
         const response = await this.createCustomerRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -344,7 +347,7 @@ export class CustomersApi extends runtime.BaseAPI {
     /**
      * Update a customer
      */
-    async updateCustomerRaw(requestParameters: UpdateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCustomers200ResponseDataInner>> {
+    async updateCustomerRaw(requestParameters: UpdateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCustomer201Response>> {
         if (requestParameters['customerId'] == null) {
             throw new runtime.RequiredError(
                 'customerId',
@@ -389,13 +392,13 @@ export class CustomersApi extends runtime.BaseAPI {
             body: UpdateCustomerPutRequestToJSON(requestParameters['updateCustomerPutRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCustomers200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCustomer201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Update a customer
      */
-    async updateCustomer(requestParameters: UpdateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCustomers200ResponseDataInner> {
+    async updateCustomer(requestParameters: UpdateCustomerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCustomer201Response> {
         const response = await this.updateCustomerRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -403,7 +406,7 @@ export class CustomersApi extends runtime.BaseAPI {
     /**
      * Update a customer
      */
-    async updateCustomerPutRaw(requestParameters: UpdateCustomerPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCustomers200ResponseDataInner>> {
+    async updateCustomerPutRaw(requestParameters: UpdateCustomerPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCustomer201Response>> {
         if (requestParameters['customerId'] == null) {
             throw new runtime.RequiredError(
                 'customerId',
@@ -448,13 +451,13 @@ export class CustomersApi extends runtime.BaseAPI {
             body: UpdateCustomerPutRequestToJSON(requestParameters['updateCustomerPutRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCustomers200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCustomer201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Update a customer
      */
-    async updateCustomerPut(requestParameters: UpdateCustomerPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCustomers200ResponseDataInner> {
+    async updateCustomerPut(requestParameters: UpdateCustomerPutOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCustomer201Response> {
         const response = await this.updateCustomerPutRaw(requestParameters, initOverrides);
         return await response.value();
     }

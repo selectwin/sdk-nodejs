@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListDebtSettlements200ResponseDataInnerPixAnyOf } from './ListDebtSettlements200ResponseDataInnerPixAnyOf';
+import {
+    ListDebtSettlements200ResponseDataInnerPixAnyOfFromJSON,
+    ListDebtSettlements200ResponseDataInnerPixAnyOfFromJSONTyped,
+    ListDebtSettlements200ResponseDataInnerPixAnyOfToJSON,
+    ListDebtSettlements200ResponseDataInnerPixAnyOfToJSONTyped,
+} from './ListDebtSettlements200ResponseDataInnerPixAnyOf';
+
 /**
- * 
+ * The Pix to pay — only while `pending`.
  * @export
  * @interface ListDebtSettlements200ResponseDataInnerPix
  */
@@ -24,7 +32,7 @@ export interface ListDebtSettlements200ResponseDataInnerPix {
      * @type {string}
      * @memberof ListDebtSettlements200ResponseDataInnerPix
      */
-    qrCodeEmv: string | null;
+    qrCodeEmv: string;
 }
 
 /**

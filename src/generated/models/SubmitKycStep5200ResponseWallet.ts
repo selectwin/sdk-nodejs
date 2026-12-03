@@ -34,6 +34,7 @@ import {
  * @interface SubmitKycStep5200ResponseWallet
  */
 export interface SubmitKycStep5200ResponseWallet {
+    [key: string]: any | any;
     /**
      * Public identifier (wall_…)
      * @type {string}
@@ -57,25 +58,25 @@ export interface SubmitKycStep5200ResponseWallet {
      * @type {string}
      * @memberof SubmitKycStep5200ResponseWallet
      */
-    bankName: string | null;
+    bankName: string;
     /**
      * Bank code.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseWallet
      */
-    bankCode: string | null;
+    bankCode: string;
     /**
      * Branch number (agência).
      * @type {string}
      * @memberof SubmitKycStep5200ResponseWallet
      */
-    routingNumber: string | null;
+    routingNumber: string;
     /**
      * Account number.
      * @type {string}
      * @memberof SubmitKycStep5200ResponseWallet
      */
-    accountNumber: string | null;
+    accountNumber: string;
     /**
      * Account type (e.g. `checking`).
      * @type {string}
@@ -87,7 +88,7 @@ export interface SubmitKycStep5200ResponseWallet {
      * @type {string}
      * @memberof SubmitKycStep5200ResponseWallet
      */
-    pixKey: string | null;
+    pixKey: string;
     /**
      * Whether this is the primary payout destination. Archiving it leaves none primary until another is set with `PATCH /v1/wallets/{walletId}/set-primary`.
      * @type {boolean}
@@ -156,6 +157,7 @@ export function SubmitKycStep5200ResponseWalletFromJSONTyped(json: any, ignoreDi
     }
     return {
         
+            ...json,
         'id': json['id'],
         'name': json['name'],
         'holderName': json['holderName'],
@@ -185,6 +187,7 @@ export function SubmitKycStep5200ResponseWalletToJSONTyped(value?: SubmitKycStep
 
     return {
         
+            ...value,
         'id': value['id'],
         'name': value['name'],
         'holderName': value['holderName'],

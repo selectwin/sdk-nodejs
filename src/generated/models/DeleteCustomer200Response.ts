@@ -34,6 +34,7 @@ import {
  * @interface DeleteCustomer200Response
  */
 export interface DeleteCustomer200Response {
+    [key: string]: any | any;
     /**
      * Public id of the deleted resource.
      * @type {string}
@@ -51,7 +52,7 @@ export interface DeleteCustomer200Response {
      * @type {boolean}
      * @memberof DeleteCustomer200Response
      */
-    deleted: boolean;
+    deleted: DeleteCustomer200ResponseDeletedEnum;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -65,6 +66,16 @@ export interface DeleteCustomer200Response {
      */
     links?: { [key: string]: ListCustomers200ResponseDataInnerLinksValue; };
 }
+
+
+/**
+ * @export
+ */
+export const DeleteCustomer200ResponseDeletedEnum = {
+    True: true
+} as const;
+export type DeleteCustomer200ResponseDeletedEnum = typeof DeleteCustomer200ResponseDeletedEnum[keyof typeof DeleteCustomer200ResponseDeletedEnum];
+
 
 /**
  * Check if a given object implements the DeleteCustomer200Response interface.
@@ -86,6 +97,7 @@ export function DeleteCustomer200ResponseFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
+            ...json,
         'id': json['id'],
         'resource': json['resource'],
         'deleted': json['deleted'],
@@ -105,6 +117,7 @@ export function DeleteCustomer200ResponseToJSONTyped(value?: DeleteCustomer200Re
 
     return {
         
+            ...value,
         'id': value['id'],
         'resource': value['resource'],
         'deleted': value['deleted'],

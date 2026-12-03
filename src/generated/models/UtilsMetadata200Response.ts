@@ -27,6 +27,7 @@ import {
  * @interface UtilsMetadata200Response
  */
 export interface UtilsMetadata200Response {
+    [key: string]: any | any;
     /**
      * 
      * @type {UtilsMetadata200ResponseData}
@@ -53,6 +54,7 @@ export function UtilsMetadata200ResponseFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
+            ...json,
         'data': UtilsMetadata200ResponseDataFromJSON(json['data']),
     };
 }
@@ -68,6 +70,7 @@ export function UtilsMetadata200ResponseToJSONTyped(value?: UtilsMetadata200Resp
 
     return {
         
+            ...value,
         'data': UtilsMetadata200ResponseDataToJSON(value['data']),
     };
 }

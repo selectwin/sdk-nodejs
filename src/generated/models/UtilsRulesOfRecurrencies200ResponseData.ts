@@ -27,6 +27,7 @@ import {
  * @interface UtilsRulesOfRecurrencies200ResponseData
  */
 export interface UtilsRulesOfRecurrencies200ResponseData {
+    [key: string]: any | any;
     /**
      * Billing interval units (`daily`, `weekly`, `monthly`, `yearly`).
      * @type {Array<string>}
@@ -88,6 +89,7 @@ export function UtilsRulesOfRecurrencies200ResponseDataFromJSONTyped(json: any, 
     }
     return {
         
+            ...json,
         'frequencies': json['frequencies'],
         'frequencyCount': UtilsRulesOfRecurrencies200ResponseDataFrequencyCountFromJSON(json['frequencyCount']),
         'pricingTypes': json['pricingTypes'],
@@ -108,6 +110,7 @@ export function UtilsRulesOfRecurrencies200ResponseDataToJSONTyped(value?: Utils
 
     return {
         
+            ...value,
         'frequencies': value['frequencies'],
         'frequencyCount': UtilsRulesOfRecurrencies200ResponseDataFrequencyCountToJSON(value['frequencyCount']),
         'pricingTypes': value['pricingTypes'],

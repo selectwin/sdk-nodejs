@@ -27,6 +27,7 @@ import {
  * @interface ListCustomers200ResponsePage
  */
 export interface ListCustomers200ResponsePage {
+    [key: string]: any | any;
     /**
      * 
      * @type {ListCustomers200ResponsePageOffset}
@@ -67,6 +68,7 @@ export function ListCustomers200ResponsePageFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
+            ...json,
         'offset': ListCustomers200ResponsePageOffsetFromJSON(json['offset']),
         'current': json['current'],
         'total': json['total'],
@@ -84,6 +86,7 @@ export function ListCustomers200ResponsePageToJSONTyped(value?: ListCustomers200
 
     return {
         
+            ...value,
         'offset': ListCustomers200ResponsePageOffsetToJSON(value['offset']),
         'current': value['current'],
         'total': value['total'],

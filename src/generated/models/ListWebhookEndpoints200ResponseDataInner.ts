@@ -20,6 +20,13 @@ import {
     ListCustomers200ResponseDataInnerLinksValueToJSON,
     ListCustomers200ResponseDataInnerLinksValueToJSONTyped,
 } from './ListCustomers200ResponseDataInnerLinksValue';
+import type { ListWebhookEndpoints200ResponseDataInnerEvents } from './ListWebhookEndpoints200ResponseDataInnerEvents';
+import {
+    ListWebhookEndpoints200ResponseDataInnerEventsFromJSON,
+    ListWebhookEndpoints200ResponseDataInnerEventsFromJSONTyped,
+    ListWebhookEndpoints200ResponseDataInnerEventsToJSON,
+    ListWebhookEndpoints200ResponseDataInnerEventsToJSONTyped,
+} from './ListWebhookEndpoints200ResponseDataInnerEvents';
 import type { ListWebhookEndpoints200ResponseDataInnerCreatedByApp } from './ListWebhookEndpoints200ResponseDataInnerCreatedByApp';
 import {
     ListWebhookEndpoints200ResponseDataInnerCreatedByAppFromJSON,
@@ -27,6 +34,13 @@ import {
     ListWebhookEndpoints200ResponseDataInnerCreatedByAppToJSON,
     ListWebhookEndpoints200ResponseDataInnerCreatedByAppToJSONTyped,
 } from './ListWebhookEndpoints200ResponseDataInnerCreatedByApp';
+import type { ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatches } from './ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatches';
+import {
+    ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatchesFromJSON,
+    ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatchesFromJSONTyped,
+    ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatchesToJSON,
+    ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatchesToJSONTyped,
+} from './ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatches';
 import type { ListCustomers200ResponseDataInnerMerchant } from './ListCustomers200ResponseDataInnerMerchant';
 import {
     ListCustomers200ResponseDataInnerMerchantFromJSON,
@@ -34,6 +48,20 @@ import {
     ListCustomers200ResponseDataInnerMerchantToJSON,
     ListCustomers200ResponseDataInnerMerchantToJSONTyped,
 } from './ListCustomers200ResponseDataInnerMerchant';
+import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
+import {
+    ListCustomers200ResponseDataInnerMetadataFromJSON,
+    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
+    ListCustomers200ResponseDataInnerMetadataToJSON,
+    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
+} from './ListCustomers200ResponseDataInnerMetadata';
+import type { ListWebhookEndpoints200ResponseDataInnerDisabledReason } from './ListWebhookEndpoints200ResponseDataInnerDisabledReason';
+import {
+    ListWebhookEndpoints200ResponseDataInnerDisabledReasonFromJSON,
+    ListWebhookEndpoints200ResponseDataInnerDisabledReasonFromJSONTyped,
+    ListWebhookEndpoints200ResponseDataInnerDisabledReasonToJSON,
+    ListWebhookEndpoints200ResponseDataInnerDisabledReasonToJSONTyped,
+} from './ListWebhookEndpoints200ResponseDataInnerDisabledReason';
 
 /**
  * 
@@ -41,6 +69,7 @@ import {
  * @interface ListWebhookEndpoints200ResponseDataInner
  */
 export interface ListWebhookEndpoints200ResponseDataInner {
+    [key: string]: any | any;
     /**
      * Public identifier (wbe_/wbh_…)
      * @type {string}
@@ -70,31 +99,31 @@ export interface ListWebhookEndpoints200ResponseDataInner {
      * @type {ListWebhookEndpoints200ResponseDataInnerCreatedByApp}
      * @memberof ListWebhookEndpoints200ResponseDataInner
      */
-    createdByApp: ListWebhookEndpoints200ResponseDataInnerCreatedByApp | null;
+    createdByApp: ListWebhookEndpoints200ResponseDataInnerCreatedByApp;
     /**
      * 
-     * @type {string}
+     * @type {ListWebhookEndpoints200ResponseDataInnerDisabledReason}
      * @memberof ListWebhookEndpoints200ResponseDataInner
      */
-    disabledReason: ListWebhookEndpoints200ResponseDataInnerDisabledReasonEnum | null;
+    disabledReason: ListWebhookEndpoints200ResponseDataInnerDisabledReason;
     /**
      * When it was disabled; `null` while enabled.
      * @type {string}
      * @memberof ListWebhookEndpoints200ResponseDataInner
      */
-    disabledAt: string | null;
+    disabledAt: string;
     /**
      * 
-     * @type {number}
+     * @type {ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatches}
      * @memberof ListWebhookEndpoints200ResponseDataInner
      */
-    disabledCanceledDispatches: number | null;
+    disabledCanceledDispatches: ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatches;
     /**
      * 
-     * @type {Array<string>}
+     * @type {ListWebhookEndpoints200ResponseDataInnerEvents}
      * @memberof ListWebhookEndpoints200ResponseDataInner
      */
-    events: Array<string> | null;
+    events: ListWebhookEndpoints200ResponseDataInnerEvents;
     /**
      * Whether every event type is delivered.
      * @type {boolean}
@@ -118,13 +147,13 @@ export interface ListWebhookEndpoints200ResponseDataInner {
      * @type {string}
      * @memberof ListWebhookEndpoints200ResponseDataInner
      */
-    lastDeliveryAt: string | null;
+    lastDeliveryAt: string;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {ListCustomers200ResponseDataInnerMetadata}
      * @memberof ListWebhookEndpoints200ResponseDataInner
      */
-    metadata: { [key: string]: any; } | null;
+    metadata: ListCustomers200ResponseDataInnerMetadata;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -150,19 +179,6 @@ export interface ListWebhookEndpoints200ResponseDataInner {
      */
     links?: { [key: string]: ListCustomers200ResponseDataInnerLinksValue; };
 }
-
-
-/**
- * @export
- */
-export const ListWebhookEndpoints200ResponseDataInnerDisabledReasonEnum = {
-    Seller: 'seller',
-    CircuitBreaker: 'circuitBreaker',
-    Staff: 'staff',
-    AppRevoked: 'appRevoked'
-} as const;
-export type ListWebhookEndpoints200ResponseDataInnerDisabledReasonEnum = typeof ListWebhookEndpoints200ResponseDataInnerDisabledReasonEnum[keyof typeof ListWebhookEndpoints200ResponseDataInnerDisabledReasonEnum];
-
 
 /**
  * Check if a given object implements the ListWebhookEndpoints200ResponseDataInner interface.
@@ -197,20 +213,21 @@ export function ListWebhookEndpoints200ResponseDataInnerFromJSONTyped(json: any,
     }
     return {
         
+            ...json,
         'id': json['id'],
         'name': json['name'],
         'endpoint': json['endpoint'],
         'enabled': json['enabled'],
         'createdByApp': ListWebhookEndpoints200ResponseDataInnerCreatedByAppFromJSON(json['createdByApp']),
-        'disabledReason': json['disabledReason'],
+        'disabledReason': ListWebhookEndpoints200ResponseDataInnerDisabledReasonFromJSON(json['disabledReason']),
         'disabledAt': json['disabledAt'],
-        'disabledCanceledDispatches': json['disabledCanceledDispatches'],
-        'events': json['events'] == null ? null : json['events'],
+        'disabledCanceledDispatches': ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatchesFromJSON(json['disabledCanceledDispatches']),
+        'events': ListWebhookEndpoints200ResponseDataInnerEventsFromJSON(json['events']),
         'forceActive': json['forceActive'],
         'shotsQty': json['shotsQty'],
         'failedShotsQty': json['failedShotsQty'],
         'lastDeliveryAt': json['lastDeliveryAt'],
-        'metadata': json['metadata'],
+        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
@@ -229,20 +246,21 @@ export function ListWebhookEndpoints200ResponseDataInnerToJSONTyped(value?: List
 
     return {
         
+            ...value,
         'id': value['id'],
         'name': value['name'],
         'endpoint': value['endpoint'],
         'enabled': value['enabled'],
         'createdByApp': ListWebhookEndpoints200ResponseDataInnerCreatedByAppToJSON(value['createdByApp']),
-        'disabledReason': value['disabledReason'],
+        'disabledReason': ListWebhookEndpoints200ResponseDataInnerDisabledReasonToJSON(value['disabledReason']),
         'disabledAt': value['disabledAt'],
-        'disabledCanceledDispatches': value['disabledCanceledDispatches'],
-        'events': value['events'],
+        'disabledCanceledDispatches': ListWebhookEndpoints200ResponseDataInnerDisabledCanceledDispatchesToJSON(value['disabledCanceledDispatches']),
+        'events': ListWebhookEndpoints200ResponseDataInnerEventsToJSON(value['events']),
         'forceActive': value['forceActive'],
         'shotsQty': value['shotsQty'],
         'failedShotsQty': value['failedShotsQty'],
         'lastDeliveryAt': value['lastDeliveryAt'],
-        'metadata': value['metadata'],
+        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),

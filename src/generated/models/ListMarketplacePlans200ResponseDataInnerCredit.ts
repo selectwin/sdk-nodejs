@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInner } from './ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInner';
+import type { ListMarketplacePlans200ResponseDataInnerCreditInstallments } from './ListMarketplacePlans200ResponseDataInnerCreditInstallments';
 import {
-    ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInnerFromJSON,
-    ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInnerFromJSONTyped,
-    ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInnerToJSON,
-    ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInnerToJSONTyped,
-} from './ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInner';
+    ListMarketplacePlans200ResponseDataInnerCreditInstallmentsFromJSON,
+    ListMarketplacePlans200ResponseDataInnerCreditInstallmentsFromJSONTyped,
+    ListMarketplacePlans200ResponseDataInnerCreditInstallmentsToJSON,
+    ListMarketplacePlans200ResponseDataInnerCreditInstallmentsToJSONTyped,
+} from './ListMarketplacePlans200ResponseDataInnerCreditInstallments';
 
 /**
  * The fee of credit-card sales.
@@ -27,6 +27,7 @@ import {
  * @interface ListMarketplacePlans200ResponseDataInnerCredit
  */
 export interface ListMarketplacePlans200ResponseDataInnerCredit {
+    [key: string]: any | any;
     /**
      * Fee as a percentage of the sale.
      * @type {number}
@@ -41,16 +42,16 @@ export interface ListMarketplacePlans200ResponseDataInnerCredit {
     fixed: number;
     /**
      * 
-     * @type {Array<ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInner>}
+     * @type {ListMarketplacePlans200ResponseDataInnerCreditInstallments}
      * @memberof ListMarketplacePlans200ResponseDataInnerCredit
      */
-    installments: Array<ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInner> | null;
+    installments: ListMarketplacePlans200ResponseDataInnerCreditInstallments;
     /**
      * Days until the funds are released to the sub-account; `null` = your own window.
      * @type {number}
      * @memberof ListMarketplacePlans200ResponseDataInnerCredit
      */
-    releaseDays: number | null;
+    releaseDays: number;
 }
 
 /**
@@ -74,9 +75,10 @@ export function ListMarketplacePlans200ResponseDataInnerCreditFromJSONTyped(json
     }
     return {
         
+            ...json,
         'percent': json['percent'],
         'fixed': json['fixed'],
-        'installments': (json['installments'] == null ? null : (json['installments'] as Array<any>).map(ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInnerFromJSON)),
+        'installments': ListMarketplacePlans200ResponseDataInnerCreditInstallmentsFromJSON(json['installments']),
         'releaseDays': json['releaseDays'],
     };
 }
@@ -92,9 +94,10 @@ export function ListMarketplacePlans200ResponseDataInnerCreditToJSONTyped(value?
 
     return {
         
+            ...value,
         'percent': value['percent'],
         'fixed': value['fixed'],
-        'installments': (value['installments'] == null ? null : (value['installments'] as Array<any>).map(ListMarketplacePlans200ResponseDataInnerCreditInstallmentsInnerToJSON)),
+        'installments': ListMarketplacePlans200ResponseDataInnerCreditInstallmentsToJSON(value['installments']),
         'releaseDays': value['releaseDays'],
     };
 }

@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UtilsCardBinValidation200ResponseIntelAnyOf } from './UtilsCardBinValidation200ResponseIntelAnyOf';
+import {
+    UtilsCardBinValidation200ResponseIntelAnyOfFromJSON,
+    UtilsCardBinValidation200ResponseIntelAnyOfFromJSONTyped,
+    UtilsCardBinValidation200ResponseIntelAnyOfToJSON,
+    UtilsCardBinValidation200ResponseIntelAnyOfToJSONTyped,
+} from './UtilsCardBinValidation200ResponseIntelAnyOf';
+
 /**
- * What the issuer registry says about the BIN.
+ * Issuer registry data; `null` unless `lookup=true` and the registry answered.
  * @export
  * @interface UtilsCardBinValidation200ResponseIntel
  */
@@ -24,31 +32,31 @@ export interface UtilsCardBinValidation200ResponseIntel {
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
-    scheme: string | null;
+    scheme: string;
     /**
      * `credit`, `debit` or `prepaid`.
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
-    type: string | null;
+    type: string;
     /**
      * Card category (e.g. `classic`, `platinum`).
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
-    category: string | null;
+    category: string;
     /**
      * Issuing bank.
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
-    bank: string | null;
+    bank: string;
     /**
      * Country of the issuer.
      * @type {string}
      * @memberof UtilsCardBinValidation200ResponseIntel
      */
-    country: string | null;
+    country: string;
 }
 
 /**

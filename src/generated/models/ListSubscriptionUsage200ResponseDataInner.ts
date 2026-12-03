@@ -13,12 +13,21 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListSubscriptionUsage200ResponseDataInnerItemId } from './ListSubscriptionUsage200ResponseDataInnerItemId';
+import {
+    ListSubscriptionUsage200ResponseDataInnerItemIdFromJSON,
+    ListSubscriptionUsage200ResponseDataInnerItemIdFromJSONTyped,
+    ListSubscriptionUsage200ResponseDataInnerItemIdToJSON,
+    ListSubscriptionUsage200ResponseDataInnerItemIdToJSONTyped,
+} from './ListSubscriptionUsage200ResponseDataInnerItemId';
+
 /**
  * 
  * @export
  * @interface ListSubscriptionUsage200ResponseDataInner
  */
 export interface ListSubscriptionUsage200ResponseDataInner {
+    [key: string]: any | any;
     /**
      * Public identifier (usg_…)
      * @type {string}
@@ -26,17 +35,17 @@ export interface ListSubscriptionUsage200ResponseDataInner {
      */
     id: string;
     /**
-     * Public identifier (sit_/item_…)
-     * @type {string}
+     * 
+     * @type {ListSubscriptionUsage200ResponseDataInnerItemId}
      * @memberof ListSubscriptionUsage200ResponseDataInner
      */
-    itemId: string | null;
+    itemId: ListSubscriptionUsage200ResponseDataInnerItemId;
     /**
      * Name of the meter of the item.
      * @type {string}
      * @memberof ListSubscriptionUsage200ResponseDataInner
      */
-    meterEventName: string | null;
+    meterEventName: string;
     /**
      * The usage recorded.
      * @type {number}
@@ -87,8 +96,9 @@ export function ListSubscriptionUsage200ResponseDataInnerFromJSONTyped(json: any
     }
     return {
         
+            ...json,
         'id': json['id'],
-        'itemId': json['itemId'],
+        'itemId': ListSubscriptionUsage200ResponseDataInnerItemIdFromJSON(json['itemId']),
         'meterEventName': json['meterEventName'],
         'quantity': json['quantity'],
         'action': json['action'],
@@ -108,8 +118,9 @@ export function ListSubscriptionUsage200ResponseDataInnerToJSONTyped(value?: Lis
 
     return {
         
+            ...value,
         'id': value['id'],
-        'itemId': value['itemId'],
+        'itemId': ListSubscriptionUsage200ResponseDataInnerItemIdToJSON(value['itemId']),
         'meterEventName': value['meterEventName'],
         'quantity': value['quantity'],
         'action': value['action'],

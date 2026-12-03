@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseSubscriptionsInnerCustomerDocumentAnyOf } from './GetCustomer200ResponseSubscriptionsInnerCustomerDocumentAnyOf';
+import {
+    GetCustomer200ResponseSubscriptionsInnerCustomerDocumentAnyOfFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerCustomerDocumentAnyOfFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerCustomerDocumentAnyOfToJSON,
+    GetCustomer200ResponseSubscriptionsInnerCustomerDocumentAnyOfToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerCustomerDocumentAnyOf';
+
 /**
- * 
+ * Buyer document; `null` when none.
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerCustomerDocument
  */
@@ -24,13 +32,13 @@ export interface GetCustomer200ResponseSubscriptionsInnerCustomerDocument {
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomerDocument
      */
-    type: string | null;
+    type: string;
     /**
      * Document number.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomerDocument
      */
-    number: string | null;
+    number: string;
 }
 
 /**

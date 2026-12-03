@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetKycDocumentRequirements200ResponseDocumentType } from './GetKycDocumentRequirements200ResponseDocumentType';
+import {
+    GetKycDocumentRequirements200ResponseDocumentTypeFromJSON,
+    GetKycDocumentRequirements200ResponseDocumentTypeFromJSONTyped,
+    GetKycDocumentRequirements200ResponseDocumentTypeToJSON,
+    GetKycDocumentRequirements200ResponseDocumentTypeToJSONTyped,
+} from './GetKycDocumentRequirements200ResponseDocumentType';
 import type { GetKycDocumentRequirements200ResponseUnclassifiedInner } from './GetKycDocumentRequirements200ResponseUnclassifiedInner';
 import {
     GetKycDocumentRequirements200ResponseUnclassifiedInnerFromJSON,
@@ -41,12 +48,13 @@ import {
  * @interface GetKycDocumentRequirements200Response
  */
 export interface GetKycDocumentRequirements200Response {
+    [key: string]: any | any;
     /**
      * 
-     * @type {string}
+     * @type {GetKycDocumentRequirements200ResponseDocumentType}
      * @memberof GetKycDocumentRequirements200Response
      */
-    documentType: GetKycDocumentRequirements200ResponseDocumentTypeEnum | null;
+    documentType: GetKycDocumentRequirements200ResponseDocumentType;
     /**
      * Whether every required requirement has an alternative sent or approved.
      * @type {boolean}
@@ -73,17 +81,6 @@ export interface GetKycDocumentRequirements200Response {
     captureQuality: GetKycDocumentRequirements200ResponseCaptureQuality;
 }
 
-
-/**
- * @export
- */
-export const GetKycDocumentRequirements200ResponseDocumentTypeEnum = {
-    Cpf: 'cpf',
-    Cnpj: 'cnpj'
-} as const;
-export type GetKycDocumentRequirements200ResponseDocumentTypeEnum = typeof GetKycDocumentRequirements200ResponseDocumentTypeEnum[keyof typeof GetKycDocumentRequirements200ResponseDocumentTypeEnum];
-
-
 /**
  * Check if a given object implements the GetKycDocumentRequirements200Response interface.
  */
@@ -106,7 +103,8 @@ export function GetKycDocumentRequirements200ResponseFromJSONTyped(json: any, ig
     }
     return {
         
-        'documentType': json['documentType'],
+            ...json,
+        'documentType': GetKycDocumentRequirements200ResponseDocumentTypeFromJSON(json['documentType']),
         'complete': json['complete'],
         'requirements': ((json['requirements'] as Array<any>).map(GetKycDocumentRequirements200ResponseRequirementsInnerFromJSON)),
         'unclassified': ((json['unclassified'] as Array<any>).map(GetKycDocumentRequirements200ResponseUnclassifiedInnerFromJSON)),
@@ -125,7 +123,8 @@ export function GetKycDocumentRequirements200ResponseToJSONTyped(value?: GetKycD
 
     return {
         
-        'documentType': value['documentType'],
+            ...value,
+        'documentType': GetKycDocumentRequirements200ResponseDocumentTypeToJSON(value['documentType']),
         'complete': value['complete'],
         'requirements': ((value['requirements'] as Array<any>).map(GetKycDocumentRequirements200ResponseRequirementsInnerToJSON)),
         'unclassified': ((value['unclassified'] as Array<any>).map(GetKycDocumentRequirements200ResponseUnclassifiedInnerToJSON)),

@@ -27,6 +27,7 @@ import {
  * @interface UtilsTypesOfBankAccounts200Response
  */
 export interface UtilsTypesOfBankAccounts200Response {
+    [key: string]: any | any;
     /**
      * The banks a payout account can be registered at.
      * @type {Array<UtilsTypesOfBankAccounts200ResponseDataInner>}
@@ -53,6 +54,7 @@ export function UtilsTypesOfBankAccounts200ResponseFromJSONTyped(json: any, igno
     }
     return {
         
+            ...json,
         'data': ((json['data'] as Array<any>).map(UtilsTypesOfBankAccounts200ResponseDataInnerFromJSON)),
     };
 }
@@ -68,6 +70,7 @@ export function UtilsTypesOfBankAccounts200ResponseToJSONTyped(value?: UtilsType
 
     return {
         
+            ...value,
         'data': ((value['data'] as Array<any>).map(UtilsTypesOfBankAccounts200ResponseDataInnerToJSON)),
     };
 }

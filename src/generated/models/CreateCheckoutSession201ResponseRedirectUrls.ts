@@ -19,24 +19,25 @@ import { mapValues } from '../runtime';
  * @interface CreateCheckoutSession201ResponseRedirectUrls
  */
 export interface CreateCheckoutSession201ResponseRedirectUrls {
+    [key: string]: any | any;
     /**
      * Where the buyer goes after a paid order.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseRedirectUrls
      */
-    paid: string | null;
+    paid: string;
     /**
      * Where the buyer goes after a refusal.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseRedirectUrls
      */
-    refused: string | null;
+    refused: string;
     /**
      * Where the buyer goes while the payment is pending.
      * @type {string}
      * @memberof CreateCheckoutSession201ResponseRedirectUrls
      */
-    pending: string | null;
+    pending: string;
 }
 
 /**
@@ -59,6 +60,7 @@ export function CreateCheckoutSession201ResponseRedirectUrlsFromJSONTyped(json: 
     }
     return {
         
+            ...json,
         'paid': json['paid'],
         'refused': json['refused'],
         'pending': json['pending'],
@@ -76,6 +78,7 @@ export function CreateCheckoutSession201ResponseRedirectUrlsToJSONTyped(value?: 
 
     return {
         
+            ...value,
         'paid': value['paid'],
         'refused': value['refused'],
         'pending': value['pending'],

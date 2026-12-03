@@ -13,20 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ListWebhookEvents200ResponseDataInnerDispatchesInner } from './ListWebhookEvents200ResponseDataInnerDispatchesInner';
+import type { ListSubAccounts200ResponsePage } from './ListSubAccounts200ResponsePage';
 import {
-    ListWebhookEvents200ResponseDataInnerDispatchesInnerFromJSON,
-    ListWebhookEvents200ResponseDataInnerDispatchesInnerFromJSONTyped,
-    ListWebhookEvents200ResponseDataInnerDispatchesInnerToJSON,
-    ListWebhookEvents200ResponseDataInnerDispatchesInnerToJSONTyped,
-} from './ListWebhookEvents200ResponseDataInnerDispatchesInner';
-import type { ListCustomers200ResponsePage } from './ListCustomers200ResponsePage';
-import {
-    ListCustomers200ResponsePageFromJSON,
-    ListCustomers200ResponsePageFromJSONTyped,
-    ListCustomers200ResponsePageToJSON,
-    ListCustomers200ResponsePageToJSONTyped,
-} from './ListCustomers200ResponsePage';
+    ListSubAccounts200ResponsePageFromJSON,
+    ListSubAccounts200ResponsePageFromJSONTyped,
+    ListSubAccounts200ResponsePageToJSON,
+    ListSubAccounts200ResponsePageToJSONTyped,
+} from './ListSubAccounts200ResponsePage';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -34,6 +27,13 @@ import {
     ListCustomers200ResponseDataInnerLinksValueToJSON,
     ListCustomers200ResponseDataInnerLinksValueToJSONTyped,
 } from './ListCustomers200ResponseDataInnerLinksValue';
+import type { GetWebhookEvent200ResponseDispatchesInner } from './GetWebhookEvent200ResponseDispatchesInner';
+import {
+    GetWebhookEvent200ResponseDispatchesInnerFromJSON,
+    GetWebhookEvent200ResponseDispatchesInnerFromJSONTyped,
+    GetWebhookEvent200ResponseDispatchesInnerToJSON,
+    GetWebhookEvent200ResponseDispatchesInnerToJSONTyped,
+} from './GetWebhookEvent200ResponseDispatchesInner';
 import type { ListCustomers200ResponseDataInnerMerchant } from './ListCustomers200ResponseDataInnerMerchant';
 import {
     ListCustomers200ResponseDataInnerMerchantFromJSON,
@@ -48,6 +48,7 @@ import {
  * @interface ListWebhookDispatches200Response
  */
 export interface ListWebhookDispatches200Response {
+    [key: string]: any | any;
     /**
      * Offset of the first item of this page, as requested.
      * @type {number}
@@ -68,10 +69,10 @@ export interface ListWebhookDispatches200Response {
     total: number;
     /**
      * 
-     * @type {ListCustomers200ResponsePage}
+     * @type {ListSubAccounts200ResponsePage}
      * @memberof ListWebhookDispatches200Response
      */
-    page: ListCustomers200ResponsePage;
+    page: ListSubAccounts200ResponsePage;
     /**
      * `true` when there are more items after this page.
      * @type {boolean}
@@ -80,10 +81,10 @@ export interface ListWebhookDispatches200Response {
     hasMore: boolean;
     /**
      * The items of this page.
-     * @type {Array<ListWebhookEvents200ResponseDataInnerDispatchesInner>}
+     * @type {Array<GetWebhookEvent200ResponseDispatchesInner>}
      * @memberof ListWebhookDispatches200Response
      */
-    data: Array<ListWebhookEvents200ResponseDataInnerDispatchesInner>;
+    data: Array<GetWebhookEvent200ResponseDispatchesInner>;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -121,12 +122,13 @@ export function ListWebhookDispatches200ResponseFromJSONTyped(json: any, ignoreD
     }
     return {
         
+            ...json,
         'offset': json['offset'],
         'limit': json['limit'],
         'total': json['total'],
-        'page': ListCustomers200ResponsePageFromJSON(json['page']),
+        'page': ListSubAccounts200ResponsePageFromJSON(json['page']),
         'hasMore': json['hasMore'],
-        'data': ((json['data'] as Array<any>).map(ListWebhookEvents200ResponseDataInnerDispatchesInnerFromJSON)),
+        'data': ((json['data'] as Array<any>).map(GetWebhookEvent200ResponseDispatchesInnerFromJSON)),
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
         'links': json['_links'] == null ? undefined : (mapValues(json['_links'], ListCustomers200ResponseDataInnerLinksValueFromJSON)),
     };
@@ -143,12 +145,13 @@ export function ListWebhookDispatches200ResponseToJSONTyped(value?: ListWebhookD
 
     return {
         
+            ...value,
         'offset': value['offset'],
         'limit': value['limit'],
         'total': value['total'],
-        'page': ListCustomers200ResponsePageToJSON(value['page']),
+        'page': ListSubAccounts200ResponsePageToJSON(value['page']),
         'hasMore': value['hasMore'],
-        'data': ((value['data'] as Array<any>).map(ListWebhookEvents200ResponseDataInnerDispatchesInnerToJSON)),
+        'data': ((value['data'] as Array<any>).map(GetWebhookEvent200ResponseDispatchesInnerToJSON)),
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),
         '_links': value['links'] == null ? undefined : (mapValues(value['links'], ListCustomers200ResponseDataInnerLinksValueToJSON)),
     };

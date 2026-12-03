@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseSubscriptionsInnerDiscountAnyOf } from './GetCustomer200ResponseSubscriptionsInnerDiscountAnyOf';
+import {
+    GetCustomer200ResponseSubscriptionsInnerDiscountAnyOfFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountAnyOfFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerDiscountAnyOfToJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountAnyOfToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerDiscountAnyOf';
+
 /**
- * 
+ * Discount applied; `null` when none.
  * @export
  * @interface GetCustomer200ResponseSubscriptionsInnerDiscount
  */
@@ -36,7 +44,7 @@ export interface GetCustomer200ResponseSubscriptionsInnerDiscount {
      * @type {number}
      * @memberof GetCustomer200ResponseSubscriptionsInnerDiscount
      */
-    percentageOfAmount: number | null;
+    percentageOfAmount: number;
 }
 
 /**

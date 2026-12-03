@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface ListCustomers200ResponseDataInnerLinksValue
  */
 export interface ListCustomers200ResponseDataInnerLinksValue {
+    [key: string]: any | any;
     /**
      * Absolute URL of the operation.
      * @type {string}
@@ -59,6 +60,7 @@ export function ListCustomers200ResponseDataInnerLinksValueFromJSONTyped(json: a
     }
     return {
         
+            ...json,
         'href': json['href'],
         'method': json['method'],
         'description': json['description'],
@@ -76,6 +78,7 @@ export function ListCustomers200ResponseDataInnerLinksValueToJSONTyped(value?: L
 
     return {
         
+            ...value,
         'href': value['href'],
         'method': value['method'],
         'description': value['description'],

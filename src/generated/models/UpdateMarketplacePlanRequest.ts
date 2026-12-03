@@ -20,20 +20,20 @@ import {
     CreateMarketplacePlanRequestPixToJSON,
     CreateMarketplacePlanRequestPixToJSONTyped,
 } from './CreateMarketplacePlanRequestPix';
-import type { CreateMarketplacePlanRequestCardBrandFeesInner } from './CreateMarketplacePlanRequestCardBrandFeesInner';
+import type { UpdateMarketplacePlanRequestCardBrandFees } from './UpdateMarketplacePlanRequestCardBrandFees';
 import {
-    CreateMarketplacePlanRequestCardBrandFeesInnerFromJSON,
-    CreateMarketplacePlanRequestCardBrandFeesInnerFromJSONTyped,
-    CreateMarketplacePlanRequestCardBrandFeesInnerToJSON,
-    CreateMarketplacePlanRequestCardBrandFeesInnerToJSONTyped,
-} from './CreateMarketplacePlanRequestCardBrandFeesInner';
-import type { CreateMarketplacePlanRequestCredit } from './CreateMarketplacePlanRequestCredit';
+    UpdateMarketplacePlanRequestCardBrandFeesFromJSON,
+    UpdateMarketplacePlanRequestCardBrandFeesFromJSONTyped,
+    UpdateMarketplacePlanRequestCardBrandFeesToJSON,
+    UpdateMarketplacePlanRequestCardBrandFeesToJSONTyped,
+} from './UpdateMarketplacePlanRequestCardBrandFees';
+import type { UpdateMarketplacePlanRequestCredit } from './UpdateMarketplacePlanRequestCredit';
 import {
-    CreateMarketplacePlanRequestCreditFromJSON,
-    CreateMarketplacePlanRequestCreditFromJSONTyped,
-    CreateMarketplacePlanRequestCreditToJSON,
-    CreateMarketplacePlanRequestCreditToJSONTyped,
-} from './CreateMarketplacePlanRequestCredit';
+    UpdateMarketplacePlanRequestCreditFromJSON,
+    UpdateMarketplacePlanRequestCreditFromJSONTyped,
+    UpdateMarketplacePlanRequestCreditToJSON,
+    UpdateMarketplacePlanRequestCreditToJSONTyped,
+} from './UpdateMarketplacePlanRequestCredit';
 
 /**
  * 
@@ -41,6 +41,7 @@ import {
  * @interface UpdateMarketplacePlanRequest
  */
 export interface UpdateMarketplacePlanRequest {
+    [key: string]: any | any;
     /**
      * Plan name.
      * @type {string}
@@ -61,10 +62,10 @@ export interface UpdateMarketplacePlanRequest {
     boleto?: CreateMarketplacePlanRequestPix;
     /**
      * 
-     * @type {CreateMarketplacePlanRequestCredit}
+     * @type {UpdateMarketplacePlanRequestCredit}
      * @memberof UpdateMarketplacePlanRequest
      */
-    credit?: CreateMarketplacePlanRequestCredit;
+    credit?: UpdateMarketplacePlanRequestCredit;
     /**
      * 
      * @type {CreateMarketplacePlanRequestPix}
@@ -72,11 +73,11 @@ export interface UpdateMarketplacePlanRequest {
      */
     debit?: CreateMarketplacePlanRequestPix;
     /**
-     * The card fee per brand and number of installments — what the sub-account pays on a card sale of that brand. A brand not listed pays the plan’s `credit`/`debit`; an unset cell is charged at your own rate (no margin). Each item is its own brand.
-     * @type {Array<CreateMarketplacePlanRequestCardBrandFeesInner>}
+     * 
+     * @type {UpdateMarketplacePlanRequestCardBrandFees}
      * @memberof UpdateMarketplacePlanRequest
      */
-    cardBrandFees?: Array<CreateMarketplacePlanRequestCardBrandFeesInner> | null;
+    cardBrandFees?: UpdateMarketplacePlanRequestCardBrandFees;
     /**
      * Flat fee charged to the sub-account on each withdrawal, in cents.
      * @type {number}
@@ -102,12 +103,13 @@ export function UpdateMarketplacePlanRequestFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
+            ...json,
         'name': json['name'] == null ? undefined : json['name'],
         'pix': json['pix'] == null ? undefined : CreateMarketplacePlanRequestPixFromJSON(json['pix']),
         'boleto': json['boleto'] == null ? undefined : CreateMarketplacePlanRequestPixFromJSON(json['boleto']),
-        'credit': json['credit'] == null ? undefined : CreateMarketplacePlanRequestCreditFromJSON(json['credit']),
+        'credit': json['credit'] == null ? undefined : UpdateMarketplacePlanRequestCreditFromJSON(json['credit']),
         'debit': json['debit'] == null ? undefined : CreateMarketplacePlanRequestPixFromJSON(json['debit']),
-        'cardBrandFees': json['cardBrandFees'] == null ? undefined : ((json['cardBrandFees'] as Array<any>).map(CreateMarketplacePlanRequestCardBrandFeesInnerFromJSON)),
+        'cardBrandFees': json['cardBrandFees'] == null ? undefined : UpdateMarketplacePlanRequestCardBrandFeesFromJSON(json['cardBrandFees']),
         'withdrawalFee': json['withdrawalFee'] == null ? undefined : json['withdrawalFee'],
     };
 }
@@ -123,12 +125,13 @@ export function UpdateMarketplacePlanRequestToJSONTyped(value?: UpdateMarketplac
 
     return {
         
+            ...value,
         'name': value['name'],
         'pix': CreateMarketplacePlanRequestPixToJSON(value['pix']),
         'boleto': CreateMarketplacePlanRequestPixToJSON(value['boleto']),
-        'credit': CreateMarketplacePlanRequestCreditToJSON(value['credit']),
+        'credit': UpdateMarketplacePlanRequestCreditToJSON(value['credit']),
         'debit': CreateMarketplacePlanRequestPixToJSON(value['debit']),
-        'cardBrandFees': value['cardBrandFees'] == null ? undefined : ((value['cardBrandFees'] as Array<any>).map(CreateMarketplacePlanRequestCardBrandFeesInnerToJSON)),
+        'cardBrandFees': UpdateMarketplacePlanRequestCardBrandFeesToJSON(value['cardBrandFees']),
         'withdrawalFee': value['withdrawalFee'],
     };
 }

@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UtilsPostcodeValidation200ResponseAddressAnyOf } from './UtilsPostcodeValidation200ResponseAddressAnyOf';
+import {
+    UtilsPostcodeValidation200ResponseAddressAnyOfFromJSON,
+    UtilsPostcodeValidation200ResponseAddressAnyOfFromJSONTyped,
+    UtilsPostcodeValidation200ResponseAddressAnyOfToJSON,
+    UtilsPostcodeValidation200ResponseAddressAnyOfToJSONTyped,
+} from './UtilsPostcodeValidation200ResponseAddressAnyOf';
+
 /**
- * The address of the postal code.
+ * The same address, nested; `null` when the lookup did not resolve.
  * @export
  * @interface UtilsPostcodeValidation200ResponseAddress
  */
@@ -30,19 +38,19 @@ export interface UtilsPostcodeValidation200ResponseAddress {
      * @type {string}
      * @memberof UtilsPostcodeValidation200ResponseAddress
      */
-    street: string | null;
+    street: string;
     /**
      * Complement of the street (e.g. the side of the street).
      * @type {string}
      * @memberof UtilsPostcodeValidation200ResponseAddress
      */
-    complement: string | null;
+    complement: string;
     /**
      * District / neighbourhood.
      * @type {string}
      * @memberof UtilsPostcodeValidation200ResponseAddress
      */
-    district: string | null;
+    district: string;
     /**
      * City.
      * @type {string}

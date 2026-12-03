@@ -55,6 +55,7 @@ import {
  * @interface ViewKycOnboarding200Response
  */
 export interface ViewKycOnboarding200Response {
+    [key: string]: any | any;
     /**
      * Public identifier (bus_…)
      * @type {string}
@@ -72,91 +73,91 @@ export interface ViewKycOnboarding200Response {
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    reviewDueAt?: string | null;
+    reviewDueAt?: string;
     /**
      * 
      * @type {ViewKycOnboarding200ResponseStatusReason}
      * @memberof ViewKycOnboarding200Response
      */
-    statusReason?: ViewKycOnboarding200ResponseStatusReason | null;
+    statusReason?: ViewKycOnboarding200ResponseStatusReason;
     /**
      * URL of the logo; `null` when none was uploaded.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    logo: string | null;
+    logo: string;
     /**
      * Registered legal name (razão social); `null` for an individual (CPF).
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    legalBusinessName: string | null;
+    legalBusinessName: string;
     /**
      * Contact e-mail of the company; `null` until step 4.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    email: string | null;
+    email: string;
     /**
      * Contact phone the buyer sees, digits only: the support phone of step 4 (the company phone of step 2 until then); `null` before both.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    cellphone: string | null;
+    cellphone: string;
     /**
      * CPF or CNPJ, digits only; `null` until step 2.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    document: string | null;
+    document: string;
     /**
      * `cpf` or `cnpj`; `null` until step 1.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    documentType: string | null;
+    documentType: string;
     /**
      * Country code (ISO 3166-1); `null` until step 1.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    country: string | null;
+    country: string;
     /**
      * Website URL; `null` when none.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    website: string | null;
+    website: string;
     /**
      * What the company sells, in its own words; `null` until step 6.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    description: string | null;
+    description: string;
     /**
      * How the company heard of the platform; `null` when not informed.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    referrer: string | null;
+    referrer: string;
     /**
      * Declared monthly revenue, in cents; `null` until step 1.
      * @type {number}
      * @memberof ViewKycOnboarding200Response
      */
-    revenue: number | null;
+    revenue: number;
     /**
      * Expected monthly sales volume, in cents (as a string); `null` until step 6.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    monthlyBillingEstimate: string | null;
+    monthlyBillingEstimate: string;
     /**
      * What appears on the buyer card statement; `null` until step 4.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    softdescriptor: string | null;
+    softdescriptor: string;
     /**
      * Whether combined payments (two cards, card + Pix) are blocked for this company; omitted on seller reads.
      * @type {boolean}
@@ -168,25 +169,25 @@ export interface ViewKycOnboarding200Response {
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    mcc: string | null;
+    mcc: string;
     /**
      * Main economic activity code (CNAE) of the company; `null` when unknown; omitted on seller reads.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    corporateCnae?: string | null;
+    corporateCnae?: string;
     /**
      * Date the company was opened (`YYYY-MM-DD`); `null` when unknown; omitted on seller reads.
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    corporateOpenDate?: string | null;
+    corporateOpenDate?: string;
     /**
      * 
      * @type {ViewKycOnboarding200ResponseLegalRepresentative}
      * @memberof ViewKycOnboarding200Response
      */
-    legalRepresentative?: ViewKycOnboarding200ResponseLegalRepresentative | null;
+    legalRepresentative?: ViewKycOnboarding200ResponseLegalRepresentative;
     /**
      * Who can grant access in the team: the owner and the active admins, owner first, up to 3 — display name only. Only on `GET /v1/companies/status` and only for a person of the company (a dashboard or app session); omitted for API keys and external apps.
      * @type {Array<ViewKycOnboarding200ResponseTeamManagersInner>}
@@ -198,7 +199,7 @@ export interface ViewKycOnboarding200Response {
      * @type {string}
      * @memberof ViewKycOnboarding200Response
      */
-    status: string | null;
+    status: string;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -263,6 +264,7 @@ export function ViewKycOnboarding200ResponseFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
+            ...json,
         'id': json['id'],
         'name': json['name'],
         'reviewDueAt': json['reviewDueAt'] == null ? undefined : json['reviewDueAt'],
@@ -305,6 +307,7 @@ export function ViewKycOnboarding200ResponseToJSONTyped(value?: ViewKycOnboardin
 
     return {
         
+            ...value,
         'id': value['id'],
         'name': value['name'],
         'reviewDueAt': value['reviewDueAt'],

@@ -13,12 +13,21 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AssignSubAccountPlan200ResponsePlanId } from './AssignSubAccountPlan200ResponsePlanId';
+import {
+    AssignSubAccountPlan200ResponsePlanIdFromJSON,
+    AssignSubAccountPlan200ResponsePlanIdFromJSONTyped,
+    AssignSubAccountPlan200ResponsePlanIdToJSON,
+    AssignSubAccountPlan200ResponsePlanIdToJSONTyped,
+} from './AssignSubAccountPlan200ResponsePlanId';
+
 /**
  * 
  * @export
  * @interface AssignSubAccountPlan200Response
  */
 export interface AssignSubAccountPlan200Response {
+    [key: string]: any | any;
     /**
      * The sub-account.
      * @type {string}
@@ -26,11 +35,11 @@ export interface AssignSubAccountPlan200Response {
      */
     id: string;
     /**
-     * Public identifier (rate_…)
-     * @type {string}
+     * 
+     * @type {AssignSubAccountPlan200ResponsePlanId}
      * @memberof AssignSubAccountPlan200Response
      */
-    planId: string | null;
+    planId: AssignSubAccountPlan200ResponsePlanId;
 }
 
 /**
@@ -52,8 +61,9 @@ export function AssignSubAccountPlan200ResponseFromJSONTyped(json: any, ignoreDi
     }
     return {
         
+            ...json,
         'id': json['id'],
-        'planId': json['planId'],
+        'planId': AssignSubAccountPlan200ResponsePlanIdFromJSON(json['planId']),
     };
 }
 
@@ -68,8 +78,9 @@ export function AssignSubAccountPlan200ResponseToJSONTyped(value?: AssignSubAcco
 
     return {
         
+            ...value,
         'id': value['id'],
-        'planId': value['planId'],
+        'planId': AssignSubAccountPlan200ResponsePlanIdToJSON(value['planId']),
     };
 }
 

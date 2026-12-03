@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateCheckoutSession201ResponsePaymentSelectionAnyOf } from './CreateCheckoutSession201ResponsePaymentSelectionAnyOf';
+import {
+    CreateCheckoutSession201ResponsePaymentSelectionAnyOfFromJSON,
+    CreateCheckoutSession201ResponsePaymentSelectionAnyOfFromJSONTyped,
+    CreateCheckoutSession201ResponsePaymentSelectionAnyOfToJSON,
+    CreateCheckoutSession201ResponsePaymentSelectionAnyOfToJSONTyped,
+} from './CreateCheckoutSession201ResponsePaymentSelectionAnyOf';
+
 /**
- * 
+ * The payment method the buyer chose; `null` until then.
  * @export
  * @interface CreateCheckoutSession201ResponsePaymentSelection
  */

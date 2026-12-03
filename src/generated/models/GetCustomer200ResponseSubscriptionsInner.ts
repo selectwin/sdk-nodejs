@@ -20,27 +20,20 @@ import {
     GetCustomer200ResponseSubscriptionsInnerCancellationToJSON,
     GetCustomer200ResponseSubscriptionsInnerCancellationToJSONTyped,
 } from './GetCustomer200ResponseSubscriptionsInnerCancellation';
-import type { GetCustomer200ResponseSubscriptionsInnerCurrentCycle } from './GetCustomer200ResponseSubscriptionsInnerCurrentCycle';
+import type { GetCustomer200ResponseSubscriptionsInnerSplits } from './GetCustomer200ResponseSubscriptionsInnerSplits';
 import {
-    GetCustomer200ResponseSubscriptionsInnerCurrentCycleFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerCurrentCycleFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerCurrentCycleToJSON,
-    GetCustomer200ResponseSubscriptionsInnerCurrentCycleToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerCurrentCycle';
-import type { GetCustomer200ResponseSubscriptionsInnerRenewalTerms } from './GetCustomer200ResponseSubscriptionsInnerRenewalTerms';
+    GetCustomer200ResponseSubscriptionsInnerSplitsFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerSplitsFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerSplitsToJSON,
+    GetCustomer200ResponseSubscriptionsInnerSplitsToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerSplits';
+import type { GetCustomer200ResponseSubscriptionsInnerShipping } from './GetCustomer200ResponseSubscriptionsInnerShipping';
 import {
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsToJSON,
-    GetCustomer200ResponseSubscriptionsInnerRenewalTermsToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerRenewalTerms';
-import type { GetCustomer200ResponseSubscriptionsInnerSplitsInner } from './GetCustomer200ResponseSubscriptionsInnerSplitsInner';
-import {
-    GetCustomer200ResponseSubscriptionsInnerSplitsInnerFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerSplitsInnerFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerSplitsInnerToJSON,
-    GetCustomer200ResponseSubscriptionsInnerSplitsInnerToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerSplitsInner';
+    GetCustomer200ResponseSubscriptionsInnerShippingFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerShippingFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerShippingToJSON,
+    GetCustomer200ResponseSubscriptionsInnerShippingToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerShipping';
 import type { GetCustomer200ResponseSubscriptionsInnerCustomer } from './GetCustomer200ResponseSubscriptionsInnerCustomer';
 import {
     GetCustomer200ResponseSubscriptionsInnerCustomerFromJSON,
@@ -48,13 +41,6 @@ import {
     GetCustomer200ResponseSubscriptionsInnerCustomerToJSON,
     GetCustomer200ResponseSubscriptionsInnerCustomerToJSONTyped,
 } from './GetCustomer200ResponseSubscriptionsInnerCustomer';
-import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
-import {
-    ListCustomers200ResponseDataInnerLinksValueFromJSON,
-    ListCustomers200ResponseDataInnerLinksValueFromJSONTyped,
-    ListCustomers200ResponseDataInnerLinksValueToJSON,
-    ListCustomers200ResponseDataInnerLinksValueToJSONTyped,
-} from './ListCustomers200ResponseDataInnerLinksValue';
 import type { GetCustomer200ResponseSubscriptionsInnerCallback } from './GetCustomer200ResponseSubscriptionsInnerCallback';
 import {
     GetCustomer200ResponseSubscriptionsInnerCallbackFromJSON,
@@ -62,20 +48,13 @@ import {
     GetCustomer200ResponseSubscriptionsInnerCallbackToJSON,
     GetCustomer200ResponseSubscriptionsInnerCallbackToJSONTyped,
 } from './GetCustomer200ResponseSubscriptionsInnerCallback';
-import type { GetCustomer200ResponseSubscriptionsInnerDiscount } from './GetCustomer200ResponseSubscriptionsInnerDiscount';
+import type { GetCustomer200ResponseSubscriptionsInnerDiscounts } from './GetCustomer200ResponseSubscriptionsInnerDiscounts';
 import {
-    GetCustomer200ResponseSubscriptionsInnerDiscountFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerDiscountFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerDiscountToJSON,
-    GetCustomer200ResponseSubscriptionsInnerDiscountToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerDiscount';
-import type { GetCustomer200ResponseSubscriptionsInnerBilling } from './GetCustomer200ResponseSubscriptionsInnerBilling';
-import {
-    GetCustomer200ResponseSubscriptionsInnerBillingFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerBillingFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerBillingToJSON,
-    GetCustomer200ResponseSubscriptionsInnerBillingToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerBilling';
+    GetCustomer200ResponseSubscriptionsInnerDiscountsFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountsFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerDiscountsToJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountsToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerDiscounts';
 import type { GetCustomer200ResponseSubscriptionsInnerItemsInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInner';
 import {
     GetCustomer200ResponseSubscriptionsInnerItemsInnerFromJSON,
@@ -90,6 +69,55 @@ import {
     ListCustomers200ResponseDataInnerMerchantToJSON,
     ListCustomers200ResponseDataInnerMerchantToJSONTyped,
 } from './ListCustomers200ResponseDataInnerMerchant';
+import type { GetCustomer200ResponseSubscriptionsInnerGeolocation } from './GetCustomer200ResponseSubscriptionsInnerGeolocation';
+import {
+    GetCustomer200ResponseSubscriptionsInnerGeolocationFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerGeolocationFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerGeolocationToJSON,
+    GetCustomer200ResponseSubscriptionsInnerGeolocationToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerGeolocation';
+import type { GetCustomer200ResponseSubscriptionsInnerCurrentCycle } from './GetCustomer200ResponseSubscriptionsInnerCurrentCycle';
+import {
+    GetCustomer200ResponseSubscriptionsInnerCurrentCycleFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerCurrentCycleFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerCurrentCycleToJSON,
+    GetCustomer200ResponseSubscriptionsInnerCurrentCycleToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerCurrentCycle';
+import type { GetCustomer200ResponseSubscriptionsInnerRenewalTerms } from './GetCustomer200ResponseSubscriptionsInnerRenewalTerms';
+import {
+    GetCustomer200ResponseSubscriptionsInnerRenewalTermsFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerRenewalTermsFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerRenewalTermsToJSON,
+    GetCustomer200ResponseSubscriptionsInnerRenewalTermsToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerRenewalTerms';
+import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
+import {
+    ListCustomers200ResponseDataInnerLinksValueFromJSON,
+    ListCustomers200ResponseDataInnerLinksValueFromJSONTyped,
+    ListCustomers200ResponseDataInnerLinksValueToJSON,
+    ListCustomers200ResponseDataInnerLinksValueToJSONTyped,
+} from './ListCustomers200ResponseDataInnerLinksValue';
+import type { GetCustomer200ResponseSubscriptionsInnerDiscount } from './GetCustomer200ResponseSubscriptionsInnerDiscount';
+import {
+    GetCustomer200ResponseSubscriptionsInnerDiscountFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerDiscountToJSON,
+    GetCustomer200ResponseSubscriptionsInnerDiscountToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerDiscount';
+import type { GetCustomer200ResponseSubscriptionsInnerBilling } from './GetCustomer200ResponseSubscriptionsInnerBilling';
+import {
+    GetCustomer200ResponseSubscriptionsInnerBillingFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerBillingFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerBillingToJSON,
+    GetCustomer200ResponseSubscriptionsInnerBillingToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerBilling';
+import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
+import {
+    ListCustomers200ResponseDataInnerMetadataFromJSON,
+    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
+    ListCustomers200ResponseDataInnerMetadataToJSON,
+    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
+} from './ListCustomers200ResponseDataInnerMetadata';
 
 /**
  * 
@@ -97,6 +125,7 @@ import {
  * @interface GetCustomer200ResponseSubscriptionsInner
  */
 export interface GetCustomer200ResponseSubscriptionsInner {
+    [key: string]: any | any;
     /**
      * Public identifier (subs_/sub_…)
      * @type {string}
@@ -114,25 +143,25 @@ export interface GetCustomer200ResponseSubscriptionsInner {
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    currency: string | null;
+    currency: string;
     /**
      * How the cycles are charged: `credit`, `pix` or `billet`.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    method: string | null;
+    method: string;
     /**
      * Subscription type: `prepaid` (each period is charged at its start) or `postpaid` (each period is charged at its end); old subscriptions may show `exactday`.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    type: string | null;
+    type: string;
     /**
      * 
      * @type {GetCustomer200ResponseSubscriptionsInnerCurrentCycle}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    currentCycle: GetCustomer200ResponseSubscriptionsInnerCurrentCycle | null;
+    currentCycle: GetCustomer200ResponseSubscriptionsInnerCurrentCycle;
     /**
      * 
      * @type {GetCustomer200ResponseSubscriptionsInnerCustomer}
@@ -150,31 +179,31 @@ export interface GetCustomer200ResponseSubscriptionsInner {
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    canceledAt: string | null;
+    canceledAt: string;
     /**
      * 
      * @type {GetCustomer200ResponseSubscriptionsInnerCancellation}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    cancellation: GetCustomer200ResponseSubscriptionsInnerCancellation | null;
+    cancellation: GetCustomer200ResponseSubscriptionsInnerCancellation;
     /**
      * 
      * @type {GetCustomer200ResponseSubscriptionsInnerDiscount}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    discount: GetCustomer200ResponseSubscriptionsInnerDiscount | null;
+    discount: GetCustomer200ResponseSubscriptionsInnerDiscount;
     /**
      * 
-     * @type {Array<any>}
+     * @type {GetCustomer200ResponseSubscriptionsInnerDiscounts}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    discounts: Array<any> | null;
+    discounts: GetCustomer200ResponseSubscriptionsInnerDiscounts;
     /**
      * 
      * @type {GetCustomer200ResponseSubscriptionsInnerRenewalTerms}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    renewalTerms: GetCustomer200ResponseSubscriptionsInnerRenewalTerms | null;
+    renewalTerms: GetCustomer200ResponseSubscriptionsInnerRenewalTerms;
     /**
      * Whether the subscription has physical items to ship.
      * @type {boolean}
@@ -183,10 +212,10 @@ export interface GetCustomer200ResponseSubscriptionsInner {
     shippable: boolean;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {GetCustomer200ResponseSubscriptionsInnerShipping}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    shipping: { [key: string]: any; } | null;
+    shipping: GetCustomer200ResponseSubscriptionsInnerShipping;
     /**
      * Whether the cycle charges are split with other accounts (see `splits`). The name keeps its historical spelling.
      * @type {boolean}
@@ -195,10 +224,10 @@ export interface GetCustomer200ResponseSubscriptionsInner {
     spplited: boolean;
     /**
      * 
-     * @type {Array<GetCustomer200ResponseSubscriptionsInnerSplitsInner>}
+     * @type {GetCustomer200ResponseSubscriptionsInnerSplits}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    splits: Array<GetCustomer200ResponseSubscriptionsInnerSplitsInner> | null;
+    splits: GetCustomer200ResponseSubscriptionsInnerSplits;
     /**
      * The line items.
      * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInner>}
@@ -210,25 +239,25 @@ export interface GetCustomer200ResponseSubscriptionsInner {
      * @type {GetCustomer200ResponseSubscriptionsInnerCallback}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    callback: GetCustomer200ResponseSubscriptionsInnerCallback | null;
+    callback: GetCustomer200ResponseSubscriptionsInnerCallback;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {GetCustomer200ResponseSubscriptionsInnerGeolocation}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    geolocation: { [key: string]: any; } | null;
+    geolocation: GetCustomer200ResponseSubscriptionsInnerGeolocation;
     /**
      * Your own identifier for the subscription; `null` when none.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    externalReference: string | null;
+    externalReference: string;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {ListCustomers200ResponseDataInnerMetadata}
      * @memberof GetCustomer200ResponseSubscriptionsInner
      */
-    metadata: { [key: string]: any; } | null;
+    metadata: ListCustomers200ResponseDataInnerMetadata;
     /**
      * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
@@ -312,6 +341,7 @@ export function GetCustomer200ResponseSubscriptionsInnerFromJSONTyped(json: any,
     }
     return {
         
+            ...json,
         'id': json['id'],
         'status': json['status'],
         'currency': json['currency'],
@@ -323,17 +353,17 @@ export function GetCustomer200ResponseSubscriptionsInnerFromJSONTyped(json: any,
         'canceledAt': json['canceledAt'],
         'cancellation': GetCustomer200ResponseSubscriptionsInnerCancellationFromJSON(json['cancellation']),
         'discount': GetCustomer200ResponseSubscriptionsInnerDiscountFromJSON(json['discount']),
-        'discounts': json['discounts'] == null ? null : json['discounts'],
+        'discounts': GetCustomer200ResponseSubscriptionsInnerDiscountsFromJSON(json['discounts']),
         'renewalTerms': GetCustomer200ResponseSubscriptionsInnerRenewalTermsFromJSON(json['renewalTerms']),
         'shippable': json['shippable'],
-        'shipping': json['shipping'],
+        'shipping': GetCustomer200ResponseSubscriptionsInnerShippingFromJSON(json['shipping']),
         'spplited': json['spplited'],
-        'splits': (json['splits'] == null ? null : (json['splits'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerSplitsInnerFromJSON)),
+        'splits': GetCustomer200ResponseSubscriptionsInnerSplitsFromJSON(json['splits']),
         'items': ((json['items'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerFromJSON)),
         'callback': GetCustomer200ResponseSubscriptionsInnerCallbackFromJSON(json['callback']),
-        'geolocation': json['geolocation'],
+        'geolocation': GetCustomer200ResponseSubscriptionsInnerGeolocationFromJSON(json['geolocation']),
         'externalReference': json['externalReference'],
-        'metadata': json['metadata'],
+        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
         'merchant': json['merchant'] == null ? undefined : ListCustomers200ResponseDataInnerMerchantFromJSON(json['merchant']),
@@ -352,6 +382,7 @@ export function GetCustomer200ResponseSubscriptionsInnerToJSONTyped(value?: GetC
 
     return {
         
+            ...value,
         'id': value['id'],
         'status': value['status'],
         'currency': value['currency'],
@@ -363,17 +394,17 @@ export function GetCustomer200ResponseSubscriptionsInnerToJSONTyped(value?: GetC
         'canceledAt': value['canceledAt'],
         'cancellation': GetCustomer200ResponseSubscriptionsInnerCancellationToJSON(value['cancellation']),
         'discount': GetCustomer200ResponseSubscriptionsInnerDiscountToJSON(value['discount']),
-        'discounts': value['discounts'],
+        'discounts': GetCustomer200ResponseSubscriptionsInnerDiscountsToJSON(value['discounts']),
         'renewalTerms': GetCustomer200ResponseSubscriptionsInnerRenewalTermsToJSON(value['renewalTerms']),
         'shippable': value['shippable'],
-        'shipping': value['shipping'],
+        'shipping': GetCustomer200ResponseSubscriptionsInnerShippingToJSON(value['shipping']),
         'spplited': value['spplited'],
-        'splits': (value['splits'] == null ? null : (value['splits'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerSplitsInnerToJSON)),
+        'splits': GetCustomer200ResponseSubscriptionsInnerSplitsToJSON(value['splits']),
         'items': ((value['items'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerToJSON)),
         'callback': GetCustomer200ResponseSubscriptionsInnerCallbackToJSON(value['callback']),
-        'geolocation': value['geolocation'],
+        'geolocation': GetCustomer200ResponseSubscriptionsInnerGeolocationToJSON(value['geolocation']),
         'externalReference': value['externalReference'],
-        'metadata': value['metadata'],
+        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],
         'merchant': ListCustomers200ResponseDataInnerMerchantToJSON(value['merchant']),

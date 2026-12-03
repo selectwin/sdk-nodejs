@@ -27,6 +27,7 @@ import {
  * @interface UtilsTypesOfRefund200Response
  */
 export interface UtilsTypesOfRefund200Response {
+    [key: string]: any | any;
     /**
      * The refund categories.
      * @type {Array<UtilsTypesOfRefund200ResponseDataInner>}
@@ -53,6 +54,7 @@ export function UtilsTypesOfRefund200ResponseFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
+            ...json,
         'data': ((json['data'] as Array<any>).map(UtilsTypesOfRefund200ResponseDataInnerFromJSON)),
     };
 }
@@ -68,6 +70,7 @@ export function UtilsTypesOfRefund200ResponseToJSONTyped(value?: UtilsTypesOfRef
 
     return {
         
+            ...value,
         'data': ((value['data'] as Array<any>).map(UtilsTypesOfRefund200ResponseDataInnerToJSON)),
     };
 }

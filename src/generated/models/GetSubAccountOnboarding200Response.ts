@@ -41,6 +41,7 @@ import {
  * @interface GetSubAccountOnboarding200Response
  */
 export interface GetSubAccountOnboarding200Response {
+    [key: string]: any | any;
     /**
      * Public identifier (bus_…)
      * @type {string}
@@ -52,13 +53,13 @@ export interface GetSubAccountOnboarding200Response {
      * @type {string}
      * @memberof GetSubAccountOnboarding200Response
      */
-    status: string | null;
+    status: string;
     /**
      * Until when the review answers; `null` outside a review.
      * @type {string}
      * @memberof GetSubAccountOnboarding200Response
      */
-    reviewDueAt: string | null;
+    reviewDueAt: string;
     /**
      * 
      * @type {GetSubAccountOnboarding200ResponseOnboarding}
@@ -76,7 +77,7 @@ export interface GetSubAccountOnboarding200Response {
      * @type {GetSubAccountOnboarding200ResponseLastStatusChange}
      * @memberof GetSubAccountOnboarding200Response
      */
-    lastStatusChange: GetSubAccountOnboarding200ResponseLastStatusChange | null;
+    lastStatusChange: GetSubAccountOnboarding200ResponseLastStatusChange;
 }
 
 /**
@@ -102,6 +103,7 @@ export function GetSubAccountOnboarding200ResponseFromJSONTyped(json: any, ignor
     }
     return {
         
+            ...json,
         'id': json['id'],
         'status': json['status'],
         'reviewDueAt': json['reviewDueAt'],
@@ -122,6 +124,7 @@ export function GetSubAccountOnboarding200ResponseToJSONTyped(value?: GetSubAcco
 
     return {
         
+            ...value,
         'id': value['id'],
         'status': value['status'],
         'reviewDueAt': value['reviewDueAt'],

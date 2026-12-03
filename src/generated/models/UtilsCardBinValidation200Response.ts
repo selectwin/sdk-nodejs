@@ -41,6 +41,7 @@ import {
  * @interface UtilsCardBinValidation200Response
  */
 export interface UtilsCardBinValidation200Response {
+    [key: string]: any | any;
     /**
      * Whether the BIN belongs to a known brand.
      * @type {boolean}
@@ -70,13 +71,13 @@ export interface UtilsCardBinValidation200Response {
      * @type {boolean}
      * @memberof UtilsCardBinValidation200Response
      */
-    luhnValid: boolean | null;
+    luhnValid: boolean;
     /**
      * 
      * @type {UtilsCardBinValidation200ResponseIntel}
      * @memberof UtilsCardBinValidation200Response
      */
-    intel: UtilsCardBinValidation200ResponseIntel | null;
+    intel: UtilsCardBinValidation200ResponseIntel;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerMerchant}
@@ -114,6 +115,7 @@ export function UtilsCardBinValidation200ResponseFromJSONTyped(json: any, ignore
     }
     return {
         
+            ...json,
         'valid': json['valid'],
         'bin': json['bin'],
         'brand': json['brand'],
@@ -136,6 +138,7 @@ export function UtilsCardBinValidation200ResponseToJSONTyped(value?: UtilsCardBi
 
     return {
         
+            ...value,
         'valid': value['valid'],
         'bin': value['bin'],
         'brand': value['brand'],

@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface ReceivablesSchedule200ResponseTotals
  */
 export interface ReceivablesSchedule200ResponseTotals {
+    [key: string]: any | any;
     /**
      * Total pending in the window, in cents.
      * @type {number}
@@ -59,6 +60,7 @@ export function ReceivablesSchedule200ResponseTotalsFromJSONTyped(json: any, ign
     }
     return {
         
+            ...json,
         'pendingCents': json['pendingCents'],
         'count': json['count'],
         'warrantyCents': json['warrantyCents'],
@@ -76,6 +78,7 @@ export function ReceivablesSchedule200ResponseTotalsToJSONTyped(value?: Receivab
 
     return {
         
+            ...value,
         'pendingCents': value['pendingCents'],
         'count': value['count'],
         'warrantyCents': value['warrantyCents'],

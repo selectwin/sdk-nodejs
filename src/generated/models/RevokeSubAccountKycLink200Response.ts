@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface RevokeSubAccountKycLink200Response
  */
 export interface RevokeSubAccountKycLink200Response {
+    [key: string]: any | any;
     /**
      * The sub-account.
      * @type {string}
@@ -30,8 +31,18 @@ export interface RevokeSubAccountKycLink200Response {
      * @type {boolean}
      * @memberof RevokeSubAccountKycLink200Response
      */
-    revoked: boolean;
+    revoked: RevokeSubAccountKycLink200ResponseRevokedEnum;
 }
+
+
+/**
+ * @export
+ */
+export const RevokeSubAccountKycLink200ResponseRevokedEnum = {
+    True: true
+} as const;
+export type RevokeSubAccountKycLink200ResponseRevokedEnum = typeof RevokeSubAccountKycLink200ResponseRevokedEnum[keyof typeof RevokeSubAccountKycLink200ResponseRevokedEnum];
+
 
 /**
  * Check if a given object implements the RevokeSubAccountKycLink200Response interface.
@@ -52,6 +63,7 @@ export function RevokeSubAccountKycLink200ResponseFromJSONTyped(json: any, ignor
     }
     return {
         
+            ...json,
         'id': json['id'],
         'revoked': json['revoked'],
     };
@@ -68,6 +80,7 @@ export function RevokeSubAccountKycLink200ResponseToJSONTyped(value?: RevokeSubA
 
     return {
         
+            ...value,
         'id': value['id'],
         'revoked': value['revoked'],
     };

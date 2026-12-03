@@ -13,12 +13,21 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateTransaction201ResponseDeliveryDaysSinceApproval } from './CreateTransaction201ResponseDeliveryDaysSinceApproval';
+import {
+    CreateTransaction201ResponseDeliveryDaysSinceApprovalFromJSON,
+    CreateTransaction201ResponseDeliveryDaysSinceApprovalFromJSONTyped,
+    CreateTransaction201ResponseDeliveryDaysSinceApprovalToJSON,
+    CreateTransaction201ResponseDeliveryDaysSinceApprovalToJSONTyped,
+} from './CreateTransaction201ResponseDeliveryDaysSinceApproval';
+
 /**
  * The delivery of the sale, derived from `shippable` and the tracking recorded in `shipping`. An approved sale of a physical item without tracking turns `late` after 5 days.
  * @export
  * @interface CreateTransaction201ResponseDelivery
  */
 export interface CreateTransaction201ResponseDelivery {
+    [key: string]: any | any;
     /**
      * Whether the sale has physical items to deliver (`shippable`).
      * @type {boolean}
@@ -30,25 +39,25 @@ export interface CreateTransaction201ResponseDelivery {
      * @type {string}
      * @memberof CreateTransaction201ResponseDelivery
      */
-    shippedAt: string | null;
+    shippedAt: string;
     /**
      * The tracking code recorded in `shipping.trackingCode`; `null` when none.
      * @type {string}
      * @memberof CreateTransaction201ResponseDelivery
      */
-    trackingCode: string | null;
+    trackingCode: string;
     /**
      * The carrier tracking page recorded in `shipping.trackingSiteUrl`; `null` when none.
      * @type {string}
      * @memberof CreateTransaction201ResponseDelivery
      */
-    trackingUrl: string | null;
+    trackingUrl: string;
     /**
      * 
-     * @type {number}
+     * @type {CreateTransaction201ResponseDeliveryDaysSinceApproval}
      * @memberof CreateTransaction201ResponseDelivery
      */
-    daysSinceApproval: number | null;
+    daysSinceApproval: CreateTransaction201ResponseDeliveryDaysSinceApproval;
     /**
      * `not_required` (no physical item), `shipped` (tracking recorded), `pending` (approved less than 5 days ago, no tracking) or `late` (approved 5 days ago or more, no tracking).
      * @type {string}
@@ -93,11 +102,12 @@ export function CreateTransaction201ResponseDeliveryFromJSONTyped(json: any, ign
     }
     return {
         
+            ...json,
         'required': json['required'],
         'shippedAt': json['shippedAt'],
         'trackingCode': json['trackingCode'],
         'trackingUrl': json['trackingUrl'],
-        'daysSinceApproval': json['daysSinceApproval'],
+        'daysSinceApproval': CreateTransaction201ResponseDeliveryDaysSinceApprovalFromJSON(json['daysSinceApproval']),
         'state': json['state'],
     };
 }
@@ -113,11 +123,12 @@ export function CreateTransaction201ResponseDeliveryToJSONTyped(value?: CreateTr
 
     return {
         
+            ...value,
         'required': value['required'],
         'shippedAt': value['shippedAt'],
         'trackingCode': value['trackingCode'],
         'trackingUrl': value['trackingUrl'],
-        'daysSinceApproval': value['daysSinceApproval'],
+        'daysSinceApproval': CreateTransaction201ResponseDeliveryDaysSinceApprovalToJSON(value['daysSinceApproval']),
         'state': value['state'],
     };
 }

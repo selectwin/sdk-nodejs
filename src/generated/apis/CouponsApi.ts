@@ -15,29 +15,32 @@
 
 import * as runtime from '../runtime';
 import type {
+  CreateCoupon201Response,
   CreateCouponRequest,
   DeleteCoupon200Response,
   ListCoupons200Response,
-  ListCoupons200ResponseDataInner,
-  ListCustomers401Response,
+  ListCustomers403Response,
   ListCustomersDaterangeParameter,
+  PatchCouponRequest,
   UpdateCouponRequest,
   ValidateCoupon200Response,
   ValidateCouponRequest,
 } from '../models/index';
 import {
+    CreateCoupon201ResponseFromJSON,
+    CreateCoupon201ResponseToJSON,
     CreateCouponRequestFromJSON,
     CreateCouponRequestToJSON,
     DeleteCoupon200ResponseFromJSON,
     DeleteCoupon200ResponseToJSON,
     ListCoupons200ResponseFromJSON,
     ListCoupons200ResponseToJSON,
-    ListCoupons200ResponseDataInnerFromJSON,
-    ListCoupons200ResponseDataInnerToJSON,
-    ListCustomers401ResponseFromJSON,
-    ListCustomers401ResponseToJSON,
+    ListCustomers403ResponseFromJSON,
+    ListCustomers403ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
+    PatchCouponRequestFromJSON,
+    PatchCouponRequestToJSON,
     UpdateCouponRequestFromJSON,
     UpdateCouponRequestToJSON,
     ValidateCoupon200ResponseFromJSON,
@@ -79,9 +82,9 @@ export interface ListCouponsRequest {
     xSelectwinAccount?: string;
 }
 
-export interface PatchCouponRequest {
+export interface PatchCouponOperationRequest {
     couponId: string;
-    updateCouponRequest: UpdateCouponRequest;
+    patchCouponRequest: PatchCouponRequest;
     xSelectwinAccount?: string;
 }
 
@@ -104,7 +107,7 @@ export class CouponsApi extends runtime.BaseAPI {
     /**
      * Create a coupon
      */
-    async createCouponRaw(requestParameters: CreateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCoupons200ResponseDataInner>> {
+    async createCouponRaw(requestParameters: CreateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCoupon201Response>> {
         if (requestParameters['createCouponRequest'] == null) {
             throw new runtime.RequiredError(
                 'createCouponRequest',
@@ -142,13 +145,13 @@ export class CouponsApi extends runtime.BaseAPI {
             body: CreateCouponRequestToJSON(requestParameters['createCouponRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCoupons200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCoupon201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Create a coupon
      */
-    async createCoupon(requestParameters: CreateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCoupons200ResponseDataInner> {
+    async createCoupon(requestParameters: CreateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCoupon201Response> {
         const response = await this.createCouponRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -205,7 +208,7 @@ export class CouponsApi extends runtime.BaseAPI {
     /**
      * Retrieve a coupon
      */
-    async getCouponRaw(requestParameters: GetCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCoupons200ResponseDataInner>> {
+    async getCouponRaw(requestParameters: GetCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCoupon201Response>> {
         if (requestParameters['couponId'] == null) {
             throw new runtime.RequiredError(
                 'couponId',
@@ -240,13 +243,13 @@ export class CouponsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCoupons200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCoupon201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a coupon
      */
-    async getCoupon(requestParameters: GetCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCoupons200ResponseDataInner> {
+    async getCoupon(requestParameters: GetCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCoupon201Response> {
         const response = await this.getCouponRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -352,7 +355,7 @@ export class CouponsApi extends runtime.BaseAPI {
     /**
      * Update a coupon
      */
-    async patchCouponRaw(requestParameters: PatchCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCoupons200ResponseDataInner>> {
+    async patchCouponRaw(requestParameters: PatchCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCoupon201Response>> {
         if (requestParameters['couponId'] == null) {
             throw new runtime.RequiredError(
                 'couponId',
@@ -360,10 +363,10 @@ export class CouponsApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['updateCouponRequest'] == null) {
+        if (requestParameters['patchCouponRequest'] == null) {
             throw new runtime.RequiredError(
-                'updateCouponRequest',
-                'Required parameter "updateCouponRequest" was null or undefined when calling patchCoupon().'
+                'patchCouponRequest',
+                'Required parameter "patchCouponRequest" was null or undefined when calling patchCoupon().'
             );
         }
 
@@ -394,16 +397,16 @@ export class CouponsApi extends runtime.BaseAPI {
             method: 'PATCH',
             headers: headerParameters,
             query: queryParameters,
-            body: UpdateCouponRequestToJSON(requestParameters['updateCouponRequest']),
+            body: PatchCouponRequestToJSON(requestParameters['patchCouponRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCoupons200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCoupon201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Update a coupon
      */
-    async patchCoupon(requestParameters: PatchCouponRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCoupons200ResponseDataInner> {
+    async patchCoupon(requestParameters: PatchCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCoupon201Response> {
         const response = await this.patchCouponRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -411,7 +414,7 @@ export class CouponsApi extends runtime.BaseAPI {
     /**
      * Update a coupon
      */
-    async updateCouponRaw(requestParameters: UpdateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListCoupons200ResponseDataInner>> {
+    async updateCouponRaw(requestParameters: UpdateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateCoupon201Response>> {
         if (requestParameters['couponId'] == null) {
             throw new runtime.RequiredError(
                 'couponId',
@@ -456,13 +459,13 @@ export class CouponsApi extends runtime.BaseAPI {
             body: UpdateCouponRequestToJSON(requestParameters['updateCouponRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListCoupons200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateCoupon201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Update a coupon
      */
-    async updateCoupon(requestParameters: UpdateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListCoupons200ResponseDataInner> {
+    async updateCoupon(requestParameters: UpdateCouponOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateCoupon201Response> {
         const response = await this.updateCouponRaw(requestParameters, initOverrides);
         return await response.value();
     }

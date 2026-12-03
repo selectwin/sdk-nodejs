@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface GetSubAccountClosureRequest200ResponseBlockersInner
  */
 export interface GetSubAccountClosureRequest200ResponseBlockersInner {
+    [key: string]: any | any;
     /**
      * What blocks the closure (e.g. a balance to settle, a charge in flight).
      * @type {string}
@@ -52,6 +53,7 @@ export function GetSubAccountClosureRequest200ResponseBlockersInnerFromJSONTyped
     }
     return {
         
+            ...json,
         'reason': json['reason'],
         'detail': json['detail'],
     };
@@ -68,6 +70,7 @@ export function GetSubAccountClosureRequest200ResponseBlockersInnerToJSONTyped(v
 
     return {
         
+            ...value,
         'reason': value['reason'],
         'detail': value['detail'],
     };

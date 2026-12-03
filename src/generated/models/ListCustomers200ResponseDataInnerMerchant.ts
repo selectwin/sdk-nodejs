@@ -19,18 +19,19 @@ import { mapValues } from '../runtime';
  * @interface ListCustomers200ResponseDataInnerMerchant
  */
 export interface ListCustomers200ResponseDataInnerMerchant {
+    [key: string]: any | any;
     /**
      * Trading name of the account that owns the resource.
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerMerchant
      */
-    name: string | null;
+    name: string;
     /**
      * Public id of the account that owns the resource (`bus_…`).
      * @type {string}
      * @memberof ListCustomers200ResponseDataInnerMerchant
      */
-    merchantId: string | null;
+    merchantId: string;
     /**
      * `true` when the resource belongs to a sub-account operated by a marketplace platform.
      * @type {boolean}
@@ -59,6 +60,7 @@ export function ListCustomers200ResponseDataInnerMerchantFromJSONTyped(json: any
     }
     return {
         
+            ...json,
         'name': json['name'],
         'merchantId': json['merchantId'],
         'isSubAccount': json['isSubAccount'],
@@ -76,6 +78,7 @@ export function ListCustomers200ResponseDataInnerMerchantToJSONTyped(value?: Lis
 
     return {
         
+            ...value,
         'name': value['name'],
         'merchantId': value['merchantId'],
         'isSubAccount': value['isSubAccount'],

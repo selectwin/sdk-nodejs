@@ -15,23 +15,23 @@
 
 import * as runtime from '../runtime';
 import type {
+  CreateWithdrawal201Response,
   CreateWithdrawalRequest,
-  ListCustomers401Response,
+  ListCustomers403Response,
   ListCustomersDaterangeParameter,
   ListWithdrawals200Response,
-  ListWithdrawals200ResponseDataInner,
 } from '../models/index';
 import {
+    CreateWithdrawal201ResponseFromJSON,
+    CreateWithdrawal201ResponseToJSON,
     CreateWithdrawalRequestFromJSON,
     CreateWithdrawalRequestToJSON,
-    ListCustomers401ResponseFromJSON,
-    ListCustomers401ResponseToJSON,
+    ListCustomers403ResponseFromJSON,
+    ListCustomers403ResponseToJSON,
     ListCustomersDaterangeParameterFromJSON,
     ListCustomersDaterangeParameterToJSON,
     ListWithdrawals200ResponseFromJSON,
     ListWithdrawals200ResponseToJSON,
-    ListWithdrawals200ResponseDataInnerFromJSON,
-    ListWithdrawals200ResponseDataInnerToJSON,
 } from '../models/index';
 
 export interface CreateWithdrawalOperationRequest {
@@ -67,7 +67,7 @@ export class WithdrawalsApi extends runtime.BaseAPI {
     /**
      * Create a withdrawal
      */
-    async createWithdrawalRaw(requestParameters: CreateWithdrawalOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWithdrawals200ResponseDataInner>> {
+    async createWithdrawalRaw(requestParameters: CreateWithdrawalOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateWithdrawal201Response>> {
         if (requestParameters['createWithdrawalRequest'] == null) {
             throw new runtime.RequiredError(
                 'createWithdrawalRequest',
@@ -105,13 +105,13 @@ export class WithdrawalsApi extends runtime.BaseAPI {
             body: CreateWithdrawalRequestToJSON(requestParameters['createWithdrawalRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListWithdrawals200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateWithdrawal201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Create a withdrawal
      */
-    async createWithdrawal(requestParameters: CreateWithdrawalOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWithdrawals200ResponseDataInner> {
+    async createWithdrawal(requestParameters: CreateWithdrawalOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateWithdrawal201Response> {
         const response = await this.createWithdrawalRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -119,7 +119,7 @@ export class WithdrawalsApi extends runtime.BaseAPI {
     /**
      * Retrieve a withdrawal
      */
-    async getWithdrawalRaw(requestParameters: GetWithdrawalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListWithdrawals200ResponseDataInner>> {
+    async getWithdrawalRaw(requestParameters: GetWithdrawalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateWithdrawal201Response>> {
         if (requestParameters['withdrawalId'] == null) {
             throw new runtime.RequiredError(
                 'withdrawalId',
@@ -154,13 +154,13 @@ export class WithdrawalsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListWithdrawals200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateWithdrawal201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a withdrawal
      */
-    async getWithdrawal(requestParameters: GetWithdrawalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListWithdrawals200ResponseDataInner> {
+    async getWithdrawal(requestParameters: GetWithdrawalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateWithdrawal201Response> {
         const response = await this.getWithdrawalRaw(requestParameters, initOverrides);
         return await response.value();
     }

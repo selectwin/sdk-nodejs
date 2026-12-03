@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface SuspendSubAccount200Response
  */
 export interface SuspendSubAccount200Response {
+    [key: string]: any | any;
     /**
      * Public identifier (bus_…)
      * @type {string}
@@ -36,7 +37,7 @@ export interface SuspendSubAccount200Response {
      * @type {boolean}
      * @memberof SuspendSubAccount200Response
      */
-    suspended: boolean;
+    suspended: SuspendSubAccount200ResponseSuspendedEnum;
 }
 
 
@@ -47,6 +48,14 @@ export const SuspendSubAccount200ResponseStatusEnum = {
     Disabled: 'disabled'
 } as const;
 export type SuspendSubAccount200ResponseStatusEnum = typeof SuspendSubAccount200ResponseStatusEnum[keyof typeof SuspendSubAccount200ResponseStatusEnum];
+
+/**
+ * @export
+ */
+export const SuspendSubAccount200ResponseSuspendedEnum = {
+    True: true
+} as const;
+export type SuspendSubAccount200ResponseSuspendedEnum = typeof SuspendSubAccount200ResponseSuspendedEnum[keyof typeof SuspendSubAccount200ResponseSuspendedEnum];
 
 
 /**
@@ -69,6 +78,7 @@ export function SuspendSubAccount200ResponseFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
+            ...json,
         'id': json['id'],
         'status': json['status'],
         'suspended': json['suspended'],
@@ -86,6 +96,7 @@ export function SuspendSubAccount200ResponseToJSONTyped(value?: SuspendSubAccoun
 
     return {
         
+            ...value,
         'id': value['id'],
         'status': value['status'],
         'suspended': value['suspended'],

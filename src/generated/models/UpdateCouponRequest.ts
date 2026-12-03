@@ -13,12 +13,35 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UpdateCouponRequestRecurringCycles } from './UpdateCouponRequestRecurringCycles';
+import {
+    UpdateCouponRequestRecurringCyclesFromJSON,
+    UpdateCouponRequestRecurringCyclesFromJSONTyped,
+    UpdateCouponRequestRecurringCyclesToJSON,
+    UpdateCouponRequestRecurringCyclesToJSONTyped,
+} from './UpdateCouponRequestRecurringCycles';
+import type { UpdateCouponRequestInitDate } from './UpdateCouponRequestInitDate';
+import {
+    UpdateCouponRequestInitDateFromJSON,
+    UpdateCouponRequestInitDateFromJSONTyped,
+    UpdateCouponRequestInitDateToJSON,
+    UpdateCouponRequestInitDateToJSONTyped,
+} from './UpdateCouponRequestInitDate';
+import type { UpdateCouponRequestEndDate } from './UpdateCouponRequestEndDate';
+import {
+    UpdateCouponRequestEndDateFromJSON,
+    UpdateCouponRequestEndDateFromJSONTyped,
+    UpdateCouponRequestEndDateToJSON,
+    UpdateCouponRequestEndDateToJSONTyped,
+} from './UpdateCouponRequestEndDate';
+
 /**
  * 
  * @export
  * @interface UpdateCouponRequest
  */
 export interface UpdateCouponRequest {
+    [key: string]: any | any;
     /**
      * Coupon name, for your own reference.
      * @type {string}
@@ -98,17 +121,17 @@ export interface UpdateCouponRequest {
      */
     isCumulative?: boolean;
     /**
-     * Instant in ISO 8601 (UTC).
-     * @type {Date}
+     * 
+     * @type {UpdateCouponRequestInitDate}
      * @memberof UpdateCouponRequest
      */
-    initDate?: Date | null;
+    initDate?: UpdateCouponRequestInitDate;
     /**
-     * Instant in ISO 8601 (UTC).
-     * @type {Date}
+     * 
+     * @type {UpdateCouponRequestEndDate}
      * @memberof UpdateCouponRequest
      */
-    endDate?: Date | null;
+    endDate?: UpdateCouponRequestEndDate;
     /**
      * Only these variants get the discount (variant ids).
      * @type {Array<string>}
@@ -129,10 +152,10 @@ export interface UpdateCouponRequest {
     scope?: UpdateCouponRequestScopeEnum;
     /**
      * 
-     * @type {number}
+     * @type {UpdateCouponRequestRecurringCycles}
      * @memberof UpdateCouponRequest
      */
-    recurringCycles?: number | null;
+    recurringCycles?: UpdateCouponRequestRecurringCycles;
 }
 
 
@@ -172,6 +195,7 @@ export function UpdateCouponRequestFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
+            ...json,
         'name': json['name'] == null ? undefined : json['name'],
         'code': json['code'] == null ? undefined : json['code'],
         'type': json['type'] == null ? undefined : json['type'],
@@ -185,12 +209,12 @@ export function UpdateCouponRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'usageQuantity': json['usageQuantity'] == null ? undefined : json['usageQuantity'],
         'limitOneUsePerCustomer': json['limitOneUsePerCustomer'] == null ? undefined : json['limitOneUsePerCustomer'],
         'isCumulative': json['isCumulative'] == null ? undefined : json['isCumulative'],
-        'initDate': json['initDate'] == null ? undefined : (new Date(json['initDate'])),
-        'endDate': json['endDate'] == null ? undefined : (new Date(json['endDate'])),
+        'initDate': json['initDate'] == null ? undefined : UpdateCouponRequestInitDateFromJSON(json['initDate']),
+        'endDate': json['endDate'] == null ? undefined : UpdateCouponRequestEndDateFromJSON(json['endDate']),
         'allowedItemIds': json['allowedItemIds'] == null ? undefined : json['allowedItemIds'],
         'allowedCustomerIds': json['allowedCustomerIds'] == null ? undefined : json['allowedCustomerIds'],
         'scope': json['scope'] == null ? undefined : json['scope'],
-        'recurringCycles': json['recurringCycles'] == null ? undefined : json['recurringCycles'],
+        'recurringCycles': json['recurringCycles'] == null ? undefined : UpdateCouponRequestRecurringCyclesFromJSON(json['recurringCycles']),
     };
 }
 
@@ -205,6 +229,7 @@ export function UpdateCouponRequestToJSONTyped(value?: UpdateCouponRequest | nul
 
     return {
         
+            ...value,
         'name': value['name'],
         'code': value['code'],
         'type': value['type'],
@@ -218,12 +243,12 @@ export function UpdateCouponRequestToJSONTyped(value?: UpdateCouponRequest | nul
         'usageQuantity': value['usageQuantity'],
         'limitOneUsePerCustomer': value['limitOneUsePerCustomer'],
         'isCumulative': value['isCumulative'],
-        'initDate': value['initDate'] == null ? undefined : ((value['initDate'] as any).toISOString()),
-        'endDate': value['endDate'] == null ? undefined : ((value['endDate'] as any).toISOString()),
+        'initDate': UpdateCouponRequestInitDateToJSON(value['initDate']),
+        'endDate': UpdateCouponRequestEndDateToJSON(value['endDate']),
         'allowedItemIds': value['allowedItemIds'],
         'allowedCustomerIds': value['allowedCustomerIds'],
         'scope': value['scope'],
-        'recurringCycles': value['recurringCycles'],
+        'recurringCycles': UpdateCouponRequestRecurringCyclesToJSON(value['recurringCycles']),
     };
 }
 

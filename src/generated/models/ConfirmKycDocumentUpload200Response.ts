@@ -13,12 +13,21 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ConfirmKycDocumentUpload200ResponseByteSize } from './ConfirmKycDocumentUpload200ResponseByteSize';
+import {
+    ConfirmKycDocumentUpload200ResponseByteSizeFromJSON,
+    ConfirmKycDocumentUpload200ResponseByteSizeFromJSONTyped,
+    ConfirmKycDocumentUpload200ResponseByteSizeToJSON,
+    ConfirmKycDocumentUpload200ResponseByteSizeToJSONTyped,
+} from './ConfirmKycDocumentUpload200ResponseByteSize';
+
 /**
  * 
  * @export
  * @interface ConfirmKycDocumentUpload200Response
  */
 export interface ConfirmKycDocumentUpload200Response {
+    [key: string]: any | any;
     /**
      * Public identifier (asset_/ass_…)
      * @type {string}
@@ -48,25 +57,25 @@ export interface ConfirmKycDocumentUpload200Response {
      * @type {string}
      * @memberof ConfirmKycDocumentUpload200Response
      */
-    filename: string | null;
+    filename: string;
     /**
      * MIME type; `null` while pending.
      * @type {string}
      * @memberof ConfirmKycDocumentUpload200Response
      */
-    contentType: string | null;
+    contentType: string;
     /**
      * 
-     * @type {number}
+     * @type {ConfirmKycDocumentUpload200ResponseByteSize}
      * @memberof ConfirmKycDocumentUpload200Response
      */
-    byteSize: number | null;
+    byteSize: ConfirmKycDocumentUpload200ResponseByteSize;
     /**
      * Where to read it: the CDN URL (public) or a short-lived signed URL (confidential); `null` while pending.
      * @type {string}
      * @memberof ConfirmKycDocumentUpload200Response
      */
-    url: string | null;
+    url: string;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -112,13 +121,14 @@ export function ConfirmKycDocumentUpload200ResponseFromJSONTyped(json: any, igno
     }
     return {
         
+            ...json,
         'id': json['id'],
         'status': json['status'],
         'kind': json['kind'],
         'confidential': json['confidential'],
         'filename': json['filename'],
         'contentType': json['contentType'],
-        'byteSize': json['byteSize'],
+        'byteSize': ConfirmKycDocumentUpload200ResponseByteSizeFromJSON(json['byteSize']),
         'url': json['url'],
         'createdAt': json['createdAt'],
     };
@@ -135,13 +145,14 @@ export function ConfirmKycDocumentUpload200ResponseToJSONTyped(value?: ConfirmKy
 
     return {
         
+            ...value,
         'id': value['id'],
         'status': value['status'],
         'kind': value['kind'],
         'confidential': value['confidential'],
         'filename': value['filename'],
         'contentType': value['contentType'],
-        'byteSize': value['byteSize'],
+        'byteSize': ConfirmKycDocumentUpload200ResponseByteSizeToJSON(value['byteSize']),
         'url': value['url'],
         'createdAt': value['createdAt'],
     };

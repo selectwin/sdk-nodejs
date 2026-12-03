@@ -27,6 +27,7 @@ import {
  * @interface SimulateInstallments200ResponseLinks
  */
 export interface SimulateInstallments200ResponseLinks {
+    [key: string]: any | any;
     /**
      * 
      * @type {SimulateInstallments200ResponseLinksSelf}
@@ -67,6 +68,7 @@ export function SimulateInstallments200ResponseLinksFromJSONTyped(json: any, ign
     }
     return {
         
+            ...json,
         'self': SimulateInstallments200ResponseLinksSelfFromJSON(json['self']),
         'installment': SimulateInstallments200ResponseLinksSelfFromJSON(json['installment']),
         'paymentMethods': SimulateInstallments200ResponseLinksSelfFromJSON(json['paymentMethods']),
@@ -84,6 +86,7 @@ export function SimulateInstallments200ResponseLinksToJSONTyped(value?: Simulate
 
     return {
         
+            ...value,
         'self': SimulateInstallments200ResponseLinksSelfToJSON(value['self']),
         'installment': SimulateInstallments200ResponseLinksSelfToJSON(value['installment']),
         'paymentMethods': SimulateInstallments200ResponseLinksSelfToJSON(value['paymentMethods']),

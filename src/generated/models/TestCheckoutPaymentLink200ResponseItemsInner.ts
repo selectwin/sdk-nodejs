@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface TestCheckoutPaymentLink200ResponseItemsInner
  */
 export interface TestCheckoutPaymentLink200ResponseItemsInner {
+    [key: string]: any | any;
     /**
      * The production variant.
      * @type {string}
@@ -73,6 +74,7 @@ export function TestCheckoutPaymentLink200ResponseItemsInnerFromJSONTyped(json: 
     }
     return {
         
+            ...json,
         'liveVariantId': json['liveVariantId'],
         'variantId': json['variantId'],
         'productId': json['productId'],
@@ -92,6 +94,7 @@ export function TestCheckoutPaymentLink200ResponseItemsInnerToJSONTyped(value?: 
 
     return {
         
+            ...value,
         'liveVariantId': value['liveVariantId'],
         'variantId': value['variantId'],
         'productId': value['productId'],

@@ -27,6 +27,7 @@ import {
  * @interface GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInner
  */
 export interface GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInner {
+    [key: string]: any | any;
     /**
      * Stable id: the document types of the alternative joined by `+` (`rg_front+rg_back`).
      * @type {string}
@@ -80,6 +81,7 @@ export function GetKycDocumentRequirements200ResponseRequirementsInnerAlternativ
     }
     return {
         
+            ...json,
         'key': json['key'],
         'status': json['status'],
         'documents': ((json['documents'] as Array<any>).map(GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInnerDocumentsInnerFromJSON)),
@@ -97,6 +99,7 @@ export function GetKycDocumentRequirements200ResponseRequirementsInnerAlternativ
 
     return {
         
+            ...value,
         'key': value['key'],
         'status': value['status'],
         'documents': ((value['documents'] as Array<any>).map(GetKycDocumentRequirements200ResponseRequirementsInnerAlternativesInnerDocumentsInnerToJSON)),

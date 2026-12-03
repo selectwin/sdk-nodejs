@@ -13,12 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ValidateKycInviteCode200ResponseReason } from './ValidateKycInviteCode200ResponseReason';
+import {
+    ValidateKycInviteCode200ResponseReasonFromJSON,
+    ValidateKycInviteCode200ResponseReasonFromJSONTyped,
+    ValidateKycInviteCode200ResponseReasonToJSON,
+    ValidateKycInviteCode200ResponseReasonToJSONTyped,
+} from './ValidateKycInviteCode200ResponseReason';
+import type { ValidateKycInviteCode200ResponseRemainingRedemptions } from './ValidateKycInviteCode200ResponseRemainingRedemptions';
+import {
+    ValidateKycInviteCode200ResponseRemainingRedemptionsFromJSON,
+    ValidateKycInviteCode200ResponseRemainingRedemptionsFromJSONTyped,
+    ValidateKycInviteCode200ResponseRemainingRedemptionsToJSON,
+    ValidateKycInviteCode200ResponseRemainingRedemptionsToJSONTyped,
+} from './ValidateKycInviteCode200ResponseRemainingRedemptions';
+
 /**
  * 
  * @export
  * @interface ValidateKycInviteCode200Response
  */
 export interface ValidateKycInviteCode200Response {
+    [key: string]: any | any;
     /**
      * Whether the code unlocks the requested document type.
      * @type {boolean}
@@ -27,10 +43,10 @@ export interface ValidateKycInviteCode200Response {
     valid: boolean;
     /**
      * 
-     * @type {string}
+     * @type {ValidateKycInviteCode200ResponseReason}
      * @memberof ValidateKycInviteCode200Response
      */
-    reason: ValidateKycInviteCode200ResponseReasonEnum | null;
+    reason: ValidateKycInviteCode200ResponseReason;
     /**
      * Document types the invite unlocks (`[]` when it does not apply).
      * @type {Array<string>}
@@ -42,33 +58,21 @@ export interface ValidateKycInviteCode200Response {
      * @type {string}
      * @memberof ValidateKycInviteCode200Response
      */
-    label: string | null;
+    label: string;
     /**
      * When the invite expires (ISO 8601); `null` when it does not expire, or does not apply.
      * @type {string}
      * @memberof ValidateKycInviteCode200Response
      */
-    expiresAt: string | null;
+    expiresAt: string;
     /**
      * 
-     * @type {number}
+     * @type {ValidateKycInviteCode200ResponseRemainingRedemptions}
      * @memberof ValidateKycInviteCode200Response
      */
-    remainingRedemptions: number | null;
+    remainingRedemptions: ValidateKycInviteCode200ResponseRemainingRedemptions;
 }
 
-
-/**
- * @export
- */
-export const ValidateKycInviteCode200ResponseReasonEnum = {
-    Unknown: 'unknown',
-    Revoked: 'revoked',
-    Expired: 'expired',
-    Exhausted: 'exhausted',
-    NotForDocumentType: 'notForDocumentType'
-} as const;
-export type ValidateKycInviteCode200ResponseReasonEnum = typeof ValidateKycInviteCode200ResponseReasonEnum[keyof typeof ValidateKycInviteCode200ResponseReasonEnum];
 
 /**
  * @export
@@ -103,12 +107,13 @@ export function ValidateKycInviteCode200ResponseFromJSONTyped(json: any, ignoreD
     }
     return {
         
+            ...json,
         'valid': json['valid'],
-        'reason': json['reason'],
+        'reason': ValidateKycInviteCode200ResponseReasonFromJSON(json['reason']),
         'unlocks': json['unlocks'],
         'label': json['label'],
         'expiresAt': json['expiresAt'],
-        'remainingRedemptions': json['remainingRedemptions'],
+        'remainingRedemptions': ValidateKycInviteCode200ResponseRemainingRedemptionsFromJSON(json['remainingRedemptions']),
     };
 }
 
@@ -123,12 +128,13 @@ export function ValidateKycInviteCode200ResponseToJSONTyped(value?: ValidateKycI
 
     return {
         
+            ...value,
         'valid': value['valid'],
-        'reason': value['reason'],
+        'reason': ValidateKycInviteCode200ResponseReasonToJSON(value['reason']),
         'unlocks': value['unlocks'],
         'label': value['label'],
         'expiresAt': value['expiresAt'],
-        'remainingRedemptions': value['remainingRedemptions'],
+        'remainingRedemptions': ValidateKycInviteCode200ResponseRemainingRedemptionsToJSON(value['remainingRedemptions']),
     };
 }
 

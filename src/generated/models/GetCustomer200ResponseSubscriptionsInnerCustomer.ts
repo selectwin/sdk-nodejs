@@ -13,6 +13,27 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmails } from './GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmails';
+import {
+    GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmailsFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmailsFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmailsToJSON,
+    GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmailsToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmails';
+import type { GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAt } from './GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAt';
+import {
+    GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAtFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAtFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAtToJSON,
+    GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAtToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAt';
+import type { GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAt } from './GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAt';
+import {
+    GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAtFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAtFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAtToJSON,
+    GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAtToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAt';
 import type { GetCustomer200ResponseSubscriptionsInnerCustomerDocument } from './GetCustomer200ResponseSubscriptionsInnerCustomerDocument';
 import {
     GetCustomer200ResponseSubscriptionsInnerCustomerDocumentFromJSON,
@@ -27,6 +48,13 @@ import {
     ListCustomers200ResponseDataInnerTelephoneToJSON,
     ListCustomers200ResponseDataInnerTelephoneToJSONTyped,
 } from './ListCustomers200ResponseDataInnerTelephone';
+import type { ListCustomers200ResponseDataInnerMetadata } from './ListCustomers200ResponseDataInnerMetadata';
+import {
+    ListCustomers200ResponseDataInnerMetadataFromJSON,
+    ListCustomers200ResponseDataInnerMetadataFromJSONTyped,
+    ListCustomers200ResponseDataInnerMetadataToJSON,
+    ListCustomers200ResponseDataInnerMetadataToJSONTyped,
+} from './ListCustomers200ResponseDataInnerMetadata';
 
 /**
  * The buyer.
@@ -34,96 +62,97 @@ import {
  * @interface GetCustomer200ResponseSubscriptionsInnerCustomer
  */
 export interface GetCustomer200ResponseSubscriptionsInnerCustomer {
+    [key: string]: any | any;
     /**
      * Customer id (`cus_…`).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    id: string | null;
+    id: string;
     /**
      * First name.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    firstName: string | null;
+    firstName: string;
     /**
      * Last name.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    lastName: string | null;
+    lastName: string;
     /**
      * E-mail address.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    email: string | null;
+    email: string;
     /**
      * Birth date (`YYYY-MM-DD`); `null` when unknown.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    birthdate: string | null;
+    birthdate: string;
     /**
      * Gender; `null` when unknown.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    gender: string | null;
+    gender: string;
     /**
      * 
      * @type {GetCustomer200ResponseSubscriptionsInnerCustomerDocument}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    document: GetCustomer200ResponseSubscriptionsInnerCustomerDocument | null;
+    document: GetCustomer200ResponseSubscriptionsInnerCustomerDocument;
     /**
      * 
      * @type {ListCustomers200ResponseDataInnerTelephone}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    telephone: ListCustomers200ResponseDataInnerTelephone | null;
+    telephone: ListCustomers200ResponseDataInnerTelephone;
     /**
      * Whether the customer is active and can be charged.
      * @type {boolean}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    available: boolean | null;
+    available: boolean;
     /**
      * Whether the customer has overdue payments.
      * @type {boolean}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    delinquent: boolean | null;
+    delinquent: boolean;
     /**
      * Your own identifier for the customer.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    externalReference: string | null;
+    externalReference: string;
     /**
      * 
-     * @type {Array<string>}
+     * @type {GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmails}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    additionalEmails: Array<string> | null;
+    additionalEmails: GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmails;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {ListCustomers200ResponseDataInnerMetadata}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    metadata: { [key: string]: any; } | null;
+    metadata: ListCustomers200ResponseDataInnerMetadata;
     /**
-     * When the resource was last updated (ISO 8601, UTC).
-     * @type {string}
+     * 
+     * @type {GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAt}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    updatedAt: string | null;
+    updatedAt: GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAt;
     /**
-     * When the resource was created (ISO 8601, UTC).
-     * @type {string}
+     * 
+     * @type {GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAt}
      * @memberof GetCustomer200ResponseSubscriptionsInnerCustomer
      */
-    createdAt: string | null;
+    createdAt: GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAt;
 }
 
 /**
@@ -158,6 +187,7 @@ export function GetCustomer200ResponseSubscriptionsInnerCustomerFromJSONTyped(js
     }
     return {
         
+            ...json,
         'id': json['id'],
         'firstName': json['firstName'],
         'lastName': json['lastName'],
@@ -169,10 +199,10 @@ export function GetCustomer200ResponseSubscriptionsInnerCustomerFromJSONTyped(js
         'available': json['available'],
         'delinquent': json['delinquent'],
         'externalReference': json['externalReference'],
-        'additionalEmails': json['additionalEmails'] == null ? null : json['additionalEmails'],
-        'metadata': json['metadata'],
-        'updatedAt': json['updatedAt'],
-        'createdAt': json['createdAt'],
+        'additionalEmails': GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmailsFromJSON(json['additionalEmails']),
+        'metadata': ListCustomers200ResponseDataInnerMetadataFromJSON(json['metadata']),
+        'updatedAt': GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAtFromJSON(json['updatedAt']),
+        'createdAt': GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAtFromJSON(json['createdAt']),
     };
 }
 
@@ -187,6 +217,7 @@ export function GetCustomer200ResponseSubscriptionsInnerCustomerToJSONTyped(valu
 
     return {
         
+            ...value,
         'id': value['id'],
         'firstName': value['firstName'],
         'lastName': value['lastName'],
@@ -198,10 +229,10 @@ export function GetCustomer200ResponseSubscriptionsInnerCustomerToJSONTyped(valu
         'available': value['available'],
         'delinquent': value['delinquent'],
         'externalReference': value['externalReference'],
-        'additionalEmails': value['additionalEmails'],
-        'metadata': value['metadata'],
-        'updatedAt': value['updatedAt'],
-        'createdAt': value['createdAt'],
+        'additionalEmails': GetCustomer200ResponseSubscriptionsInnerCustomerAdditionalEmailsToJSON(value['additionalEmails']),
+        'metadata': ListCustomers200ResponseDataInnerMetadataToJSON(value['metadata']),
+        'updatedAt': GetCustomer200ResponseSubscriptionsInnerCustomerUpdatedAtToJSON(value['updatedAt']),
+        'createdAt': GetCustomer200ResponseSubscriptionsInnerCustomerCreatedAtToJSON(value['createdAt']),
     };
 }
 

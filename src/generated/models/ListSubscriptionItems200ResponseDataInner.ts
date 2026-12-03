@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
+import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata';
 import {
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSONTyped,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON,
-    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSONTyped,
-} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner';
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataToJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata';
 import type { ListCustomers200ResponseDataInnerLinksValue } from './ListCustomers200ResponseDataInnerLinksValue';
 import {
     ListCustomers200ResponseDataInnerLinksValueFromJSON,
@@ -34,6 +34,13 @@ import {
     ListCustomers200ResponseDataInnerMerchantToJSON,
     ListCustomers200ResponseDataInnerMerchantToJSONTyped,
 } from './ListCustomers200ResponseDataInnerMerchant';
+import type { GetCustomer200ResponseSubscriptionsInnerItemsInnerImages } from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImages';
+import {
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesFromJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesFromJSONTyped,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesToJSON,
+    GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesToJSONTyped,
+} from './GetCustomer200ResponseSubscriptionsInnerItemsInnerImages';
 
 /**
  * 
@@ -41,6 +48,7 @@ import {
  * @interface ListSubscriptionItems200ResponseDataInner
  */
 export interface ListSubscriptionItems200ResponseDataInner {
+    [key: string]: any | any;
     /**
      * Public identifier (sit_/item_…)
      * @type {string}
@@ -58,7 +66,7 @@ export interface ListSubscriptionItems200ResponseDataInner {
      * @type {string}
      * @memberof ListSubscriptionItems200ResponseDataInner
      */
-    description: string | null;
+    description: string;
     /**
      * Whether the item is charged on the next cycles.
      * @type {boolean}
@@ -91,22 +99,22 @@ export interface ListSubscriptionItems200ResponseDataInner {
     currency: string;
     /**
      * 
-     * @type {Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner>}
+     * @type {GetCustomer200ResponseSubscriptionsInnerItemsInnerImages}
      * @memberof ListSubscriptionItems200ResponseDataInner
      */
-    images: Array<GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInner> | null;
+    images: GetCustomer200ResponseSubscriptionsInnerItemsInnerImages;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata}
      * @memberof ListSubscriptionItems200ResponseDataInner
      */
-    metadata: { [key: string]: any; } | null;
+    metadata: GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadata;
     /**
      * Your own identifier for the item; `null` when none.
      * @type {string}
      * @memberof ListSubscriptionItems200ResponseDataInner
      */
-    externalReference: string | null;
+    externalReference: string;
     /**
      * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
@@ -163,6 +171,7 @@ export function ListSubscriptionItems200ResponseDataInnerFromJSONTyped(json: any
     }
     return {
         
+            ...json,
         'id': json['id'],
         'name': json['name'],
         'description': json['description'],
@@ -171,8 +180,8 @@ export function ListSubscriptionItems200ResponseDataInnerFromJSONTyped(json: any
         'unitPrice': json['unitPrice'],
         'quantity': json['quantity'],
         'currency': json['currency'],
-        'images': (json['images'] == null ? null : (json['images'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerFromJSON)),
-        'metadata': json['metadata'],
+        'images': GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesFromJSON(json['images']),
+        'metadata': GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataFromJSON(json['metadata']),
         'externalReference': json['externalReference'],
         'updatedAt': json['updatedAt'],
         'createdAt': json['createdAt'],
@@ -192,6 +201,7 @@ export function ListSubscriptionItems200ResponseDataInnerToJSONTyped(value?: Lis
 
     return {
         
+            ...value,
         'id': value['id'],
         'name': value['name'],
         'description': value['description'],
@@ -200,8 +210,8 @@ export function ListSubscriptionItems200ResponseDataInnerToJSONTyped(value?: Lis
         'unitPrice': value['unitPrice'],
         'quantity': value['quantity'],
         'currency': value['currency'],
-        'images': (value['images'] == null ? null : (value['images'] as Array<any>).map(GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesInnerToJSON)),
-        'metadata': value['metadata'],
+        'images': GetCustomer200ResponseSubscriptionsInnerItemsInnerImagesToJSON(value['images']),
+        'metadata': GetCustomer200ResponseSubscriptionsInnerItemsInnerMetadataToJSON(value['metadata']),
         'externalReference': value['externalReference'],
         'updatedAt': value['updatedAt'],
         'createdAt': value['createdAt'],

@@ -13,6 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListSubAccounts200ResponseDataInnerVolume30dCents } from './ListSubAccounts200ResponseDataInnerVolume30dCents';
+import {
+    ListSubAccounts200ResponseDataInnerVolume30dCentsFromJSON,
+    ListSubAccounts200ResponseDataInnerVolume30dCentsFromJSONTyped,
+    ListSubAccounts200ResponseDataInnerVolume30dCentsToJSON,
+    ListSubAccounts200ResponseDataInnerVolume30dCentsToJSONTyped,
+} from './ListSubAccounts200ResponseDataInnerVolume30dCents';
+import type { ListSubAccounts200ResponseDataInnerPlanId } from './ListSubAccounts200ResponseDataInnerPlanId';
+import {
+    ListSubAccounts200ResponseDataInnerPlanIdFromJSON,
+    ListSubAccounts200ResponseDataInnerPlanIdFromJSONTyped,
+    ListSubAccounts200ResponseDataInnerPlanIdToJSON,
+    ListSubAccounts200ResponseDataInnerPlanIdToJSONTyped,
+} from './ListSubAccounts200ResponseDataInnerPlanId';
 import type { ListSubAccounts200ResponseDataInnerPlatformFee } from './ListSubAccounts200ResponseDataInnerPlatformFee';
 import {
     ListSubAccounts200ResponseDataInnerPlatformFeeFromJSON,
@@ -27,6 +41,7 @@ import {
  * @interface ListSubAccounts200ResponseDataInner
  */
 export interface ListSubAccounts200ResponseDataInner {
+    [key: string]: any | any;
     /**
      * Public identifier (bus_…)
      * @type {string}
@@ -44,19 +59,19 @@ export interface ListSubAccounts200ResponseDataInner {
      * @type {string}
      * @memberof ListSubAccounts200ResponseDataInner
      */
-    status: string | null;
+    status: string;
     /**
      * 
      * @type {ListSubAccounts200ResponseDataInnerPlatformFee}
      * @memberof ListSubAccounts200ResponseDataInner
      */
-    platformFee: ListSubAccounts200ResponseDataInnerPlatformFee | null;
+    platformFee: ListSubAccounts200ResponseDataInnerPlatformFee;
     /**
-     * Public identifier (rate_…)
-     * @type {string}
+     * 
+     * @type {ListSubAccounts200ResponseDataInnerPlanId}
      * @memberof ListSubAccounts200ResponseDataInner
      */
-    planId: string | null;
+    planId: ListSubAccounts200ResponseDataInnerPlanId;
     /**
      * When the resource was created (ISO 8601, UTC).
      * @type {string}
@@ -68,19 +83,19 @@ export interface ListSubAccounts200ResponseDataInner {
      * @type {string}
      * @memberof ListSubAccounts200ResponseDataInner
      */
-    kycSubmittedAt: string | null;
+    kycSubmittedAt: string;
     /**
      * When the registration was approved; `null` when never.
      * @type {string}
      * @memberof ListSubAccounts200ResponseDataInner
      */
-    approvedAt: string | null;
+    approvedAt: string;
     /**
      * 
-     * @type {number}
+     * @type {ListSubAccounts200ResponseDataInnerVolume30dCents}
      * @memberof ListSubAccounts200ResponseDataInner
      */
-    volume30dCents: number | null;
+    volume30dCents: ListSubAccounts200ResponseDataInnerVolume30dCents;
 }
 
 /**
@@ -109,15 +124,16 @@ export function ListSubAccounts200ResponseDataInnerFromJSONTyped(json: any, igno
     }
     return {
         
+            ...json,
         'id': json['id'],
         'name': json['name'],
         'status': json['status'],
         'platformFee': ListSubAccounts200ResponseDataInnerPlatformFeeFromJSON(json['platformFee']),
-        'planId': json['planId'],
+        'planId': ListSubAccounts200ResponseDataInnerPlanIdFromJSON(json['planId']),
         'createdAt': json['createdAt'],
         'kycSubmittedAt': json['kycSubmittedAt'],
         'approvedAt': json['approvedAt'],
-        'volume30dCents': json['volume30dCents'],
+        'volume30dCents': ListSubAccounts200ResponseDataInnerVolume30dCentsFromJSON(json['volume30dCents']),
     };
 }
 
@@ -132,15 +148,16 @@ export function ListSubAccounts200ResponseDataInnerToJSONTyped(value?: ListSubAc
 
     return {
         
+            ...value,
         'id': value['id'],
         'name': value['name'],
         'status': value['status'],
         'platformFee': ListSubAccounts200ResponseDataInnerPlatformFeeToJSON(value['platformFee']),
-        'planId': value['planId'],
+        'planId': ListSubAccounts200ResponseDataInnerPlanIdToJSON(value['planId']),
         'createdAt': value['createdAt'],
         'kycSubmittedAt': value['kycSubmittedAt'],
         'approvedAt': value['approvedAt'],
-        'volume30dCents': value['volume30dCents'],
+        'volume30dCents': ListSubAccounts200ResponseDataInnerVolume30dCentsToJSON(value['volume30dCents']),
     };
 }
 

@@ -34,6 +34,7 @@ import {
  * @interface GetCustomer200ResponseCardsInner
  */
 export interface GetCustomer200ResponseCardsInner {
+    [key: string]: any | any;
     /**
      * Public identifier (card_…)
      * @type {string}
@@ -45,7 +46,7 @@ export interface GetCustomer200ResponseCardsInner {
      * @type {string}
      * @memberof GetCustomer200ResponseCardsInner
      */
-    holderName: string | null;
+    holderName: string;
     /**
      * Card brand (e.g. `visa`, `mastercard`).
      * @type {string}
@@ -105,7 +106,7 @@ export interface GetCustomer200ResponseCardsInner {
      * @type {boolean}
      * @memberof GetCustomer200ResponseCardsInner
      */
-    associated: boolean | null;
+    associated: boolean;
     /**
      * When the resource was last updated (ISO 8601, UTC).
      * @type {string}
@@ -163,6 +164,7 @@ export function GetCustomer200ResponseCardsInnerFromJSONTyped(json: any, ignoreD
     }
     return {
         
+            ...json,
         'id': json['id'],
         'holderName': json['holderName'],
         'brand': json['brand'],
@@ -193,6 +195,7 @@ export function GetCustomer200ResponseCardsInnerToJSONTyped(value?: GetCustomer2
 
     return {
         
+            ...value,
         'id': value['id'],
         'holderName': value['holderName'],
         'brand': value['brand'],

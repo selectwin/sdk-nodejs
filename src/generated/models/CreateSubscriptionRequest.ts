@@ -106,37 +106,37 @@ export interface CreateSubscriptionRequest {
      */
     billing?: CreateSubscriptionRequestBilling;
     /**
-     * Not accepted at the root any more: send it inside the `billing` block (a request with it here is rejected).
+     * 
      * @type {any}
      * @memberof CreateSubscriptionRequest
      */
     frequency?: any | null;
     /**
-     * Not accepted at the root any more: send it inside the `billing` block (a request with it here is rejected).
+     * 
      * @type {any}
      * @memberof CreateSubscriptionRequest
      */
     frequencyCount?: any | null;
     /**
-     * Not accepted at the root any more: send it inside the `billing` block (a request with it here is rejected).
+     * 
      * @type {any}
      * @memberof CreateSubscriptionRequest
      */
     exactDay?: any | null;
     /**
-     * Not accepted at the root any more: send it inside the `billing` block (a request with it here is rejected).
+     * 
      * @type {any}
      * @memberof CreateSubscriptionRequest
      */
     startDate?: any | null;
     /**
-     * Not accepted at the root any more: send it inside the `billing` block (a request with it here is rejected).
+     * 
      * @type {any}
      * @memberof CreateSubscriptionRequest
      */
     endDate?: any | null;
     /**
-     * Not accepted at the root any more: send it inside the `billing` block (a request with it here is rejected).
+     * 
      * @type {any}
      * @memberof CreateSubscriptionRequest
      */

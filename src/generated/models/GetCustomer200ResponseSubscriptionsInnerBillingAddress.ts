@@ -19,84 +19,85 @@ import { mapValues } from '../runtime';
  * @interface GetCustomer200ResponseSubscriptionsInnerBillingAddress
  */
 export interface GetCustomer200ResponseSubscriptionsInnerBillingAddress {
+    [key: string]: any | any;
     /**
      * Street name.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    street: string | null;
+    street: string;
     /**
      * Street number.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    number: string | null;
+    number: string;
     /**
      * Address line 2 (apartment, suite, block…).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    complement: string | null;
+    complement: string;
     /**
      * District / neighbourhood.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    district: string | null;
+    district: string;
     /**
      * City.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    city: string | null;
+    city: string;
     /**
      * State (two-letter code).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    state: string | null;
+    state: string;
     /**
      * Country code (ISO 3166-1).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    country: string | null;
+    country: string;
     /**
      * Postal code (CEP), digits only.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    postcode: string | null;
+    postcode: string;
     /**
      * The whole address in one line.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    line: string | null;
+    line: string;
     /**
      * Fingerprint of the address (deduplication).
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    fingerprint: string | null;
+    fingerprint: string;
     /**
      * First line: street and number.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    line1: string | null;
+    line1: string;
     /**
      * Second line: district.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    line2: string | null;
+    line2: string;
     /**
      * Third line: city, state and postal code.
      * @type {string}
      * @memberof GetCustomer200ResponseSubscriptionsInnerBillingAddress
      */
-    line3: string | null;
+    line3: string;
 }
 
 /**
@@ -129,6 +130,7 @@ export function GetCustomer200ResponseSubscriptionsInnerBillingAddressFromJSONTy
     }
     return {
         
+            ...json,
         'street': json['street'],
         'number': json['number'],
         'complement': json['complement'],
@@ -156,6 +158,7 @@ export function GetCustomer200ResponseSubscriptionsInnerBillingAddressToJSONType
 
     return {
         
+            ...value,
         'street': value['street'],
         'number': value['number'],
         'complement': value['complement'],

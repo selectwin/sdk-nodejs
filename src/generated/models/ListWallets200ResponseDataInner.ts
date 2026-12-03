@@ -34,6 +34,7 @@ import {
  * @interface ListWallets200ResponseDataInner
  */
 export interface ListWallets200ResponseDataInner {
+    [key: string]: any | any;
     /**
      * Public identifier (wall_…)
      * @type {string}
@@ -57,25 +58,25 @@ export interface ListWallets200ResponseDataInner {
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
-    bankName: string | null;
+    bankName: string;
     /**
      * Bank code.
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
-    bankCode: string | null;
+    bankCode: string;
     /**
      * Branch number (agência).
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
-    routingNumber: string | null;
+    routingNumber: string;
     /**
      * Account number.
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
-    accountNumber: string | null;
+    accountNumber: string;
     /**
      * Account type (e.g. `checking`).
      * @type {string}
@@ -87,7 +88,7 @@ export interface ListWallets200ResponseDataInner {
      * @type {string}
      * @memberof ListWallets200ResponseDataInner
      */
-    pixKey: string | null;
+    pixKey: string;
     /**
      * Whether this is the primary payout destination. Archiving it leaves none primary until another is set with `PATCH /v1/wallets/{walletId}/set-primary`.
      * @type {boolean}
@@ -156,6 +157,7 @@ export function ListWallets200ResponseDataInnerFromJSONTyped(json: any, ignoreDi
     }
     return {
         
+            ...json,
         'id': json['id'],
         'name': json['name'],
         'holderName': json['holderName'],
@@ -185,6 +187,7 @@ export function ListWallets200ResponseDataInnerToJSONTyped(value?: ListWallets20
 
     return {
         
+            ...value,
         'id': value['id'],
         'name': value['name'],
         'holderName': value['holderName'],

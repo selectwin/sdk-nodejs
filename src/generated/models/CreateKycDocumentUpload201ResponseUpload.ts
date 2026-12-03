@@ -27,6 +27,7 @@ import {
  * @interface CreateKycDocumentUpload201ResponseUpload
  */
 export interface CreateKycDocumentUpload201ResponseUpload {
+    [key: string]: any | any;
     /**
      * Presigned URL to `PUT` the bytes to.
      * @type {string}
@@ -84,6 +85,7 @@ export function CreateKycDocumentUpload201ResponseUploadFromJSONTyped(json: any,
     }
     return {
         
+            ...json,
         'url': json['url'],
         'method': json['method'],
         'headers': CreateKycDocumentUpload201ResponseUploadHeadersFromJSON(json['headers']),
@@ -102,6 +104,7 @@ export function CreateKycDocumentUpload201ResponseUploadToJSONTyped(value?: Crea
 
     return {
         
+            ...value,
         'url': value['url'],
         'method': value['method'],
         'headers': CreateKycDocumentUpload201ResponseUploadHeadersToJSON(value['headers']),

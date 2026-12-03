@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ViewKycOnboarding200ResponseStatusReasonAnyOf } from './ViewKycOnboarding200ResponseStatusReasonAnyOf';
+import {
+    ViewKycOnboarding200ResponseStatusReasonAnyOfFromJSON,
+    ViewKycOnboarding200ResponseStatusReasonAnyOfFromJSONTyped,
+    ViewKycOnboarding200ResponseStatusReasonAnyOfToJSON,
+    ViewKycOnboarding200ResponseStatusReasonAnyOfToJSONTyped,
+} from './ViewKycOnboarding200ResponseStatusReasonAnyOf';
+
 /**
- * 
+ * Why the account was stopped (refused, blocked or disabled), when the platform gave a reason. `null` when it is not stopped or no reason was given. Only on reads.
  * @export
  * @interface ViewKycOnboarding200ResponseStatusReason
  */

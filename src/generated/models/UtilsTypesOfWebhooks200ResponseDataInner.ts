@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface UtilsTypesOfWebhooks200ResponseDataInner
  */
 export interface UtilsTypesOfWebhooks200ResponseDataInner {
+    [key: string]: any | any;
     /**
      * Event type (e.g. `transaction.approved`).
      * @type {string}
@@ -59,6 +60,7 @@ export function UtilsTypesOfWebhooks200ResponseDataInnerFromJSONTyped(json: any,
     }
     return {
         
+            ...json,
         'key': json['key'],
         'group': json['group'],
         'description': json['description'],
@@ -76,6 +78,7 @@ export function UtilsTypesOfWebhooks200ResponseDataInnerToJSONTyped(value?: Util
 
     return {
         
+            ...value,
         'key': value['key'],
         'group': value['group'],
         'description': value['description'],

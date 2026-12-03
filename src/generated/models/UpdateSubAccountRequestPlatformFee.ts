@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { UpdateSubAccountRequestPlatformFeeAnyOf } from './UpdateSubAccountRequestPlatformFeeAnyOf';
+import {
+    UpdateSubAccountRequestPlatformFeeAnyOfFromJSON,
+    UpdateSubAccountRequestPlatformFeeAnyOfFromJSONTyped,
+    UpdateSubAccountRequestPlatformFeeAnyOfToJSON,
+    UpdateSubAccountRequestPlatformFeeAnyOfToJSONTyped,
+} from './UpdateSubAccountRequestPlatformFeeAnyOf';
+
 /**
- * The platform fee you take on the sales of the sub-account: a percentage or a flat amount.
+ * The platform fee; `null` clears it.
  * @export
  * @interface UpdateSubAccountRequestPlatformFee
  */

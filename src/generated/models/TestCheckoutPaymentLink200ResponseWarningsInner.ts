@@ -19,6 +19,7 @@ import { mapValues } from '../runtime';
  * @interface TestCheckoutPaymentLink200ResponseWarningsInner
  */
 export interface TestCheckoutPaymentLink200ResponseWarningsInner {
+    [key: string]: any | any;
     /**
      * What did not carry over: `variantsNotOnSale`, `couponsNotInSandbox`, `templateNotCarried` or `integrationNotCarried`.
      * @type {string}
@@ -64,6 +65,7 @@ export function TestCheckoutPaymentLink200ResponseWarningsInnerFromJSONTyped(jso
     }
     return {
         
+            ...json,
         'code': json['code'],
         'values': json['values'] == null ? undefined : json['values'],
     };
@@ -80,6 +82,7 @@ export function TestCheckoutPaymentLink200ResponseWarningsInnerToJSONTyped(value
 
     return {
         
+            ...value,
         'code': value['code'],
         'values': value['values'],
     };

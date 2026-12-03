@@ -13,8 +13,23 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpTo } from './CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpTo';
+import {
+    CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpToFromJSON,
+    CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpToFromJSONTyped,
+    CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpToToJSON,
+    CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpToToJSONTyped,
+} from './CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpTo';
+import type { CreateCheckoutSession201ResponseInstallmentsAnyOf } from './CreateCheckoutSession201ResponseInstallmentsAnyOf';
+import {
+    CreateCheckoutSession201ResponseInstallmentsAnyOfFromJSON,
+    CreateCheckoutSession201ResponseInstallmentsAnyOfFromJSONTyped,
+    CreateCheckoutSession201ResponseInstallmentsAnyOfToJSON,
+    CreateCheckoutSession201ResponseInstallmentsAnyOfToJSONTyped,
+} from './CreateCheckoutSession201ResponseInstallmentsAnyOf';
+
 /**
- * 
+ * The installments chosen for this session at creation; `null` = the range and the interest of your account.
  * @export
  * @interface CreateCheckoutSession201ResponseInstallments
  */
@@ -27,10 +42,10 @@ export interface CreateCheckoutSession201ResponseInstallments {
     max: number;
     /**
      * 
-     * @type {number}
+     * @type {CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpTo}
      * @memberof CreateCheckoutSession201ResponseInstallments
      */
-    interestFreeUpTo: number | null;
+    interestFreeUpTo: CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpTo;
 }
 
 /**
@@ -53,7 +68,7 @@ export function CreateCheckoutSession201ResponseInstallmentsFromJSONTyped(json: 
     return {
         
         'max': json['max'],
-        'interestFreeUpTo': json['interestFreeUpTo'],
+        'interestFreeUpTo': CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpToFromJSON(json['interestFreeUpTo']),
     };
 }
 
@@ -69,7 +84,7 @@ export function CreateCheckoutSession201ResponseInstallmentsToJSONTyped(value?: 
     return {
         
         'max': value['max'],
-        'interestFreeUpTo': value['interestFreeUpTo'],
+        'interestFreeUpTo': CreateCheckoutSession201ResponseInstallmentsAnyOfInterestFreeUpToToJSON(value['interestFreeUpTo']),
     };
 }
 
