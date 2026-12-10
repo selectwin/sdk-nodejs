@@ -13,6 +13,16 @@
 // Anything else (lists with query params, multi-id sub-resources, optional extras)
 // keeps the safe object form `(...args)`. `.raw` always exposes the full API.
 //
+// Acting as a sub-account: an operation whose request interface declares `xSelectwinAccount`
+// (the `X-Selectwin-Account` header) receives the client's bound account (`withAccount('bus_…')`);
+// an explicit `xSelectwinAccount` in the request object wins. The other operations never get it —
+// the server switches the tenant on ANY route that carries the header, so it must go only where
+// the spec declares it.
+//
+// It also emits the client registry (`SelectwinNamespaces` + `buildNamespaces`), so every generated
+// API lands on the client with no hand wiring, and `src/namespaces.manifest.ts` (alias → operation,
+// shape and account flag), which the coverage test walks.
+//
 // Run: npm run gen:namespaces   (after `npm run sync:core`)
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +37,13 @@ const PRIMITIVE = /^(string|number|boolean|Date|any|unknown|void)$/;
 
 const splitCamel = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1 $2').split(' ').filter(Boolean);
 const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
-const singular = (w) => w.replace(/s$/i, '');
+// `Companies` → `Company` (so `getCompanyFees` in `CompaniesApi` is `companies.retrieveFees`); else drop a trailing `s`.
+const singular = (w) => (/ies$/i.test(w) ? w.replace(/ies$/i, 'y') : w.replace(/s$/i, ''));
+const lowerFirst = (w) => w.charAt(0).toLowerCase() + w.slice(1);
+
+/** The client property of each generated API: `TransactionsApi` → `transactions`, except these. */
+const PROP_OVERRIDE = { ProductsVariantsApi: 'variants' };
+const ACCOUNT_PARAM = 'xSelectwinAccount';
 
 function deriveAlias(method, nounWords) {
   const words = splitCamel(method);
@@ -104,33 +120,42 @@ function classify(allProps, returnType) {
   return { kind: 'passthrough' };
 }
 
-function emitMethod(cls, op, alias, shape) {
+function emitMethod(cls, op, alias, shape, account) {
   const P = `Parameters<${cls}['${op}']>`;
   const R = `ReturnType<${cls}['${op}']>`;
-  const doc = `  /** \`${op}\` */`;
+  const doc = `  /** \`${op}\`${account ? ' — acts as the bound sub-account' : ''} */`;
+  // The bound sub-account goes only to the operations that declare the header.
+  const acct = account ? ', ...acting(this.account)' : '';
   switch (shape.kind) {
     case 'list': {
       const Page = `Awaited<${R}>`;
       const Item = `NonNullable<${Page}['data']>[number]`;
-      return `  /** \`${op}\` — auto-paginating: \`await\` for the first page, or \`for await\` to iterate every item. */\n  ${alias}(params?: ${P}[0], init?: ${P}[1]): AutoPager<${Item}, ${Page}> {\n    return new AutoPager((p) => this.api.${op}(p as ${P}[0], init), (params ?? {}) as PaginateParams);\n  }`;
+      const req = account ? `actAs(p as ${P}[0], this.account)` : `p as ${P}[0]`;
+      return `  /** \`${op}\` — auto-paginating: \`await\` for the first page, or \`for await\` to iterate every item${account ? '; acts as the bound sub-account' : ''}. */\n  ${alias}(params?: ${P}[0], init?: ${P}[1]): AutoPager<${Item}, ${Page}> {\n    return new AutoPager((p) => this.api.${op}(${req}, init), (params ?? {}) as PaginateParams);\n  }`;
     }
     case 'body':
-      return `${doc}\n  ${alias}(body: NonNullable<${P}[0]>['${shape.body}'], init?: ${P}[1]): ${R} {\n    return this.api.${op}({ ${shape.body}: body }, init);\n  }`;
+      return `${doc}\n  ${alias}(body: NonNullable<${P}[0]>['${shape.body}'], init?: ${P}[1]): ${R} {\n    return this.api.${op}({ ${shape.body}: body${acct} }, init);\n  }`;
     case 'id':
-      return `${doc}\n  ${alias}(id: string, init?: ${P}[1]): ${R} {\n    return this.api.${op}({ ${shape.id}: id }, init);\n  }`;
+      return `${doc}\n  ${alias}(id: string, init?: ${P}[1]): ${R} {\n    return this.api.${op}({ ${shape.id}: id${acct} }, init);\n  }`;
     case 'idBody':
-      return `${doc}\n  ${alias}(id: string, body: NonNullable<${P}[0]>['${shape.body}'], init?: ${P}[1]): ${R} {\n    return this.api.${op}({ ${shape.id}: id, ${shape.body}: body }, init);\n  }`;
+      return `${doc}\n  ${alias}(id: string, body: NonNullable<${P}[0]>['${shape.body}'], init?: ${P}[1]): ${R} {\n    return this.api.${op}({ ${shape.id}: id, ${shape.body}: body${acct} }, init);\n  }`;
     default:
-      return `${doc}\n  ${alias}(...args: ${P}): ${R} {\n    return this.api.${op}(...args);\n  }`;
+      return account
+        ? `${doc}\n  ${alias}(...args: ${P}): ${R} {\n    return this.api.${op}(actAs(args[0], this.account), args[1]);\n  }`
+        : `${doc}\n  ${alias}(...args: ${P}): ${R} {\n    return this.api.${op}(...args);\n  }`;
   }
 }
 
 const files = readdirSync(apisDir).filter((f) => f.endsWith('Api.ts') && f !== 'index.ts');
 const classes = [];
 const importNames = [];
+const registry = []; // { prop, className, nsName, hasAccount }
+const manifest = []; // { prop, className, ops: [[alias, op, kind, account]] }
 let totalAliases = 0;
 let flattened = 0;
+let accountOps = 0;
 let usesAutoPager = false;
+let usesAccount = false;
 
 for (const file of files.sort()) {
   const className = file.replace(/\.ts$/, '');
@@ -141,6 +166,8 @@ for (const file of files.sort()) {
   const nounWords = splitCamel(className.replace(/Api$/, ''));
   const used = new Map();
   const emitted = [];
+  const opsManifest = [];
+  let hasAccount = false;
   for (const { name, reqType, returnType } of methods) {
     let alias = deriveAlias(name, nounWords);
     if (used.has(alias) && used.get(alias) !== name) {
@@ -148,17 +175,31 @@ for (const file of files.sort()) {
       alias = name;
     }
     used.set(alias, name);
-    const shape = classify(reqType ? parseInterface(src, reqType) : null, returnType);
+    const props = reqType ? parseInterface(src, reqType) : null;
+    const account = !!props?.some((p) => p.name === ACCOUNT_PARAM);
+    const shape = classify(props, returnType);
     if (shape.kind !== 'passthrough') flattened++;
     if (shape.kind === 'list') usesAutoPager = true;
-    emitted.push(emitMethod(className, name, alias, shape));
+    if (account) {
+      hasAccount = true;
+      accountOps++;
+    }
+    emitted.push(emitMethod(className, name, alias, shape, account));
+    opsManifest.push([alias, name, shape.kind, account]);
   }
 
   importNames.push(className);
   const nsName = className.replace(/Api$/, 'Namespace');
+  const prop = PROP_OVERRIDE[className] ?? lowerFirst(className.replace(/Api$/, ''));
+  if (registry.some((r) => r.prop === prop)) throw new Error(`client property collision: "${prop}" (${className})`);
+  registry.push({ prop, className, nsName, hasAccount });
+  manifest.push({ prop, className, ops: opsManifest });
+  if (hasAccount) usesAccount = true;
   classes.push(
     `export class ${nsName} {\n` +
-      `  constructor(private readonly api: ${className}) {}\n\n` +
+      (hasAccount
+        ? `  constructor(\n    private readonly api: ${className},\n    /** The bound sub-account (\`bus_…\`), sent only where the operation declares \`X-Selectwin-Account\`. */\n    private readonly account?: string,\n  ) {}\n\n`
+        : `  constructor(private readonly api: ${className}) {}\n\n`) +
       `${emitted.join('\n\n')}\n\n` +
       `  /** Escape hatch: the underlying generated API (all \`operationId\` methods). */\n` +
       `  get raw(): ${className} {\n    return this.api;\n  }\n}`,
@@ -173,10 +214,48 @@ const header =
   `// Typed wrappers delegating to the generated core.\n` +
   `// Regenerate after \`npm run sync:core\` with \`npm run gen:namespaces\`.\n\n` +
   `import {\n${importNames.map((n) => `  ${n},`).join('\n')}\n} from './generated/apis';\n` +
+  `import type { Configuration } from './generated/runtime';\n` +
+  (usesAccount ? `import { actAs, acting } from './account';\n` : '') +
   (usesAutoPager ? `import { AutoPager, type PaginateParams } from './pagination';\n` : '') +
   `\n`;
 
-writeFileSync(path.join(repoRoot, 'src', 'namespaces.ts'), header + classes.join('\n\n') + '\n', 'utf8');
+const registryTs =
+  `/** Every namespace the client exposes — one per generated API, so none is left unreachable. */\n` +
+  `export interface SelectwinNamespaces {\n` +
+  registry.map((r) => `  readonly ${r.prop}: ${r.nsName};`).join('\n') +
+  `\n}\n\n` +
+  `/**\n * Builds every namespace over one shared \`Configuration\`. \`account\` (a sub-account, \`bus_…\`) goes only to the\n * namespaces whose operations declare \`X-Selectwin-Account\`.\n */\n` +
+  `export function buildNamespaces(config: Configuration, account?: string): SelectwinNamespaces {\n  return {\n` +
+  registry
+    .map((r) => `    ${r.prop}: new ${r.nsName}(new ${r.className}(config)${r.hasAccount ? ', account' : ''}),`)
+    .join('\n') +
+  `\n  };\n}\n`;
+
+writeFileSync(
+  path.join(repoRoot, 'src', 'namespaces.ts'),
+  header + classes.join('\n\n') + '\n\n' + registryTs,
+  'utf8',
+);
+
+const manifestTs =
+  `/* eslint-disable */\n` +
+  `// GENERATED by scripts/gen-namespaces.mjs — DO NOT EDIT.\n` +
+  `// Not exported by the package: the coverage test walks it (every generated operation has an alias, and the\n` +
+  `// bound sub-account goes exactly where the operation declares \`X-Selectwin-Account\`).\n\n` +
+  `/** \`[alias, operationId, shape, acceptsAccount]\` */\n` +
+  `export type ManifestOp = readonly [alias: string, operationId: string, shape: 'list' | 'body' | 'id' | 'idBody' | 'passthrough', acceptsAccount: boolean];\n\n` +
+  `export const NAMESPACE_MANIFEST: Record<string, { readonly api: string; readonly ops: readonly ManifestOp[] }> = {\n` +
+  manifest
+    .map(
+      (m) =>
+        `  ${m.prop}: {\n    api: '${m.className}',\n    ops: [\n` +
+        m.ops.map(([a, o, k, acc]) => `      ['${a}', '${o}', '${k}', ${acc}],`).join('\n') +
+        `\n    ],\n  },`,
+    )
+    .join('\n') +
+  `\n};\n`;
+
+writeFileSync(path.join(repoRoot, 'src', 'namespaces.manifest.ts'), manifestTs, 'utf8');
 console.log(
-  `Wrote src/namespaces.ts — ${classes.length} namespaces, ${totalAliases} aliases (${flattened} flattened).`,
+  `Wrote src/namespaces.ts — ${classes.length} namespaces, ${totalAliases} aliases (${flattened} flattened, ${accountOps} act as the sub-account).`,
 );

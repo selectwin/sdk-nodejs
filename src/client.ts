@@ -8,44 +8,14 @@
  *
  * One `Configuration` (custom fetch + middleware) is shared by every namespace,
  * so auth, retries, idempotency and typed-error mapping apply everywhere.
+ *
+ * Every generated API is a namespace here, with no hand wiring (`buildNamespaces`).
+ * A marketplace platform acts as one of its sub-accounts with `withAccount('bus_…')`
+ * (or the `account` option): the operations that declare `X-Selectwin-Account` send it.
  */
 import { Configuration } from './generated/runtime';
-import {
-  AddressesApi,
-  CardsApi,
-  CheckoutApi,
-  CouponsApi,
-  CustomersApi,
-  FinanceApi,
-  ProductsApi,
-  ProductsVariantsApi,
-  ReceivablesApi,
-  SimulatorsApi,
-  SubscriptionsApi,
-  TransactionsApi,
-  UtilsApi,
-  WalletsApi,
-  WebhooksApi,
-  WithdrawalsApi,
-} from './generated/apis';
-import {
-  AddressesNamespace,
-  CardsNamespace,
-  CheckoutNamespace,
-  CouponsNamespace,
-  CustomersNamespace,
-  FinanceNamespace,
-  ProductsNamespace,
-  ProductsVariantsNamespace,
-  ReceivablesNamespace,
-  SimulatorsNamespace,
-  SubscriptionsNamespace,
-  TransactionsNamespace,
-  UtilsNamespace,
-  WalletsNamespace,
-  WebhooksNamespace,
-  WithdrawalsNamespace,
-} from './namespaces';
+import { buildNamespaces, type SelectwinNamespaces, type WebhooksNamespace } from './namespaces';
+import { assertAccountId } from './account';
 import { buildMiddleware, createFetchApi } from './http';
 import { constructEvent } from './webhooks';
 
@@ -70,32 +40,33 @@ export interface SelectwinOptions {
   fetch?: typeof fetch;
   /** Override the `User-Agent`. */
   userAgent?: string;
+  /**
+   * Act as a marketplace sub-account (`bus_…`): every operation that declares `X-Selectwin-Account` sends it.
+   * The marketplace, pricing, tokenization, simulators and utils operations always act as the key's own account.
+   * Same as `new Selectwin(key).withAccount('bus_…')`.
+   */
+  account?: string;
 }
 
 /** The webhooks namespace also carries the `constructEvent` verification helper. */
 export type WebhooksResource = WebhooksNamespace & { constructEvent: typeof constructEvent };
 
+/** Rebuilds a client bound to another sub-account. Kept off the instance, so the API key never shows when it is logged. */
+const rebinders = new WeakMap<Selectwin, (account: string) => Selectwin>();
+
+// Every generated namespace is a property of the client (declaration merging), so a new API in the spec needs no
+// hand wiring here. `webhooks` is declared on the class: it also carries `constructEvent`.
+export interface Selectwin extends Omit<SelectwinNamespaces, 'webhooks'> {}
+
 export class Selectwin {
-  readonly addresses: AddressesNamespace;
-  readonly cards: CardsNamespace;
-  readonly checkout: CheckoutNamespace;
-  readonly coupons: CouponsNamespace;
-  readonly customers: CustomersNamespace;
-  readonly finance: FinanceNamespace;
-  readonly products: ProductsNamespace;
-  readonly variants: ProductsVariantsNamespace;
-  readonly receivables: ReceivablesNamespace;
-  readonly simulators: SimulatorsNamespace;
-  readonly subscriptions: SubscriptionsNamespace;
-  readonly transactions: TransactionsNamespace;
-  readonly utils: UtilsNamespace;
-  readonly wallets: WalletsNamespace;
-  readonly withdrawals: WithdrawalsNamespace;
   /** Webhook endpoints/events/dispatches management + `constructEvent`. */
   readonly webhooks: WebhooksResource;
+  /** The sub-account this client acts as (`bus_…`), or `undefined` for the key's own account. */
+  readonly account: string | undefined;
 
   constructor(apiKey: string, options: SelectwinOptions = {}) {
     if (!apiKey) throw new Error('Selectwin: an API key is required (sk_test_… or sk_live_…).');
+    this.account = options.account === undefined ? undefined : assertAccountId(options.account);
 
     const timeoutMs = options.timeoutMs === undefined ? 60_000 : options.timeoutMs;
     const config = new Configuration({
@@ -109,24 +80,23 @@ export class Selectwin {
       middleware: [buildMiddleware(options.userAgent ?? `selectwin-node/${SDK_VERSION}`)],
     });
 
-    this.addresses = new AddressesNamespace(new AddressesApi(config));
-    this.cards = new CardsNamespace(new CardsApi(config));
-    this.checkout = new CheckoutNamespace(new CheckoutApi(config));
-    this.coupons = new CouponsNamespace(new CouponsApi(config));
-    this.customers = new CustomersNamespace(new CustomersApi(config));
-    this.finance = new FinanceNamespace(new FinanceApi(config));
-    this.products = new ProductsNamespace(new ProductsApi(config));
-    this.variants = new ProductsVariantsNamespace(new ProductsVariantsApi(config));
-    this.receivables = new ReceivablesNamespace(new ReceivablesApi(config));
-    this.simulators = new SimulatorsNamespace(new SimulatorsApi(config));
-    this.subscriptions = new SubscriptionsNamespace(new SubscriptionsApi(config));
-    this.transactions = new TransactionsNamespace(new TransactionsApi(config));
-    this.utils = new UtilsNamespace(new UtilsApi(config));
-    this.wallets = new WalletsNamespace(new WalletsApi(config));
-    this.withdrawals = new WithdrawalsNamespace(new WithdrawalsApi(config));
+    const { webhooks, ...namespaces } = buildNamespaces(config, this.account);
+    Object.assign(this, namespaces);
+    this.webhooks = Object.assign(webhooks, { constructEvent });
+    rebinders.set(this, (account) => new Selectwin(apiKey, { ...options, account }));
+  }
 
-    const webhooks = new WebhooksNamespace(new WebhooksApi(config)) as WebhooksResource;
-    webhooks.constructEvent = constructEvent;
-    this.webhooks = webhooks;
+  /**
+   * A client that acts as the sub-account `account` (`bus_…`), with the same key and options. Only the operations
+   * that declare `X-Selectwin-Account` send it; an explicit `xSelectwinAccount` in a request object still wins.
+   * This client is left unchanged.
+   *
+   *   const store = sw.withAccount('bus_123');
+   *   await store.finance.retrieveBalance();
+   */
+  withAccount(account: string): Selectwin {
+    const rebind = rebinders.get(this);
+    if (!rebind) throw new Error('Selectwin: withAccount on an object that is not a client.');
+    return rebind(assertAccountId(account));
   }
 }

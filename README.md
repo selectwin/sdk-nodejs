@@ -67,6 +67,27 @@ import { paginate } from '@selectwin/sdk';
 for await (const item of paginate((p) => sw.subscriptions.raw.listSubscriptionItems({ subscriptionId: 'subs_…', ...p }), { limit: 100 })) { /* … */ }
 ```
 
+### Acting as a sub-account (marketplace)
+
+A marketplace platform acts as one of its sub-accounts with a **bound client**. Every operation
+whose spec declares the `X-Selectwin-Account` header sends it, for example transactions, customers,
+subscriptions, finance, receivables, withdrawals and webhooks:
+
+```ts
+const store = sw.withAccount('bus_…');            // a new client; `sw` stays on the platform's own account
+await store.transactions.create({ /* … */ });     // charged as the sub-account
+const balance = await store.finance.retrieveBalance();
+const fees = await store.companies.retrieveFees(); // the sub-account's fees
+
+// or bind at construction
+const sub = new Selectwin(process.env.SELECTWIN_API_KEY!, { account: 'bus_…' });
+```
+
+The marketplace, pricing, tokenization, simulators and utils operations never send it: they always act
+as the key's own account (`sw.marketplace.listSubAccounts()`, …). On a request object (lists and the
+object-form methods), an explicit `xSelectwinAccount` wins over the bound one. The id must be a
+sub-account id (`bus_` + letters and digits); anything else throws a `TypeError`.
+
 ### Webhooks
 
 `constructEvent` verifies the signature and returns a **discriminated union** over the
@@ -101,7 +122,10 @@ Pass a type argument: `constructEvent<MyType>(rawBody, sig, secret)`.
 
 The package is a **generated core** (from the OpenAPI v2.0.0 spec) + a **hand-written DX shell**:
 
-- **Typed client** — `new Selectwin(key)` → `sw.transactions`, `sw.subscriptions`, `sw.customers`, …
+- **Typed client** — `new Selectwin(key)` → `sw.transactions`, `sw.subscriptions`, `sw.customers`, …,
+  one namespace per tag of the public API (a test fails if a generated API or operation is unreachable).
+- **Sub-accounts** — `sw.withAccount('bus_…')` acts as a marketplace sub-account on every operation that
+  declares `X-Selectwin-Account`, and on no other.
 - **Concise aliases** per resource (`.create`/`.retrieve`/`.update`/`.list`/`.delete` + custom
   verbs), delegating to the generated methods with exact types. Standard CRUD is **flattened** —
   `create(body)`, `retrieve(id)`, `update(id, body)` — while complex methods (multi-id sub-resources,
@@ -128,13 +152,15 @@ prefix (`sk_test_` / `sk_live_`).
 ```
 src/
   generated/        # openapi-generator typescript-fetch output — DO NOT edit; synced from selectwin-sdks
-  namespaces.ts     # GENERATED Typed wrappers (gen-namespaces.mjs) — DO NOT edit
+  namespaces.ts     # GENERATED Typed wrappers + the client registry (gen-namespaces.mjs) — DO NOT edit
+  namespaces.manifest.ts # GENERATED alias → operation map the coverage test walks — DO NOT edit
+  account.ts        # the sub-account (`X-Selectwin-Account`) helpers
   webhook-events.ts # GENERATED typed Event Catalog + discriminated event union — DO NOT edit
   http.ts           # custom fetch (retries/timeout) + middleware (idempotency, error mapping)
   errors.ts         # typed error hierarchy
   webhooks.ts       # constructEvent (signature verification)
   pagination.ts     # paginate() + AutoPager
-  client.ts         # Selectwin — wires one Configuration into all namespaces
+  client.ts         # Selectwin — one Configuration into every namespace, + withAccount
   index.ts          # public exports
 ```
 

@@ -7,6 +7,7 @@ import {
   AddressesApi,
   CardsApi,
   CheckoutApi,
+  CompaniesApi,
   CouponsApi,
   CustomersApi,
   FinanceApi,
@@ -24,39 +25,45 @@ import {
   WebhooksApi,
   WithdrawalsApi,
 } from './generated/apis';
+import type { Configuration } from './generated/runtime';
+import { actAs, acting } from './account';
 import { AutoPager, type PaginateParams } from './pagination';
 
 export class AddressesNamespace {
-  constructor(private readonly api: AddressesApi) {}
+  constructor(
+    private readonly api: AddressesApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createAddress` */
+  /** `createAddress` — acts as the bound sub-account */
   createAddress(body: NonNullable<Parameters<AddressesApi['createAddress']>[0]>['createAddressRequest'], init?: Parameters<AddressesApi['createAddress']>[1]): ReturnType<AddressesApi['createAddress']> {
-    return this.api.createAddress({ createAddressRequest: body }, init);
+    return this.api.createAddress({ createAddressRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `deleteAddress` */
+  /** `deleteAddress` — acts as the bound sub-account */
   deleteAddress(id: string, init?: Parameters<AddressesApi['deleteAddress']>[1]): ReturnType<AddressesApi['deleteAddress']> {
-    return this.api.deleteAddress({ addressId: id }, init);
+    return this.api.deleteAddress({ addressId: id, ...acting(this.account) }, init);
   }
 
-  /** `getAddress` */
+  /** `getAddress` — acts as the bound sub-account */
   retrieveAddress(id: string, init?: Parameters<AddressesApi['getAddress']>[1]): ReturnType<AddressesApi['getAddress']> {
-    return this.api.getAddress({ addressId: id }, init);
+    return this.api.getAddress({ addressId: id, ...acting(this.account) }, init);
   }
 
-  /** `listAddresses` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listAddresses` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<AddressesApi['listAddresses']>[0], init?: Parameters<AddressesApi['listAddresses']>[1]): AutoPager<NonNullable<Awaited<ReturnType<AddressesApi['listAddresses']>>['data']>[number], Awaited<ReturnType<AddressesApi['listAddresses']>>> {
-    return new AutoPager((p) => this.api.listAddresses(p as Parameters<AddressesApi['listAddresses']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listAddresses(actAs(p as Parameters<AddressesApi['listAddresses']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `updateAddress` */
+  /** `updateAddress` — acts as the bound sub-account */
   updateAddress(id: string, body: NonNullable<Parameters<AddressesApi['updateAddress']>[0]>['updateAddressRequest'], init?: Parameters<AddressesApi['updateAddress']>[1]): ReturnType<AddressesApi['updateAddress']> {
-    return this.api.updateAddress({ addressId: id, updateAddressRequest: body }, init);
+    return this.api.updateAddress({ addressId: id, updateAddressRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `updateAddressPatch` */
+  /** `updateAddressPatch` — acts as the bound sub-account */
   updateAddressPatch(id: string, body: NonNullable<Parameters<AddressesApi['updateAddressPatch']>[0]>['updateAddressRequest'], init?: Parameters<AddressesApi['updateAddressPatch']>[1]): ReturnType<AddressesApi['updateAddressPatch']> {
-    return this.api.updateAddressPatch({ addressId: id, updateAddressRequest: body }, init);
+    return this.api.updateAddressPatch({ addressId: id, updateAddressRequest: body, ...acting(this.account) }, init);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -66,26 +73,30 @@ export class AddressesNamespace {
 }
 
 export class CardsNamespace {
-  constructor(private readonly api: CardsApi) {}
+  constructor(
+    private readonly api: CardsApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createCard` */
+  /** `createCard` — acts as the bound sub-account */
   create(body: NonNullable<Parameters<CardsApi['createCard']>[0]>['createCardRequest'], init?: Parameters<CardsApi['createCard']>[1]): ReturnType<CardsApi['createCard']> {
-    return this.api.createCard({ createCardRequest: body }, init);
+    return this.api.createCard({ createCardRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `deleteCard` */
+  /** `deleteCard` — acts as the bound sub-account */
   delete(id: string, init?: Parameters<CardsApi['deleteCard']>[1]): ReturnType<CardsApi['deleteCard']> {
-    return this.api.deleteCard({ cardId: id }, init);
+    return this.api.deleteCard({ cardId: id, ...acting(this.account) }, init);
   }
 
-  /** `getCard` */
+  /** `getCard` — acts as the bound sub-account */
   retrieve(id: string, init?: Parameters<CardsApi['getCard']>[1]): ReturnType<CardsApi['getCard']> {
-    return this.api.getCard({ cardId: id }, init);
+    return this.api.getCard({ cardId: id, ...acting(this.account) }, init);
   }
 
-  /** `listCards` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listCards` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<CardsApi['listCards']>[0], init?: Parameters<CardsApi['listCards']>[1]): AutoPager<NonNullable<Awaited<ReturnType<CardsApi['listCards']>>['data']>[number], Awaited<ReturnType<CardsApi['listCards']>>> {
-    return new AutoPager((p) => this.api.listCards(p as Parameters<CardsApi['listCards']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listCards(actAs(p as Parameters<CardsApi['listCards']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -95,86 +106,90 @@ export class CardsNamespace {
 }
 
 export class CheckoutNamespace {
-  constructor(private readonly api: CheckoutApi) {}
+  constructor(
+    private readonly api: CheckoutApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createCheckoutPaymentLink` */
+  /** `createCheckoutPaymentLink` — acts as the bound sub-account */
   createPaymentLink(body: NonNullable<Parameters<CheckoutApi['createCheckoutPaymentLink']>[0]>['createCheckoutPaymentLinkRequest'], init?: Parameters<CheckoutApi['createCheckoutPaymentLink']>[1]): ReturnType<CheckoutApi['createCheckoutPaymentLink']> {
-    return this.api.createCheckoutPaymentLink({ createCheckoutPaymentLinkRequest: body }, init);
+    return this.api.createCheckoutPaymentLink({ createCheckoutPaymentLinkRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `createCheckoutSession` */
+  /** `createCheckoutSession` — acts as the bound sub-account */
   createSession(body: NonNullable<Parameters<CheckoutApi['createCheckoutSession']>[0]>['createCheckoutSessionRequest'], init?: Parameters<CheckoutApi['createCheckoutSession']>[1]): ReturnType<CheckoutApi['createCheckoutSession']> {
-    return this.api.createCheckoutSession({ createCheckoutSessionRequest: body }, init);
+    return this.api.createCheckoutSession({ createCheckoutSessionRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `createCheckoutTelemetryToken` */
+  /** `createCheckoutTelemetryToken` — acts as the bound sub-account */
   createTelemetryToken(id: string, init?: Parameters<CheckoutApi['createCheckoutTelemetryToken']>[1]): ReturnType<CheckoutApi['createCheckoutTelemetryToken']> {
-    return this.api.createCheckoutTelemetryToken({ sessionId: id }, init);
+    return this.api.createCheckoutTelemetryToken({ sessionId: id, ...acting(this.account) }, init);
   }
 
-  /** `deleteCheckoutPaymentLink` */
+  /** `deleteCheckoutPaymentLink` — acts as the bound sub-account */
   deletePaymentLink(id: string, init?: Parameters<CheckoutApi['deleteCheckoutPaymentLink']>[1]): ReturnType<CheckoutApi['deleteCheckoutPaymentLink']> {
-    return this.api.deleteCheckoutPaymentLink({ paymentLinkId: id }, init);
+    return this.api.deleteCheckoutPaymentLink({ paymentLinkId: id, ...acting(this.account) }, init);
   }
 
-  /** `deleteCheckoutSession` */
+  /** `deleteCheckoutSession` — acts as the bound sub-account */
   deleteSession(id: string, init?: Parameters<CheckoutApi['deleteCheckoutSession']>[1]): ReturnType<CheckoutApi['deleteCheckoutSession']> {
-    return this.api.deleteCheckoutSession({ sessionId: id }, init);
+    return this.api.deleteCheckoutSession({ sessionId: id, ...acting(this.account) }, init);
   }
 
-  /** `getCheckoutPaymentLink` */
+  /** `getCheckoutPaymentLink` — acts as the bound sub-account */
   retrievePaymentLink(id: string, init?: Parameters<CheckoutApi['getCheckoutPaymentLink']>[1]): ReturnType<CheckoutApi['getCheckoutPaymentLink']> {
-    return this.api.getCheckoutPaymentLink({ paymentLinkId: id }, init);
+    return this.api.getCheckoutPaymentLink({ paymentLinkId: id, ...acting(this.account) }, init);
   }
 
-  /** `getCheckoutSession` */
+  /** `getCheckoutSession` — acts as the bound sub-account */
   retrieveSession(id: string, init?: Parameters<CheckoutApi['getCheckoutSession']>[1]): ReturnType<CheckoutApi['getCheckoutSession']> {
-    return this.api.getCheckoutSession({ sessionId: id }, init);
+    return this.api.getCheckoutSession({ sessionId: id, ...acting(this.account) }, init);
   }
 
-  /** `getCheckoutSessionBehavior` */
+  /** `getCheckoutSessionBehavior` — acts as the bound sub-account */
   retrieveSessionBehavior(id: string, init?: Parameters<CheckoutApi['getCheckoutSessionBehavior']>[1]): ReturnType<CheckoutApi['getCheckoutSessionBehavior']> {
-    return this.api.getCheckoutSessionBehavior({ sessionId: id }, init);
+    return this.api.getCheckoutSessionBehavior({ sessionId: id, ...acting(this.account) }, init);
   }
 
-  /** `listCheckoutPaymentLinks` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listCheckoutPaymentLinks` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   listPaymentLinks(params?: Parameters<CheckoutApi['listCheckoutPaymentLinks']>[0], init?: Parameters<CheckoutApi['listCheckoutPaymentLinks']>[1]): AutoPager<NonNullable<Awaited<ReturnType<CheckoutApi['listCheckoutPaymentLinks']>>['data']>[number], Awaited<ReturnType<CheckoutApi['listCheckoutPaymentLinks']>>> {
-    return new AutoPager((p) => this.api.listCheckoutPaymentLinks(p as Parameters<CheckoutApi['listCheckoutPaymentLinks']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listCheckoutPaymentLinks(actAs(p as Parameters<CheckoutApi['listCheckoutPaymentLinks']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `listCheckoutSessionEvents` */
+  /** `listCheckoutSessionEvents` — acts as the bound sub-account */
   listSessionEvents(...args: Parameters<CheckoutApi['listCheckoutSessionEvents']>): ReturnType<CheckoutApi['listCheckoutSessionEvents']> {
-    return this.api.listCheckoutSessionEvents(...args);
+    return this.api.listCheckoutSessionEvents(actAs(args[0], this.account), args[1]);
   }
 
-  /** `listCheckoutSessions` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listCheckoutSessions` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   listSessions(params?: Parameters<CheckoutApi['listCheckoutSessions']>[0], init?: Parameters<CheckoutApi['listCheckoutSessions']>[1]): AutoPager<NonNullable<Awaited<ReturnType<CheckoutApi['listCheckoutSessions']>>['data']>[number], Awaited<ReturnType<CheckoutApi['listCheckoutSessions']>>> {
-    return new AutoPager((p) => this.api.listCheckoutSessions(p as Parameters<CheckoutApi['listCheckoutSessions']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listCheckoutSessions(actAs(p as Parameters<CheckoutApi['listCheckoutSessions']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `submitCheckoutPayment` */
+  /** `submitCheckoutPayment` — acts as the bound sub-account */
   submitPayment(id: string, body: NonNullable<Parameters<CheckoutApi['submitCheckoutPayment']>[0]>['submitCheckoutPaymentRequest'], init?: Parameters<CheckoutApi['submitCheckoutPayment']>[1]): ReturnType<CheckoutApi['submitCheckoutPayment']> {
-    return this.api.submitCheckoutPayment({ sessionId: id, submitCheckoutPaymentRequest: body }, init);
+    return this.api.submitCheckoutPayment({ sessionId: id, submitCheckoutPaymentRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `testCheckoutPaymentLink` */
+  /** `testCheckoutPaymentLink` — acts as the bound sub-account */
   testPaymentLink(id: string, init?: Parameters<CheckoutApi['testCheckoutPaymentLink']>[1]): ReturnType<CheckoutApi['testCheckoutPaymentLink']> {
-    return this.api.testCheckoutPaymentLink({ paymentLinkId: id }, init);
+    return this.api.testCheckoutPaymentLink({ paymentLinkId: id, ...acting(this.account) }, init);
   }
 
-  /** `updateCheckoutPaymentLink` */
+  /** `updateCheckoutPaymentLink` — acts as the bound sub-account */
   updatePaymentLink(id: string, body: NonNullable<Parameters<CheckoutApi['updateCheckoutPaymentLink']>[0]>['updateCheckoutPaymentLinkRequest'], init?: Parameters<CheckoutApi['updateCheckoutPaymentLink']>[1]): ReturnType<CheckoutApi['updateCheckoutPaymentLink']> {
-    return this.api.updateCheckoutPaymentLink({ paymentLinkId: id, updateCheckoutPaymentLinkRequest: body }, init);
+    return this.api.updateCheckoutPaymentLink({ paymentLinkId: id, updateCheckoutPaymentLinkRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `updateCheckoutPaymentLinkPatch` */
+  /** `updateCheckoutPaymentLinkPatch` — acts as the bound sub-account */
   updatePaymentLinkPatch(id: string, body: NonNullable<Parameters<CheckoutApi['updateCheckoutPaymentLinkPatch']>[0]>['updateCheckoutPaymentLinkPatchRequest'], init?: Parameters<CheckoutApi['updateCheckoutPaymentLinkPatch']>[1]): ReturnType<CheckoutApi['updateCheckoutPaymentLinkPatch']> {
-    return this.api.updateCheckoutPaymentLinkPatch({ paymentLinkId: id, updateCheckoutPaymentLinkPatchRequest: body }, init);
+    return this.api.updateCheckoutPaymentLinkPatch({ paymentLinkId: id, updateCheckoutPaymentLinkPatchRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `updateCheckoutSession` */
+  /** `updateCheckoutSession` — acts as the bound sub-account */
   updateSession(id: string, body: NonNullable<Parameters<CheckoutApi['updateCheckoutSession']>[0]>['updateCheckoutSessionRequest'], init?: Parameters<CheckoutApi['updateCheckoutSession']>[1]): ReturnType<CheckoutApi['updateCheckoutSession']> {
-    return this.api.updateCheckoutSession({ sessionId: id, updateCheckoutSessionRequest: body }, init);
+    return this.api.updateCheckoutSession({ sessionId: id, updateCheckoutSessionRequest: body, ...acting(this.account) }, init);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -183,42 +198,64 @@ export class CheckoutNamespace {
   }
 }
 
+export class CompaniesNamespace {
+  constructor(
+    private readonly api: CompaniesApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
+
+  /** `getCompanyFees` — acts as the bound sub-account */
+  retrieveFees(...args: Parameters<CompaniesApi['getCompanyFees']>): ReturnType<CompaniesApi['getCompanyFees']> {
+    return this.api.getCompanyFees(actAs(args[0], this.account), args[1]);
+  }
+
+  /** Escape hatch: the underlying generated API (all `operationId` methods). */
+  get raw(): CompaniesApi {
+    return this.api;
+  }
+}
+
 export class CouponsNamespace {
-  constructor(private readonly api: CouponsApi) {}
+  constructor(
+    private readonly api: CouponsApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createCoupon` */
+  /** `createCoupon` — acts as the bound sub-account */
   create(body: NonNullable<Parameters<CouponsApi['createCoupon']>[0]>['createCouponRequest'], init?: Parameters<CouponsApi['createCoupon']>[1]): ReturnType<CouponsApi['createCoupon']> {
-    return this.api.createCoupon({ createCouponRequest: body }, init);
+    return this.api.createCoupon({ createCouponRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `deleteCoupon` */
+  /** `deleteCoupon` — acts as the bound sub-account */
   delete(id: string, init?: Parameters<CouponsApi['deleteCoupon']>[1]): ReturnType<CouponsApi['deleteCoupon']> {
-    return this.api.deleteCoupon({ couponId: id }, init);
+    return this.api.deleteCoupon({ couponId: id, ...acting(this.account) }, init);
   }
 
-  /** `getCoupon` */
+  /** `getCoupon` — acts as the bound sub-account */
   retrieve(id: string, init?: Parameters<CouponsApi['getCoupon']>[1]): ReturnType<CouponsApi['getCoupon']> {
-    return this.api.getCoupon({ couponId: id }, init);
+    return this.api.getCoupon({ couponId: id, ...acting(this.account) }, init);
   }
 
-  /** `listCoupons` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listCoupons` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<CouponsApi['listCoupons']>[0], init?: Parameters<CouponsApi['listCoupons']>[1]): AutoPager<NonNullable<Awaited<ReturnType<CouponsApi['listCoupons']>>['data']>[number], Awaited<ReturnType<CouponsApi['listCoupons']>>> {
-    return new AutoPager((p) => this.api.listCoupons(p as Parameters<CouponsApi['listCoupons']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listCoupons(actAs(p as Parameters<CouponsApi['listCoupons']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `patchCoupon` */
+  /** `patchCoupon` — acts as the bound sub-account */
   patch(id: string, body: NonNullable<Parameters<CouponsApi['patchCoupon']>[0]>['patchCouponRequest'], init?: Parameters<CouponsApi['patchCoupon']>[1]): ReturnType<CouponsApi['patchCoupon']> {
-    return this.api.patchCoupon({ couponId: id, patchCouponRequest: body }, init);
+    return this.api.patchCoupon({ couponId: id, patchCouponRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `updateCoupon` */
+  /** `updateCoupon` — acts as the bound sub-account */
   update(id: string, body: NonNullable<Parameters<CouponsApi['updateCoupon']>[0]>['updateCouponRequest'], init?: Parameters<CouponsApi['updateCoupon']>[1]): ReturnType<CouponsApi['updateCoupon']> {
-    return this.api.updateCoupon({ couponId: id, updateCouponRequest: body }, init);
+    return this.api.updateCoupon({ couponId: id, updateCouponRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `validateCoupon` */
+  /** `validateCoupon` — acts as the bound sub-account */
   validate(body: NonNullable<Parameters<CouponsApi['validateCoupon']>[0]>['validateCouponRequest'], init?: Parameters<CouponsApi['validateCoupon']>[1]): ReturnType<CouponsApi['validateCoupon']> {
-    return this.api.validateCoupon({ validateCouponRequest: body }, init);
+    return this.api.validateCoupon({ validateCouponRequest: body, ...acting(this.account) }, init);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -228,36 +265,40 @@ export class CouponsNamespace {
 }
 
 export class CustomersNamespace {
-  constructor(private readonly api: CustomersApi) {}
+  constructor(
+    private readonly api: CustomersApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createCustomer` */
+  /** `createCustomer` — acts as the bound sub-account */
   create(body: NonNullable<Parameters<CustomersApi['createCustomer']>[0]>['createCustomerRequest'], init?: Parameters<CustomersApi['createCustomer']>[1]): ReturnType<CustomersApi['createCustomer']> {
-    return this.api.createCustomer({ createCustomerRequest: body }, init);
+    return this.api.createCustomer({ createCustomerRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `deleteCustomer` */
+  /** `deleteCustomer` — acts as the bound sub-account */
   delete(id: string, init?: Parameters<CustomersApi['deleteCustomer']>[1]): ReturnType<CustomersApi['deleteCustomer']> {
-    return this.api.deleteCustomer({ customerId: id }, init);
+    return this.api.deleteCustomer({ customerId: id, ...acting(this.account) }, init);
   }
 
-  /** `getCustomer` */
+  /** `getCustomer` — acts as the bound sub-account */
   retrieve(id: string, init?: Parameters<CustomersApi['getCustomer']>[1]): ReturnType<CustomersApi['getCustomer']> {
-    return this.api.getCustomer({ customerId: id }, init);
+    return this.api.getCustomer({ customerId: id, ...acting(this.account) }, init);
   }
 
-  /** `listCustomers` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listCustomers` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<CustomersApi['listCustomers']>[0], init?: Parameters<CustomersApi['listCustomers']>[1]): AutoPager<NonNullable<Awaited<ReturnType<CustomersApi['listCustomers']>>['data']>[number], Awaited<ReturnType<CustomersApi['listCustomers']>>> {
-    return new AutoPager((p) => this.api.listCustomers(p as Parameters<CustomersApi['listCustomers']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listCustomers(actAs(p as Parameters<CustomersApi['listCustomers']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `updateCustomer` */
+  /** `updateCustomer` — acts as the bound sub-account */
   update(id: string, body: NonNullable<Parameters<CustomersApi['updateCustomer']>[0]>['updateCustomerPutRequest'], init?: Parameters<CustomersApi['updateCustomer']>[1]): ReturnType<CustomersApi['updateCustomer']> {
-    return this.api.updateCustomer({ customerId: id, updateCustomerPutRequest: body }, init);
+    return this.api.updateCustomer({ customerId: id, updateCustomerPutRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `updateCustomerPut` */
+  /** `updateCustomerPut` — acts as the bound sub-account */
   updatePut(id: string, body: NonNullable<Parameters<CustomersApi['updateCustomerPut']>[0]>['updateCustomerPutRequest'], init?: Parameters<CustomersApi['updateCustomerPut']>[1]): ReturnType<CustomersApi['updateCustomerPut']> {
-    return this.api.updateCustomerPut({ customerId: id, updateCustomerPutRequest: body }, init);
+    return this.api.updateCustomerPut({ customerId: id, updateCustomerPutRequest: body, ...acting(this.account) }, init);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -267,26 +308,30 @@ export class CustomersNamespace {
 }
 
 export class FinanceNamespace {
-  constructor(private readonly api: FinanceApi) {}
+  constructor(
+    private readonly api: FinanceApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createDebtSettlement` */
+  /** `createDebtSettlement` — acts as the bound sub-account */
   createDebtSettlement(...args: Parameters<FinanceApi['createDebtSettlement']>): ReturnType<FinanceApi['createDebtSettlement']> {
-    return this.api.createDebtSettlement(...args);
+    return this.api.createDebtSettlement(actAs(args[0], this.account), args[1]);
   }
 
-  /** `getBalance` */
+  /** `getBalance` — acts as the bound sub-account */
   retrieveBalance(...args: Parameters<FinanceApi['getBalance']>): ReturnType<FinanceApi['getBalance']> {
-    return this.api.getBalance(...args);
+    return this.api.getBalance(actAs(args[0], this.account), args[1]);
   }
 
-  /** `listBalanceHistory` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listBalanceHistory` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   listBalanceHistory(params?: Parameters<FinanceApi['listBalanceHistory']>[0], init?: Parameters<FinanceApi['listBalanceHistory']>[1]): AutoPager<NonNullable<Awaited<ReturnType<FinanceApi['listBalanceHistory']>>['data']>[number], Awaited<ReturnType<FinanceApi['listBalanceHistory']>>> {
-    return new AutoPager((p) => this.api.listBalanceHistory(p as Parameters<FinanceApi['listBalanceHistory']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listBalanceHistory(actAs(p as Parameters<FinanceApi['listBalanceHistory']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `listDebtSettlements` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listDebtSettlements` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   listDebtSettlements(params?: Parameters<FinanceApi['listDebtSettlements']>[0], init?: Parameters<FinanceApi['listDebtSettlements']>[1]): AutoPager<NonNullable<Awaited<ReturnType<FinanceApi['listDebtSettlements']>>['data']>[number], Awaited<ReturnType<FinanceApi['listDebtSettlements']>>> {
-    return new AutoPager((p) => this.api.listDebtSettlements(p as Parameters<FinanceApi['listDebtSettlements']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listDebtSettlements(actAs(p as Parameters<FinanceApi['listDebtSettlements']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -484,36 +529,40 @@ export class PricingNamespace {
 }
 
 export class ProductsNamespace {
-  constructor(private readonly api: ProductsApi) {}
+  constructor(
+    private readonly api: ProductsApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createProduct` */
+  /** `createProduct` — acts as the bound sub-account */
   create(body: NonNullable<Parameters<ProductsApi['createProduct']>[0]>['createProductRequest'], init?: Parameters<ProductsApi['createProduct']>[1]): ReturnType<ProductsApi['createProduct']> {
-    return this.api.createProduct({ createProductRequest: body }, init);
+    return this.api.createProduct({ createProductRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `deleteProduct` */
+  /** `deleteProduct` — acts as the bound sub-account */
   delete(id: string, init?: Parameters<ProductsApi['deleteProduct']>[1]): ReturnType<ProductsApi['deleteProduct']> {
-    return this.api.deleteProduct({ productId: id }, init);
+    return this.api.deleteProduct({ productId: id, ...acting(this.account) }, init);
   }
 
-  /** `getProduct` */
+  /** `getProduct` — acts as the bound sub-account */
   retrieve(id: string, init?: Parameters<ProductsApi['getProduct']>[1]): ReturnType<ProductsApi['getProduct']> {
-    return this.api.getProduct({ productId: id }, init);
+    return this.api.getProduct({ productId: id, ...acting(this.account) }, init);
   }
 
-  /** `listProducts` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listProducts` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<ProductsApi['listProducts']>[0], init?: Parameters<ProductsApi['listProducts']>[1]): AutoPager<NonNullable<Awaited<ReturnType<ProductsApi['listProducts']>>['data']>[number], Awaited<ReturnType<ProductsApi['listProducts']>>> {
-    return new AutoPager((p) => this.api.listProducts(p as Parameters<ProductsApi['listProducts']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listProducts(actAs(p as Parameters<ProductsApi['listProducts']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `updateProduct` */
+  /** `updateProduct` — acts as the bound sub-account */
   update(id: string, body: NonNullable<Parameters<ProductsApi['updateProduct']>[0]>['updateProductPutRequest'], init?: Parameters<ProductsApi['updateProduct']>[1]): ReturnType<ProductsApi['updateProduct']> {
-    return this.api.updateProduct({ productId: id, updateProductPutRequest: body }, init);
+    return this.api.updateProduct({ productId: id, updateProductPutRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `updateProductPut` */
+  /** `updateProductPut` — acts as the bound sub-account */
   updatePut(id: string, body: NonNullable<Parameters<ProductsApi['updateProductPut']>[0]>['updateProductPutRequest'], init?: Parameters<ProductsApi['updateProductPut']>[1]): ReturnType<ProductsApi['updateProductPut']> {
-    return this.api.updateProductPut({ productId: id, updateProductPutRequest: body }, init);
+    return this.api.updateProductPut({ productId: id, updateProductPutRequest: body, ...acting(this.account) }, init);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -523,51 +572,55 @@ export class ProductsNamespace {
 }
 
 export class ProductsVariantsNamespace {
-  constructor(private readonly api: ProductsVariantsApi) {}
+  constructor(
+    private readonly api: ProductsVariantsApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createProductVariant` */
+  /** `createProductVariant` — acts as the bound sub-account */
   create(id: string, body: NonNullable<Parameters<ProductsVariantsApi['createProductVariant']>[0]>['createProductRequestVariantsInner'], init?: Parameters<ProductsVariantsApi['createProductVariant']>[1]): ReturnType<ProductsVariantsApi['createProductVariant']> {
-    return this.api.createProductVariant({ productId: id, createProductRequestVariantsInner: body }, init);
+    return this.api.createProductVariant({ productId: id, createProductRequestVariantsInner: body, ...acting(this.account) }, init);
   }
 
-  /** `deleteProductVariant` */
+  /** `deleteProductVariant` — acts as the bound sub-account */
   delete(...args: Parameters<ProductsVariantsApi['deleteProductVariant']>): ReturnType<ProductsVariantsApi['deleteProductVariant']> {
-    return this.api.deleteProductVariant(...args);
+    return this.api.deleteProductVariant(actAs(args[0], this.account), args[1]);
   }
 
-  /** `deleteVariant` */
+  /** `deleteVariant` — acts as the bound sub-account */
   deleteVariant(id: string, init?: Parameters<ProductsVariantsApi['deleteVariant']>[1]): ReturnType<ProductsVariantsApi['deleteVariant']> {
-    return this.api.deleteVariant({ variantId: id }, init);
+    return this.api.deleteVariant({ variantId: id, ...acting(this.account) }, init);
   }
 
-  /** `getProductVariant` */
+  /** `getProductVariant` — acts as the bound sub-account */
   retrieve(...args: Parameters<ProductsVariantsApi['getProductVariant']>): ReturnType<ProductsVariantsApi['getProductVariant']> {
-    return this.api.getProductVariant(...args);
+    return this.api.getProductVariant(actAs(args[0], this.account), args[1]);
   }
 
-  /** `getVariant` */
+  /** `getVariant` — acts as the bound sub-account */
   getVariant(id: string, init?: Parameters<ProductsVariantsApi['getVariant']>[1]): ReturnType<ProductsVariantsApi['getVariant']> {
-    return this.api.getVariant({ variantId: id }, init);
+    return this.api.getVariant({ variantId: id, ...acting(this.account) }, init);
   }
 
-  /** `listAllVariants` */
+  /** `listAllVariants` — acts as the bound sub-account */
   listAll(...args: Parameters<ProductsVariantsApi['listAllVariants']>): ReturnType<ProductsVariantsApi['listAllVariants']> {
-    return this.api.listAllVariants(...args);
+    return this.api.listAllVariants(actAs(args[0], this.account), args[1]);
   }
 
-  /** `listProductVariants` */
+  /** `listProductVariants` — acts as the bound sub-account */
   list(...args: Parameters<ProductsVariantsApi['listProductVariants']>): ReturnType<ProductsVariantsApi['listProductVariants']> {
-    return this.api.listProductVariants(...args);
+    return this.api.listProductVariants(actAs(args[0], this.account), args[1]);
   }
 
-  /** `updateProductVariant` */
+  /** `updateProductVariant` — acts as the bound sub-account */
   update(...args: Parameters<ProductsVariantsApi['updateProductVariant']>): ReturnType<ProductsVariantsApi['updateProductVariant']> {
-    return this.api.updateProductVariant(...args);
+    return this.api.updateProductVariant(actAs(args[0], this.account), args[1]);
   }
 
-  /** `updateProductVariantPut` */
+  /** `updateProductVariantPut` — acts as the bound sub-account */
   updatePut(...args: Parameters<ProductsVariantsApi['updateProductVariantPut']>): ReturnType<ProductsVariantsApi['updateProductVariantPut']> {
-    return this.api.updateProductVariantPut(...args);
+    return this.api.updateProductVariantPut(actAs(args[0], this.account), args[1]);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -577,21 +630,25 @@ export class ProductsVariantsNamespace {
 }
 
 export class ReceivablesNamespace {
-  constructor(private readonly api: ReceivablesApi) {}
+  constructor(
+    private readonly api: ReceivablesApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `getReceivable` */
+  /** `getReceivable` — acts as the bound sub-account */
   retrieve(id: string, init?: Parameters<ReceivablesApi['getReceivable']>[1]): ReturnType<ReceivablesApi['getReceivable']> {
-    return this.api.getReceivable({ receivableId: id }, init);
+    return this.api.getReceivable({ receivableId: id, ...acting(this.account) }, init);
   }
 
-  /** `listReceivables` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listReceivables` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<ReceivablesApi['listReceivables']>[0], init?: Parameters<ReceivablesApi['listReceivables']>[1]): AutoPager<NonNullable<Awaited<ReturnType<ReceivablesApi['listReceivables']>>['data']>[number], Awaited<ReturnType<ReceivablesApi['listReceivables']>>> {
-    return new AutoPager((p) => this.api.listReceivables(p as Parameters<ReceivablesApi['listReceivables']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listReceivables(actAs(p as Parameters<ReceivablesApi['listReceivables']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `receivablesSchedule` */
+  /** `receivablesSchedule` — acts as the bound sub-account */
   receivablesSchedule(...args: Parameters<ReceivablesApi['receivablesSchedule']>): ReturnType<ReceivablesApi['receivablesSchedule']> {
-    return this.api.receivablesSchedule(...args);
+    return this.api.receivablesSchedule(actAs(args[0], this.account), args[1]);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -625,146 +682,150 @@ export class SimulatorsNamespace {
 }
 
 export class SubscriptionsNamespace {
-  constructor(private readonly api: SubscriptionsApi) {}
+  constructor(
+    private readonly api: SubscriptionsApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `addSubscriptionItem` */
+  /** `addSubscriptionItem` — acts as the bound sub-account */
   addItem(id: string, body: NonNullable<Parameters<SubscriptionsApi['addSubscriptionItem']>[0]>['addSubscriptionItemRequest'], init?: Parameters<SubscriptionsApi['addSubscriptionItem']>[1]): ReturnType<SubscriptionsApi['addSubscriptionItem']> {
-    return this.api.addSubscriptionItem({ subscriptionId: id, addSubscriptionItemRequest: body }, init);
+    return this.api.addSubscriptionItem({ subscriptionId: id, addSubscriptionItemRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `addSubscriptionSplit` */
+  /** `addSubscriptionSplit` — acts as the bound sub-account */
   addSplit(id: string, body: NonNullable<Parameters<SubscriptionsApi['addSubscriptionSplit']>[0]>['createSubscriptionRequestSplitsInner'], init?: Parameters<SubscriptionsApi['addSubscriptionSplit']>[1]): ReturnType<SubscriptionsApi['addSubscriptionSplit']> {
-    return this.api.addSubscriptionSplit({ subscriptionId: id, createSubscriptionRequestSplitsInner: body }, init);
+    return this.api.addSubscriptionSplit({ subscriptionId: id, createSubscriptionRequestSplitsInner: body, ...acting(this.account) }, init);
   }
 
-  /** `addSubscriptionThreshold` */
+  /** `addSubscriptionThreshold` — acts as the bound sub-account */
   addThreshold(id: string, body: NonNullable<Parameters<SubscriptionsApi['addSubscriptionThreshold']>[0]>['addSubscriptionThresholdRequest'], init?: Parameters<SubscriptionsApi['addSubscriptionThreshold']>[1]): ReturnType<SubscriptionsApi['addSubscriptionThreshold']> {
-    return this.api.addSubscriptionThreshold({ subscriptionId: id, addSubscriptionThresholdRequest: body }, init);
+    return this.api.addSubscriptionThreshold({ subscriptionId: id, addSubscriptionThresholdRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `cancelSubscription` */
+  /** `cancelSubscription` — acts as the bound sub-account */
   cancel(id: string, body: NonNullable<Parameters<SubscriptionsApi['cancelSubscription']>[0]>['cancelSubscriptionRequest'], init?: Parameters<SubscriptionsApi['cancelSubscription']>[1]): ReturnType<SubscriptionsApi['cancelSubscription']> {
-    return this.api.cancelSubscription({ subscriptionId: id, cancelSubscriptionRequest: body }, init);
+    return this.api.cancelSubscription({ subscriptionId: id, cancelSubscriptionRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `createSubscription` */
+  /** `createSubscription` — acts as the bound sub-account */
   create(body: NonNullable<Parameters<SubscriptionsApi['createSubscription']>[0]>['createSubscriptionRequest'], init?: Parameters<SubscriptionsApi['createSubscription']>[1]): ReturnType<SubscriptionsApi['createSubscription']> {
-    return this.api.createSubscription({ createSubscriptionRequest: body }, init);
+    return this.api.createSubscription({ createSubscriptionRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `getSubscription` */
+  /** `getSubscription` — acts as the bound sub-account */
   retrieve(id: string, init?: Parameters<SubscriptionsApi['getSubscription']>[1]): ReturnType<SubscriptionsApi['getSubscription']> {
-    return this.api.getSubscription({ subscriptionId: id }, init);
+    return this.api.getSubscription({ subscriptionId: id, ...acting(this.account) }, init);
   }
 
-  /** `getSubscriptionCycle` */
+  /** `getSubscriptionCycle` — acts as the bound sub-account */
   retrieveCycle(...args: Parameters<SubscriptionsApi['getSubscriptionCycle']>): ReturnType<SubscriptionsApi['getSubscriptionCycle']> {
-    return this.api.getSubscriptionCycle(...args);
+    return this.api.getSubscriptionCycle(actAs(args[0], this.account), args[1]);
   }
 
-  /** `getSubscriptionCycleUsage` */
+  /** `getSubscriptionCycleUsage` — acts as the bound sub-account */
   retrieveCycleUsage(...args: Parameters<SubscriptionsApi['getSubscriptionCycleUsage']>): ReturnType<SubscriptionsApi['getSubscriptionCycleUsage']> {
-    return this.api.getSubscriptionCycleUsage(...args);
+    return this.api.getSubscriptionCycleUsage(actAs(args[0], this.account), args[1]);
   }
 
-  /** `getSubscriptionItem` */
+  /** `getSubscriptionItem` — acts as the bound sub-account */
   retrieveItem(...args: Parameters<SubscriptionsApi['getSubscriptionItem']>): ReturnType<SubscriptionsApi['getSubscriptionItem']> {
-    return this.api.getSubscriptionItem(...args);
+    return this.api.getSubscriptionItem(actAs(args[0], this.account), args[1]);
   }
 
-  /** `getSubscriptionSplit` */
+  /** `getSubscriptionSplit` — acts as the bound sub-account */
   retrieveSplit(...args: Parameters<SubscriptionsApi['getSubscriptionSplit']>): ReturnType<SubscriptionsApi['getSubscriptionSplit']> {
-    return this.api.getSubscriptionSplit(...args);
+    return this.api.getSubscriptionSplit(actAs(args[0], this.account), args[1]);
   }
 
-  /** `listSubscriptionCycles` */
+  /** `listSubscriptionCycles` — acts as the bound sub-account */
   listCycles(...args: Parameters<SubscriptionsApi['listSubscriptionCycles']>): ReturnType<SubscriptionsApi['listSubscriptionCycles']> {
-    return this.api.listSubscriptionCycles(...args);
+    return this.api.listSubscriptionCycles(actAs(args[0], this.account), args[1]);
   }
 
-  /** `listSubscriptionItems` */
+  /** `listSubscriptionItems` — acts as the bound sub-account */
   listItems(...args: Parameters<SubscriptionsApi['listSubscriptionItems']>): ReturnType<SubscriptionsApi['listSubscriptionItems']> {
-    return this.api.listSubscriptionItems(...args);
+    return this.api.listSubscriptionItems(actAs(args[0], this.account), args[1]);
   }
 
-  /** `listSubscriptionSplits` */
+  /** `listSubscriptionSplits` — acts as the bound sub-account */
   listSplits(...args: Parameters<SubscriptionsApi['listSubscriptionSplits']>): ReturnType<SubscriptionsApi['listSubscriptionSplits']> {
-    return this.api.listSubscriptionSplits(...args);
+    return this.api.listSubscriptionSplits(actAs(args[0], this.account), args[1]);
   }
 
-  /** `listSubscriptionThresholds` */
+  /** `listSubscriptionThresholds` — acts as the bound sub-account */
   listThresholds(...args: Parameters<SubscriptionsApi['listSubscriptionThresholds']>): ReturnType<SubscriptionsApi['listSubscriptionThresholds']> {
-    return this.api.listSubscriptionThresholds(...args);
+    return this.api.listSubscriptionThresholds(actAs(args[0], this.account), args[1]);
   }
 
-  /** `listSubscriptionUsage` */
+  /** `listSubscriptionUsage` — acts as the bound sub-account */
   listUsage(...args: Parameters<SubscriptionsApi['listSubscriptionUsage']>): ReturnType<SubscriptionsApi['listSubscriptionUsage']> {
-    return this.api.listSubscriptionUsage(...args);
+    return this.api.listSubscriptionUsage(actAs(args[0], this.account), args[1]);
   }
 
-  /** `listSubscriptions` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listSubscriptions` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<SubscriptionsApi['listSubscriptions']>[0], init?: Parameters<SubscriptionsApi['listSubscriptions']>[1]): AutoPager<NonNullable<Awaited<ReturnType<SubscriptionsApi['listSubscriptions']>>['data']>[number], Awaited<ReturnType<SubscriptionsApi['listSubscriptions']>>> {
-    return new AutoPager((p) => this.api.listSubscriptions(p as Parameters<SubscriptionsApi['listSubscriptions']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listSubscriptions(actAs(p as Parameters<SubscriptionsApi['listSubscriptions']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `pauseSubscription` */
+  /** `pauseSubscription` — acts as the bound sub-account */
   pause(id: string, init?: Parameters<SubscriptionsApi['pauseSubscription']>[1]): ReturnType<SubscriptionsApi['pauseSubscription']> {
-    return this.api.pauseSubscription({ subscriptionId: id }, init);
+    return this.api.pauseSubscription({ subscriptionId: id, ...acting(this.account) }, init);
   }
 
-  /** `recordSubscriptionUsage` */
+  /** `recordSubscriptionUsage` — acts as the bound sub-account */
   recordUsage(...args: Parameters<SubscriptionsApi['recordSubscriptionUsage']>): ReturnType<SubscriptionsApi['recordSubscriptionUsage']> {
-    return this.api.recordSubscriptionUsage(...args);
+    return this.api.recordSubscriptionUsage(actAs(args[0], this.account), args[1]);
   }
 
-  /** `removeSubscriptionItem` */
+  /** `removeSubscriptionItem` — acts as the bound sub-account */
   removeItem(...args: Parameters<SubscriptionsApi['removeSubscriptionItem']>): ReturnType<SubscriptionsApi['removeSubscriptionItem']> {
-    return this.api.removeSubscriptionItem(...args);
+    return this.api.removeSubscriptionItem(actAs(args[0], this.account), args[1]);
   }
 
-  /** `removeSubscriptionSplit` */
+  /** `removeSubscriptionSplit` — acts as the bound sub-account */
   removeSplit(...args: Parameters<SubscriptionsApi['removeSubscriptionSplit']>): ReturnType<SubscriptionsApi['removeSubscriptionSplit']> {
-    return this.api.removeSubscriptionSplit(...args);
+    return this.api.removeSubscriptionSplit(actAs(args[0], this.account), args[1]);
   }
 
-  /** `removeSubscriptionThreshold` */
+  /** `removeSubscriptionThreshold` — acts as the bound sub-account */
   removeThreshold(...args: Parameters<SubscriptionsApi['removeSubscriptionThreshold']>): ReturnType<SubscriptionsApi['removeSubscriptionThreshold']> {
-    return this.api.removeSubscriptionThreshold(...args);
+    return this.api.removeSubscriptionThreshold(actAs(args[0], this.account), args[1]);
   }
 
-  /** `renewSubscriptionCycle` */
+  /** `renewSubscriptionCycle` — acts as the bound sub-account */
   renewCycle(id: string, init?: Parameters<SubscriptionsApi['renewSubscriptionCycle']>[1]): ReturnType<SubscriptionsApi['renewSubscriptionCycle']> {
-    return this.api.renewSubscriptionCycle({ subscriptionId: id }, init);
+    return this.api.renewSubscriptionCycle({ subscriptionId: id, ...acting(this.account) }, init);
   }
 
-  /** `requestSubscriptionCardUpdate` */
+  /** `requestSubscriptionCardUpdate` — acts as the bound sub-account */
   requestCardUpdate(id: string, init?: Parameters<SubscriptionsApi['requestSubscriptionCardUpdate']>[1]): ReturnType<SubscriptionsApi['requestSubscriptionCardUpdate']> {
-    return this.api.requestSubscriptionCardUpdate({ subscriptionId: id }, init);
+    return this.api.requestSubscriptionCardUpdate({ subscriptionId: id, ...acting(this.account) }, init);
   }
 
-  /** `resumeSubscription` */
+  /** `resumeSubscription` — acts as the bound sub-account */
   resume(id: string, init?: Parameters<SubscriptionsApi['resumeSubscription']>[1]): ReturnType<SubscriptionsApi['resumeSubscription']> {
-    return this.api.resumeSubscription({ subscriptionId: id }, init);
+    return this.api.resumeSubscription({ subscriptionId: id, ...acting(this.account) }, init);
   }
 
-  /** `updateSubscriptionItem` */
+  /** `updateSubscriptionItem` — acts as the bound sub-account */
   updateItem(...args: Parameters<SubscriptionsApi['updateSubscriptionItem']>): ReturnType<SubscriptionsApi['updateSubscriptionItem']> {
-    return this.api.updateSubscriptionItem(...args);
+    return this.api.updateSubscriptionItem(actAs(args[0], this.account), args[1]);
   }
 
-  /** `updateSubscriptionItemPut` */
+  /** `updateSubscriptionItemPut` — acts as the bound sub-account */
   updateItemPut(...args: Parameters<SubscriptionsApi['updateSubscriptionItemPut']>): ReturnType<SubscriptionsApi['updateSubscriptionItemPut']> {
-    return this.api.updateSubscriptionItemPut(...args);
+    return this.api.updateSubscriptionItemPut(actAs(args[0], this.account), args[1]);
   }
 
-  /** `updateSubscriptionSplit` */
+  /** `updateSubscriptionSplit` — acts as the bound sub-account */
   updateSplit(...args: Parameters<SubscriptionsApi['updateSubscriptionSplit']>): ReturnType<SubscriptionsApi['updateSubscriptionSplit']> {
-    return this.api.updateSubscriptionSplit(...args);
+    return this.api.updateSubscriptionSplit(actAs(args[0], this.account), args[1]);
   }
 
-  /** `updateSubscriptionSplitPut` */
+  /** `updateSubscriptionSplitPut` — acts as the bound sub-account */
   updateSplitPut(...args: Parameters<SubscriptionsApi['updateSubscriptionSplitPut']>): ReturnType<SubscriptionsApi['updateSubscriptionSplitPut']> {
-    return this.api.updateSubscriptionSplitPut(...args);
+    return this.api.updateSubscriptionSplitPut(actAs(args[0], this.account), args[1]);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -793,66 +854,70 @@ export class TokenizationNamespace {
 }
 
 export class TransactionsNamespace {
-  constructor(private readonly api: TransactionsApi) {}
+  constructor(
+    private readonly api: TransactionsApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `addDisputeEvidence` */
+  /** `addDisputeEvidence` — acts as the bound sub-account */
   addDisputeEvidence(id: string, body: NonNullable<Parameters<TransactionsApi['addDisputeEvidence']>[0]>['addDisputeEvidenceRequest'], init?: Parameters<TransactionsApi['addDisputeEvidence']>[1]): ReturnType<TransactionsApi['addDisputeEvidence']> {
-    return this.api.addDisputeEvidence({ disputeId: id, addDisputeEvidenceRequest: body }, init);
+    return this.api.addDisputeEvidence({ disputeId: id, addDisputeEvidenceRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `cancelTransaction` */
+  /** `cancelTransaction` — acts as the bound sub-account */
   cancel(id: string, body: NonNullable<Parameters<TransactionsApi['cancelTransaction']>[0]>['cancelTransactionRequest'], init?: Parameters<TransactionsApi['cancelTransaction']>[1]): ReturnType<TransactionsApi['cancelTransaction']> {
-    return this.api.cancelTransaction({ transactionId: id, cancelTransactionRequest: body }, init);
+    return this.api.cancelTransaction({ transactionId: id, cancelTransactionRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `captureTransaction` */
+  /** `captureTransaction` — acts as the bound sub-account */
   capture(id: string, body: NonNullable<Parameters<TransactionsApi['captureTransaction']>[0]>['captureTransactionRequest'], init?: Parameters<TransactionsApi['captureTransaction']>[1]): ReturnType<TransactionsApi['captureTransaction']> {
-    return this.api.captureTransaction({ transactionId: id, captureTransactionRequest: body }, init);
+    return this.api.captureTransaction({ transactionId: id, captureTransactionRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `createTransaction` */
+  /** `createTransaction` — acts as the bound sub-account */
   create(body: NonNullable<Parameters<TransactionsApi['createTransaction']>[0]>['createTransactionRequest'], init?: Parameters<TransactionsApi['createTransaction']>[1]): ReturnType<TransactionsApi['createTransaction']> {
-    return this.api.createTransaction({ createTransactionRequest: body }, init);
+    return this.api.createTransaction({ createTransactionRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `getDispute` */
+  /** `getDispute` — acts as the bound sub-account */
   retrieveDispute(id: string, init?: Parameters<TransactionsApi['getDispute']>[1]): ReturnType<TransactionsApi['getDispute']> {
-    return this.api.getDispute({ disputeId: id }, init);
+    return this.api.getDispute({ disputeId: id, ...acting(this.account) }, init);
   }
 
-  /** `getTransaction` */
+  /** `getTransaction` — acts as the bound sub-account */
   retrieve(id: string, init?: Parameters<TransactionsApi['getTransaction']>[1]): ReturnType<TransactionsApi['getTransaction']> {
-    return this.api.getTransaction({ transactionId: id }, init);
+    return this.api.getTransaction({ transactionId: id, ...acting(this.account) }, init);
   }
 
-  /** `listDisputes` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listDisputes` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   listDisputes(params?: Parameters<TransactionsApi['listDisputes']>[0], init?: Parameters<TransactionsApi['listDisputes']>[1]): AutoPager<NonNullable<Awaited<ReturnType<TransactionsApi['listDisputes']>>['data']>[number], Awaited<ReturnType<TransactionsApi['listDisputes']>>> {
-    return new AutoPager((p) => this.api.listDisputes(p as Parameters<TransactionsApi['listDisputes']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listDisputes(actAs(p as Parameters<TransactionsApi['listDisputes']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `listTransactionRefunds` */
+  /** `listTransactionRefunds` — acts as the bound sub-account */
   listRefunds(id: string, init?: Parameters<TransactionsApi['listTransactionRefunds']>[1]): ReturnType<TransactionsApi['listTransactionRefunds']> {
-    return this.api.listTransactionRefunds({ transactionId: id }, init);
+    return this.api.listTransactionRefunds({ transactionId: id, ...acting(this.account) }, init);
   }
 
-  /** `listTransactions` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listTransactions` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<TransactionsApi['listTransactions']>[0], init?: Parameters<TransactionsApi['listTransactions']>[1]): AutoPager<NonNullable<Awaited<ReturnType<TransactionsApi['listTransactions']>>['data']>[number], Awaited<ReturnType<TransactionsApi['listTransactions']>>> {
-    return new AutoPager((p) => this.api.listTransactions(p as Parameters<TransactionsApi['listTransactions']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listTransactions(actAs(p as Parameters<TransactionsApi['listTransactions']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `refundTransaction` */
+  /** `refundTransaction` — acts as the bound sub-account */
   refund(id: string, body: NonNullable<Parameters<TransactionsApi['refundTransaction']>[0]>['refundTransactionRequest'], init?: Parameters<TransactionsApi['refundTransaction']>[1]): ReturnType<TransactionsApi['refundTransaction']> {
-    return this.api.refundTransaction({ transactionId: id, refundTransactionRequest: body }, init);
+    return this.api.refundTransaction({ transactionId: id, refundTransactionRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `searchTransactions` */
+  /** `searchTransactions` — acts as the bound sub-account */
   search(body: NonNullable<Parameters<TransactionsApi['searchTransactions']>[0]>['searchTransactionsRequest'], init?: Parameters<TransactionsApi['searchTransactions']>[1]): ReturnType<TransactionsApi['searchTransactions']> {
-    return this.api.searchTransactions({ searchTransactionsRequest: body }, init);
+    return this.api.searchTransactions({ searchTransactionsRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `submitTransactionDispute` */
+  /** `submitTransactionDispute` — acts as the bound sub-account */
   submitDispute(id: string, body: NonNullable<Parameters<TransactionsApi['submitTransactionDispute']>[0]>['submitTransactionDisputeRequest'], init?: Parameters<TransactionsApi['submitTransactionDispute']>[1]): ReturnType<TransactionsApi['submitTransactionDispute']> {
-    return this.api.submitTransactionDispute({ transactionId: id, submitTransactionDisputeRequest: body }, init);
+    return this.api.submitTransactionDispute({ transactionId: id, submitTransactionDisputeRequest: body, ...acting(this.account) }, init);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -926,26 +991,30 @@ export class UtilsNamespace {
 }
 
 export class WalletsNamespace {
-  constructor(private readonly api: WalletsApi) {}
+  constructor(
+    private readonly api: WalletsApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createWallet` */
+  /** `createWallet` — acts as the bound sub-account */
   create(body: NonNullable<Parameters<WalletsApi['createWallet']>[0]>['createWalletRequest'], init?: Parameters<WalletsApi['createWallet']>[1]): ReturnType<WalletsApi['createWallet']> {
-    return this.api.createWallet({ createWalletRequest: body }, init);
+    return this.api.createWallet({ createWalletRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `deleteWallet` */
+  /** `deleteWallet` — acts as the bound sub-account */
   delete(id: string, init?: Parameters<WalletsApi['deleteWallet']>[1]): ReturnType<WalletsApi['deleteWallet']> {
-    return this.api.deleteWallet({ walletId: id }, init);
+    return this.api.deleteWallet({ walletId: id, ...acting(this.account) }, init);
   }
 
-  /** `getWallet` */
+  /** `getWallet` — acts as the bound sub-account */
   retrieve(id: string, init?: Parameters<WalletsApi['getWallet']>[1]): ReturnType<WalletsApi['getWallet']> {
-    return this.api.getWallet({ walletId: id }, init);
+    return this.api.getWallet({ walletId: id, ...acting(this.account) }, init);
   }
 
-  /** `listWallets` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listWallets` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<WalletsApi['listWallets']>[0], init?: Parameters<WalletsApi['listWallets']>[1]): AutoPager<NonNullable<Awaited<ReturnType<WalletsApi['listWallets']>>['data']>[number], Awaited<ReturnType<WalletsApi['listWallets']>>> {
-    return new AutoPager((p) => this.api.listWallets(p as Parameters<WalletsApi['listWallets']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listWallets(actAs(p as Parameters<WalletsApi['listWallets']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -955,66 +1024,70 @@ export class WalletsNamespace {
 }
 
 export class WebhooksNamespace {
-  constructor(private readonly api: WebhooksApi) {}
+  constructor(
+    private readonly api: WebhooksApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createWebhookEndpoint` */
+  /** `createWebhookEndpoint` — acts as the bound sub-account */
   createEndpoint(body: NonNullable<Parameters<WebhooksApi['createWebhookEndpoint']>[0]>['createWebhookEndpointRequest'], init?: Parameters<WebhooksApi['createWebhookEndpoint']>[1]): ReturnType<WebhooksApi['createWebhookEndpoint']> {
-    return this.api.createWebhookEndpoint({ createWebhookEndpointRequest: body }, init);
+    return this.api.createWebhookEndpoint({ createWebhookEndpointRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `deleteWebhookEndpoint` */
+  /** `deleteWebhookEndpoint` — acts as the bound sub-account */
   deleteEndpoint(...args: Parameters<WebhooksApi['deleteWebhookEndpoint']>): ReturnType<WebhooksApi['deleteWebhookEndpoint']> {
-    return this.api.deleteWebhookEndpoint(...args);
+    return this.api.deleteWebhookEndpoint(actAs(args[0], this.account), args[1]);
   }
 
-  /** `getWebhookEndpoint` */
+  /** `getWebhookEndpoint` — acts as the bound sub-account */
   retrieveEndpoint(...args: Parameters<WebhooksApi['getWebhookEndpoint']>): ReturnType<WebhooksApi['getWebhookEndpoint']> {
-    return this.api.getWebhookEndpoint(...args);
+    return this.api.getWebhookEndpoint(actAs(args[0], this.account), args[1]);
   }
 
-  /** `getWebhookEvent` */
+  /** `getWebhookEvent` — acts as the bound sub-account */
   retrieveEvent(id: string, init?: Parameters<WebhooksApi['getWebhookEvent']>[1]): ReturnType<WebhooksApi['getWebhookEvent']> {
-    return this.api.getWebhookEvent({ eventId: id }, init);
+    return this.api.getWebhookEvent({ eventId: id, ...acting(this.account) }, init);
   }
 
-  /** `listWebhookDispatches` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listWebhookDispatches` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   listDispatches(params?: Parameters<WebhooksApi['listWebhookDispatches']>[0], init?: Parameters<WebhooksApi['listWebhookDispatches']>[1]): AutoPager<NonNullable<Awaited<ReturnType<WebhooksApi['listWebhookDispatches']>>['data']>[number], Awaited<ReturnType<WebhooksApi['listWebhookDispatches']>>> {
-    return new AutoPager((p) => this.api.listWebhookDispatches(p as Parameters<WebhooksApi['listWebhookDispatches']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listWebhookDispatches(actAs(p as Parameters<WebhooksApi['listWebhookDispatches']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `listWebhookEndpoints` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listWebhookEndpoints` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   listEndpoints(params?: Parameters<WebhooksApi['listWebhookEndpoints']>[0], init?: Parameters<WebhooksApi['listWebhookEndpoints']>[1]): AutoPager<NonNullable<Awaited<ReturnType<WebhooksApi['listWebhookEndpoints']>>['data']>[number], Awaited<ReturnType<WebhooksApi['listWebhookEndpoints']>>> {
-    return new AutoPager((p) => this.api.listWebhookEndpoints(p as Parameters<WebhooksApi['listWebhookEndpoints']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listWebhookEndpoints(actAs(p as Parameters<WebhooksApi['listWebhookEndpoints']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `listWebhookEvents` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listWebhookEvents` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   listEvents(params?: Parameters<WebhooksApi['listWebhookEvents']>[0], init?: Parameters<WebhooksApi['listWebhookEvents']>[1]): AutoPager<NonNullable<Awaited<ReturnType<WebhooksApi['listWebhookEvents']>>['data']>[number], Awaited<ReturnType<WebhooksApi['listWebhookEvents']>>> {
-    return new AutoPager((p) => this.api.listWebhookEvents(p as Parameters<WebhooksApi['listWebhookEvents']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listWebhookEvents(actAs(p as Parameters<WebhooksApi['listWebhookEvents']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
-  /** `redispatchWebhook` */
+  /** `redispatchWebhook` — acts as the bound sub-account */
   redispatch(...args: Parameters<WebhooksApi['redispatchWebhook']>): ReturnType<WebhooksApi['redispatchWebhook']> {
-    return this.api.redispatchWebhook(...args);
+    return this.api.redispatchWebhook(actAs(args[0], this.account), args[1]);
   }
 
-  /** `resendWebhookEvent` */
+  /** `resendWebhookEvent` — acts as the bound sub-account */
   resendEvent(id: string, init?: Parameters<WebhooksApi['resendWebhookEvent']>[1]): ReturnType<WebhooksApi['resendWebhookEvent']> {
-    return this.api.resendWebhookEvent({ eventId: id }, init);
+    return this.api.resendWebhookEvent({ eventId: id, ...acting(this.account) }, init);
   }
 
-  /** `rotateWebhookSecret` */
+  /** `rotateWebhookSecret` — acts as the bound sub-account */
   rotateSecret(...args: Parameters<WebhooksApi['rotateWebhookSecret']>): ReturnType<WebhooksApi['rotateWebhookSecret']> {
-    return this.api.rotateWebhookSecret(...args);
+    return this.api.rotateWebhookSecret(actAs(args[0], this.account), args[1]);
   }
 
-  /** `testWebhookEndpoint` */
+  /** `testWebhookEndpoint` — acts as the bound sub-account */
   testEndpoint(...args: Parameters<WebhooksApi['testWebhookEndpoint']>): ReturnType<WebhooksApi['testWebhookEndpoint']> {
-    return this.api.testWebhookEndpoint(...args);
+    return this.api.testWebhookEndpoint(actAs(args[0], this.account), args[1]);
   }
 
-  /** `updateWebhookEndpoint` */
+  /** `updateWebhookEndpoint` — acts as the bound sub-account */
   updateEndpoint(...args: Parameters<WebhooksApi['updateWebhookEndpoint']>): ReturnType<WebhooksApi['updateWebhookEndpoint']> {
-    return this.api.updateWebhookEndpoint(...args);
+    return this.api.updateWebhookEndpoint(actAs(args[0], this.account), args[1]);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
@@ -1024,25 +1097,82 @@ export class WebhooksNamespace {
 }
 
 export class WithdrawalsNamespace {
-  constructor(private readonly api: WithdrawalsApi) {}
+  constructor(
+    private readonly api: WithdrawalsApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
 
-  /** `createWithdrawal` */
+  /** `createWithdrawal` — acts as the bound sub-account */
   create(body: NonNullable<Parameters<WithdrawalsApi['createWithdrawal']>[0]>['createWithdrawalRequest'], init?: Parameters<WithdrawalsApi['createWithdrawal']>[1]): ReturnType<WithdrawalsApi['createWithdrawal']> {
-    return this.api.createWithdrawal({ createWithdrawalRequest: body }, init);
+    return this.api.createWithdrawal({ createWithdrawalRequest: body, ...acting(this.account) }, init);
   }
 
-  /** `getWithdrawal` */
+  /** `getWithdrawal` — acts as the bound sub-account */
   retrieve(id: string, init?: Parameters<WithdrawalsApi['getWithdrawal']>[1]): ReturnType<WithdrawalsApi['getWithdrawal']> {
-    return this.api.getWithdrawal({ withdrawalId: id }, init);
+    return this.api.getWithdrawal({ withdrawalId: id, ...acting(this.account) }, init);
   }
 
-  /** `listWithdrawals` — auto-paginating: `await` for the first page, or `for await` to iterate every item. */
+  /** `listWithdrawals` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
   list(params?: Parameters<WithdrawalsApi['listWithdrawals']>[0], init?: Parameters<WithdrawalsApi['listWithdrawals']>[1]): AutoPager<NonNullable<Awaited<ReturnType<WithdrawalsApi['listWithdrawals']>>['data']>[number], Awaited<ReturnType<WithdrawalsApi['listWithdrawals']>>> {
-    return new AutoPager((p) => this.api.listWithdrawals(p as Parameters<WithdrawalsApi['listWithdrawals']>[0], init), (params ?? {}) as PaginateParams);
+    return new AutoPager((p) => this.api.listWithdrawals(actAs(p as Parameters<WithdrawalsApi['listWithdrawals']>[0], this.account), init), (params ?? {}) as PaginateParams);
   }
 
   /** Escape hatch: the underlying generated API (all `operationId` methods). */
   get raw(): WithdrawalsApi {
     return this.api;
   }
+}
+
+/** Every namespace the client exposes — one per generated API, so none is left unreachable. */
+export interface SelectwinNamespaces {
+  readonly addresses: AddressesNamespace;
+  readonly cards: CardsNamespace;
+  readonly checkout: CheckoutNamespace;
+  readonly companies: CompaniesNamespace;
+  readonly coupons: CouponsNamespace;
+  readonly customers: CustomersNamespace;
+  readonly finance: FinanceNamespace;
+  readonly marketplace: MarketplaceNamespace;
+  readonly pricing: PricingNamespace;
+  readonly products: ProductsNamespace;
+  readonly variants: ProductsVariantsNamespace;
+  readonly receivables: ReceivablesNamespace;
+  readonly simulators: SimulatorsNamespace;
+  readonly subscriptions: SubscriptionsNamespace;
+  readonly tokenization: TokenizationNamespace;
+  readonly transactions: TransactionsNamespace;
+  readonly utils: UtilsNamespace;
+  readonly wallets: WalletsNamespace;
+  readonly webhooks: WebhooksNamespace;
+  readonly withdrawals: WithdrawalsNamespace;
+}
+
+/**
+ * Builds every namespace over one shared `Configuration`. `account` (a sub-account, `bus_…`) goes only to the
+ * namespaces whose operations declare `X-Selectwin-Account`.
+ */
+export function buildNamespaces(config: Configuration, account?: string): SelectwinNamespaces {
+  return {
+    addresses: new AddressesNamespace(new AddressesApi(config), account),
+    cards: new CardsNamespace(new CardsApi(config), account),
+    checkout: new CheckoutNamespace(new CheckoutApi(config), account),
+    companies: new CompaniesNamespace(new CompaniesApi(config), account),
+    coupons: new CouponsNamespace(new CouponsApi(config), account),
+    customers: new CustomersNamespace(new CustomersApi(config), account),
+    finance: new FinanceNamespace(new FinanceApi(config), account),
+    marketplace: new MarketplaceNamespace(new MarketplaceApi(config)),
+    pricing: new PricingNamespace(new PricingApi(config)),
+    products: new ProductsNamespace(new ProductsApi(config), account),
+    variants: new ProductsVariantsNamespace(new ProductsVariantsApi(config), account),
+    receivables: new ReceivablesNamespace(new ReceivablesApi(config), account),
+    simulators: new SimulatorsNamespace(new SimulatorsApi(config)),
+    subscriptions: new SubscriptionsNamespace(new SubscriptionsApi(config), account),
+    tokenization: new TokenizationNamespace(new TokenizationApi(config)),
+    transactions: new TransactionsNamespace(new TransactionsApi(config), account),
+    utils: new UtilsNamespace(new UtilsApi(config)),
+    wallets: new WalletsNamespace(new WalletsApi(config), account),
+    webhooks: new WebhooksNamespace(new WebhooksApi(config), account),
+    withdrawals: new WithdrawalsNamespace(new WithdrawalsApi(config), account),
+  };
 }
