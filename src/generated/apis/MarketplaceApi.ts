@@ -20,6 +20,7 @@ import type {
   ConfirmKycDocumentUpload200Response,
   CreateKycDocumentUpload201Response,
   CreateKycDocumentUploadRequest,
+  CreateMarketplacePlan201Response,
   CreateMarketplacePlanRequest,
   CreateSubAccount201Response,
   CreateSubAccountKycLink201Response,
@@ -33,7 +34,6 @@ import type {
   GetSubAccountOnboarding200Response,
   ListCustomers403Response,
   ListMarketplacePlans200Response,
-  ListMarketplacePlans200ResponseDataInner,
   ListSubAccounts200Response,
   ListSubAccountsPlanIdParameter,
   PreviewKycLink200Response,
@@ -67,6 +67,8 @@ import {
     CreateKycDocumentUpload201ResponseToJSON,
     CreateKycDocumentUploadRequestFromJSON,
     CreateKycDocumentUploadRequestToJSON,
+    CreateMarketplacePlan201ResponseFromJSON,
+    CreateMarketplacePlan201ResponseToJSON,
     CreateMarketplacePlanRequestFromJSON,
     CreateMarketplacePlanRequestToJSON,
     CreateSubAccount201ResponseFromJSON,
@@ -93,8 +95,6 @@ import {
     ListCustomers403ResponseToJSON,
     ListMarketplacePlans200ResponseFromJSON,
     ListMarketplacePlans200ResponseToJSON,
-    ListMarketplacePlans200ResponseDataInnerFromJSON,
-    ListMarketplacePlans200ResponseDataInnerToJSON,
     ListSubAccounts200ResponseFromJSON,
     ListSubAccounts200ResponseToJSON,
     ListSubAccountsPlanIdParameterFromJSON,
@@ -473,7 +473,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Create a fee plan
      */
-    async createMarketplacePlanRaw(requestParameters: CreateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListMarketplacePlans200ResponseDataInner>> {
+    async createMarketplacePlanRaw(requestParameters: CreateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateMarketplacePlan201Response>> {
         if (requestParameters['createMarketplacePlanRequest'] == null) {
             throw new runtime.RequiredError(
                 'createMarketplacePlanRequest',
@@ -507,13 +507,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             body: CreateMarketplacePlanRequestToJSON(requestParameters['createMarketplacePlanRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListMarketplacePlans200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateMarketplacePlan201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Create a fee plan
      */
-    async createMarketplacePlan(requestParameters: CreateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListMarketplacePlans200ResponseDataInner> {
+    async createMarketplacePlan(requestParameters: CreateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateMarketplacePlan201Response> {
         const response = await this.createMarketplacePlanRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -725,7 +725,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Retrieve a fee plan
      */
-    async getMarketplacePlanRaw(requestParameters: GetMarketplacePlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListMarketplacePlans200ResponseDataInner>> {
+    async getMarketplacePlanRaw(requestParameters: GetMarketplacePlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateMarketplacePlan201Response>> {
         if (requestParameters['planId'] == null) {
             throw new runtime.RequiredError(
                 'planId',
@@ -756,13 +756,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListMarketplacePlans200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateMarketplacePlan201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a fee plan
      */
-    async getMarketplacePlan(requestParameters: GetMarketplacePlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListMarketplacePlans200ResponseDataInner> {
+    async getMarketplacePlan(requestParameters: GetMarketplacePlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateMarketplacePlan201Response> {
         const response = await this.getMarketplacePlanRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1579,7 +1579,7 @@ export class MarketplaceApi extends runtime.BaseAPI {
     /**
      * Update a fee plan
      */
-    async updateMarketplacePlanRaw(requestParameters: UpdateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListMarketplacePlans200ResponseDataInner>> {
+    async updateMarketplacePlanRaw(requestParameters: UpdateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateMarketplacePlan201Response>> {
         if (requestParameters['planId'] == null) {
             throw new runtime.RequiredError(
                 'planId',
@@ -1620,13 +1620,13 @@ export class MarketplaceApi extends runtime.BaseAPI {
             body: UpdateMarketplacePlanRequestToJSON(requestParameters['updateMarketplacePlanRequest']),
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ListMarketplacePlans200ResponseDataInnerFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateMarketplacePlan201ResponseFromJSON(jsonValue));
     }
 
     /**
      * Update a fee plan
      */
-    async updateMarketplacePlan(requestParameters: UpdateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListMarketplacePlans200ResponseDataInner> {
+    async updateMarketplacePlan(requestParameters: UpdateMarketplacePlanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateMarketplacePlan201Response> {
         const response = await this.updateMarketplacePlanRaw(requestParameters, initOverrides);
         return await response.value();
     }

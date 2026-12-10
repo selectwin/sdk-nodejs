@@ -84,7 +84,7 @@ export interface GetPublicPricing200ResponseProductsInnerPlansInner {
      */
     meters: Array<GetPublicPricing200ResponseProductsInnerPlansInnerMetersInner>;
     /**
-     * Only the keys tier, maxUploadBytes, maxVideoDurationSec, monthlyDispatchQuota.
+     * Plan features, only these keys: tier, maxUploadBytes, maxVideoDurationSec, monthlyDispatchQuota. `monthlyDispatchQuota` comes only on the SmartOps e-mail app (`zarto`): the e-mails a month at no cost; above it, only the e-mails of a paid sale go out.
      * @type {{ [key: string]: string; }}
      * @memberof GetPublicPricing200ResponseProductsInnerPlansInner
      */

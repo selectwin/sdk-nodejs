@@ -96,7 +96,24 @@ export interface ListSubAccounts200ResponseDataInner {
      * @memberof ListSubAccounts200ResponseDataInner
      */
     volume30dCents: ListSubAccounts200ResponseDataInnerVolume30dCents;
+    /**
+     * Where the sub-account exists: `live` is a real account; `sandbox` is a test sub-account, created with a sandbox key, that exists only in the sandbox (its registration review is simulated and it never operates in production).
+     * @type {string}
+     * @memberof ListSubAccounts200ResponseDataInner
+     */
+    environment: ListSubAccounts200ResponseDataInnerEnvironmentEnum;
 }
+
+
+/**
+ * @export
+ */
+export const ListSubAccounts200ResponseDataInnerEnvironmentEnum = {
+    Live: 'live',
+    Sandbox: 'sandbox'
+} as const;
+export type ListSubAccounts200ResponseDataInnerEnvironmentEnum = typeof ListSubAccounts200ResponseDataInnerEnvironmentEnum[keyof typeof ListSubAccounts200ResponseDataInnerEnvironmentEnum];
+
 
 /**
  * Check if a given object implements the ListSubAccounts200ResponseDataInner interface.
@@ -111,6 +128,7 @@ export function instanceOfListSubAccounts200ResponseDataInner(value: object): va
     if (!('kycSubmittedAt' in value) || value['kycSubmittedAt'] === undefined) return false;
     if (!('approvedAt' in value) || value['approvedAt'] === undefined) return false;
     if (!('volume30dCents' in value) || value['volume30dCents'] === undefined) return false;
+    if (!('environment' in value) || value['environment'] === undefined) return false;
     return true;
 }
 
@@ -134,6 +152,7 @@ export function ListSubAccounts200ResponseDataInnerFromJSONTyped(json: any, igno
         'kycSubmittedAt': json['kycSubmittedAt'],
         'approvedAt': json['approvedAt'],
         'volume30dCents': ListSubAccounts200ResponseDataInnerVolume30dCentsFromJSON(json['volume30dCents']),
+        'environment': json['environment'],
     };
 }
 
@@ -158,6 +177,7 @@ export function ListSubAccounts200ResponseDataInnerToJSONTyped(value?: ListSubAc
         'kycSubmittedAt': value['kycSubmittedAt'],
         'approvedAt': value['approvedAt'],
         'volume30dCents': ListSubAccounts200ResponseDataInnerVolume30dCentsToJSON(value['volume30dCents']),
+        'environment': value['environment'],
     };
 }
 

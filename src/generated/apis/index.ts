@@ -3,6 +3,7 @@
 export * from './AddressesApi';
 export * from './CardsApi';
 export * from './CheckoutApi';
+export * from './CompaniesApi';
 export * from './CouponsApi';
 export * from './CustomersApi';
 export * from './FinanceApi';

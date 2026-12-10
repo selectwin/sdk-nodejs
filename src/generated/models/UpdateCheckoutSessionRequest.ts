@@ -155,7 +155,7 @@ export interface UpdateCheckoutSessionRequest {
      */
     metadata?: { [key: string]: any; };
     /**
-     * Type of the integration the session belongs to (e.g. `woocommerce`).
+     * Type of the integration the session belongs to: the type slug of the integration that generated it.
      * @type {string}
      * @memberof UpdateCheckoutSessionRequest
      */

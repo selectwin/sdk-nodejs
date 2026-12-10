@@ -14,80 +14,64 @@
 
 import { mapValues } from '../runtime';
 /**
- * Which kinds of document were already attached (their presence, not their content).
+ * SmartOps - WhatsApp: what Selectwin charges for WhatsApp. The conversations are billed by Meta, straight to the WhatsApp Business account.
  * @export
- * @interface GetDispute200ResponseEvidence
+ * @interface GetPublicPricing200ResponseUsageSmartopsWhatsapp
  */
-export interface GetDispute200ResponseEvidence {
+export interface GetPublicPricing200ResponseUsageSmartopsWhatsapp {
     [key: string]: any | any;
     /**
-     * 
-     * @type {boolean}
-     * @memberof GetDispute200ResponseEvidence
+     * The monthly fee of each connected WhatsApp number, in cents, paid from the balance before each month.
+     * @type {number}
+     * @memberof GetPublicPricing200ResponseUsageSmartopsWhatsapp
      */
-    deliveryProof: boolean;
+    numberMonthlyCents: number;
     /**
-     * 
-     * @type {boolean}
-     * @memberof GetDispute200ResponseEvidence
+     * Selectwin's fee per WhatsApp message the store sends, in cents, paid from the balance before the message goes out and given back when it does not go out; `0` = no fee. The messages the customers send are free.
+     * @type {number}
+     * @memberof GetPublicPricing200ResponseUsageSmartopsWhatsapp
      */
-    shipmentProof: boolean;
+    messageFeeCents: number;
     /**
-     * 
-     * @type {boolean}
-     * @memberof GetDispute200ResponseEvidence
+     * The messages of the month with no Selectwin fee; `0` = every sent message pays the fee.
+     * @type {number}
+     * @memberof GetPublicPricing200ResponseUsageSmartopsWhatsapp
      */
-    deliveryReceipts: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof GetDispute200ResponseEvidence
-     */
-    fiscalDocuments: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof GetDispute200ResponseEvidence
-     */
-    communicationProof: boolean;
+    freeMessagesPerMonth: number;
 }
 
 /**
- * Check if a given object implements the GetDispute200ResponseEvidence interface.
+ * Check if a given object implements the GetPublicPricing200ResponseUsageSmartopsWhatsapp interface.
  */
-export function instanceOfGetDispute200ResponseEvidence(value: object): value is GetDispute200ResponseEvidence {
-    if (!('deliveryProof' in value) || value['deliveryProof'] === undefined) return false;
-    if (!('shipmentProof' in value) || value['shipmentProof'] === undefined) return false;
-    if (!('deliveryReceipts' in value) || value['deliveryReceipts'] === undefined) return false;
-    if (!('fiscalDocuments' in value) || value['fiscalDocuments'] === undefined) return false;
-    if (!('communicationProof' in value) || value['communicationProof'] === undefined) return false;
+export function instanceOfGetPublicPricing200ResponseUsageSmartopsWhatsapp(value: object): value is GetPublicPricing200ResponseUsageSmartopsWhatsapp {
+    if (!('numberMonthlyCents' in value) || value['numberMonthlyCents'] === undefined) return false;
+    if (!('messageFeeCents' in value) || value['messageFeeCents'] === undefined) return false;
+    if (!('freeMessagesPerMonth' in value) || value['freeMessagesPerMonth'] === undefined) return false;
     return true;
 }
 
-export function GetDispute200ResponseEvidenceFromJSON(json: any): GetDispute200ResponseEvidence {
-    return GetDispute200ResponseEvidenceFromJSONTyped(json, false);
+export function GetPublicPricing200ResponseUsageSmartopsWhatsappFromJSON(json: any): GetPublicPricing200ResponseUsageSmartopsWhatsapp {
+    return GetPublicPricing200ResponseUsageSmartopsWhatsappFromJSONTyped(json, false);
 }
 
-export function GetDispute200ResponseEvidenceFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetDispute200ResponseEvidence {
+export function GetPublicPricing200ResponseUsageSmartopsWhatsappFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetPublicPricing200ResponseUsageSmartopsWhatsapp {
     if (json == null) {
         return json;
     }
     return {
         
             ...json,
-        'deliveryProof': json['deliveryProof'],
-        'shipmentProof': json['shipmentProof'],
-        'deliveryReceipts': json['deliveryReceipts'],
-        'fiscalDocuments': json['fiscalDocuments'],
-        'communicationProof': json['communicationProof'],
+        'numberMonthlyCents': json['numberMonthlyCents'],
+        'messageFeeCents': json['messageFeeCents'],
+        'freeMessagesPerMonth': json['freeMessagesPerMonth'],
     };
 }
 
-export function GetDispute200ResponseEvidenceToJSON(json: any): GetDispute200ResponseEvidence {
-    return GetDispute200ResponseEvidenceToJSONTyped(json, false);
+export function GetPublicPricing200ResponseUsageSmartopsWhatsappToJSON(json: any): GetPublicPricing200ResponseUsageSmartopsWhatsapp {
+    return GetPublicPricing200ResponseUsageSmartopsWhatsappToJSONTyped(json, false);
 }
 
-export function GetDispute200ResponseEvidenceToJSONTyped(value?: GetDispute200ResponseEvidence | null, ignoreDiscriminator: boolean = false): any {
+export function GetPublicPricing200ResponseUsageSmartopsWhatsappToJSONTyped(value?: GetPublicPricing200ResponseUsageSmartopsWhatsapp | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -95,11 +79,9 @@ export function GetDispute200ResponseEvidenceToJSONTyped(value?: GetDispute200Re
     return {
         
             ...value,
-        'deliveryProof': value['deliveryProof'],
-        'shipmentProof': value['shipmentProof'],
-        'deliveryReceipts': value['deliveryReceipts'],
-        'fiscalDocuments': value['fiscalDocuments'],
-        'communicationProof': value['communicationProof'],
+        'numberMonthlyCents': value['numberMonthlyCents'],
+        'messageFeeCents': value['messageFeeCents'],
+        'freeMessagesPerMonth': value['freeMessagesPerMonth'],
     };
 }
 

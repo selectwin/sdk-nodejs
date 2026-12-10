@@ -96,7 +96,24 @@ export interface CreateSubAccount201Response {
      * @memberof CreateSubAccount201Response
      */
     volume30dCents: CreateSubAccount201ResponseVolume30dCents;
+    /**
+     * Where the sub-account exists: `live` is a real account; `sandbox` is a test sub-account, created with a sandbox key, that exists only in the sandbox (its registration review is simulated and it never operates in production).
+     * @type {string}
+     * @memberof CreateSubAccount201Response
+     */
+    environment: CreateSubAccount201ResponseEnvironmentEnum;
 }
+
+
+/**
+ * @export
+ */
+export const CreateSubAccount201ResponseEnvironmentEnum = {
+    Live: 'live',
+    Sandbox: 'sandbox'
+} as const;
+export type CreateSubAccount201ResponseEnvironmentEnum = typeof CreateSubAccount201ResponseEnvironmentEnum[keyof typeof CreateSubAccount201ResponseEnvironmentEnum];
+
 
 /**
  * Check if a given object implements the CreateSubAccount201Response interface.
@@ -111,6 +128,7 @@ export function instanceOfCreateSubAccount201Response(value: object): value is C
     if (!('kycSubmittedAt' in value) || value['kycSubmittedAt'] === undefined) return false;
     if (!('approvedAt' in value) || value['approvedAt'] === undefined) return false;
     if (!('volume30dCents' in value) || value['volume30dCents'] === undefined) return false;
+    if (!('environment' in value) || value['environment'] === undefined) return false;
     return true;
 }
 
@@ -134,6 +152,7 @@ export function CreateSubAccount201ResponseFromJSONTyped(json: any, ignoreDiscri
         'kycSubmittedAt': json['kycSubmittedAt'],
         'approvedAt': json['approvedAt'],
         'volume30dCents': CreateSubAccount201ResponseVolume30dCentsFromJSON(json['volume30dCents']),
+        'environment': json['environment'],
     };
 }
 
@@ -158,6 +177,7 @@ export function CreateSubAccount201ResponseToJSONTyped(value?: CreateSubAccount2
         'kycSubmittedAt': value['kycSubmittedAt'],
         'approvedAt': value['approvedAt'],
         'volume30dCents': CreateSubAccount201ResponseVolume30dCentsToJSON(value['volume30dCents']),
+        'environment': value['environment'],
     };
 }
 

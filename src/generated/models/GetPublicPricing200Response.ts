@@ -13,6 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
+import type { GetPublicPricing200ResponseInstallmentInterest } from './GetPublicPricing200ResponseInstallmentInterest';
+import {
+    GetPublicPricing200ResponseInstallmentInterestFromJSON,
+    GetPublicPricing200ResponseInstallmentInterestFromJSONTyped,
+    GetPublicPricing200ResponseInstallmentInterestToJSON,
+    GetPublicPricing200ResponseInstallmentInterestToJSONTyped,
+} from './GetPublicPricing200ResponseInstallmentInterest';
+import type { GetPublicPricing200ResponseFees } from './GetPublicPricing200ResponseFees';
+import {
+    GetPublicPricing200ResponseFeesFromJSON,
+    GetPublicPricing200ResponseFeesFromJSONTyped,
+    GetPublicPricing200ResponseFeesToJSON,
+    GetPublicPricing200ResponseFeesToJSONTyped,
+} from './GetPublicPricing200ResponseFees';
 import type { GetPublicPricing200ResponseProductsInner } from './GetPublicPricing200ResponseProductsInner';
 import {
     GetPublicPricing200ResponseProductsInnerFromJSON,
@@ -20,6 +34,13 @@ import {
     GetPublicPricing200ResponseProductsInnerToJSON,
     GetPublicPricing200ResponseProductsInnerToJSONTyped,
 } from './GetPublicPricing200ResponseProductsInner';
+import type { GetPublicPricing200ResponseUsage } from './GetPublicPricing200ResponseUsage';
+import {
+    GetPublicPricing200ResponseUsageFromJSON,
+    GetPublicPricing200ResponseUsageFromJSONTyped,
+    GetPublicPricing200ResponseUsageToJSON,
+    GetPublicPricing200ResponseUsageToJSONTyped,
+} from './GetPublicPricing200ResponseUsage';
 
 /**
  * 
@@ -41,7 +62,7 @@ export interface GetPublicPricing200Response {
      */
     currency: GetPublicPricing200ResponseCurrencyEnum;
     /**
-     * The last change of what this response serves (greatest updatedAt among the products and plans served).
+     * The last change of anything this response serves: the products and plans, the Standard Plan fees, the usage prices and the default installment interest. `null` when that date is not known.
      * @type {string}
      * @memberof GetPublicPricing200Response
      */
@@ -53,11 +74,23 @@ export interface GetPublicPricing200Response {
      */
     products: Array<GetPublicPricing200ResponseProductsInner>;
     /**
-     * The public fee table does not exist yet: always null for now — the fee is the account's own.
-     * @type {object}
+     * 
+     * @type {GetPublicPricing200ResponseFees}
      * @memberof GetPublicPricing200Response
      */
-    fees: object;
+    fees: GetPublicPricing200ResponseFees;
+    /**
+     * 
+     * @type {GetPublicPricing200ResponseUsage}
+     * @memberof GetPublicPricing200Response
+     */
+    usage: GetPublicPricing200ResponseUsage;
+    /**
+     * 
+     * @type {GetPublicPricing200ResponseInstallmentInterest}
+     * @memberof GetPublicPricing200Response
+     */
+    installmentInterest: GetPublicPricing200ResponseInstallmentInterest;
 }
 
 
@@ -87,6 +120,8 @@ export function instanceOfGetPublicPricing200Response(value: object): value is G
     if (!('effectiveAt' in value) || value['effectiveAt'] === undefined) return false;
     if (!('products' in value) || value['products'] === undefined) return false;
     if (!('fees' in value) || value['fees'] === undefined) return false;
+    if (!('usage' in value) || value['usage'] === undefined) return false;
+    if (!('installmentInterest' in value) || value['installmentInterest'] === undefined) return false;
     return true;
 }
 
@@ -105,7 +140,9 @@ export function GetPublicPricing200ResponseFromJSONTyped(json: any, ignoreDiscri
         'currency': json['currency'],
         'effectiveAt': json['effectiveAt'],
         'products': ((json['products'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerFromJSON)),
-        'fees': json['fees'],
+        'fees': GetPublicPricing200ResponseFeesFromJSON(json['fees']),
+        'usage': GetPublicPricing200ResponseUsageFromJSON(json['usage']),
+        'installmentInterest': GetPublicPricing200ResponseInstallmentInterestFromJSON(json['installmentInterest']),
     };
 }
 
@@ -125,7 +162,9 @@ export function GetPublicPricing200ResponseToJSONTyped(value?: GetPublicPricing2
         'currency': value['currency'],
         'effectiveAt': value['effectiveAt'],
         'products': ((value['products'] as Array<any>).map(GetPublicPricing200ResponseProductsInnerToJSON)),
-        'fees': value['fees'],
+        'fees': GetPublicPricing200ResponseFeesToJSON(value['fees']),
+        'usage': GetPublicPricing200ResponseUsageToJSON(value['usage']),
+        'installmentInterest': GetPublicPricing200ResponseInstallmentInterestToJSON(value['installmentInterest']),
     };
 }
 

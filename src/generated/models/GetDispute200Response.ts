@@ -27,13 +27,13 @@ import {
     ListDisputes200ResponseDataInnerDeadlineToJSON,
     ListDisputes200ResponseDataInnerDeadlineToJSONTyped,
 } from './ListDisputes200ResponseDataInnerDeadline';
-import type { GetDispute200ResponseEvidence } from './GetDispute200ResponseEvidence';
+import type { ListDisputes200ResponseDataInnerEvidence } from './ListDisputes200ResponseDataInnerEvidence';
 import {
-    GetDispute200ResponseEvidenceFromJSON,
-    GetDispute200ResponseEvidenceFromJSONTyped,
-    GetDispute200ResponseEvidenceToJSON,
-    GetDispute200ResponseEvidenceToJSONTyped,
-} from './GetDispute200ResponseEvidence';
+    ListDisputes200ResponseDataInnerEvidenceFromJSON,
+    ListDisputes200ResponseDataInnerEvidenceFromJSONTyped,
+    ListDisputes200ResponseDataInnerEvidenceToJSON,
+    ListDisputes200ResponseDataInnerEvidenceToJSONTyped,
+} from './ListDisputes200ResponseDataInnerEvidence';
 
 /**
  * 
@@ -134,10 +134,10 @@ export interface GetDispute200Response {
     defensible: boolean;
     /**
      * 
-     * @type {GetDispute200ResponseEvidence}
+     * @type {ListDisputes200ResponseDataInnerEvidence}
      * @memberof GetDispute200Response
      */
-    evidence: GetDispute200ResponseEvidence;
+    evidence: ListDisputes200ResponseDataInnerEvidence;
     /**
      * Defensible and with no document attached yet.
      * @type {boolean}
@@ -231,7 +231,7 @@ export function GetDispute200ResponseFromJSONTyped(json: any, ignoreDiscriminato
         'decidedAt': json['decidedAt'],
         'deadline': ListDisputes200ResponseDataInnerDeadlineFromJSON(json['deadline']),
         'defensible': json['defensible'],
-        'evidence': GetDispute200ResponseEvidenceFromJSON(json['evidence']),
+        'evidence': ListDisputes200ResponseDataInnerEvidenceFromJSON(json['evidence']),
         'awaitingDocuments': json['awaitingDocuments'],
         'createdAt': json['createdAt'],
         'updatedAt': json['updatedAt'],
@@ -265,7 +265,7 @@ export function GetDispute200ResponseToJSONTyped(value?: GetDispute200Response |
         'decidedAt': value['decidedAt'],
         'deadline': ListDisputes200ResponseDataInnerDeadlineToJSON(value['deadline']),
         'defensible': value['defensible'],
-        'evidence': GetDispute200ResponseEvidenceToJSON(value['evidence']),
+        'evidence': ListDisputes200ResponseDataInnerEvidenceToJSON(value['evidence']),
         'awaitingDocuments': value['awaitingDocuments'],
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],

@@ -43,7 +43,7 @@ import {
 export interface GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInner {
     [key: string]: any | any;
     /**
-     * records (Lince) · storage, bandwidth (Club, in bytes) · dispatches (apps) · sms (SmartOps - SMS) · domains (custom domain).
+     * records (Lince) · videoMinutes, bandwidth (Club; bandwidth in bytes) · dispatches (apps) · domains (custom domain).
      * @type {string}
      * @memberof GetPublicPricing200ResponseProductsInnerPlansInnerItemsInnerMetersInner
      */

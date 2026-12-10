@@ -27,6 +27,13 @@ import {
     ListMarketplacePlans200ResponseDataInnerCardBrandFeesToJSON,
     ListMarketplacePlans200ResponseDataInnerCardBrandFeesToJSONTyped,
 } from './ListMarketplacePlans200ResponseDataInnerCardBrandFees';
+import type { ListMarketplacePlans200ResponseDataInnerCreditInstallmentFees } from './ListMarketplacePlans200ResponseDataInnerCreditInstallmentFees';
+import {
+    ListMarketplacePlans200ResponseDataInnerCreditInstallmentFeesFromJSON,
+    ListMarketplacePlans200ResponseDataInnerCreditInstallmentFeesFromJSONTyped,
+    ListMarketplacePlans200ResponseDataInnerCreditInstallmentFeesToJSON,
+    ListMarketplacePlans200ResponseDataInnerCreditInstallmentFeesToJSONTyped,
+} from './ListMarketplacePlans200ResponseDataInnerCreditInstallmentFees';
 import type { ListMarketplacePlans200ResponseDataInnerCredit } from './ListMarketplacePlans200ResponseDataInnerCredit';
 import {
     ListMarketplacePlans200ResponseDataInnerCreditFromJSON,
@@ -85,6 +92,12 @@ export interface ListMarketplacePlans200ResponseDataInner {
      */
     cardBrandFees: ListMarketplacePlans200ResponseDataInnerCardBrandFees;
     /**
+     * 
+     * @type {ListMarketplacePlans200ResponseDataInnerCreditInstallmentFees}
+     * @memberof ListMarketplacePlans200ResponseDataInner
+     */
+    creditInstallmentFees: ListMarketplacePlans200ResponseDataInnerCreditInstallmentFees;
+    /**
      * Flat fee charged to the sub-account on each withdrawal, in cents; `null` when none.
      * @type {number}
      * @memberof ListMarketplacePlans200ResponseDataInner
@@ -109,6 +122,7 @@ export function instanceOfListMarketplacePlans200ResponseDataInner(value: object
     if (!('credit' in value) || value['credit'] === undefined) return false;
     if (!('debit' in value) || value['debit'] === undefined) return false;
     if (!('cardBrandFees' in value) || value['cardBrandFees'] === undefined) return false;
+    if (!('creditInstallmentFees' in value) || value['creditInstallmentFees'] === undefined) return false;
     if (!('withdrawalFee' in value) || value['withdrawalFee'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     return true;
@@ -132,6 +146,7 @@ export function ListMarketplacePlans200ResponseDataInnerFromJSONTyped(json: any,
         'credit': ListMarketplacePlans200ResponseDataInnerCreditFromJSON(json['credit']),
         'debit': ListMarketplacePlans200ResponseDataInnerPixFromJSON(json['debit']),
         'cardBrandFees': ListMarketplacePlans200ResponseDataInnerCardBrandFeesFromJSON(json['cardBrandFees']),
+        'creditInstallmentFees': ListMarketplacePlans200ResponseDataInnerCreditInstallmentFeesFromJSON(json['creditInstallmentFees']),
         'withdrawalFee': json['withdrawalFee'],
         'createdAt': json['createdAt'],
     };
@@ -156,6 +171,7 @@ export function ListMarketplacePlans200ResponseDataInnerToJSONTyped(value?: List
         'credit': ListMarketplacePlans200ResponseDataInnerCreditToJSON(value['credit']),
         'debit': ListMarketplacePlans200ResponseDataInnerPixToJSON(value['debit']),
         'cardBrandFees': ListMarketplacePlans200ResponseDataInnerCardBrandFeesToJSON(value['cardBrandFees']),
+        'creditInstallmentFees': ListMarketplacePlans200ResponseDataInnerCreditInstallmentFeesToJSON(value['creditInstallmentFees']),
         'withdrawalFee': value['withdrawalFee'],
         'createdAt': value['createdAt'],
     };

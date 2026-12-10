@@ -46,7 +46,24 @@ export interface PreviewKycLink200Response {
      * @memberof PreviewKycLink200Response
      */
     requestedBy: PreviewKycLink200ResponseRequestedBy;
+    /**
+     * The sub-account this link fills: `live` is a real account, reviewed by Selectwin; `sandbox` is a test sub-account, whose review is simulated (approved as soon as the registration is sent) and whose data reaches no provider or analyst.
+     * @type {string}
+     * @memberof PreviewKycLink200Response
+     */
+    environment: PreviewKycLink200ResponseEnvironmentEnum;
 }
+
+
+/**
+ * @export
+ */
+export const PreviewKycLink200ResponseEnvironmentEnum = {
+    Live: 'live',
+    Sandbox: 'sandbox'
+} as const;
+export type PreviewKycLink200ResponseEnvironmentEnum = typeof PreviewKycLink200ResponseEnvironmentEnum[keyof typeof PreviewKycLink200ResponseEnvironmentEnum];
+
 
 /**
  * Check if a given object implements the PreviewKycLink200Response interface.
@@ -55,6 +72,7 @@ export function instanceOfPreviewKycLink200Response(value: object): value is Pre
     if (!('companyName' in value) || value['companyName'] === undefined) return false;
     if (!('expiresAt' in value) || value['expiresAt'] === undefined) return false;
     if (!('requestedBy' in value) || value['requestedBy'] === undefined) return false;
+    if (!('environment' in value) || value['environment'] === undefined) return false;
     return true;
 }
 
@@ -72,6 +90,7 @@ export function PreviewKycLink200ResponseFromJSONTyped(json: any, ignoreDiscrimi
         'companyName': json['companyName'],
         'expiresAt': json['expiresAt'],
         'requestedBy': PreviewKycLink200ResponseRequestedByFromJSON(json['requestedBy']),
+        'environment': json['environment'],
     };
 }
 
@@ -90,6 +109,7 @@ export function PreviewKycLink200ResponseToJSONTyped(value?: PreviewKycLink200Re
         'companyName': value['companyName'],
         'expiresAt': value['expiresAt'],
         'requestedBy': PreviewKycLink200ResponseRequestedByToJSON(value['requestedBy']),
+        'environment': value['environment'],
     };
 }
 

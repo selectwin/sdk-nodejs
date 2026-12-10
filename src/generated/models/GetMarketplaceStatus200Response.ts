@@ -41,12 +41,6 @@ export interface GetMarketplaceStatus200Response {
      */
     subAccountCount: number;
     /**
-     * How many sub-accounts you may have.
-     * @type {number}
-     * @memberof GetMarketplaceStatus200Response
-     */
-    subAccountLimit: number;
-    /**
      * `true` when your account is itself a sub-account of a platform.
      * @type {boolean}
      * @memberof GetMarketplaceStatus200Response
@@ -66,7 +60,6 @@ export interface GetMarketplaceStatus200Response {
 export function instanceOfGetMarketplaceStatus200Response(value: object): value is GetMarketplaceStatus200Response {
     if (!('enabled' in value) || value['enabled'] === undefined) return false;
     if (!('subAccountCount' in value) || value['subAccountCount'] === undefined) return false;
-    if (!('subAccountLimit' in value) || value['subAccountLimit'] === undefined) return false;
     if (!('isSubAccount' in value) || value['isSubAccount'] === undefined) return false;
     if (!('approvalStatus' in value) || value['approvalStatus'] === undefined) return false;
     return true;
@@ -85,7 +78,6 @@ export function GetMarketplaceStatus200ResponseFromJSONTyped(json: any, ignoreDi
             ...json,
         'enabled': json['enabled'],
         'subAccountCount': json['subAccountCount'],
-        'subAccountLimit': json['subAccountLimit'],
         'isSubAccount': json['isSubAccount'],
         'approvalStatus': GetMarketplaceStatus200ResponseApprovalStatusFromJSON(json['approvalStatus']),
     };
@@ -105,7 +97,6 @@ export function GetMarketplaceStatus200ResponseToJSONTyped(value?: GetMarketplac
             ...value,
         'enabled': value['enabled'],
         'subAccountCount': value['subAccountCount'],
-        'subAccountLimit': value['subAccountLimit'],
         'isSubAccount': value['isSubAccount'],
         'approvalStatus': GetMarketplaceStatus200ResponseApprovalStatusToJSON(value['approvalStatus']),
     };

@@ -62,7 +62,7 @@ export interface CreateCardRequest {
      */
     securityCode?: string;
     /**
-     * Make this the primary card of the customer.
+     * Make this the primary card of the customer — the previous one stops being primary. Absent: the card is primary only when the customer has none.
      * @type {boolean}
      * @memberof CreateCardRequest
      */
