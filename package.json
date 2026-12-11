@@ -1,6 +1,6 @@
 {
   "name": "@selectwin/sdk",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Official Selectwin Node.js / TypeScript SDK — payments (card, PIX, boleto), subscriptions, webhooks.",
   "license": "MIT",
   "type": "module",
