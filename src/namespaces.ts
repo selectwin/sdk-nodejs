@@ -17,6 +17,7 @@ import {
   ProductsVariantsApi,
   ReceivablesApi,
   SimulatorsApi,
+  SplitConsentsApi,
   SubscriptionsApi,
   TokenizationApi,
   TransactionsApi,
@@ -681,6 +682,39 @@ export class SimulatorsNamespace {
   }
 }
 
+export class SplitConsentsNamespace {
+  constructor(
+    private readonly api: SplitConsentsApi,
+    /** The bound sub-account (`bus_…`), sent only where the operation declares `X-Selectwin-Account`. */
+    private readonly account?: string,
+  ) {}
+
+  /** `grantSplitConsent` — acts as the bound sub-account */
+  grant(body: NonNullable<Parameters<SplitConsentsApi['grantSplitConsent']>[0]>['grantSplitConsentRequest'], init?: Parameters<SplitConsentsApi['grantSplitConsent']>[1]): ReturnType<SplitConsentsApi['grantSplitConsent']> {
+    return this.api.grantSplitConsent({ grantSplitConsentRequest: body, ...acting(this.account) }, init);
+  }
+
+  /** `listSplitConsents` — auto-paginating: `await` for the first page, or `for await` to iterate every item; acts as the bound sub-account. */
+  list(params?: Parameters<SplitConsentsApi['listSplitConsents']>[0], init?: Parameters<SplitConsentsApi['listSplitConsents']>[1]): AutoPager<NonNullable<Awaited<ReturnType<SplitConsentsApi['listSplitConsents']>>['data']>[number], Awaited<ReturnType<SplitConsentsApi['listSplitConsents']>>> {
+    return new AutoPager((p) => this.api.listSplitConsents(actAs(p as Parameters<SplitConsentsApi['listSplitConsents']>[0], this.account), init), (params ?? {}) as PaginateParams);
+  }
+
+  /** `requestSplitConsent` — acts as the bound sub-account */
+  request(body: NonNullable<Parameters<SplitConsentsApi['requestSplitConsent']>[0]>['requestSplitConsentRequest'], init?: Parameters<SplitConsentsApi['requestSplitConsent']>[1]): ReturnType<SplitConsentsApi['requestSplitConsent']> {
+    return this.api.requestSplitConsent({ requestSplitConsentRequest: body, ...acting(this.account) }, init);
+  }
+
+  /** `revokeSplitConsent` — acts as the bound sub-account */
+  revoke(id: string, init?: Parameters<SplitConsentsApi['revokeSplitConsent']>[1]): ReturnType<SplitConsentsApi['revokeSplitConsent']> {
+    return this.api.revokeSplitConsent({ consentId: id, ...acting(this.account) }, init);
+  }
+
+  /** Escape hatch: the underlying generated API (all `operationId` methods). */
+  get raw(): SplitConsentsApi {
+    return this.api;
+  }
+}
+
 export class SubscriptionsNamespace {
   constructor(
     private readonly api: SubscriptionsApi,
@@ -796,6 +830,11 @@ export class SubscriptionsNamespace {
   /** `renewSubscriptionCycle` — acts as the bound sub-account */
   renewCycle(id: string, init?: Parameters<SubscriptionsApi['renewSubscriptionCycle']>[1]): ReturnType<SubscriptionsApi['renewSubscriptionCycle']> {
     return this.api.renewSubscriptionCycle({ subscriptionId: id, ...acting(this.account) }, init);
+  }
+
+  /** `replaceSubscriptionCard` — acts as the bound sub-account */
+  replaceCard(id: string, body: NonNullable<Parameters<SubscriptionsApi['replaceSubscriptionCard']>[0]>['replaceSubscriptionCardRequest'], init?: Parameters<SubscriptionsApi['replaceSubscriptionCard']>[1]): ReturnType<SubscriptionsApi['replaceSubscriptionCard']> {
+    return this.api.replaceSubscriptionCard({ subscriptionId: id, replaceSubscriptionCardRequest: body, ...acting(this.account) }, init);
   }
 
   /** `requestSubscriptionCardUpdate` — acts as the bound sub-account */
@@ -1139,6 +1178,7 @@ export interface SelectwinNamespaces {
   readonly variants: ProductsVariantsNamespace;
   readonly receivables: ReceivablesNamespace;
   readonly simulators: SimulatorsNamespace;
+  readonly splitConsents: SplitConsentsNamespace;
   readonly subscriptions: SubscriptionsNamespace;
   readonly tokenization: TokenizationNamespace;
   readonly transactions: TransactionsNamespace;
@@ -1167,6 +1207,7 @@ export function buildNamespaces(config: Configuration, account?: string): Select
     variants: new ProductsVariantsNamespace(new ProductsVariantsApi(config), account),
     receivables: new ReceivablesNamespace(new ReceivablesApi(config), account),
     simulators: new SimulatorsNamespace(new SimulatorsApi(config)),
+    splitConsents: new SplitConsentsNamespace(new SplitConsentsApi(config), account),
     subscriptions: new SubscriptionsNamespace(new SubscriptionsApi(config), account),
     tokenization: new TokenizationNamespace(new TokenizationApi(config)),
     transactions: new TransactionsNamespace(new TransactionsApi(config), account),

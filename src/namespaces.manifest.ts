@@ -171,6 +171,15 @@ export const NAMESPACE_MANIFEST: Record<string, { readonly api: string; readonly
       ['simulatePaymentMethods', 'simulatePaymentMethods', 'passthrough', false],
     ],
   },
+  splitConsents: {
+    api: 'SplitConsentsApi',
+    ops: [
+      ['grant', 'grantSplitConsent', 'body', true],
+      ['list', 'listSplitConsents', 'list', true],
+      ['request', 'requestSplitConsent', 'body', true],
+      ['revoke', 'revokeSplitConsent', 'id', true],
+    ],
+  },
   subscriptions: {
     api: 'SubscriptionsApi',
     ops: [
@@ -196,6 +205,7 @@ export const NAMESPACE_MANIFEST: Record<string, { readonly api: string; readonly
       ['removeSplit', 'removeSubscriptionSplit', 'passthrough', true],
       ['removeThreshold', 'removeSubscriptionThreshold', 'passthrough', true],
       ['renewCycle', 'renewSubscriptionCycle', 'id', true],
+      ['replaceCard', 'replaceSubscriptionCard', 'idBody', true],
       ['requestCardUpdate', 'requestSubscriptionCardUpdate', 'id', true],
       ['resume', 'resumeSubscription', 'id', true],
       ['updateItem', 'updateSubscriptionItem', 'passthrough', true],

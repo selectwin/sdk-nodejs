@@ -13,6 +13,7 @@ export * from './ProductsApi';
 export * from './ProductsVariantsApi';
 export * from './ReceivablesApi';
 export * from './SimulatorsApi';
+export * from './SplitConsentsApi';
 export * from './SubscriptionsApi';
 export * from './TokenizationApi';
 export * from './TransactionsApi';

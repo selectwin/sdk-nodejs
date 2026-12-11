@@ -39,6 +39,8 @@ import type {
   RecordSubscriptionUsageRequest,
   RemoveSubscriptionThreshold200Response,
   RenewSubscriptionCycle201Response,
+  ReplaceSubscriptionCard200Response,
+  ReplaceSubscriptionCardRequest,
   RequestSubscriptionCardUpdate202Response,
   UpdateSubscriptionItemPutRequest,
   UpdateSubscriptionSplitPutRequest,
@@ -92,6 +94,10 @@ import {
     RemoveSubscriptionThreshold200ResponseToJSON,
     RenewSubscriptionCycle201ResponseFromJSON,
     RenewSubscriptionCycle201ResponseToJSON,
+    ReplaceSubscriptionCard200ResponseFromJSON,
+    ReplaceSubscriptionCard200ResponseToJSON,
+    ReplaceSubscriptionCardRequestFromJSON,
+    ReplaceSubscriptionCardRequestToJSON,
     RequestSubscriptionCardUpdate202ResponseFromJSON,
     RequestSubscriptionCardUpdate202ResponseToJSON,
     UpdateSubscriptionItemPutRequestFromJSON,
@@ -259,6 +265,12 @@ export interface RemoveSubscriptionThresholdRequest {
 
 export interface RenewSubscriptionCycleRequest {
     subscriptionId: string;
+    xSelectwinAccount?: string;
+}
+
+export interface ReplaceSubscriptionCardOperationRequest {
+    subscriptionId: string;
+    replaceSubscriptionCardRequest: ReplaceSubscriptionCardRequest;
     xSelectwinAccount?: string;
 }
 
@@ -1644,6 +1656,65 @@ export class SubscriptionsApi extends runtime.BaseAPI {
      */
     async renewSubscriptionCycle(requestParameters: RenewSubscriptionCycleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RenewSubscriptionCycle201Response> {
         const response = await this.renewSubscriptionCycleRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Replace a subscription\'s card with another card of the same customer
+     */
+    async replaceSubscriptionCardRaw(requestParameters: ReplaceSubscriptionCardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReplaceSubscriptionCard200Response>> {
+        if (requestParameters['subscriptionId'] == null) {
+            throw new runtime.RequiredError(
+                'subscriptionId',
+                'Required parameter "subscriptionId" was null or undefined when calling replaceSubscriptionCard().'
+            );
+        }
+
+        if (requestParameters['replaceSubscriptionCardRequest'] == null) {
+            throw new runtime.RequiredError(
+                'replaceSubscriptionCardRequest',
+                'Required parameter "replaceSubscriptionCardRequest" was null or undefined when calling replaceSubscriptionCard().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xSelectwinAccount'] != null) {
+            headerParameters['X-Selectwin-Account'] = String(requestParameters['xSelectwinAccount']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["selectkey"] = await this.configuration.apiKey("selectkey"); // SelectKeyAuth authentication
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/subscriptions/{subscriptionId}/card`.replace(`{${"subscriptionId"}}`, encodeURIComponent(String(requestParameters['subscriptionId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ReplaceSubscriptionCardRequestToJSON(requestParameters['replaceSubscriptionCardRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ReplaceSubscriptionCard200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Replace a subscription\'s card with another card of the same customer
+     */
+    async replaceSubscriptionCard(requestParameters: ReplaceSubscriptionCardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReplaceSubscriptionCard200Response> {
+        const response = await this.replaceSubscriptionCardRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
