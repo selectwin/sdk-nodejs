@@ -25,6 +25,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsup",
+    "smoke": "node scripts/smoke-dist.mjs",
     "typecheck": "tsc --noEmit",
     "sync:core": "node scripts/sync-core.mjs && node scripts/gen-namespaces.mjs && node scripts/gen-webhook-events.mjs",
     "gen:namespaces": "node scripts/gen-namespaces.mjs",
@@ -38,7 +39,12 @@
     "@types/node": "^20.14.0",
     "tsup": "^8.3.0",
     "typescript": "^5.5.0",
-    "vitest": "^2.1.0"
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "tsup": {
+      "esbuild": "^0.28.1"
+    }
   },
   "repository": {
     "type": "git",

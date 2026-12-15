@@ -18,7 +18,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ['18', '20', '22']
+        # 18 is the oldest Node the package supports (engines). The unit suite (vitest 4)
+        # needs Node >= 20, so on 18 the built package is exercised by the smoke step instead.
+        node: ['18', '20', '22', '24']
     steps:
       - uses: actions/checkout@v4
 
@@ -34,7 +36,11 @@ jobs:
         run: npm run typecheck
 
       - name: Unit tests
+        if: matrix.node != '18'
         run: npm test
 
       - name: Build
         run: npm run build
+
+      - name: Smoke-test the built package
+        run: npm run smoke
