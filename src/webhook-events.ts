@@ -65,9 +65,6 @@ export const WEBHOOK_EVENT_TYPES = [
   'receivable.fraud-hold',
   'wallet.created',
   'wallet.deleted',
-  'wallet.pending',
-  'wallet.disabled',
-  'wallet.enabled',
   'seller.created',
   'seller.updated',
   'seller.analyzing',
@@ -139,7 +136,7 @@ export type SubscriptionEventType = 'subscription.created' | 'subscription.pendi
 export type ReceivableEventType = 'receivable.created' | 'receivable.pending' | 'receivable.paid' | 'receivable.canceled' | 'receivable.chargeback' | 'receivable.refunded' | 'receivable.dispute' | 'receivable.scheduled' | 'receivable.fraud-hold';
 
 /** `wallet.*` event types. */
-export type WalletEventType = 'wallet.created' | 'wallet.deleted' | 'wallet.pending' | 'wallet.disabled' | 'wallet.enabled';
+export type WalletEventType = 'wallet.created' | 'wallet.deleted';
 
 /** `seller.*` event types. */
 export type SellerEventType = 'seller.created' | 'seller.updated' | 'seller.analyzing' | 'seller.approved' | 'seller.refused' | 'seller.blocked' | 'seller.disabled' | 'seller.reinstated' | 'seller.kycRequired';
@@ -219,9 +216,6 @@ export interface WebhookEventObjectMap {
   'receivable.fraud-hold': ListReceivables200ResponseDataInner;
   'wallet.created': ListWallets200ResponseDataInner;
   'wallet.deleted': ListWallets200ResponseDataInner;
-  'wallet.pending': ListWallets200ResponseDataInner;
-  'wallet.disabled': ListWallets200ResponseDataInner;
-  'wallet.enabled': ListWallets200ResponseDataInner;
   'seller.created': unknown;
   'seller.updated': unknown;
   'seller.analyzing': unknown;

@@ -44,7 +44,7 @@ export interface CreateTransactionRequestSplitsInner {
      */
     type?: CreateTransactionRequestSplitsInnerTypeEnum;
     /**
-     * The percentage (0–100) or the flat amount in reais, per `type`.
+     * The percentage (0–100) or the flat amount in cents, per `type`.
      * @type {number}
      * @memberof CreateTransactionRequestSplitsInner
      */

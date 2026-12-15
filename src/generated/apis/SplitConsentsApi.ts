@@ -100,7 +100,7 @@ export class SplitConsentsApi extends runtime.BaseAPI {
             }
         }
         const response = await this.request({
-            path: `/v1/repart/consents`,
+            path: `/v1/splits/consents`,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -163,7 +163,7 @@ export class SplitConsentsApi extends runtime.BaseAPI {
             }
         }
         const response = await this.request({
-            path: `/v1/repart/consents`,
+            path: `/v1/splits/consents`,
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
@@ -214,7 +214,7 @@ export class SplitConsentsApi extends runtime.BaseAPI {
             }
         }
         const response = await this.request({
-            path: `/v1/repart/consents/requests`,
+            path: `/v1/splits/consents/requests`,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -264,7 +264,7 @@ export class SplitConsentsApi extends runtime.BaseAPI {
             }
         }
         const response = await this.request({
-            path: `/v1/repart/consents/{consentId}`.replace(`{${"consentId"}}`, encodeURIComponent(String(requestParameters['consentId']))),
+            path: `/v1/splits/consents/{consentId}`.replace(`{${"consentId"}}`, encodeURIComponent(String(requestParameters['consentId']))),
             method: 'DELETE',
             headers: headerParameters,
             query: queryParameters,

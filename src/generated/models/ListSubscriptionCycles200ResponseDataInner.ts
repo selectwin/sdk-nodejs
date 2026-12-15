@@ -81,7 +81,7 @@ export interface ListSubscriptionCycles200ResponseDataInner {
      */
     startDate: string;
     /**
-     * When the cycle ends; `null` while open.
+     * The end of the period this cycle's charge pays for, exclusive (the instant the next period starts): on a `prepaid` subscription the next cycle's due date, on a `postpaid` one this cycle's own due date. `null` until the cycle is paid.
      * @type {string}
      * @memberof ListSubscriptionCycles200ResponseDataInner
      */
